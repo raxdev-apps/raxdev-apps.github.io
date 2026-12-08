@@ -1,11 +1,11 @@
-# raxdev.github.io
+# raxdev-apps.github.io
 
 Glavna stran studia **RAXDEV**: izložba projektov in naročila po meri.
 Čist HTML, CSS in JS (ES moduli), brez build koraka, za GitHub Pages.
 
 **Faza:** v1.6.0 · podstrani izdelkov (`izdelki/<id>/`, ustvari jih `python3 tools/make-pages.py`), predstavitvena slika Ratescape (3D, `tools/keyart-ratescape.html`) · 4 barvne teme (temna, svetla, oranžna, zelena), tiha glasba v ozadju (Web Audio, brez datotek), preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX · preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX. Varnostni kopiji: `raxdev-f1.zip`, `raxdev-f2.zip` · **Verzija strani:** `catalog.json → site.version`
 
-> Organizacije `raxdev` in repozitorija `raxdev.github.io` nikoli ne preimenujte: nanju so vezane vse povezave in QR kode.
+> Računa `raxdev-apps` in repozitorija `raxdev-apps.github.io` nikoli ne preimenujte: nanju so vezane vse povezave in QR kode. (Ime `raxdev` na GitHubu ni prosto.) Vse aplikacije v tem računu so samodejno na `raxdev-apps.github.io/<repozitorij>/`.
 
 ## Struktura
 
@@ -44,9 +44,9 @@ in odprite http://localhost:8000.
 
 ## Objava
 
-1. V repozitorij `raxdev/raxdev.github.io` naložite vse datoteke (tudi `.nojekyll`).
+1. V repozitorij `raxdev-apps/raxdev-apps.github.io` naložite vse datoteke in mape (tudi `.nojekyll`).
 2. *Settings → Pages → Deploy from a branch → main / (root)*.
-3. Stran je na https://raxdev.github.io/ v 1–2 minutah.
+3. Stran je na https://raxdev-apps.github.io/ v 1–2 minutah.
 
 ## Nov projekt
 
@@ -94,7 +94,7 @@ Posnetki zaslonov (dva na projekt): namizni `python3 tools/make-screen.py namizn
 
 ## Podstrani izdelkov (v1.6)
 
-Vsak projekt ima podstran `https://raxdev.github.io/izdelki/<id>/`. Datoteke ustvari `python3 tools/make-pages.py`
+Vsak projekt ima podstran `https://raxdev-apps.github.io/izdelki/<id>/`. Datoteke ustvari `python3 tools/make-pages.py`
 (zaženite ob novem projektu ali ko spremenite glavo/nogo v `index.html`). Vsebina se izriše iz `catalog.json`:
 
 ```json
