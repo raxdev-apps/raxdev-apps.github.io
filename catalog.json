@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.0",
+    "version": "1.9.1",
     "newDays": 30
   },
   "types": {
@@ -435,7 +435,7 @@
     },
     {
       "id": "cleanscan-studio",
-      "name": "CleanScan Studio",
+      "name": "CleanScan",
       "initials": "CS",
       "category": "programi",
       "type": "app",
@@ -443,13 +443,217 @@
       "path": "https://raxdev-apps.github.io/CleanScan/",
       "added": "2026-11-01",
       "desc": {
-        "sl": "S kamero preverite sestavine in alergene na embalaži.",
-        "en": "Use your camera to check ingredients and allergens on packaging."
+        "sl": "Skenirajte sestavine s kamero: takoj vidite, ali je izdelek OK za vas.",
+        "en": "Scan ingredients with your camera and instantly see whether a product is OK for you."
       },
-      "beta": true,
       "screens": {
-        "desktop": "assets/screens/cleanscan-studio.webp",
+        "desktop": "assets/products/cleanscan-studio/keyart-sl.webp",
         "mobile": "assets/screens/cleanscan-studio-m.webp"
+      },
+      "version": "4.0.0",
+      "accent": "#19A585",
+      "tint": "#0B241E",
+      "cover": {
+        "sl": "assets/products/cleanscan-studio/keyart-sl.webp",
+        "en": "assets/products/cleanscan-studio/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cleanscan-studio/keyart-sl.webp",
+          "en": "assets/products/cleanscan-studio/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Zeleno je OK, rdeče ni. V sekundi.",
+          "en": "Green is OK, red is not. In a second."
+        },
+        "about": {
+          "sl": [
+            "CleanScan s kamero telefona prebere seznam sestavin na embalaži in ga primerja z vašimi filtri. Rezultat je takoj jasen: zeleno pomeni OK, rdeče ni OK, rumeno opozori na možne sledi. Najdene sestavine so označene neposredno na fotografiji.",
+            "Vse teče v vašem brskalniku: brez strežnika, brez prijave in brez oglasov. Slike ostanejo samo v telefonu. Branje s kamero ni vedno popolno (odsevi, ukrivljena embalaža, drobni tisk), zato pri alergijah sestavine vedno preverite tudi sami."
+          ],
+          "en": [
+            "CleanScan uses your phone camera to read the ingredient list on the packaging and checks it against your filters. The result is clear at once: green means OK, red means not OK, yellow warns about possible traces. Matches are highlighted right on the photo.",
+            "Everything runs in your browser: no server, no sign-in and no ads. Photos stay on your phone. Camera reading is not always perfect (glare, curved packaging, tiny print), so if you have allergies, always double-check the ingredients yourself."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Zeleno, rdeče, rumeno",
+              "en": "Green, red, yellow"
+            },
+            "d": {
+              "sl": "Takoj vidite OK, NI OK ali možne sledi, z okvirji zadetkov na sliki embalaže.",
+              "en": "See OK, NOT OK or possible traces at once, with matches boxed on the packaging photo."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "19 filtrov hkrati",
+              "en": "19 filters at once"
+            },
+            "d": {
+              "sl": "Vseh 14 alergenov EU ter sladkor, sladila, bela moka, alkohol in E-aditivi. Brezplačno.",
+              "en": "All 14 EU allergens plus sugar, sweeteners, white flour, alcohol and E-numbers. Free."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Hitri profili",
+              "en": "Quick profiles"
+            },
+            "d": {
+              "sl": "Celiakija, Brez laktoze, Brez oreškov, Zdravo ali Vseh 14 z enim dotikom.",
+              "en": "Coeliac, Lactose-free, Nut-free, Healthy or All 14 with one tap."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Zadnje analize",
+              "en": "Recent scans"
+            },
+            "d": {
+              "sl": "Vsak sken se shrani s sličico. Pripnite, izbrišite ali preverite znova s trenutnimi filtri.",
+              "en": "Every scan is saved with a thumbnail. Pin it, delete it or re-check it with your current filters."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Zasebno in brez oglasov",
+              "en": "Private and ad-free"
+            },
+            "d": {
+              "sl": "Branje besedila poteka v telefonu, slike se nikamor ne pošiljajo, prijava ni potrebna.",
+              "en": "Text reading happens on your phone, photos are never uploaded and no sign-in is needed."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Sedem jezikov",
+              "en": "Seven languages"
+            },
+            "d": {
+              "sl": "Vmesnik in branje embalaže v angleščini, slovenščini, hrvaščini, nemščini, francoščini, španščini in italijanščini.",
+              "en": "Interface and packaging reading in English, Slovenian, Croatian, German, French, Spanish and Italian."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon (brskalnik, namestljivo)",
+              "en": "Phone (browser, installable)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Filtri",
+              "en": "Filters"
+            },
+            "v": {
+              "sl": "19 · 14 alergenov EU + 5",
+              "en": "19 · 14 EU allergens + 5"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "EN · SL · HR · DE · FR · ES · IT",
+              "en": "EN · SL · HR · DE · FR · ES · IT"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d1-sl.webp",
+              "en": "assets/products/cleanscan-studio/d1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Domov: skeniranje in izbrani filtri",
+              "en": "Home: scanning and your filters"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d2-sl.webp",
+              "en": "assets/products/cleanscan-studio/d2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Rezultat z zadetki, označenimi na embalaži",
+              "en": "Result with matches marked on the packaging"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d3-sl.webp",
+              "en": "assets/products/cleanscan-studio/d3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zadnje analize: OK, NI OK, POZOR",
+              "en": "Recent scans: OK, NOT OK, CAUTION"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l1-sl.webp",
+              "en": "assets/products/cleanscan-studio/l1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: domov",
+              "en": "Light theme: home"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l2-sl.webp",
+              "en": "assets/products/cleanscan-studio/l2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: rezultat",
+              "en": "Light theme: result"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l3-sl.webp",
+              "en": "assets/products/cleanscan-studio/l3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: zadnje analize",
+              "en": "Light theme: recent scans"
+            }
+          }
+        ]
       }
     },
     {

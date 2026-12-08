@@ -1,6 +1,6 @@
 # RAXDEV · načrt nadgradenj
 
-Stanje: **v1.9.0** (8. 12. 2026) · stran: https://raxdev-apps.github.io/
+Stanje: **v1.9.1** (8. 12. 2026) · stran: https://raxdev-apps.github.io/
 
 ## ✅ v1.8 · Mozaik iz kock v ozadju (narejeno, testiramo)
 - Ob premikanju miške mreža kock rahlo zasveti okoli kazalca (»odsev«), močnejši svetlobni sij.
@@ -23,6 +23,13 @@ Stanje: **v1.9.0** (8. 12. 2026) · stran: https://raxdev-apps.github.io/
   »Koda QR za tisk« (`assets/qr/raxdev-qr.png`, 2000 px).
 - Orodji: `python3 tools/make-qr.py [URL]` ustvari kodo, `python3 tools/check-qr.py assets/qr/raxdev-qr.png` jo preveri.
 - **Za test:** skeniranje s kamero iPhone in Android, izbira sloga, obračanje na telefonu.
+
+## ✅ v1.9.1 · CleanScan 4.0
+- CleanScan (prej CleanScan Studio) v4.0.0, LIVE (brez oznake BETA), lastna zelena barva.
+- Predstavitvena slika (SL in EN): trije telefoni z novimi posnetki, ikona, slogan; na kartici in na vrhu podstrani.
+  Predloga: `tools/keyart-cleanscan.html`.
+- Podstran: opis z opozorilom za alergije, 6 funkcij, podatki (filtri, jeziki, cena), galerija 6 posnetkov
+  (temna in svetla tema), ki se zamenjajo z jezikom strani.
 
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
