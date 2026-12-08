@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "site": {
+    "version": "1.7.0",
+    "newDays": 30
+  },
+  "types": {
+    "game": {
+      "label": {
+        "sl": "Igra",
+        "en": "Game"
+      },
+      "accent": "#E58FB5",
+      "tint": "#221A1E"
+    },
+    "app": {
+      "label": {
+        "sl": "Aplikacija",
+        "en": "App"
+      },
+      "accent": "#5CC8C2",
+      "tint": "#1A2120"
+    },
+    "program": {
+      "label": {
+        "sl": "Program",
+        "en": "Program"
+      },
+      "accent": "#9DB4F0",
+      "tint": "#181C26"
+    },
+    "fun": {
+      "label": {
+        "sl": "Zabavna aplikacija",
+        "en": "Fun app"
+      },
+      "accent": "#D9C65A",
+      "tint": "#211F15"
+    }
+  },
+  "filters": [
+    {
+      "id": "all",
+      "types": null,
+      "label": {
+        "sl": "Vse",
+        "en": "All"
+      }
+    },
+    {
+      "id": "games",
+      "types": [
+        "game"
+      ],
+      "label": {
+        "sl": "Igre",
+        "en": "Games"
+      }
+    },
+    {
+      "id": "apps",
+      "types": [
+        "app",
+        "fun"
+      ],
+      "label": {
+        "sl": "Aplikacije",
+        "en": "Apps"
+      }
+    },
+    {
+      "id": "programs",
+      "types": [
+        "program"
+      ],
+      "label": {
+        "sl": "Programi",
+        "en": "Programs"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "programi",
+      "accent": "#5CC8C2",
+      "tint": "#1A2120",
+      "title": {
+        "sl": "Programi & Orodja",
+        "en": "Programs & Tools"
+      },
+      "desc": {
+        "sl": "Uporabna orodja za vsak dan in za delo.",
+        "en": "Useful tools for everyday life and work."
+      }
+    },
+    {
+      "id": "igre",
+      "accent": "#E58FB5",
+      "tint": "#221A1E",
+      "title": {
+        "sl": "Igre",
+        "en": "Games"
+      },
+      "desc": {
+        "sl": "Spletne in mobilne igre, ki jih igrate kar v brskalniku.",
+        "en": "Web and mobile games you play right in your browser."
+      }
+    },
+    {
+      "id": "zabava",
+      "accent": "#D9C65A",
+      "tint": "#211F15",
+      "title": {
+        "sl": "Zabavne aplikacije",
+        "en": "Fun apps"
+      },
+      "desc": {
+        "sl": "Sproščene in malo nore ideje za dober nasmeh.",
+        "en": "Relaxed, slightly crazy ideas to make you smile."
+      }
+    }
+  ],
+  "hero": [
+    {
+      "project": "casino-tycoon",
+      "device": "browser"
+    },
+    {
+      "project": "razrezi-si",
+      "device": "phone"
+    },
+    {
+      "project": "ratescape",
+      "device": "tablet"
+    }
+  ],
+  "projects": [
+    {
+      "id": "casino-tycoon",
+      "name": "Casino Tycoon",
+      "initials": "CT",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "5.4.1",
+      "featured": true,
+      "path": "https://raxdev-apps.github.io/casino-tycoon/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Zgradite in upravljajte svoj kazino resort v Las Vegasu.",
+        "en": "Build and run your own casino resort in Las Vegas."
+      },
+      "long": {
+        "sl": "Zgradite in upravljajte svoj kazino resort v Las Vegasu. Igrate v brskalniku, na telefonu ali računalniku.",
+        "en": "Build and run your own casino resort in Las Vegas. Play in your browser, on your phone or on your computer."
+      },
+      "beta": true,
+      "screens": {
+        "desktop": "assets/screens/casino-tycoon.webp",
+        "mobile": "assets/screens/casino-tycoon-m.webp"
+      }
+    },
+    {
+      "id": "alpine-tycoon",
+      "name": "Alpine Tycoon",
+      "initials": "AT",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/alpine-tycoon/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Zgradite smučarsko središče od Kranjske Gore do Zermatta.",
+        "en": "Build a ski resort from Kranjska Gora to Zermatt."
+      },
+      "screens": null
+    },
+    {
+      "id": "life-simulator",
+      "name": "Life Simulator",
+      "initials": "LS",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/life-simulator/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Življenje od konca osnovne šole naprej: razporedite čas, energijo in denar ter se sami odločite, kam vas pelje pot.",
+        "en": "Life from the end of primary school onwards: spend your time, energy and money and decide for yourself where the road leads."
+      },
+      "screens": {
+        "desktop": "assets/screens/life-simulator.webp",
+        "mobile": "assets/screens/life-simulator-m.webp"
+      }
+    },
+    {
+      "id": "rakagame",
+      "name": "RAKAGAME",
+      "initials": "RG",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/rakagame/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Štiri igre v enem: biljard, golf, pikado in šah. Sami, proti računalniku ali do štirje igralci.",
+        "en": "Four games in one: pool, golf, darts and chess. Solo, against the computer or up to four players."
+      },
+      "screens": {
+        "desktop": "assets/screens/rakagame.webp",
+        "mobile": "assets/screens/rakagame-m.webp"
+      }
+    },
+    {
+      "id": "ratescape",
+      "name": "Ratescape",
+      "initials": "RS",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/ratescape/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Finančna družabna igra za telefon in računalnik.",
+        "en": "A financial board game for phone and desktop."
+      },
+      "screens": {
+        "desktop": "assets/screens/ratescape.webp",
+        "mobile": "assets/screens/ratescape-m.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/ratescape/keyart-sl.webp",
+          "en": "assets/products/ratescape/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Igra o denarju, ki se je v šoli ne naučiš.",
+          "en": "The money game they don't teach you at school."
+        },
+        "about": {
+          "sl": [
+            "Ratescape je finančna družabna igra za telefon in računalnik. Začnete v podganji dirki s plačo, stroški in nekaj dolga. Kupujete sredstva, ki vam vsak mesec prinašajo denar, in se izogibate obveznostim, ki ga jemljejo.",
+            "Ko pasivni dohodek preseže stroške, pobegnete na hitri pas in dirkate do svojih sanj. Po vsaki potezi vidite, kam teče vaš denar, zato se med igro mimogrede naučite osnov finančne pismenosti."
+          ],
+          "en": [
+            "Ratescape is a financial board game for phone and desktop. You start in the rat race with a salary, expenses and some debt. You buy assets that bring in money every month and avoid liabilities that take it away.",
+            "Once your passive income beats your expenses, you escape to the fast track and race towards your dream. After every move you see where your money goes, so you pick up the basics of financial literacy as you play."
+          ]
+        },
+        "features": [
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Sami ali v družbi",
+              "en": "Solo or with friends"
+            },
+            "d": {
+              "sl": "Igrajte sami, proti računalniku ali z 2–4 igralci na eni napravi. Igra na spletu je v pripravi.",
+              "en": "Play solo, against the computer or with 2–4 players on one device. Online play is in the works."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Vidite, kam teče denar",
+              "en": "See where the money goes"
+            },
+            "d": {
+              "sl": "Plača, sredstva, stroški in dolg so pregledno prikazani po vsaki potezi.",
+              "en": "Salary, assets, expenses and debt are shown clearly after every move."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Odločitve s kratko lekcijo",
+              "en": "Decisions with a short lesson"
+            },
+            "d": {
+              "sl": "Majhni in veliki posli, trg, šoki in dobitki. Ob vsaki odločitvi kratka denarna lekcija.",
+              "en": "Small and big deals, the market, shocks and windfalls, each with a short money lesson."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Šest poklicev, različne sanje",
+              "en": "Six jobs, different dreams"
+            },
+            "d": {
+              "sl": "Od hišnika do zdravnika, vsak z drugačno plačo in dolgovi. Izberete sanje, ki jih lovite.",
+              "en": "From janitor to doctor, each with its own salary and debts. You choose the dream you chase."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Trije pogledi, štiri plošče",
+              "en": "Three views, four boards"
+            },
+            "d": {
+              "sl": "Ravno, 3D miza ali pogled miške. Plošče Marmor in smaragd, Turkizna miza, Neon arkada in Pastelni bonbon.",
+              "en": "Flat, 3D table or rat view. Boards: Marble & Emerald, Turquoise Table, Neon Arcade and Pastel Candy."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Štirje jeziki",
+              "en": "Four languages"
+            },
+            "d": {
+              "sl": "Slovenščina, angleščina, nemščina in hrvaščina.",
+              "en": "Slovenian, English, German and Croatian."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "Finančna družabna igra",
+              "en": "Financial board game"
+            }
+          },
+          {
+            "k": {
+              "sl": "Igralci",
+              "en": "Players"
+            },
+            "v": {
+              "sl": "1–4",
+              "en": "1–4"
+            }
+          },
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica, računalnik",
+              "en": "Phone, tablet, desktop"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "SL · EN · DE · HR",
+              "en": "SL · EN · DE · HR"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": "assets/products/ratescape/g1.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Igralna plošča in pregled financ igralca",
+              "en": "Game board and the player's finances"
+            }
+          },
+          {
+            "src": "assets/products/ratescape/g2.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Odločitev: majhen ali velik posel, z denarno lekcijo",
+              "en": "Decision: small or big deal, with a money lesson"
+            }
+          },
+          {
+            "src": "assets/products/ratescape/setup.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetek: način igre, igralci in hitrost",
+              "en": "Start: game mode, players and speed"
+            }
+          },
+          {
+            "src": "assets/products/ratescape/g1-m.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Igra na telefonu",
+              "en": "Playing on a phone"
+            }
+          },
+          {
+            "src": "assets/products/ratescape/g2-m.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Odločitev o poslu na telefonu",
+              "en": "A deal decision on a phone"
+            }
+          },
+          {
+            "src": "assets/products/ratescape/setup-m.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon na telefonu",
+              "en": "Start screen on a phone"
+            }
+          }
+        ]
+      },
+      "accent": "#3DCB8F",
+      "tint": "#12241B",
+      "cover": {
+        "sl": "assets/products/ratescape/keyart-sl.webp",
+        "en": "assets/products/ratescape/keyart-en.webp"
+      }
+    },
+    {
+      "id": "recovr",
+      "name": "Recovr",
+      "initials": "RC",
+      "category": "programi",
+      "type": "program",
+      "status": "soon",
+      "path": "/recovr/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Regeneracija po treningu: obroki po meri, protokol počitka in asistentka Maria.",
+        "en": "Post-workout recovery: custom meals, a rest protocol and the assistant Maria."
+      },
+      "screens": {
+        "desktop": "assets/screens/recovr.webp",
+        "mobile": "assets/screens/recovr-m.webp"
+      }
+    },
+    {
+      "id": "cleanscan-studio",
+      "name": "CleanScan Studio",
+      "initials": "CS",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "path": "https://raxdev-apps.github.io/CleanScan/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "S kamero preverite sestavine in alergene na embalaži.",
+        "en": "Use your camera to check ingredients and allergens on packaging."
+      },
+      "beta": true,
+      "screens": {
+        "desktop": "assets/screens/cleanscan-studio.webp",
+        "mobile": "assets/screens/cleanscan-studio-m.webp"
+      }
+    },
+    {
+      "id": "razrezi-si",
+      "name": "Razreži.si",
+      "initials": "RZ",
+      "category": "programi",
+      "type": "app",
+      "status": "soon",
+      "version": "4.3.3",
+      "path": "/razrezi-si/",
+      "added": "2026-12-08",
+      "desc": {
+        "sl": "Pametno deljenje računov iz restavracij, lokalov in trgovin.",
+        "en": "Smart bill splitting for restaurants, bars and shops."
+      },
+      "screens": {
+        "desktop": "assets/screens/razrezi-si.webp",
+        "mobile": "assets/screens/razrezi-si-m.webp"
+      }
+    },
+    {
+      "id": "breath",
+      "name": "Breath",
+      "initials": "BR",
+      "category": "programi",
+      "type": "app",
+      "status": "soon",
+      "path": "/breath/",
+      "added": "2026-12-08",
+      "desc": {
+        "sl": "Dihalne vaje in štetje časa brez cigaret, z nivoji za vaša pljuča.",
+        "en": "Breathing exercises and a smoke-free timer, with levels for your lungs."
+      },
+      "screens": {
+        "desktop": "assets/screens/breath.webp",
+        "mobile": "assets/screens/breath-m.webp"
+      }
+    },
+    {
+      "id": "looloot",
+      "name": "LooLoot",
+      "initials": "LL",
+      "category": "zabava",
+      "type": "fun",
+      "status": "soon",
+      "path": "/looloot/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom.",
+        "en": "A humorous app that works out how much you earn on the toilet during paid working hours."
+      },
+      "screens": {
+        "desktop": "assets/screens/looloot.webp",
+        "mobile": "assets/screens/looloot-m.webp"
+      }
+    }
+  ],
+  "banner": {
+    "edgeSpeed": 720
+  }
+}
