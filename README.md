@@ -108,7 +108,7 @@ Vsak projekt ima podstran `https://raxdev-apps.github.io/izdelki/<id>/`. Datotek
   "about":   { "sl": ["odstavek", "..."], "en": ["..."] },
   "features": [ { "icon": "users|flow|deal|job|eye|globe|star", "t": {...}, "d": {...} } ],
   "facts":    [ { "k": {...}, "v": {...} } ],
-  "gallery":  [ { "src": "assets/products/<id>/g1.webp", "device": "desktop|mobile", "cap": {...} } ]
+  "gallery":  [ { "src": "assets/products/<id>/g1.webp" ali { "sl": "...", "en": "..." }, "device": "desktop|mobile", "cap": {...} } ]
 }
 ```
 Brez `page` podstran pokaže opis in oba posnetka projekta. Slike za podstrani: `assets/products/<id>/`.

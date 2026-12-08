@@ -31,6 +31,9 @@ const icon = (name) => {
 
 const colors = (p) => { const ty = typeOf(p); return { '--accent': p.accent || ty.accent, '--tint': p.tint || ty.tint }; };
 
+/** Pot slike v galeriji: niz ali { sl, en } (posnetek v jeziku strani). */
+const srcOf = (g) => (typeof g.src === 'object' ? pick(g.src) : g.src);
+
 /** Galerija: iz page.gallery ali iz osnovnih posnetkov projekta. */
 function galleryOf(p) {
   if (p.page && p.page.gallery && p.page.gallery.length) return p.page.gallery;
@@ -126,9 +129,9 @@ function render(p) {
           h('button', { type: 'button', 'data-setview': 'mobile', 'aria-pressed': 'false' }, icon('phone'), h('span', { text: t('view.mobile') }))) : null
       ),
       gal.length
-        ? h('div', { class: `p-grid${mixed ? '' : ' single'}` }, gal.map((g, i) =>
+        ? h('div', { class: `p-grid${mixed ? '' : ' single'}${!mixed && kinds.has('mobile') ? ' only-m' : ''}` }, gal.map((g, i) =>
             h('button', { type: 'button', class: `p-shot ${g.device === 'mobile' ? 'g-m' : 'g-d'}`, 'data-i': i },
-              h('span', { class: 'p-frame' }, h('img', { src: g.src, alt: pick(g.cap), loading: 'lazy', decoding: 'async' })),
+              h('span', { class: 'p-frame' }, h('img', { src: srcOf(g), alt: pick(g.cap), loading: 'lazy', decoding: 'async' })),
               h('span', { class: 'p-cap', text: pick(g.cap) }))))
         : h('p', { class: 'muted', text: t('product.noGallery') })
     ),
@@ -162,7 +165,7 @@ function initLightbox(gal) {
   const img = dlg.querySelector('img'), cap = dlg.querySelector('.p-lb-cap');
   let list = [], at = 0;
   const visible = () => [...document.querySelectorAll('.p-shot')].filter((b) => b.offsetParent !== null).map((b) => +b.dataset.i);
-  const show = (i) => { at = (i + list.length) % list.length; const g = gal[list[at]]; img.src = g.src; img.alt = pick(g.cap); cap.textContent = pick(g.cap); dlg.classList.toggle('m', g.device === 'mobile'); };
+  const show = (i) => { at = (i + list.length) % list.length; const g = gal[list[at]]; img.src = srcOf(g); img.alt = pick(g.cap); cap.textContent = pick(g.cap); dlg.classList.toggle('m', g.device === 'mobile'); };
   document.querySelectorAll('.p-shot').forEach((b) => b.addEventListener('click', () => {
     list = visible(); show(list.indexOf(+b.dataset.i)); dlg.showModal();
   }));

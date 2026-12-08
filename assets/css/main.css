@@ -693,3 +693,8 @@ html[data-theme="light"] .mosaic{mix-blend-mode:multiply;opacity:.5}
 .vc-card[data-style="glass"] .vc-rx{color:var(--tx)}
 .vc-rx{color:currentColor}
 @media (min-width:960px){.vc-actions{grid-column:2}}
+
+/* v1.9.1 · galerija samo s telefonskimi posnetki */
+.p-grid.only-m{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (min-width:960px){.p-grid.only-m{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:520px){.p-grid.only-m{grid-template-columns:1fr 1fr}}
