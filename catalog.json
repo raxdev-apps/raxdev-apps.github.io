@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.7.1",
+    "version": "1.9.0",
     "newDays": 30
   },
   "types": {

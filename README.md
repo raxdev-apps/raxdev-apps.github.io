@@ -1,9 +1,11 @@
 # raxdev-apps.github.io
 
+> Načrt nadgradenj: [ROADMAP.md](ROADMAP.md)
+
 Glavna stran studia **RAXDEV**: izložba projektov in naročila po meri.
 Čist HTML, CSS in JS (ES moduli), brez build koraka, za GitHub Pages.
 
-**Faza:** v1.6.0 · podstrani izdelkov (`izdelki/<id>/`, ustvari jih `python3 tools/make-pages.py`), predstavitvena slika Ratescape (3D, `tools/keyart-ratescape.html`) · 4 barvne teme (temna, svetla, oranžna, zelena), tiha glasba v ozadju (Web Audio, brez datotek), preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX · preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX. Varnostni kopiji: `raxdev-f1.zip`, `raxdev-f2.zip` · **Verzija strani:** `catalog.json → site.version`
+**Faza:** v1.9.0 · digitalna 360° vizitka s kodo QR (`tools/make-qr.py`, `tools/check-qr.py`), mozaik v ozadju (v1.8) · podstrani izdelkov (`izdelki/<id>/`, ustvari jih `python3 tools/make-pages.py`), predstavitvena slika Ratescape (3D, `tools/keyart-ratescape.html`) · 4 barvne teme (temna, svetla, oranžna, zelena), tiha glasba v ozadju (Web Audio, brez datotek), preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX · preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX. Varnostni kopiji: `raxdev-f1.zip`, `raxdev-f2.zip` · **Verzija strani:** `catalog.json → site.version`
 
 > Računa `raxdev-apps` in repozitorija `raxdev-apps.github.io` nikoli ne preimenujte: nanju so vezane vse povezave in QR kode. (Ime `raxdev` na GitHubu ni prosto.) Vse aplikacije v tem računu so samodejno na `raxdev-apps.github.io/<repozitorij>/`.
 

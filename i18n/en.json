@@ -229,5 +229,27 @@
     "noGallery": "Screenshots are on their way.",
     "notFound": "This project could not be found.",
     "home": "Back to the home page"
+  },
+  "vcard": {
+    "eyebrow": "DIGITAL BUSINESS CARD",
+    "title": "One scan, access to everything.",
+    "text": "Scan the code with your phone camera or save our contact. Flip the card by dragging it or with the button.",
+    "style": "Card style",
+    "metal": "Metal",
+    "glass": "Glass",
+    "minimal": "Minimal",
+    "tag": "Custom websites, apps and games",
+    "reply": "Reply within 24 hours",
+    "qrAlt": "QR code for raxdev-apps.github.io",
+    "scan": "Scan me",
+    "backTitle": "Ideas that come alive on screen.",
+    "backServices": "Websites · Apps · Games · Upgrades",
+    "hint": "Drag the card to flip it.",
+    "flip": "Flip",
+    "save": "Save contact",
+    "share": "Share",
+    "download": "QR code for print",
+    "copied": "Link copied.",
+    "shareTitle": "RAXDEV · websites, apps and games"
   }
 }
