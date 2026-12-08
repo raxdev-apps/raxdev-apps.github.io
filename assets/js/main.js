@@ -10,6 +10,8 @@ import { initView } from './view.js';
 import { initTheme } from './theme.js';
 import { initMusic } from './music.js';
 import { initField, initTilt, initTransition } from './wow.js';
+import { initMosaic } from './mosaic.js';
+import { initVcard } from './vcard.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,6 +20,7 @@ async function boot() {
   initMenu();
   initActions();
   initView();
+  initVcard();
   initTheme();
   // Klik na logotip RX: na vrh in ponovno predvajanje intra.
   document.querySelector('.brand')?.addEventListener('click', (e) => {
@@ -81,7 +84,7 @@ async function boot() {
   new IntersectionObserver(([e]) => hero.classList.toggle('paused', !e.isIntersecting)).observe(hero);
 
   // F2 · WOW
-  initField(hero);
+  initField(hero); initMosaic(hero);
   initTilt();
   initTransition();
 }

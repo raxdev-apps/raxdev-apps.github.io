@@ -25,5 +25,6 @@ export const KEYS = {
   introSeen: 'rx_intro_seen', // F2
   view: 'rx_view',           // pogled posnetkov: desktop | mobile
   theme: 'rx_theme',         // barvna tema: dark | light | orange | green
-  music: 'rx_music'          // glasba v ozadju: true | false
+  music: 'rx_music',         // glasba v ozadju: true | false
+  card: 'rx_card'            // slog vizitke: metal | glass | minimal
 };

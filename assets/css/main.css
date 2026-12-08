@@ -348,8 +348,8 @@ a.pcard:hover,a.pcard:focus-visible{color:var(--tx);transform:translateY(-4px);b
 /* ===== F2 · WOW ===== */
 /* A — živo svetlobno polje */
 .lightfield{position:absolute;inset:-60px;will-change:translate}
-.glow{position:absolute;inset:0;background:radial-gradient(520px circle at var(--gx,60%) var(--gy,35%),color-mix(in srgb,var(--acc) 30%,transparent),color-mix(in srgb,var(--acc) 10%,transparent) 35%,transparent 65%);mix-blend-mode:screen;pointer-events:none}
-@media (max-width:959px){.glow{background:radial-gradient(320px circle at var(--gx,60%) var(--gy,35%),color-mix(in srgb,var(--acc) 28%,transparent),transparent 65%)}}
+.glow{position:absolute;inset:0;background:radial-gradient(560px circle at var(--gx,60%) var(--gy,35%),color-mix(in srgb,var(--acc) 42%,transparent),color-mix(in srgb,var(--acc) 15%,transparent) 35%,transparent 66%);mix-blend-mode:screen;pointer-events:none}
+@media (max-width:959px){.glow{background:radial-gradient(340px circle at var(--gx,60%) var(--gy,35%),color-mix(in srgb,var(--acc) 36%,transparent),transparent 66%)}}
 /* B — naprave: globina (translate) se sešteje z lebdenjem (transform) */
 .device{will-change:transform,translate}
 
@@ -617,3 +617,79 @@ html[data-view="mobile"] .p-grid:not(.single) .g-d,html:not([data-view="mobile"]
   .d3.tablet{left:130px;bottom:-12px;width:300px}
   .d2.phone{width:158px;height:326px}
 }
+
+/* v1.8 · Mozaik iz kock v ozadju naslovnega dela (assets/js/mosaic.js) */
+.mosaic{position:absolute;inset:0;pointer-events:none}
+html[data-theme="light"] .mosaic{mix-blend-mode:multiply;opacity:.5}
+@media (prefers-reduced-motion:reduce){.mosaic{display:none}}
+
+/* v1.9 · Digitalna 360° vizitka (assets/js/vcard.js) */
+.vc-sec{display:grid;gap:28px;align-items:center}
+.vc-head .h2{margin-top:10px}
+.vc-head .muted{margin-top:12px;max-width:440px}
+.vc-styles{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding:5px;border:1px solid var(--line2);border-radius:var(--r-pill);background:var(--s1)}
+.vc-styles button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--tx2);font:500 14px/1 var(--f-body);cursor:pointer;transition:background var(--t),color var(--t)}
+.vc-styles button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.vc-styles .sw{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+.sw-metal{background:linear-gradient(135deg,#3a3532,#121010 60%,#5a534d)}
+.sw-glass{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 50%,transparent),rgba(255,255,255,.25))}
+.sw-minimal{background:#F7F3EE}
+
+.vc-stage{perspective:1400px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0;touch-action:pan-y}
+.vc-card{--sx:30%;--sy:20%;position:relative;width:min(560px,100%);aspect-ratio:1.72;transform-style:preserve-3d;cursor:grab;user-select:none;-webkit-user-select:none;animation:vcFloat 6s ease-in-out infinite;outline:none}
+.vc-card.dragging{cursor:grabbing;animation-play-state:paused}
+.vc-card:focus-visible .vc-face{box-shadow:0 0 0 3px var(--acc),0 30px 70px rgba(0,0,0,.45)}
+@keyframes vcFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.vc-face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.vc-back{transform:rotateY(180deg)}
+.vc-front{align-items:stretch;gap:4%;padding:5.5%}
+.vc-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.vc-brand{display:flex;align-items:center;gap:10px;font:600 clamp(13px,2.6vw,17px)/1 var(--f-head);letter-spacing:.32em}
+.vc-brand .rx{width:clamp(38px,8vw,54px);height:auto}
+.vc-tag{font:600 clamp(13px,2.7vw,19px)/1.25 var(--f-head);max-width:15em}
+.vc-lines{display:grid;gap:clamp(3px,.8vw,7px);font-size:clamp(10px,1.9vw,13px)}
+.vc-lines li{display:flex;align-items:center;gap:7px;min-width:0}
+.vc-lines span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-qr{flex:none;height:100%;aspect-ratio:.86;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vc-qr img{width:100%;height:auto;aspect-ratio:1;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+.vc-qr span{font:500 clamp(9px,1.6vw,11px)/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.vc-shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at var(--sx) var(--sy),rgba(255,255,255,.16),transparent 60%)}
+.vc-back{align-items:center;justify-content:center;text-align:center}
+.vc-back-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6%}
+.vc-back .rx{width:clamp(64px,16vw,104px);height:auto}
+.vc-back-t{font:600 clamp(15px,3.2vw,22px)/1.2 var(--f-head)}
+.vc-back-s{font-size:clamp(11px,2vw,14px);opacity:.8}
+.vc-back-u{margin-top:6px;font:500 clamp(10px,1.8vw,12px)/1 var(--f-mono);letter-spacing:.1em;opacity:.7}
+/* mozaik iz kock na zadnji strani (enaka tema kot logotip) */
+.vc-mosaic{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(90deg,transparent 2px,transparent 2px),
+  radial-gradient(circle at 80% 20%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 45%);
+  -webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 75%);mask-image:linear-gradient(115deg,transparent 30%,#000 75%)}
+.vc-mosaic::before{content:"";position:absolute;inset:0;background-image:conic-gradient(from 90deg at 2px 2px,transparent 25%,currentColor 0);background-size:16px 16px;opacity:.14}
+.vc-hint{text-align:center}
+.vc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.vc-actions .btn{gap:8px}
+
+/* Slog A · Kovina */
+.vc-card[data-style="metal"] .vc-face{background:linear-gradient(135deg,#2E2A27 0%,#141110 45%,#22201E 70%,#3A3531 100%);color:#F1ECE5;border:1px solid rgba(255,255,255,.14)}
+.vc-card[data-style="metal"] .vc-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.vc-card[data-style="metal"] .vc-front{border-top:2px solid var(--acc)}
+.vc-card[data-style="metal"] .vc-lines svg{color:var(--acc)}
+.vc-card[data-style="metal"] .vc-rx{color:#E4DED6}
+/* Slog B · Steklo */
+.vc-card[data-style="glass"] .vc-face{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,rgba(255,255,255,.08)),rgba(255,255,255,.04) 55%,color-mix(in srgb,var(--acc) 12%,transparent));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid color-mix(in srgb,var(--tx) 22%,transparent);color:var(--tx)}
+.vc-card[data-style="glass"] .vc-shine{background:radial-gradient(55% 75% at var(--sx) var(--sy),color-mix(in srgb,var(--acc) 35%,transparent),transparent 65%)}
+.vc-card[data-style="glass"] .vc-lines svg{color:var(--acc)}
+/* Slog C · Minimal */
+.vc-card[data-style="minimal"] .vc-face{background:#FBF8F3;color:#1D1814;border:1px solid #E6DED4;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.vc-card[data-style="minimal"] .vc-rx{color:#1D1814}
+.vc-card[data-style="minimal"] .vc-lines svg{color:#B0651F}
+.vc-card[data-style="minimal"] .vc-front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--acc)}
+.vc-card[data-style="minimal"] .vc-qr img{box-shadow:none;border:1px solid #E6DED4}
+.vc-card[data-style="minimal"] .vc-shine{background:radial-gradient(60% 80% at var(--sx) var(--sy),rgba(255,255,255,.6),transparent 60%)}
+
+@media (min-width:960px){.vc-sec{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+@media (max-width:480px){.vc-card{aspect-ratio:1.5}.vc-front{padding:5%}.vc-lines li:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.vc-card{animation:none}}
+.vc-card[data-style="glass"] .vc-rx{color:var(--tx)}
+.vc-rx{color:currentColor}
+@media (min-width:960px){.vc-actions{grid-column:2}}

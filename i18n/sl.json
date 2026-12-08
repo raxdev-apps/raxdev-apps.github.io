@@ -229,5 +229,27 @@
     "noGallery": "Posnetke pripravljamo.",
     "notFound": "Projekta ni mogoče najti.",
     "home": "Na glavno stran"
+  },
+  "vcard": {
+    "eyebrow": "DIGITALNA VIZITKA",
+    "title": "En sken in dostop do vsega.",
+    "text": "Skenirajte kodo s kamero telefona ali shranite naš stik. Vizitko obrnete z vlečenjem ali gumbom.",
+    "style": "Slog vizitke",
+    "metal": "Kovina",
+    "glass": "Steklo",
+    "minimal": "Minimal",
+    "tag": "Spletne strani, aplikacije in igre po meri",
+    "reply": "Odgovor v 24 urah",
+    "qrAlt": "Koda QR za raxdev-apps.github.io",
+    "scan": "Skenirajte",
+    "backTitle": "Ideje, ki zaživijo na zaslonu.",
+    "backServices": "Spletne strani · Aplikacije · Igre · Nadgradnje",
+    "hint": "Povlecite vizitko za obrat.",
+    "flip": "Obrnite",
+    "save": "Shranite stik",
+    "share": "Delite",
+    "download": "Koda QR za tisk",
+    "copied": "Povezava je kopirana.",
+    "shareTitle": "RAXDEV · spletne strani, aplikacije in igre"
   }
 }
