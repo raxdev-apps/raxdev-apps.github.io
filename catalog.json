@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.1",
+    "version": "1.9.4",
     "newDays": 30
   },
   "types": {
@@ -10,32 +10,32 @@
         "sl": "Igra",
         "en": "Game"
       },
-      "accent": "#E58FB5",
-      "tint": "#221A1E"
+      "accent": "#46C98B",
+      "tint": "#12221A"
     },
     "app": {
       "label": {
         "sl": "Aplikacija",
         "en": "App"
       },
-      "accent": "#5CC8C2",
-      "tint": "#1A2120"
+      "accent": "#5B9DF5",
+      "tint": "#131B27"
     },
     "program": {
       "label": {
         "sl": "Program",
         "en": "Program"
       },
-      "accent": "#9DB4F0",
-      "tint": "#181C26"
+      "accent": "#5B9DF5",
+      "tint": "#131B27"
     },
     "fun": {
       "label": {
         "sl": "Zabavna aplikacija",
         "en": "Fun app"
       },
-      "accent": "#D9C65A",
-      "tint": "#211F15"
+      "accent": "#E8C547",
+      "tint": "#24200F"
     }
   },
   "filters": [
@@ -82,8 +82,8 @@
   "categories": [
     {
       "id": "programi",
-      "accent": "#5CC8C2",
-      "tint": "#1A2120",
+      "accent": "#5B9DF5",
+      "tint": "#131B27",
       "title": {
         "sl": "Programi & Orodja",
         "en": "Programs & Tools"
@@ -95,8 +95,8 @@
     },
     {
       "id": "igre",
-      "accent": "#E58FB5",
-      "tint": "#221A1E",
+      "accent": "#46C98B",
+      "tint": "#12221A",
       "title": {
         "sl": "Igre",
         "en": "Games"
@@ -108,8 +108,8 @@
     },
     {
       "id": "zabava",
-      "accent": "#D9C65A",
-      "tint": "#211F15",
+      "accent": "#E8C547",
+      "tint": "#24200F",
       "title": {
         "sl": "Zabavne aplikacije",
         "en": "Fun apps"
@@ -126,7 +126,7 @@
       "device": "browser"
     },
     {
-      "project": "razrezi-si",
+      "project": "cutreceipt",
       "device": "phone"
     },
     {
@@ -159,21 +159,6 @@
         "desktop": "assets/screens/casino-tycoon.webp",
         "mobile": "assets/screens/casino-tycoon-m.webp"
       }
-    },
-    {
-      "id": "alpine-tycoon",
-      "name": "Alpine Tycoon",
-      "initials": "AT",
-      "category": "igre",
-      "type": "game",
-      "status": "soon",
-      "path": "/alpine-tycoon/",
-      "added": "2026-11-01",
-      "desc": {
-        "sl": "Zgradite smučarsko središče od Kranjske Gore do Zermatta.",
-        "en": "Build a ski resort from Kranjska Gora to Zermatt."
-      },
-      "screens": null
     },
     {
       "id": "life-simulator",
@@ -217,7 +202,7 @@
       "initials": "RS",
       "category": "igre",
       "type": "game",
-      "status": "soon",
+      "status": "live",
       "path": "/ratescape/",
       "added": "2026-11-01",
       "desc": {
@@ -413,7 +398,8 @@
       "cover": {
         "sl": "assets/products/ratescape/keyart-sl.webp",
         "en": "assets/products/ratescape/keyart-en.webp"
-      }
+      },
+      "version": "2.0.0"
     },
     {
       "id": "recovr",
@@ -657,22 +643,226 @@
       }
     },
     {
-      "id": "razrezi-si",
-      "name": "Razreži.si",
-      "initials": "RZ",
+      "id": "cutreceipt",
+      "name": "CutReceipt",
+      "initials": "CR",
       "category": "programi",
       "type": "app",
-      "status": "soon",
-      "version": "4.3.3",
-      "path": "/razrezi-si/",
+      "status": "live",
+      "version": "2.0.0",
+      "path": "/cutreceipt/",
       "added": "2026-12-08",
       "desc": {
-        "sl": "Pametno deljenje računov iz restavracij, lokalov in trgovin.",
-        "en": "Smart bill splitting for restaurants, bars and shops."
+        "sl": "Razrežite račun iz restavracije ali trgovine: vsak dobi svoj odrezek s QR kodo za plačilo.",
+        "en": "Split a restaurant or shop bill: everyone gets their own slip with a payment QR code."
       },
       "screens": {
-        "desktop": "assets/screens/razrezi-si.webp",
-        "mobile": "assets/screens/razrezi-si-m.webp"
+        "desktop": "assets/products/cutreceipt/keyart-sl.webp",
+        "mobile": "assets/screens/cutreceipt-m.webp"
+      },
+      "accent": "#FF5A36",
+      "tint": "#2A130D",
+      "cover": {
+        "sl": "assets/products/cutreceipt/keyart-sl.webp",
+        "en": "assets/products/cutreceipt/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cutreceipt/keyart-sl.webp",
+          "en": "assets/products/cutreceipt/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Kdo plača kaj? Razrežimo račun.",
+          "en": "Who pays what? Let’s slice the bill."
+        },
+        "about": {
+          "sl": [
+            "CutReceipt (prej Razreži.si) je pomočnik za deljenje računov v restavracijah, lokalih in trgovinah. Račun slikate, tapnete, kdo je jedel kaj, in vsak dobi svoj odrezek z zneskom in QR kodo za plačilo.",
+            "Račun se prebere kar v telefonu, slika ne zapusti naprave in prijava ni potrebna. Znesek na dva ali več ljudi se razdeli na cent natančno, napitnina pa sorazmerno. Aplikacija je v sedmih jezikih in deluje tudi brez povezave, ko jo enkrat odprete."
+          ],
+          "en": [
+            "CutReceipt (formerly Razreži.si) helps you split bills at restaurants, bars and shops. Snap the receipt, tap who had what, and everyone gets their own slip with the amount and a payment QR code.",
+            "The receipt is read right on your phone, the photo never leaves the device and there is no sign-up. Amounts shared by two or more people are split to the cent and the tip in proportion. The app comes in seven languages and keeps working offline once you have opened it."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Branje v telefonu",
+              "en": "Read on your phone"
+            },
+            "d": {
+              "sl": "Slikajte ali naložite račun, telefon sam prepozna postavke in cene. Napake hitro popravite ročno.",
+              "en": "Snap or upload a receipt and your phone picks out the items and prices. Fix any mistakes quickly by hand."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Družba z zvezdico",
+              "en": "Your group, starred"
+            },
+            "d": {
+              "sl": "Dodajte vse, ki delite račun. Stalne prijatelje označite z zvezdico in jih naslednjič dodate z enim dotikom.",
+              "en": "Add everyone sharing the bill. Star your regulars and add them next time with one tap."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kdo je jedel kaj?",
+              "en": "Who had what?"
+            },
+            "d": {
+              "sl": "Pogovorno vodenje po postavkah. Izberete dva in znesek se razdeli na pol; pri več kosih vsak kos dodelite drugi osebi.",
+              "en": "A conversational walk through the items. Pick two people and it splits in half; with several pieces, each can go to someone else."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Napitnina brez računanja",
+              "en": "Tip without maths"
+            },
+            "d": {
+              "sl": "0, 5, 10 ali 15 % ali poljuben znesek, razdeljen sorazmerno z zneskom vsakega.",
+              "en": "0, 5, 10 or 15 % or a custom amount, shared in proportion to what each person owes."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Odrezek s QR kodo",
+              "en": "Slip with a QR code"
+            },
+            "d": {
+              "sl": "Vsak dobi odrezek z zneskom in QR kodo SEPA za nakazilo. Shranite ga kot sliko ali delite.",
+              "en": "Everyone gets a slip with the amount and a SEPA QR code for the transfer. Save it as an image or share it."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            },
+            "d": {
+              "sl": "Slovenščina, angleščina, hrvaščina, nemščina, italijanščina, španščina in francoščina. Svetla in temna tema.",
+              "en": "Slovenian, English, Croatian, German, Italian, Spanish and French. Light and dark theme."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez povezave",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            }
+          },
+          {
+            "k": {
+              "sl": "Zasebnost",
+              "en": "Privacy"
+            },
+            "v": {
+              "sl": "Brez prijave, slika ostane v telefonu",
+              "en": "No sign-up, the photo stays on your phone"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0",
+              "en": "2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g1-sl.webp",
+              "en": "assets/products/cutreceipt/g1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g2-sl.webp",
+              "en": "assets/products/cutreceipt/g2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Družba: kdo je bil zraven",
+              "en": "Group: who was there"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g3-sl.webp",
+              "en": "assets/products/cutreceipt/g3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev: kdo je jedel kaj",
+              "en": "Splitting: who had what"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g4-sl.webp",
+              "en": "assets/products/cutreceipt/g4-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek z zneskom za plačilo",
+              "en": "Slip with the amount to pay"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g5-sl.webp",
+              "en": "assets/products/cutreceipt/g5-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev v temni temi",
+              "en": "Splitting in dark theme"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g6-sl.webp",
+              "en": "assets/products/cutreceipt/g6-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek v temni temi",
+              "en": "Slip in dark theme"
+            }
+          }
+        ]
       }
     },
     {

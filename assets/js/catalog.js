@@ -1,5 +1,6 @@
 // Katalog projektov: edini vir vsebine za pasico, izpostavljeni projekt, kategorije in naprave v naslovnem delu.
 import { t, pick } from './i18n.js';
+import { CONFIG } from './config.js';
 
 let data = null;
 
@@ -7,10 +8,17 @@ export async function loadCatalog() {
   const res = await fetch('catalog.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`catalog: ${res.status}`);
   data = await res.json();
+  // Ena vrsta izdelkov = ena barva po vsej strani (barva kategorije prevlada nad barvo posameznega izdelka).
+  const cats = Object.fromEntries(data.categories.map((c) => [c.id, c]));
+  data.projects.forEach((p, i) => { const c = cats[p.category]; if (c) { p.accent = c.accent; p.tint = c.tint; } p._i = i; });
+  // Najprej objavljeni, nato v izdelavi (znotraj tega vrstni red iz kataloga).
+  data.projects.sort((a, b) => (b.status === 'live') - (a.status === 'live') || a._i - b._i);
   return data;
 }
 
 export const catalog = () => data;
+/** Polni naslov aplikacije (deluje tudi v predogledu in na podstraneh z <base>). */
+export const appUrl = (p) => (p.path ? new URL(p.path.replace(/^\//, ''), CONFIG.siteUrl).href : null);
 export const byId = (id) => data.projects.find((p) => p.id === id);
 export const typeOf = (p) => data.types[p.type] || { label: { sl: p.type, en: p.type }, accent: '#E0A35B', tint: '#221D19' };
 
