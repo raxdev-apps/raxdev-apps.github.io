@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.4",
+    "version": "1.9.7",
     "newDays": 30
   },
   "types": {
@@ -147,53 +147,417 @@
       "path": "https://raxdev-apps.github.io/casino-tycoon/",
       "added": "2026-11-01",
       "desc": {
-        "sl": "Zgradite in upravljajte svoj kazino resort v Las Vegasu.",
-        "en": "Build and run your own casino resort in Las Vegas."
+        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno v Las Vegasu.",
+        "en": "From three slot machines in a rented hall to a Las Vegas resort with a hotel, rooftop pool and arena."
       },
       "long": {
-        "sl": "Zgradite in upravljajte svoj kazino resort v Las Vegasu. Igrate v brskalniku, na telefonu ali računalniku.",
-        "en": "Build and run your own casino resort in Las Vegas. Play in your browser, on your phone or on your computer."
+        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno. Vsaka odločitev je vaša. Igrate v brskalniku, na telefonu ali računalniku.",
+        "en": "From three slot machines in a rented hall to a resort with a hotel, rooftop pool and arena. Every decision is yours. Play in your browser, on your phone or on your computer."
       },
       "beta": true,
       "screens": {
         "desktop": "assets/screens/casino-tycoon.webp",
         "mobile": "assets/screens/casino-tycoon-m.webp"
-      }
-    },
-    {
-      "id": "life-simulator",
-      "name": "Life Simulator",
-      "initials": "LS",
-      "category": "igre",
-      "type": "game",
-      "status": "soon",
-      "path": "/life-simulator/",
-      "added": "2026-11-01",
-      "desc": {
-        "sl": "Življenje od konca osnovne šole naprej: razporedite čas, energijo in denar ter se sami odločite, kam vas pelje pot.",
-        "en": "Life from the end of primary school onwards: spend your time, energy and money and decide for yourself where the road leads."
       },
-      "screens": {
-        "desktop": "assets/screens/life-simulator.webp",
-        "mobile": "assets/screens/life-simulator-m.webp"
-      }
-    },
-    {
-      "id": "rakagame",
-      "name": "RAKAGAME",
-      "initials": "RG",
-      "category": "igre",
-      "type": "game",
-      "status": "soon",
-      "path": "/rakagame/",
-      "added": "2026-11-01",
-      "desc": {
-        "sl": "Štiri igre v enem: biljard, golf, pikado in šah. Sami, proti računalniku ali do štirje igralci.",
-        "en": "Four games in one: pool, golf, darts and chess. Solo, against the computer or up to four players."
+      "cover": {
+        "sl": "assets/products/casino-tycoon/d01-sl.webp",
+        "en": "assets/products/casino-tycoon/d01-en.webp"
       },
-      "screens": {
-        "desktop": "assets/screens/rakagame.webp",
-        "mobile": "assets/screens/rakagame-m.webp"
+      "page": {
+        "keyart": {
+          "sl": "assets/products/casino-tycoon/d01-sl.webp",
+          "en": "assets/products/casino-tycoon/d01-en.webp"
+        },
+        "tagline": {
+          "sl": "Zgradi. Upravljaj. Osvoji svet.",
+          "en": "Build. Manage. Conquer the world."
+        },
+        "about": {
+          "sl": [
+            "Casino Tycoon je igra upravljanja kazinoja. Začnete s tremi avtomati v najeti dvorani in postopoma zgradite resort v Las Vegasu s hotelom, live mizami, strešnim bazenom, športno areno in Sky Casinom v več nadstropjih.",
+            "Kupujete naprave, zaposlujete osebje, spremljate finance po dnevih in mesecih ter napredujete po lestvici lokacij. Igra teče v brskalniku, na računalniku in telefonu, napredek se shrani samodejno. Trenutno je v javni beta različici."
+          ],
+          "en": [
+            "Casino Tycoon is a casino management game. You start with three slot machines in a rented hall and step by step build a Las Vegas resort with a hotel, live tables, a rooftop pool, a sports arena and a multi-floor Sky Casino.",
+            "You buy machines, hire staff, track your finances day by day and month by month, and climb a ladder of locations. The game runs in the browser on computer and phone, and progress is saved automatically. It is currently in public beta."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Od dvorane do resorta",
+              "en": "From hall to resort"
+            },
+            "d": {
+              "sl": "Več nadstropij z dvigalom: dvorana, live mize, hotel, strešni bazen, arena in Sky Casino.",
+              "en": "Several floors with a lift: gaming hall, live tables, hotel, rooftop pool, arena and Sky Casino."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "93+ naprav in miz",
+              "en": "93+ machines and tables"
+            },
+            "d": {
+              "sl": "Avtomati, elektronske rulete, live mize in jackpoti, vsak s svojim donosom in nadgradnjami.",
+              "en": "Slots, electronic roulettes, live tables and jackpots, each with its own return and upgrades."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Osebje in gostje",
+              "en": "Staff and guests"
+            },
+            "d": {
+              "sl": "Zaposlite delivce, varnostnike in upravnika. Gostje se sprehajajo, igrajo in zapravljajo.",
+              "en": "Hire dealers, security and a manager. Guests walk around, play and spend."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Finance in poročila",
+              "en": "Finances and reports"
+            },
+            "d": {
+              "sl": "Dnevni in mesečni pregled po virih prihodka, koledar hiše, statistika naprav in poročilo direktorju.",
+              "en": "Daily and monthly overview by income source, a house calendar, machine stats and a director's report."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            },
+            "d": {
+              "sl": "Lestvica lokacij od lokalne igralnice do Las Vegas Stripa, Macaa in Dubaja.",
+              "en": "A ladder of locations from a local gaming hall to the Las Vegas Strip, Macau and Dubai."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Računalnik in telefon",
+              "en": "Computer and phone"
+            },
+            "d": {
+              "sl": "Igrate v brskalniku, slovensko ali angleško. Napredek se shranjuje samodejno.",
+              "en": "Play in the browser, in Slovenian or English. Progress saves automatically."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Računalnik in telefon (brskalnik)",
+              "en": "Computer and phone (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Faza",
+              "en": "Stage"
+            },
+            "v": {
+              "sl": "Javna beta",
+              "en": "Public beta"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "5.4.1",
+              "en": "5.4.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d01-sl.webp",
+              "en": "assets/products/casino-tycoon/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d02-sl.webp",
+              "en": "assets/products/casino-tycoon/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Resort: pritličje",
+              "en": "Resort: ground floor"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d03-sl.webp",
+              "en": "assets/products/casino-tycoon/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Velika dvorana z avtomati",
+              "en": "Main hall with slot machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d04-sl.webp",
+              "en": "assets/products/casino-tycoon/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Live mize in ruleta",
+              "en": "Live tables and roulette"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d05-sl.webp",
+              "en": "assets/products/casino-tycoon/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Strešni bazen",
+              "en": "Rooftop pool"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d06-sl.webp",
+              "en": "assets/products/casino-tycoon/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Športna arena",
+              "en": "Sports arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d07-sl.webp",
+              "en": "assets/products/casino-tycoon/d07-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sky Casino",
+              "en": "Sky Casino"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d08-sl.webp",
+              "en": "assets/products/casino-tycoon/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nakup naprav",
+              "en": "Buying machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d09-sl.webp",
+              "en": "assets/products/casino-tycoon/d09-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Finance",
+              "en": "Finances"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d10-sl.webp",
+              "en": "assets/products/casino-tycoon/d10-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Koledar hiše",
+              "en": "House calendar"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d11-sl.webp",
+              "en": "assets/products/casino-tycoon/d11-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d12-sl.webp",
+              "en": "assets/products/casino-tycoon/d12-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Lokacije: Las Vegas",
+              "en": "Locations: Las Vegas"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m01-sl.webp",
+              "en": "assets/products/casino-tycoon/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m02-sl.webp",
+              "en": "assets/products/casino-tycoon/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Glavna dvorana",
+              "en": "Main hall"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m03-sl.webp",
+              "en": "assets/products/casino-tycoon/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Velika dvorana z avtomati",
+              "en": "Main hall with slot machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m04-sl.webp",
+              "en": "assets/products/casino-tycoon/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Live mize in ruleta",
+              "en": "Live tables and roulette"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m05-sl.webp",
+              "en": "assets/products/casino-tycoon/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Strešni bazen",
+              "en": "Rooftop pool"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m06-sl.webp",
+              "en": "assets/products/casino-tycoon/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Športna arena",
+              "en": "Sports arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m07-sl.webp",
+              "en": "assets/products/casino-tycoon/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sky Casino",
+              "en": "Sky Casino"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m08-sl.webp",
+              "en": "assets/products/casino-tycoon/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nakup naprav",
+              "en": "Buying machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m09-sl.webp",
+              "en": "assets/products/casino-tycoon/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Finance",
+              "en": "Finances"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m10-sl.webp",
+              "en": "assets/products/casino-tycoon/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Koledar hiše",
+              "en": "House calendar"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m11-sl.webp",
+              "en": "assets/products/casino-tycoon/m11-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m12-sl.webp",
+              "en": "assets/products/casino-tycoon/m12-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Lokacije: Las Vegas",
+              "en": "Locations: Las Vegas"
+            }
+          }
+        ]
       }
     },
     {
@@ -402,21 +766,226 @@
       "version": "2.0.0"
     },
     {
-      "id": "recovr",
-      "name": "Recovr",
-      "initials": "RC",
+      "id": "cutreceipt",
+      "name": "CutReceipt",
+      "initials": "CR",
       "category": "programi",
-      "type": "program",
-      "status": "soon",
-      "path": "/recovr/",
-      "added": "2026-11-01",
+      "type": "app",
+      "status": "live",
+      "version": "2.0.0",
+      "path": "/cutreceipt/",
+      "added": "2026-12-08",
       "desc": {
-        "sl": "Regeneracija po treningu: obroki po meri, protokol počitka in asistentka Maria.",
-        "en": "Post-workout recovery: custom meals, a rest protocol and the assistant Maria."
+        "sl": "Razrežite račun iz restavracije ali trgovine: vsak dobi svoj odrezek s QR kodo za plačilo.",
+        "en": "Split a restaurant or shop bill: everyone gets their own slip with a payment QR code."
       },
       "screens": {
-        "desktop": "assets/screens/recovr.webp",
-        "mobile": "assets/screens/recovr-m.webp"
+        "desktop": "assets/products/cutreceipt/keyart-sl.webp",
+        "mobile": "assets/screens/cutreceipt-m.webp"
+      },
+      "accent": "#FF5A36",
+      "tint": "#2A130D",
+      "cover": {
+        "sl": "assets/products/cutreceipt/keyart-sl.webp",
+        "en": "assets/products/cutreceipt/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cutreceipt/keyart-sl.webp",
+          "en": "assets/products/cutreceipt/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Kdo plača kaj? Razrežimo račun.",
+          "en": "Who pays what? Let’s slice the bill."
+        },
+        "about": {
+          "sl": [
+            "CutReceipt (prej Razreži.si) je pomočnik za deljenje računov v restavracijah, lokalih in trgovinah. Račun slikate, tapnete, kdo je jedel kaj, in vsak dobi svoj odrezek z zneskom in QR kodo za plačilo.",
+            "Račun se prebere kar v telefonu, slika ne zapusti naprave in prijava ni potrebna. Znesek na dva ali več ljudi se razdeli na cent natančno, napitnina pa sorazmerno. Aplikacija je v sedmih jezikih in deluje tudi brez povezave, ko jo enkrat odprete."
+          ],
+          "en": [
+            "CutReceipt (formerly Razreži.si) helps you split bills at restaurants, bars and shops. Snap the receipt, tap who had what, and everyone gets their own slip with the amount and a payment QR code.",
+            "The receipt is read right on your phone, the photo never leaves the device and there is no sign-up. Amounts shared by two or more people are split to the cent and the tip in proportion. The app comes in seven languages and keeps working offline once you have opened it."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Branje v telefonu",
+              "en": "Read on your phone"
+            },
+            "d": {
+              "sl": "Slikajte ali naložite račun, telefon sam prepozna postavke in cene. Napake hitro popravite ročno.",
+              "en": "Snap or upload a receipt and your phone picks out the items and prices. Fix any mistakes quickly by hand."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Družba z zvezdico",
+              "en": "Your group, starred"
+            },
+            "d": {
+              "sl": "Dodajte vse, ki delite račun. Stalne prijatelje označite z zvezdico in jih naslednjič dodate z enim dotikom.",
+              "en": "Add everyone sharing the bill. Star your regulars and add them next time with one tap."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kdo je jedel kaj?",
+              "en": "Who had what?"
+            },
+            "d": {
+              "sl": "Pogovorno vodenje po postavkah. Izberete dva in znesek se razdeli na pol; pri več kosih vsak kos dodelite drugi osebi.",
+              "en": "A conversational walk through the items. Pick two people and it splits in half; with several pieces, each can go to someone else."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Napitnina brez računanja",
+              "en": "Tip without maths"
+            },
+            "d": {
+              "sl": "0, 5, 10 ali 15 % ali poljuben znesek, razdeljen sorazmerno z zneskom vsakega.",
+              "en": "0, 5, 10 or 15 % or a custom amount, shared in proportion to what each person owes."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Odrezek s QR kodo",
+              "en": "Slip with a QR code"
+            },
+            "d": {
+              "sl": "Vsak dobi odrezek z zneskom in QR kodo SEPA za nakazilo. Shranite ga kot sliko ali delite.",
+              "en": "Everyone gets a slip with the amount and a SEPA QR code for the transfer. Save it as an image or share it."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            },
+            "d": {
+              "sl": "Slovenščina, angleščina, hrvaščina, nemščina, italijanščina, španščina in francoščina. Svetla in temna tema.",
+              "en": "Slovenian, English, Croatian, German, Italian, Spanish and French. Light and dark theme."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez povezave",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            }
+          },
+          {
+            "k": {
+              "sl": "Zasebnost",
+              "en": "Privacy"
+            },
+            "v": {
+              "sl": "Brez prijave, slika ostane v telefonu",
+              "en": "No sign-up, the photo stays on your phone"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0",
+              "en": "2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g1-sl.webp",
+              "en": "assets/products/cutreceipt/g1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g2-sl.webp",
+              "en": "assets/products/cutreceipt/g2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Družba: kdo je bil zraven",
+              "en": "Group: who was there"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g3-sl.webp",
+              "en": "assets/products/cutreceipt/g3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev: kdo je jedel kaj",
+              "en": "Splitting: who had what"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g4-sl.webp",
+              "en": "assets/products/cutreceipt/g4-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek z zneskom za plačilo",
+              "en": "Slip with the amount to pay"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g5-sl.webp",
+              "en": "assets/products/cutreceipt/g5-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev v temni temi",
+              "en": "Splitting in dark theme"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g6-sl.webp",
+              "en": "assets/products/cutreceipt/g6-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek v temni temi",
+              "en": "Slip in dark theme"
+            }
+          }
+        ]
       }
     },
     {
@@ -643,226 +1212,57 @@
       }
     },
     {
-      "id": "cutreceipt",
-      "name": "CutReceipt",
-      "initials": "CR",
-      "category": "programi",
-      "type": "app",
-      "status": "live",
-      "version": "2.0.0",
-      "path": "/cutreceipt/",
-      "added": "2026-12-08",
+      "id": "life-simulator",
+      "name": "Life Simulator",
+      "initials": "LS",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/life-simulator/",
+      "added": "2026-11-01",
       "desc": {
-        "sl": "Razrežite račun iz restavracije ali trgovine: vsak dobi svoj odrezek s QR kodo za plačilo.",
-        "en": "Split a restaurant or shop bill: everyone gets their own slip with a payment QR code."
+        "sl": "Življenje od konca osnovne šole naprej: razporedite čas, energijo in denar ter se sami odločite, kam vas pelje pot.",
+        "en": "Life from the end of primary school onwards: spend your time, energy and money and decide for yourself where the road leads."
       },
       "screens": {
-        "desktop": "assets/products/cutreceipt/keyart-sl.webp",
-        "mobile": "assets/screens/cutreceipt-m.webp"
+        "desktop": "assets/screens/life-simulator.webp",
+        "mobile": "assets/screens/life-simulator-m.webp"
+      }
+    },
+    {
+      "id": "rakagame",
+      "name": "RAKAGAME",
+      "initials": "RG",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/rakagame/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Štiri igre v enem: biljard, golf, pikado in šah. Sami, proti računalniku ali do štirje igralci.",
+        "en": "Four games in one: pool, golf, darts and chess. Solo, against the computer or up to four players."
       },
-      "accent": "#FF5A36",
-      "tint": "#2A130D",
-      "cover": {
-        "sl": "assets/products/cutreceipt/keyart-sl.webp",
-        "en": "assets/products/cutreceipt/keyart-en.webp"
+      "screens": {
+        "desktop": "assets/screens/rakagame.webp",
+        "mobile": "assets/screens/rakagame-m.webp"
+      }
+    },
+    {
+      "id": "recovr",
+      "name": "Recovr",
+      "initials": "RC",
+      "category": "programi",
+      "type": "program",
+      "status": "soon",
+      "path": "/recovr/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Regeneracija po treningu: obroki po meri, protokol počitka in asistentka Maria.",
+        "en": "Post-workout recovery: custom meals, a rest protocol and the assistant Maria."
       },
-      "page": {
-        "keyart": {
-          "sl": "assets/products/cutreceipt/keyart-sl.webp",
-          "en": "assets/products/cutreceipt/keyart-en.webp"
-        },
-        "tagline": {
-          "sl": "Kdo plača kaj? Razrežimo račun.",
-          "en": "Who pays what? Let’s slice the bill."
-        },
-        "about": {
-          "sl": [
-            "CutReceipt (prej Razreži.si) je pomočnik za deljenje računov v restavracijah, lokalih in trgovinah. Račun slikate, tapnete, kdo je jedel kaj, in vsak dobi svoj odrezek z zneskom in QR kodo za plačilo.",
-            "Račun se prebere kar v telefonu, slika ne zapusti naprave in prijava ni potrebna. Znesek na dva ali več ljudi se razdeli na cent natančno, napitnina pa sorazmerno. Aplikacija je v sedmih jezikih in deluje tudi brez povezave, ko jo enkrat odprete."
-          ],
-          "en": [
-            "CutReceipt (formerly Razreži.si) helps you split bills at restaurants, bars and shops. Snap the receipt, tap who had what, and everyone gets their own slip with the amount and a payment QR code.",
-            "The receipt is read right on your phone, the photo never leaves the device and there is no sign-up. Amounts shared by two or more people are split to the cent and the tip in proportion. The app comes in seven languages and keeps working offline once you have opened it."
-          ]
-        },
-        "features": [
-          {
-            "icon": "eye",
-            "t": {
-              "sl": "Branje v telefonu",
-              "en": "Read on your phone"
-            },
-            "d": {
-              "sl": "Slikajte ali naložite račun, telefon sam prepozna postavke in cene. Napake hitro popravite ročno.",
-              "en": "Snap or upload a receipt and your phone picks out the items and prices. Fix any mistakes quickly by hand."
-            }
-          },
-          {
-            "icon": "users",
-            "t": {
-              "sl": "Družba z zvezdico",
-              "en": "Your group, starred"
-            },
-            "d": {
-              "sl": "Dodajte vse, ki delite račun. Stalne prijatelje označite z zvezdico in jih naslednjič dodate z enim dotikom.",
-              "en": "Add everyone sharing the bill. Star your regulars and add them next time with one tap."
-            }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "Kdo je jedel kaj?",
-              "en": "Who had what?"
-            },
-            "d": {
-              "sl": "Pogovorno vodenje po postavkah. Izberete dva in znesek se razdeli na pol; pri več kosih vsak kos dodelite drugi osebi.",
-              "en": "A conversational walk through the items. Pick two people and it splits in half; with several pieces, each can go to someone else."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Napitnina brez računanja",
-              "en": "Tip without maths"
-            },
-            "d": {
-              "sl": "0, 5, 10 ali 15 % ali poljuben znesek, razdeljen sorazmerno z zneskom vsakega.",
-              "en": "0, 5, 10 or 15 % or a custom amount, shared in proportion to what each person owes."
-            }
-          },
-          {
-            "icon": "job",
-            "t": {
-              "sl": "Odrezek s QR kodo",
-              "en": "Slip with a QR code"
-            },
-            "d": {
-              "sl": "Vsak dobi odrezek z zneskom in QR kodo SEPA za nakazilo. Shranite ga kot sliko ali delite.",
-              "en": "Everyone gets a slip with the amount and a SEPA QR code for the transfer. Save it as an image or share it."
-            }
-          },
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "7 jezikov",
-              "en": "7 languages"
-            },
-            "d": {
-              "sl": "Slovenščina, angleščina, hrvaščina, nemščina, italijanščina, španščina in francoščina. Svetla in temna tema.",
-              "en": "Slovenian, English, Croatian, German, Italian, Spanish and French. Light and dark theme."
-            }
-          }
-        ],
-        "facts": [
-          {
-            "k": {
-              "sl": "Naprave",
-              "en": "Devices"
-            },
-            "v": {
-              "sl": "Telefon in računalnik (brskalnik), deluje brez povezave",
-              "en": "Phone and computer (browser), works offline"
-            }
-          },
-          {
-            "k": {
-              "sl": "Jeziki",
-              "en": "Languages"
-            },
-            "v": {
-              "sl": "7 jezikov",
-              "en": "7 languages"
-            }
-          },
-          {
-            "k": {
-              "sl": "Zasebnost",
-              "en": "Privacy"
-            },
-            "v": {
-              "sl": "Brez prijave, slika ostane v telefonu",
-              "en": "No sign-up, the photo stays on your phone"
-            }
-          },
-          {
-            "k": {
-              "sl": "Različica",
-              "en": "Version"
-            },
-            "v": {
-              "sl": "2.0",
-              "en": "2.0"
-            }
-          }
-        ],
-        "gallery": [
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g1-sl.webp",
-              "en": "assets/products/cutreceipt/g1-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Home screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g2-sl.webp",
-              "en": "assets/products/cutreceipt/g2-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Družba: kdo je bil zraven",
-              "en": "Group: who was there"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g3-sl.webp",
-              "en": "assets/products/cutreceipt/g3-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Delitev: kdo je jedel kaj",
-              "en": "Splitting: who had what"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g4-sl.webp",
-              "en": "assets/products/cutreceipt/g4-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Odrezek z zneskom za plačilo",
-              "en": "Slip with the amount to pay"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g5-sl.webp",
-              "en": "assets/products/cutreceipt/g5-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Delitev v temni temi",
-              "en": "Splitting in dark theme"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cutreceipt/g6-sl.webp",
-              "en": "assets/products/cutreceipt/g6-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Odrezek v temni temi",
-              "en": "Slip in dark theme"
-            }
-          }
-        ]
+      "screens": {
+        "desktop": "assets/screens/recovr.webp",
+        "mobile": "assets/screens/recovr-m.webp"
       }
     },
     {

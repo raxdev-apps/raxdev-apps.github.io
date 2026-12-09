@@ -1,6 +1,6 @@
 # RAXDEV · načrt nadgradenj
 
-Stanje: **v1.9.4** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
+Stanje: **v1.9.7** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 
 ## ✅ v1.8 · Mozaik iz kock v ozadju (narejeno, testiramo)
 - Ob premikanju miške mreža kock rahlo zasveti okoli kazalca (»odsev«), močnejši svetlobni sij.
@@ -56,6 +56,23 @@ Stanje: **v1.9.4** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 - V vsaki kategoriji (in v pasici) so najprej objavljeni izdelki, nato tisti v izdelavi.
 - Gumb »Odprite aplikacijo / Igrajte« vodi na polni naslov (`site URL + path`), npr. https://raxdev-apps.github.io/cutreceipt/.
 - »Več od RAXDEV« na podstraneh: samo objavljeni izdelki, vsak enkrat, v mreži.
+
+## ✅ v1.9.5 · Casino Tycoon posnetki
+- Casino Tycoon: novi posnetki (12 računalnik + 12 telefon, SL in EN) v galeriji s preklopom Računalnik/Telefon,
+  nova naslovnica in kartica, prenovljen opis, 6 funkcij in podatki (javna beta 5.4.1).
+- Stikalo v pasici: »V izdelavi« → **»Prihaja kmalu«** / »Coming soon«.
+- Vrstni red objavljenih: Casino Tycoon, Ratescape, CutReceipt, CleanScan (vrstni red v `catalog.json`).
+
+## ✅ v1.9.6 · Ozadje »AI arhitektura«, barvne oznake
+- Ozadje celotne strani (razen vrha z mozaikom): tiskano vezje z vozlišči in svetlobnimi impulzi v barvah skupin
+  (`assets/js/circuit.js`). Sledi miški in dotiku: paralaksa, vozlišča blizu kazalca zažarijo in se povežejo s kazalcem.
+  Prilagodi se temi; pri »zmanjšanem gibanju« je mirujoče.
+- Oznaka LIVE/BETA z verzijo je v barvi skupine (igre zelena, aplikacije modra, zabava rumena); NOVO ostane toplo oranžno.
+- Hero: brskalnik pokaže cel posnetek (16:9), napis Casino Tycoon ni več na robu.
+
+## ✅ v1.9.7 · Barvni podatki po vezjih
+- Ozadje: vozlišča imajo svoje barve (oranžna, modra, zelena, rumena). Povezava do kazalca se preliva v barvo vozlišča,
+  po njej tečeta paketka podatkov v obe smeri; vozlišča tik ob kazalcu oddajajo utripajoč obroček.
 
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
