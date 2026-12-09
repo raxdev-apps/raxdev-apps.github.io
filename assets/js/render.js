@@ -1,6 +1,6 @@
 // Izris vsebine iz kataloga. Brez innerHTML za podatke iz kataloga.
 import { t, pick } from './i18n.js';
-import { catalog, byId, typeOf, badges, desc } from './catalog.js';
+import { catalog, byId, typeOf, badges, desc, appUrl } from './catalog.js';
 
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -37,6 +37,8 @@ function shot(p, cls = 'shot', alt = true) {
   if (dsk) box.append(h('div', { class: both || (p.cover && s.mobile) ? 'v-d' : 'v-d v-any' }, img(dsk, 1280, 800)));
   if (s.mobile) box.append(h('div', { class: both ? 'v-m' : 'v-m v-any' }, h('div', { class: 'ph' }, img(s.mobile, 420, 910))));
   if (!s.desktop && !s.mobile) box.append(ini(), h('span', { class: 'wip', text: t('card.building') }));
+  // Neobjavljeno: posnetek je zatemnjen in zamegljen, čez njega je oznaka »Kmalu«.
+  if (p.status !== 'live' && box.querySelector('img')) box.classList.add('soon'), box.append(h('span', { class: 'veil', 'aria-hidden': 'true', text: t('badge.soon') }));
   return box;
 }
 
@@ -105,7 +107,7 @@ export function renderFeatured(el) {
       h('h2', { text: p.name }),
       h('p', { text: pick(p.long || p.desc) }),
       h('div', { class: 'featured-cta' },
-        live ? h('a', { class: 'btn btn-lg', href: p.path, 'data-project': p.id, text: t('featured.play') }) : null,
+        live ? h('a', { class: 'btn btn-lg', href: appUrl(p), 'data-project': p.id, text: t('featured.play') }) : null,
         h('a', { class: 'btn btn-lg btn-outline', href: pageUrl(p), text: t('featured.more') }))
     ),
     h('div', { class: 'featured-shot' },
@@ -135,7 +137,7 @@ export function renderCategories(el) {
             h('div', { class: 'top' }, h('h3', { text: p.name }), badgeEls(p)),
             h('p', { class: 'desc', text: desc(p) }),
             h('div', { class: 'go-row' },
-              live ? h('a', { class: 'btn btn-light go', href: p.path, 'data-project': p.id, text: t('card.open') }) : null,
+              live ? h('a', { class: 'btn btn-light go', href: appUrl(p), 'data-project': p.id, text: t('card.open') }) : null,
               h('a', { class: `btn go ${live ? 'btn-ghost' : 'btn-outline'}`, href: pageUrl(p), text: t(live ? 'card.details' : 'card.more') }))
           )
         );

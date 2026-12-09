@@ -36,7 +36,11 @@
     "empty": "V tej skupini še ni projektov.",
     "region": "Pasica izdelkov",
     "left": "Pomaknite levo",
-    "right": "Pomaknite desno"
+    "right": "Pomaknite desno",
+    "stage": "Prikaz izdelkov",
+    "live": "Objavljeno",
+    "dev": "V izdelavi",
+    "emptyLive": "V tej skupini še ni objavljenih izdelkov."
   },
   "badge": {
     "beta": "BETA",

@@ -36,7 +36,11 @@
     "empty": "No projects in this group yet.",
     "region": "Product banner",
     "left": "Scroll left",
-    "right": "Scroll right"
+    "right": "Scroll right",
+    "stage": "Show products",
+    "live": "Live",
+    "dev": "In development",
+    "emptyLive": "Nothing live in this group yet."
   },
   "badge": {
     "beta": "BETA",

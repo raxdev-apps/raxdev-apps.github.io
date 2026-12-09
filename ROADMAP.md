@@ -1,6 +1,6 @@
 # RAXDEV · načrt nadgradenj
 
-Stanje: **v1.9.1** (8. 12. 2026) · stran: https://raxdev-apps.github.io/
+Stanje: **v1.9.4** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 
 ## ✅ v1.8 · Mozaik iz kock v ozadju (narejeno, testiramo)
 - Ob premikanju miške mreža kock rahlo zasveti okoli kazalca (»odsev«), močnejši svetlobni sij.
@@ -30,6 +30,32 @@ Stanje: **v1.9.1** (8. 12. 2026) · stran: https://raxdev-apps.github.io/
   Predloga: `tools/keyart-cleanscan.html`.
 - Podstran: opis z opozorilom za alergije, 6 funkcij, podatki (filtri, jeziki, cena), galerija 6 posnetkov
   (temna in svetla tema), ki se zamenjajo z jezikom strani.
+
+## ✅ v1.9.2 · Razreži.si 2.0, Ratescape 2.0, zatemnitev neobjavljenega
+- Razreži.si **2.0** (LIVE): predstavitvena slika SL/EN (`tools/keyart-razrezi.html`), podstran z opisom, 6 funkcijami in galerijo 6 posnetkov
+  (svetla in temna tema). Opomba: prejšnja »4.3.3« je bila verzija knjižnice Tailwind v datoteki, ne aplikacije.
+- Ratescape **2.0** (LIVE): oznaka različice in status.
+- Neobjavljeni izdelki (Alpine Tycoon, Life Simulator, RAKAGAME, Recovr, Breath, LooLoot): posnetek je zamegljen in zatemnjen,
+  čez njega oznaka »KMALU« in fin vzorec kock iz logotipa. Slog `.soon` / `.veil` na koncu `main.css`; deluje v vseh štirih temah.
+  Ko izdelek dobi `status: live`, se zatemnitev sama odstrani.
+- Pravilo za vse nadgradnje: ohranimo zasnovo, teme (temna, svetla, oranžna, zelena) in animacije kock iz logotipa.
+
+## ✅ v1.9.3 · CutReceipt 2.0, filter Objavljeno / V izdelavi
+- Razreži.si se zdaj imenuje **CutReceipt** (v2.0, LIVE, pot `/cutreceipt/`, podstran `izdelki/cutreceipt/`).
+  Nova predstavitvena slika SL/EN (`tools/keyart-cutreceipt.html`) in galerija 6 posnetkov v SL in EN (svetla + temna tema).
+  Stara podstran `izdelki/razrezi-si/` samo preusmeri na novo.
+- Pasica »Vse, kar smo ustvarili«: stikalo **Objavljeno** (privzeto, samo live) / **V izdelavi** (vsi ostali), s številom izdelkov;
+  deluje skupaj s filtri Igre / Aplikacije / Programi.
+- **Alpine Tycoon** odstranjen s strani (vnos v katalogu in podstran; stara povezava preusmeri na domačo stran).
+  Ko bo igralen, ga vrnemo kot nov vnos v `catalog.json`.
+
+## ✅ v1.9.4 · Barve po vrsti izdelka, popravki podstrani
+- Ena vrsta izdelkov = ena barva po vsej strani (pasica, kategorije, izpostavljeno, podstran):
+  **Programi & orodja modra** `#5B9DF5`, **Igre zelena** `#46C98B`, **Zabavne aplikacije rumena** `#E8C547`.
+  Barve so v `catalog.json → categories`; `catalog.js` jih ob nalaganju prepiše na vse izdelke kategorije.
+- V vsaki kategoriji (in v pasici) so najprej objavljeni izdelki, nato tisti v izdelavi.
+- Gumb »Odprite aplikacijo / Igrajte« vodi na polni naslov (`site URL + path`), npr. https://raxdev-apps.github.io/cutreceipt/.
+- »Več od RAXDEV« na podstraneh: samo objavljeni izdelki, vsak enkrat, v mreži.
 
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).

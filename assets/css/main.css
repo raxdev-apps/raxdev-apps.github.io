@@ -698,3 +698,40 @@ html[data-theme="light"] .mosaic{mix-blend-mode:multiply;opacity:.5}
 .p-grid.only-m{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 @media (min-width:960px){.p-grid.only-m{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:520px){.p-grid.only-m{grid-template-columns:1fr 1fr}}
+
+/* v1.9.2 · Neobjavljeni izdelki: zatemnjen in zamegljen posnetek z oznako »Kmalu« */
+.soon{position:relative;overflow:hidden}
+.soon img{filter:blur(7px) brightness(.48) saturate(.65);transform:scale(1.1);transition:filter .5s var(--ease),transform .5s var(--ease)}
+.soon .veil{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);padding:7px 16px;border-radius:var(--r-pill);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.22em;line-height:1.4;color:var(--tx);background:color-mix(in srgb,var(--s1) 72%,transparent);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line3));box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 22px color-mix(in srgb,var(--accent) 28%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.soon .veil::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);vertical-align:1px;animation:rxPulse 2.2s ease-in-out infinite}
+@keyframes rxPulse{50%{opacity:.35}}
+@media (hover:hover){a.pcard:hover .soon img,.ccard:hover .soon img{filter:blur(4px) brightness(.62) saturate(.8)}}
+html[data-theme="light"] .soon img{filter:blur(7px) brightness(.62) saturate(.6)}
+html[data-theme="light"] .soon .veil{box-shadow:0 8px 24px rgba(60,40,20,.22)}
+@media (prefers-reduced-motion:reduce){.soon img{transition:none}.soon .veil::before{animation:none}}
+/* kocke iz logotipa kot fin vzorec čez zatemnjen posnetek */
+.soon::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;background:
+ linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),
+ conic-gradient(from 90deg at 1px 1px,transparent 90deg,rgba(255,255,255,.08) 0) 0 0/22px 22px;
+ -webkit-mask-image:linear-gradient(160deg,#000,transparent 80%);mask-image:linear-gradient(160deg,#000,transparent 80%)}
+
+/* v1.9.3 · Stikalo Objavljeno / V izdelavi v pasici */
+.stage-seg{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill);border:1px solid var(--line3);background:color-mix(in srgb,var(--s1) 80%,transparent);margin-right:6px}
+.stage-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--tx-soft);font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--t),color var(--t)}
+.stage-btn:hover{color:var(--tx)}
+.stage-btn[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.stage-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.stage-dev .stage-dot{background:#f2a65a;box-shadow:0 0 8px #f2a65a;animation:rxPulse 2.2s ease-in-out infinite}
+.stage-n{font-family:var(--f-mono);font-size:11px;opacity:.65;padding:1px 6px;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 14%,transparent)}
+.stage-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:760px){.stage-seg{flex:none}}
+@media (prefers-reduced-motion:reduce){.stage-dev .stage-dot{animation:none}}
+
+/* v1.9.4 · Več od RAXDEV: mreža brez ponavljanja */
+.p-more-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}
+.p-more-row > *{width:auto!important;min-width:0}
+/* barva vrste izdelka je vidna tudi na kartici: obroba in črta na vrhu */
+.pcard,.ccard{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:inset 0 3px 0 var(--accent)}
+.pcard:hover,.ccard:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.cat-title i{box-shadow:0 0 12px var(--accent)}
+html[data-theme="light"] .pcard,html[data-theme="light"] .ccard{box-shadow:inset 0 3px 0 var(--accent),0 18px 40px rgba(60,40,20,.12);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
