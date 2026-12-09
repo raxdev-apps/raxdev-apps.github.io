@@ -11,6 +11,7 @@ import { initTheme } from './theme.js';
 import { initMusic } from './music.js';
 import { initField, initTilt, initTransition } from './wow.js';
 import { initMosaic } from './mosaic.js';
+import { initCircuit } from './circuit.js';
 import { initVcard } from './vcard.js';
 
 const $ = (id) => document.getElementById(id);
@@ -85,6 +86,8 @@ async function boot() {
 
   // F2 · WOW
   initField(hero); initMosaic(hero);
+  const cats = catalog().categories.map((c) => c.accent);
+  initCircuit({ hero, colors: cats });
   initTilt();
   initTransition();
 }
