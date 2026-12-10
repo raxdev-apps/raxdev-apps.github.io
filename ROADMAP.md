@@ -35,7 +35,7 @@ Stanje: **v1.9.7** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 - Razreži.si **2.0** (LIVE): predstavitvena slika SL/EN (`tools/keyart-razrezi.html`), podstran z opisom, 6 funkcijami in galerijo 6 posnetkov
   (svetla in temna tema). Opomba: prejšnja »4.3.3« je bila verzija knjižnice Tailwind v datoteki, ne aplikacije.
 - Ratescape **2.0** (LIVE): oznaka različice in status.
-- Neobjavljeni izdelki (Alpine Tycoon, Life Simulator, RAKAGAME, Recovr, Breath, LooLoot): posnetek je zamegljen in zatemnjen,
+- Neobjavljeni izdelki (Alpine Tycoon, RAKAGAME, Recovr, Breath, LooLoot): posnetek je zamegljen in zatemnjen,
   čez njega oznaka »KMALU« in fin vzorec kock iz logotipa. Slog `.soon` / `.veil` na koncu `main.css`; deluje v vseh štirih temah.
   Ko izdelek dobi `status: live`, se zatemnitev sama odstrani.
 - Pravilo za vse nadgradnje: ohranimo zasnovo, teme (temna, svetla, oranžna, zelena) in animacije kock iz logotipa.
@@ -83,7 +83,7 @@ Stanje: **v1.9.7** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 ## ⏭ v2.0 · Predstavitvene slike za vse izdelke
 - Za vsak izdelek 3D predstavitvena slika (kot Ratescape): `tools/keyart-ratescape.html` je predloga.
 - Ko so slike pripravljene: `cover` v `catalog.json` (kartice + tablica na prvem zaslonu) in `page` (podstran z galerijo).
-- Najprej: Casino Tycoon, Razreži.si (+ angleško ime), Life Simulator, RAKAGAME.
+- Najprej: Casino Tycoon, Razreži.si (+ angleško ime), Life Path (objavljeno v1.9.8), RAKAGAME.
 - Pogoj: nove zaslonske slike iz končnih verzij aplikacij (Janez pripravi).
 
 ## Kasneje

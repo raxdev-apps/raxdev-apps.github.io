@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.7",
+    "version": "1.9.8",
     "newDays": 30
   },
   "types": {
@@ -1212,21 +1212,306 @@
       }
     },
     {
-      "id": "life-simulator",
-      "name": "Life Simulator",
-      "initials": "LS",
+      "id": "life-path",
+      "name": "Life Path",
+      "initials": "LP",
       "category": "igre",
       "type": "game",
-      "status": "soon",
-      "path": "/life-simulator/",
-      "added": "2026-11-01",
+      "status": "live",
+      "version": "2.0.1",
+      "path": "https://raxdev-apps.github.io/life-path/",
+      "added": "2026-12-11",
       "desc": {
-        "sl": "Življenje od konca osnovne šole naprej: razporedite čas, energijo in denar ter se sami odločite, kam vas pelje pot.",
-        "en": "Life from the end of primary school onwards: spend your time, energy and money and decide for yourself where the road leads."
+        "sl": "Življenje od 15. leta do finančne svobode: razporedi čas, skrbi zase, zgradi kariero in pametno ravnaj z denarjem.",
+        "en": "Life from age 15 to financial freedom: plan your time, look after yourself, build a career and handle money wisely."
+      },
+      "long": {
+        "sl": "Topla poučna igra o tem, česar te v šoli redko naučijo: kako čas, energija in denar oblikujejo življenje. Vsak korak je en mesec, vsaka odločitev ima posledice. Igrate v brskalniku, na telefonu ali računalniku, tudi brez interneta.",
+        "en": "A warm educational game about what school rarely teaches: how time, energy and money shape a life. Every step is a month and every decision has consequences. Play in the browser on phone or computer, even offline."
       },
       "screens": {
-        "desktop": "assets/screens/life-simulator.webp",
-        "mobile": "assets/screens/life-simulator-m.webp"
+        "desktop": "assets/screens/life-path.webp",
+        "mobile": "assets/screens/life-path-m.webp"
+      },
+      "accent": "#FF8A5B",
+      "tint": "#2A1712",
+      "cover": {
+        "sl": "assets/products/life-path/keyart-sl.webp",
+        "en": "assets/products/life-path/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/life-path/keyart-sl.webp",
+          "en": "assets/products/life-path/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Tvoje življenje. Tvoja pot.",
+          "en": "Your life. Your path."
+        },
+        "about": {
+          "sl": [
+            "Life Path je igra o življenju od konca osnovne šole do finančne svobode. Pri 15 letih izbereš srednjo šolo, nato vsak mesec razporediš prosti čas med učenje, šport, prijatelje, počitek in delo. Skrbiš za zdravje, energijo, znanje in zabavo, izbiraš službo ali študij, stanovanje in naložbe.",
+            "Cilj je pobeg iz podganje dirke: pasivni prihodki naj pokrijejo življenje. Na poti te čakajo tržni zlomi, bolnišnica, avto, partner in otroci, medvedek Miha pa ti vsak mesec pove, kaj je šlo dobro. Igra ima dva dizajna (Mehka za najstnike, Odrasla od mature), deluje brez interneta in jo lahko namestiš kot aplikacijo."
+          ],
+          "en": [
+            "Life Path is a game about life from the end of primary school to financial freedom. At 15 you pick a high school, then every month you split your free time between study, sport, friends, rest and work. You look after health, energy, knowledge and fun, and choose a job or studies, housing and investments.",
+            "The goal is to escape the rat race: let passive income cover your life. Along the way come market crashes, hospital, a car, a partner and children, and Ollie the teddy bear tells you every month what went well. The game has two designs (Soft for teens, Grown-up after graduation), works offline and can be installed as an app."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "1 korak = 1 mesec",
+              "en": "1 step = 1 month"
+            },
+            "d": {
+              "sl": "Razporedi bloke prostega časa, poglej napoved in odigraj mesec. Vsaka izbira nekaj prinese in nekaj vzame.",
+              "en": "Plan your free-time blocks, check the forecast and play the month. Every choice gives something and takes something."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Kariera in študij",
+              "en": "Career and studies"
+            },
+            "d": {
+              "sl": "Matura, fakulteta, tečaji in 14 poklicev v drevesu poti – od študentskega dela do profesionalnega športnika.",
+              "en": "Graduation, university, courses and 14 jobs in a path tree – from student work to professional athlete."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Denar kot v resnici",
+              "en": "Money like real life"
+            },
+            "d": {
+              "sl": "Varčevanje, indeksni sklad, krediti, minus in kreditna ocena, inflacija in tržni zlomi na nekaj let.",
+              "en": "Savings, an index fund, loans, overdraft and credit score, inflation and market crashes every few years."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Prijatelji in družina",
+              "en": "Friends and family"
+            },
+            "d": {
+              "sl": "Povabila na zabave, partner, otroci in avto. Ravnotežje med delom, zdravjem in veseljem je ključ.",
+              "en": "Party invitations, a partner, children and a car. Balance between work, health and joy is the key."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dva dizajna",
+              "en": "Two designs"
+            },
+            "d": {
+              "sl": "Mehka in igriva za najstnike, ob maturi »Odraščaš!« in temna steklena Odrasla podoba s podatki.",
+              "en": "Soft and playful for teens, then »You're growing up!« at graduation and a dark, glassy Grown-up look full of data."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Brez interneta, SL in EN",
+              "en": "Offline, SL and EN"
+            },
+            "d": {
+              "sl": "Slovenščina in angleščina, brez oglasov in sledenja. Namestiš jo kot aplikacijo na telefon ali računalnik.",
+              "en": "Slovenian and English, no ads and no tracking. Install it as an app on your phone or computer."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez interneta",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "13+ · poučno za 13–25 let",
+              "en": "13+ · educational for ages 13–25"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0.1",
+              "en": "2.0.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/life-path/d01-sl.webp",
+              "en": "assets/products/life-path/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstran",
+              "en": "Home page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d07-sl.webp",
+              "en": "assets/products/life-path/d07-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Odrasla podoba: tvoj dan in neto vrednost",
+              "en": "Grown-up look: your day and net worth"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d03-sl.webp",
+              "en": "assets/products/life-path/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mehka podoba: mesec v srednji šoli",
+              "en": "Soft look: a month in high school"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d08-sl.webp",
+              "en": "assets/products/life-path/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Denar: graf neto vrednosti in naložbe",
+              "en": "Money: net worth chart and investments"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d04-sl.webp",
+              "en": "assets/products/life-path/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kariera: drevo poti",
+              "en": "Career: the path tree"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d11-sl.webp",
+              "en": "assets/products/life-path/d11-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tvoj mesec: ocena 0–100",
+              "en": "Your month: a 0–100 score"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m02-sl.webp",
+              "en": "assets/products/life-path/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ustvari svoj lik",
+              "en": "Create your character"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m03-sl.webp",
+              "en": "assets/products/life-path/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dan: prosti čas in misije",
+              "en": "Day: free time and missions"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m06-sl.webp",
+              "en": "assets/products/life-path/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tvoj mesec z zvezdicami",
+              "en": "Your month with stars"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m12-sl.webp",
+              "en": "assets/products/life-path/m12-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odraščaš!",
+              "en": "You’re growing up!"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m07-sl.webp",
+              "en": "assets/products/life-path/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Obroči ravnotežja",
+              "en": "Balance rings"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m10-sl.webp",
+              "en": "assets/products/life-path/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Medvedek svetovalec",
+              "en": "Teddy-bear advisor"
+            }
+          }
+        ]
       }
     },
     {
