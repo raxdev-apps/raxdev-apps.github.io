@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.10",
+    "version": "2.0.0",
     "newDays": 30
   },
   "types": {
@@ -774,7 +774,7 @@
       "status": "live",
       "version": "2.0.0",
       "path": "/cutreceipt/",
-      "added": "2026-12-08",
+      "added": "2026-11-01",
       "desc": {
         "sl": "Razrežite račun iz restavracije ali trgovine: vsak dobi svoj odrezek s QR kodo za plačilo.",
         "en": "Split a restaurant or shop bill: everyone gets their own slip with a payment QR code."
@@ -1528,21 +1528,10 @@
         "sl": "Vsak dan 0–6 statistično izbranih stav na gole, fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
         "en": "Every day 0–6 statistically picked goal bets, a fixed 1R stake, a monthly rebalance and a public record of every pick."
       },
-      "screens": {
-        "desktop": "assets/screens/goalcompound.webp",
-        "mobile": "assets/screens/goalcompound-m.webp"
-      },
+      "screens": null,
       "accent": "#7CC47F",
       "tint": "#0E1F15",
-      "cover": {
-        "sl": "assets/products/goalcompound/keyart-sl.webp",
-        "en": "assets/products/goalcompound/keyart-en.webp"
-      },
       "page": {
-        "keyart": {
-          "sl": "assets/products/goalcompound/keyart-sl.webp",
-          "en": "assets/products/goalcompound/keyart-en.webp"
-        },
         "tagline": {
           "sl": "Disciplina, ki se obrestuje.",
           "en": "Discipline that compounds."
@@ -1676,104 +1665,6 @@
               "en": "1.0.0"
             }
           }
-        ],
-        "gallery": [
-          {
-            "src": "assets/products/goalcompound/d01.webp",
-            "device": "desktop",
-            "cap": {
-              "sl": "Predstavitvena stran",
-              "en": "Landing page"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/d02.webp",
-            "device": "desktop",
-            "cap": {
-              "sl": "Začetni zaslon v aplikaciji",
-              "en": "App home screen"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/d03.webp",
-            "device": "desktop",
-            "cap": {
-              "sl": "Današnji izbor stav",
-              "en": "Today's picks"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m01.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Predstavitvena stran",
-              "en": "Landing page"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m02.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Začetni zaslon v aplikaciji",
-              "en": "App home screen"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m03.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Današnji izbor stav",
-              "en": "Today's picks"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m04.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Predlog: poštena kvota, ponujena kvota in prednost",
-              "en": "A pick: fair odds, offered odds and edge"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m05.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Bankroll in odštevanje do rebalansa",
-              "en": "Bankroll and countdown to the rebalance"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m06.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Kalkulator rasti",
-              "en": "Growth calculator"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m07.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Rezultati modela",
-              "en": "Model results"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m08.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Videz: trije dizajni, temno in svetlo",
-              "en": "Appearance: three designs, dark and light"
-            }
-          },
-          {
-            "src": "assets/products/goalcompound/m09.webp",
-            "device": "mobile",
-            "cap": {
-              "sl": "Vodič po korakih",
-              "en": "Step-by-step guide"
-            }
-          }
         ]
       }
     },
@@ -1848,6 +1739,297 @@
       "screens": {
         "desktop": "assets/screens/looloot.webp",
         "mobile": "assets/screens/looloot-m.webp"
+      },
+      "accent": "#3DDC8A",
+      "tint": "#0E2117",
+      "cover": {
+        "sl": "assets/products/looloot/keyart-sl.webp",
+        "en": "assets/products/looloot/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/looloot/keyart-sl.webp",
+          "en": "assets/products/looloot/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Posel na račun podjetja.",
+          "en": "Business on company time."
+        },
+        "about": {
+          "sl": [
+            "LooLoot je šaljiva aplikacija, ki izračuna, koliko ti delodajalec plača za vsako minuto na stranišču. Vpišeš plačo, pritisneš začni in števec v živo kaže zaslužek. Ko sejo zaključiš, gre denar v denarnico.",
+            "Z zaslužkom kupuješ boljše školjke, ki služijo več, zbiraš XP in napreduješ skozi pet nivojev do zlate školjke 24K, ki plača 300 %. Vse je igralni denar: brez pravih plačil, brez računa in deluje tudi brez povezave."
+          ],
+          "en": [
+            "LooLoot is a humorous app that works out what your employer pays you for every minute on the toilet. Enter your salary, tap start and the meter shows your earnings live. When you finish, the money goes into your wallet.",
+            "Spend it on better toilets that earn more, collect XP and climb five levels to the 24K Gold Toilet, which pays 300%. It is all play money: no real payments, no account, and it works offline too."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Števec v živo",
+              "en": "Live meter"
+            },
+            "d": {
+              "sl": "Zaslužek na minuto, čas seje in bonus školjke. Ustavi, zaključi ali zavrzi.",
+              "en": "Earnings per minute, session time and toilet bonus. Pause, finish or discard."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Trgovina s školjkami",
+              "en": "Toilet market"
+            },
+            "d": {
+              "sl": "Od pisarniške klasike do zlate školjke 24K: 1×, 1,5×, 2× in 3× zaslužka.",
+              "en": "From Office Classic to the 24K Gold Toilet: 1×, 1.5×, 2× and 3× earnings."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Pet nivojev",
+              "en": "Five levels"
+            },
+            "d": {
+              "sl": "XP za vsako sejo, minuto in dosežek. Karierna lestvica do generalnega direktorja stranišča.",
+              "en": "XP for every session, minute and achievement. A career ladder up to Toilet CEO."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "29 dosežkov",
+              "en": "29 achievements"
+            },
+            "d": {
+              "sl": "Od Prvega depozita do Midasovega dotika, s potrdilom za prenos.",
+              "en": "From First Deposit to Midas Touch, with a downloadable certificate."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Statistika",
+              "en": "Stats"
+            },
+            "d": {
+              "sl": "Zaslužek, čas na prestolu in povprečna seja za dan, teden, mesec in leto.",
+              "en": "Earnings, time on the throne and average session by day, week, month and year."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            },
+            "d": {
+              "sl": "Povezava za WhatsApp, Viber, Messenger in druga omrežja. Prijatelj začne z bonusom.",
+              "en": "Share via WhatsApp, Viber, Messenger and more. Your friend starts with a bonus."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik)",
+              "en": "Phone and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Valute",
+              "en": "Currencies"
+            },
+            "v": {
+              "sl": "34",
+              "en": "34"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez računa",
+              "en": "Free, no account"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.0.0",
+              "en": "1.0.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/looloot/d01-sl.webp",
+              "en": "assets/products/looloot/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d03-sl.webp",
+              "en": "assets/products/looloot/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Števec med sejo",
+              "en": "The meter during a session"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d02-sl.webp",
+              "en": "assets/products/looloot/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadgradi svoj prestol: štiri školjke",
+              "en": "Upgrade your throne: four toilets"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d04-sl.webp",
+              "en": "assets/products/looloot/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Trgovina s školjkami in karierna lestvica",
+              "en": "Toilet market and career ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d05-sl.webp",
+              "en": "assets/products/looloot/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Statistika zaslužka",
+              "en": "Earnings statistics"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d06-sl.webp",
+              "en": "assets/products/looloot/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Potrdilo o dosežku za prenos",
+              "en": "Downloadable achievement certificate"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m01-sl.webp",
+              "en": "assets/products/looloot/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m02-sl.webp",
+              "en": "assets/products/looloot/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Števec: zaslužek v živo",
+              "en": "Meter: live earnings"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m03-sl.webp",
+              "en": "assets/products/looloot/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Trgovina in karierna lestvica",
+              "en": "Shop and career ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m04-sl.webp",
+              "en": "assets/products/looloot/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Statistika: teden, mesec, leto",
+              "en": "Stats: week, month, year"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m05-sl.webp",
+              "en": "assets/products/looloot/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dosežki: 29 za odklep",
+              "en": "Achievements: 29 to unlock"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m06-sl.webp",
+              "en": "assets/products/looloot/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m07-sl.webp",
+              "en": "assets/products/looloot/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Seja shranjena v denarnico",
+              "en": "Session banked to the wallet"
+            }
+          }
+        ]
       }
     }
   ],
