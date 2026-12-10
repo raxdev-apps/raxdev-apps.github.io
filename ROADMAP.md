@@ -1,6 +1,6 @@
 # RAXDEV · načrt nadgradenj
 
-Stanje: **v1.9.7** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
+Stanje: **v1.9.9** (10. 12. 2026) · stran: https://raxdev-apps.github.io/
 
 ## ✅ v1.8 · Mozaik iz kock v ozadju (narejeno, testiramo)
 - Ob premikanju miške mreža kock rahlo zasveti okoli kazalca (»odsev«), močnejši svetlobni sij.
@@ -73,6 +73,13 @@ Stanje: **v1.9.7** (9. 12. 2026) · stran: https://raxdev-apps.github.io/
 ## ✅ v1.9.7 · Barvni podatki po vezjih
 - Ozadje: vozlišča imajo svoje barve (oranžna, modra, zelena, rumena). Povezava do kazalca se preliva v barvo vozlišča,
   po njej tečeta paketka podatkov v obe smeri; vozlišča tik ob kazalcu oddajajo utripajoč obroček.
+
+## ✅ v1.9.9 · GoalCompound 1.0
+- Nov izdelek **GoalCompound** (v1.0.0, LIVE) v skupini Programi & orodja (modra), filter Aplikacije; povezava
+  https://raxdev-apps.github.io/goalcompound/, podstran `izdelki/goalcompound/`.
+- Predstavitvena slika SL/EN (`tools/keyart-goalcompound.html`), kartica in mobilni posnetek v `assets/screens/`,
+  opis, 6 funkcij, podatki (naprave, jezika, 18+, cena, različica), galerija 3 računalnik + 9 telefon.
+- Posnetki so trenutno samo v slovenščini (demo podatki); ko bodo angleški, jih dodamo kot `{ "sl", "en" }`.
 
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
