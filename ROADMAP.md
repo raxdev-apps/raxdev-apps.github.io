@@ -1,6 +1,6 @@
 # RAXDEV · načrt nadgradenj
 
-Stanje: **v1.9.9** (10. 12. 2026) · stran: https://raxdev-apps.github.io/
+Stanje: **v2.0.0** (11. 12. 2026) · stran: https://raxdev-apps.github.io/
 
 ## ✅ v1.8 · Mozaik iz kock v ozadju (narejeno, testiramo)
 - Ob premikanju miške mreža kock rahlo zasveti okoli kazalca (»odsev«), močnejši svetlobni sij.
@@ -81,13 +81,27 @@ Stanje: **v1.9.9** (10. 12. 2026) · stran: https://raxdev-apps.github.io/
   opis, 6 funkcij, podatki (naprave, jezika, 18+, cena, različica), galerija 3 računalnik + 9 telefon.
 - Posnetki so trenutno samo v slovenščini (demo podatki); ko bodo angleški, jih dodamo kot `{ "sl", "en" }`.
 
+## ✅ v2.0.0 · LooLoot 1.0, popravki kataloga (11. 12. 2026)
+- **LooLoot** (v1.0.0) je LIVE: povezava https://raxdev-apps.github.io/looloot/, skupina Zabavne aplikacije.
+  Predstavitvena slika SL/EN, kartica (`assets/screens/looloot.webp`, `looloot-m.webp`), podstran z opisom,
+  6 funkcijami, podatki (naprave, 34 valut, jezika, cena, različica) in galerijo 6 računalnik + 7 telefon v SL in EN
+  (`assets/products/looloot/`).
+- **Life Path**: povezava popravljena na https://raxdev-apps.github.io/lifepath/ (prej napačno `/life-path/`).
+  Slike in podstran ostanejo pod id `life-path`.
+- Značka NOVO odstranjena pri CutReceipt (`added` → 2026-11-01). NOVO imata zdaj Life Path in GoalCompound.
+- Opomba: na strani je bila objavljena še v1.9.7, zato v1.9.8 (Life Path) in v1.9.9 (GoalCompound) obiskovalci niso videli.
+  Po objavi v nogi preverite »verzija 2.0.0«.
+- **Celoten paket** `raxdev-v2.0.0.zip` je sestavljen iz v1.9.7 + v1.9.8 (Life Path) + v1.9.9 (GoalCompound) + LooLoot; podstrani znova ustvarjene z `tools/make-pages.py`.
+- **GoalCompound brez slik:** slik GoalCompound ni bilo v nobeni varnostni kopiji, zato ima kartica začetnici GC, podstran pa opis, funkcije in podatke brez galerije.
+  Ko so slike v `assets/products/goalcompound/` in `assets/screens/`, vrednosti iz `tools/goalcompound-slike.json` vrnite v `catalog.json`.
+
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
 - Natisljiva vizitka in nalepka (PDF 85 × 55 mm, s kodo QR) za tisk.
 - Fino nastavljanje mozaika v ozadju (velikost kock, moč, hitrost) po vaših opažanjih.
 - Kratka povezava za kodo QR na stojalih in letakih (npr. `?ref=qr`), da vidimo, koliko obiskov pride s kode.
 
-## ⏭ v2.0 · Predstavitvene slike za vse izdelke
+## ⏭ v2.1 · Predstavitvene slike za vse izdelke
 - Za vsak izdelek 3D predstavitvena slika (kot Ratescape): `tools/keyart-ratescape.html` je predloga.
 - Ko so slike pripravljene: `cover` v `catalog.json` (kartice + tablica na prvem zaslonu) in `page` (podstran z galerijo).
 - Najprej: Casino Tycoon, Razreži.si (+ angleško ime), Life Path (objavljeno v1.9.8), RAKAGAME.

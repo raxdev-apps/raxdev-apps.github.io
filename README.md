@@ -5,7 +5,7 @@
 Glavna stran studia **RAXDEV**: izložba projektov in naročila po meri.
 Čist HTML, CSS in JS (ES moduli), brez build koraka, za GitHub Pages.
 
-**Faza:** v1.9.0 · digitalna 360° vizitka s kodo QR (`tools/make-qr.py`, `tools/check-qr.py`), mozaik v ozadju (v1.8) · podstrani izdelkov (`izdelki/<id>/`, ustvari jih `python3 tools/make-pages.py`), predstavitvena slika Ratescape (3D, `tools/keyart-ratescape.html`) · 4 barvne teme (temna, svetla, oranžna, zelena), tiha glasba v ozadju (Web Audio, brez datotek), preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX · preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX. Varnostni kopiji: `raxdev-f1.zip`, `raxdev-f2.zip` · **Verzija strani:** `catalog.json → site.version`
+**Faza:** v2.0.0 · LooLoot 1.0 s podstranjo in galerijo · v1.9.0 · digitalna 360° vizitka s kodo QR (`tools/make-qr.py`, `tools/check-qr.py`), mozaik v ozadju (v1.8) · podstrani izdelkov (`izdelki/<id>/`, ustvari jih `python3 tools/make-pages.py`), predstavitvena slika Ratescape (3D, `tools/keyart-ratescape.html`) · 4 barvne teme (temna, svetla, oranžna, zelena), tiha glasba v ozadju (Web Audio, brez datotek), preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX · preklop pogleda (računalnik/telefon), robna gumba pasice, ponovitev intra s klikom na RX. Varnostni kopiji: `raxdev-f1.zip`, `raxdev-f2.zip` · **Verzija strani:** `catalog.json → site.version`
 
 > Računa `raxdev-apps` in repozitorija `raxdev-apps.github.io` nikoli ne preimenujte: nanju so vezane vse povezave in QR kode. (Ime `raxdev` na GitHubu ni prosto.) Vse aplikacije v tem računu so samodejno na `raxdev-apps.github.io/<repozitorij>/`.
 
@@ -90,7 +90,7 @@ Posnetki zaslonov (dva na projekt): namizni `python3 tools/make-screen.py namizn
 ## Naslednje faze
 
 - ~~**F2 WOW**~~ narejeno. Intro znova vidite tako, da v konzoli brskalnika zaženete `localStorage.removeItem('rx_intro_seen')` in osvežite stran.
-- **F3 Vsebina:** posnetki zaslonov, opisi (Recovr, RAKAGAME, LooLoot; Life Path objavljen v v1.9.8, GoalCompound v v1.9.9), besedila O nas.
+- **F3 Vsebina:** posnetki zaslonov, opisi (Recovr, RAKAGAME; Life Path objavljen v v1.9.8, GoalCompound v v1.9.9, LooLoot v v2.0.0), besedila O nas.
 - **F4 Supabase:** `CONFIG.demo = false`, Google prijava, tabele `profiles`, `app_saves`, `orders`, `referrals`, `coupons`, pravi kontakti, RAXDEV Core na `/core/v1/`.
 - **F5:** poti `/go/<ime>/`, QR kode, reference in mnenja strank s soglasjem.
 
