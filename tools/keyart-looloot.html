@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>LooLoot key art</title>
+<!-- Predstavitvena slika LooLoot (1600x1000). Odpri z ?lang=sl ali ?lang=en, posnemi celoten zaslon. -->
+<style>
+@font-face{font-family:BG;font-weight:700;src:url(BricolageGrotesque-Bold.ttf)}
+@font-face{font-family:DM;font-weight:100 1000;src:url(DMSans.ttf)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{position:relative;font-family:DM;color:#fff;background:radial-gradient(70% 90% at 72% 42%,#2a8a5a 0%,#126b45 26%,#0a3a27 58%,#051a11 100%)}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 44%,rgba(255,225,140,.06) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:radial-gradient(60% 70% at 72% 44%,#000,transparent 75%)}
+.tiles{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 45%)}
+.gold{position:absolute;left:820px;top:170px;width:700px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.42),transparent);filter:blur(10px)}
+.copy{position:absolute;left:96px;top:140px;width:620px}
+.brand{display:flex;align-items:center;gap:22px}
+.brand img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.25)}
+.brand h1{font:700 96px/1 BG;letter-spacing:-3px}
+.brand h1 span{color:#F2C14E}
+.brand small{display:block;margin-top:8px;font:700 20px/1 DM;letter-spacing:.32em;opacity:.75}
+.tag{margin-top:48px;font:700 58px/1.04 BG;letter-spacing:-1.5px}
+.tag b{color:#F2C14E}
+.sub{margin-top:24px;font:500 24px/1.5 DM;color:rgba(255,255,255,.84);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;max-width:600px}
+.chips span{padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font:600 19px/1 DM}
+.raxdev{position:absolute;left:96px;bottom:70px;font:700 20px/1 DM;letter-spacing:.42em;opacity:.7}
+.stage{position:absolute;right:0;top:0;width:900px;height:1000px;perspective:2200px}
+.ph{position:absolute;width:330px;aspect-ratio:1170/2532;padding:12px;border-radius:54px;background:linear-gradient(150deg,#2b2f2e,#0b0d0c 55%);box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.12)}
+.ph .scr{width:100%;height:100%;border-radius:43px;overflow:hidden;background:#0a1310;padding-top:44px}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph::after{content:"";position:absolute;top:24px;left:50%;width:31%;height:30px;transform:translateX(-50%);border-radius:999px;background:#050606}
+.p1{left:300px;top:110px;transform:rotateY(-10deg) rotateZ(2deg);z-index:3;width:350px}
+.p2{left:575px;top:200px;transform:rotateY(-24deg) rotateZ(4deg) scale(.9);z-index:2}
+.p3{left:55px;top:225px;transform:rotateY(18deg) rotateZ(-5deg) scale(.86);z-index:1;filter:brightness(.92)}
+.glow{position:absolute;left:330px;top:780px;width:420px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(8px)}
+.badge{position:absolute;z-index:4;left:250px;top:650px;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px;background:#fff;color:#0a5a36;font:700 27px/1 BG;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(-6deg)}
+.coin{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#f0c24b 45%,#a8700e);color:#6b4500;font:800 20px/1 BG;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 10px 18px -8px rgba(0,0,0,.6)}
+.badge .coin{width:42px;height:42px}
+.fl{position:absolute;z-index:5}
+.c1{left:250px;top:120px;width:62px;height:62px;font-size:28px;transform:rotate(-14deg)}
+.c2{left:690px;top:110px;width:46px;height:46px;transform:rotate(18deg)}
+.c3{left:800px;top:640px;width:54px;height:54px;font-size:24px;transform:rotate(-8deg)}
+.c4{left:30px;top:760px;width:38px;height:38px;font-size:16px}
+.x3{position:absolute;z-index:4;left:640px;top:520px;padding:12px 18px;border-radius:18px;background:#141815;border:1px solid rgba(242,193,78,.6);color:#F2C14E;font:700 24px/1 BG;box-shadow:0 18px 36px rgba(0,0,0,.4);transform:rotate(5deg)}
+</style></head><body>
+<div class="rays"></div><div class="tiles"></div><div class="gold"></div>
+<div class="copy">
+  <div class="brand"><img src="icon.svg" alt=""><div><h1>Loo<span>Loot</span></h1><small>BY RAXDEV</small></div></div>
+  <p class="tag" id="tag"></p>
+  <p class="sub" id="sub"></p>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="raxdev">RAXDEV</div>
+<div class="stage">
+  <div class="glow"></div>
+  <div class="ph p3"><div class="scr"><img id="i3"></div></div>
+  <div class="ph p1"><div class="scr"><img id="i1"></div></div>
+  <div class="ph p2"><div class="scr"><img id="i2"></div></div>
+  <div class="badge"><span class="coin">€</span><span id="badge"></span></div>
+  <div class="x3" id="x3"></div>
+  <div class="fl coin c1">€</div><div class="fl coin c2">$</div><div class="fl coin c3">£</div><div class="fl coin c4">KD</div>
+</div>
+<script>
+const L=new URLSearchParams(location.search).get('lang')||'sl';
+const T={sl:{tag:'Posel na<br><b>račun podjetja.</b>',sub:'Poglej, koliko ti delodajalec plača na stranišču, napreduj in kupi zlato školjko 24K, ki plača 300 %.',chips:['34 valut','Nivoji 1–5','Pošlji prijatelju','Brezplačno'],badge:'+9,04 € v denarnico',x3:'×3 zlata školjka'},
+ en:{tag:'Business on<br><b>company time.</b>',sub:'See what your employer pays you on the toilet, level up and buy a 24K gold toilet that pays 300%.',chips:['34 currencies','Levels 1–5','Send to a friend','Free'],badge:'+€9.04 to your wallet',x3:'×3 gold toilet'}}[L];
+tag.innerHTML=T.tag; sub.textContent=T.sub; badge.textContent=T.badge; x3.textContent=T.x3; chips.innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');
+i1.src=L+'1.png'; i2.src=L+'2.png'; i3.src=L+'3.png';
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.done=true);
+</script></body></html>
