@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.9",
+    "version": "1.9.10",
     "newDays": 30
   },
   "types": {
@@ -1837,8 +1837,9 @@
       "initials": "LL",
       "category": "zabava",
       "type": "fun",
-      "status": "soon",
-      "path": "/looloot/",
+      "status": "live",
+      "version": "1.0.0",
+      "path": "https://raxdev-apps.github.io/looloot/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom.",
