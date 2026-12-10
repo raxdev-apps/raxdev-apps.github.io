@@ -90,7 +90,7 @@ Posnetki zaslonov (dva na projekt): namizni `python3 tools/make-screen.py namizn
 ## Naslednje faze
 
 - ~~**F2 WOW**~~ narejeno. Intro znova vidite tako, da v konzoli brskalnika zaženete `localStorage.removeItem('rx_intro_seen')` in osvežite stran.
-- **F3 Vsebina:** posnetki zaslonov, opisi (Recovr, Life Simulator, RAKAGAME, LooLoot), besedila O nas.
+- **F3 Vsebina:** posnetki zaslonov, opisi (Recovr, RAKAGAME, LooLoot; Life Path objavljen v v1.9.8), besedila O nas.
 - **F4 Supabase:** `CONFIG.demo = false`, Google prijava, tabele `profiles`, `app_saves`, `orders`, `referrals`, `coupons`, pravi kontakti, RAXDEV Core na `/core/v1/`.
 - **F5:** poti `/go/<ime>/`, QR kode, reference in mnenja strank s soglasjem.
 
