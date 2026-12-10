@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "1.9.8",
+    "version": "1.9.9",
     "newDays": 30
   },
   "types": {
@@ -1574,16 +1574,312 @@
       "initials": "LL",
       "category": "zabava",
       "type": "fun",
-      "status": "soon",
-      "path": "/looloot/",
-      "added": "2026-11-01",
+      "status": "live",
+      "version": "1.0.0",
+      "path": "https://raxdev-apps.github.io/looloot/",
+      "added": "2026-12-10",
       "desc": {
-        "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom.",
-        "en": "A humorous app that works out how much you earn on the toilet during paid working hours."
+        "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom. Zbirajte denar, napredujte in kupite zlato školjko.",
+        "en": "A humorous app that works out how much you earn on the toilet during paid working hours. Collect the money, level up and buy a golden toilet."
+      },
+      "long": {
+        "sl": "Vnesite plačo, ob vsakem obisku stranišča zaženite števec in glejte, kako se nabira denar, ki vam ga plača delodajalec. Zaslužek gre v denarnico, s katero kupujete boljše školjke vse do zlate, ki plača 300 %. Deluje v brskalniku na telefonu in računalniku, tudi brez interneta.",
+        "en": "Enter your salary, start the meter on every toilet break and watch the money your employer pays you add up. Earnings go into a wallet you spend on better toilets, all the way to a gold one that pays 300%. Works in the browser on phone and computer, even offline."
       },
       "screens": {
-        "desktop": "assets/screens/looloot.webp",
+        "desktop": "assets/products/looloot/keyart-sl.webp",
         "mobile": "assets/screens/looloot-m.webp"
+      },
+      "accent": "#3BE08F",
+      "tint": "#0B241A",
+      "cover": {
+        "sl": "assets/products/looloot/keyart-sl.webp",
+        "en": "assets/products/looloot/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/looloot/keyart-sl.webp",
+          "en": "assets/products/looloot/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Posel na račun podjetja.",
+          "en": "Business on company time."
+        },
+        "about": {
+          "sl": [
+            "LooLoot iz vaše mesečne plače, delovnih ur in dni izračuna, koliko vam delodajalec plača za vsako minuto. Ko sedete, zaženete števec, ki teče sekundo za sekundo, tudi če zaklenete telefon. Vsaka seja se zapiše v zgodovino in statistiko po dnevih, tednih, mesecih in letih.",
+            "Zaslužek se nabira v denarnici. Z njim v trgovini kupujete boljše školjke: Turbo splak, Marmornega direktorja in na nivoju 5 zlato školjko 24K, ki plača trojno. Zbirate XP, odklepate 29 šaljivih dosežkov s potrdili in povabite prijatelje, da dobite bonus oba. Vse je brezplačno, brez prijave, podatki ostanejo v vašem brskalniku."
+          ],
+          "en": [
+            "LooLoot uses your monthly salary, working hours and days to work out what your employer pays you for every minute. When you sit down, start the meter: it ticks second by second, even if you lock your phone. Every session goes into your history and stats by day, week, month and year.",
+            "Your earnings pile up in a wallet. Spend them in the shop on better toilets: Turbo Flush, Marble Executive and, at level 5, the 24K Gold Toilet that pays triple. Earn XP, unlock 29 funny achievements with certificates and invite friends so you both get a bonus. Everything is free, with no sign-up, and your data stays in your browser."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Števec v živo",
+              "en": "Live meter"
+            },
+            "d": {
+              "sl": "Zaslužek teče sekundo za sekundo, z ustavitvijo, nadaljevanjem in natančnim časom tudi v ozadju.",
+              "en": "Earnings tick second by second, with pause, resume and exact timing even in the background."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Trgovina s školjkami",
+              "en": "Toilet market"
+            },
+            "d": {
+              "sl": "Turbo splak za 50, Marmorni direktor za 100 in zlata školjka 24K za 200, ki plača 300 %.",
+              "en": "Turbo Flush for 50, Marble Executive for 100 and the 24K Gold Toilet for 200 that pays 300%."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "XP in pet nivojev",
+              "en": "XP and five levels"
+            },
+            "d": {
+              "sl": "Od pripravnika do generalnega direktorja stranišča. Višji nivoji odklenejo boljše školjke.",
+              "en": "From Intern to Toilet CEO. Higher levels unlock better toilets."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "34 valut",
+              "en": "34 currencies"
+            },
+            "d": {
+              "sl": "Tudi najmočnejše na svetu: kuvajtski in bahrajnski dinar, omanski rial, švicarski frank, funt.",
+              "en": "Including the world’s strongest: Kuwaiti and Bahraini dinar, Omani rial, Swiss franc, pound."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            },
+            "d": {
+              "sl": "WhatsApp, Viber, Telegram, Facebook, e-pošta, SMS in več. Prijatelj dobi 10, vi 5 v denarnico.",
+              "en": "WhatsApp, Viber, Telegram, Facebook, email, SMS and more. Your friend gets 10, you get 5 in the wallet."
+            }
+          },
+          {
+            "icon": "phone",
+            "t": {
+              "sl": "Telefon in računalnik",
+              "en": "Phone and computer"
+            },
+            "d": {
+              "sl": "Namestite jo kot aplikacijo, deluje brez interneta. Svetla in temna tema, slovenščina in angleščina.",
+              "en": "Install it as an app and use it offline. Light and dark theme, Slovenian and English."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez interneta",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Valute",
+              "en": "Currencies"
+            },
+            "v": {
+              "sl": "34",
+              "en": "34"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.0.0",
+              "en": "1.0.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/looloot/d01-sl.webp",
+              "en": "assets/products/looloot/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstran z zlato školjko",
+              "en": "Home page with the golden toilet"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d03-sl.webp",
+              "en": "assets/products/looloot/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Števec med sejo z bonusom ×3",
+              "en": "The meter during a session with the ×3 bonus"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d04-sl.webp",
+              "en": "assets/products/looloot/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Trgovina in karierna lestvica",
+              "en": "Shop and career ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d02-sl.webp",
+              "en": "assets/products/looloot/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Štiri školjke, od klasike do zlate",
+              "en": "Four toilets, from classic to gold"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d05-sl.webp",
+              "en": "assets/products/looloot/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Statistika in graf zaslužka",
+              "en": "Stats and earnings chart"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d06-sl.webp",
+              "en": "assets/products/looloot/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dosežek s potrdilom",
+              "en": "Achievement with certificate"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m02-sl.webp",
+              "en": "assets/products/looloot/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Služiš ta trenutek",
+              "en": "Earning right now"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m07-sl.webp",
+              "en": "assets/products/looloot/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Seja shranjena: denar in XP",
+              "en": "Session banked: money and XP"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m03-sl.webp",
+              "en": "assets/products/looloot/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Denarnica, nivo in lestvica",
+              "en": "Wallet, level and ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m04-sl.webp",
+              "en": "assets/products/looloot/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Statistika po tednih",
+              "en": "Weekly stats"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m05-sl.webp",
+              "en": "assets/products/looloot/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "29 dosežkov",
+              "en": "29 achievements"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m06-sl.webp",
+              "en": "assets/products/looloot/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m01-sl.webp",
+              "en": "assets/products/looloot/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstran na telefonu",
+              "en": "Home page on a phone"
+            }
+          }
+        ]
       }
     }
   ],
