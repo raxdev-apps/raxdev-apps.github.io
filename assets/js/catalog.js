@@ -10,16 +10,20 @@ export async function loadCatalog() {
   data = await res.json();
   // Ena vrsta izdelkov = ena barva po vsej strani (barva kategorije prevlada nad barvo posameznega izdelka).
   const cats = Object.fromEntries(data.categories.map((c) => [c.id, c]));
-  data.projects.forEach((p, i) => { const c = cats[p.category]; if (c) { p.accent = c.accent; p.tint = c.tint; } p._i = i; });
+  // Lastni barvi izdelka ostaneta shranjeni (own*) za 3D vrtiljak v naslovnem delu (v2.2).
+  data.projects.forEach((p, i) => { p.ownAccent = p.accent; p.ownTint = p.tint; const c = cats[p.category]; if (c) { p.accent = c.accent; p.tint = c.tint; } p._i = i; });
   // Najprej objavljeni, nato v izdelavi (znotraj tega vrstni red iz kataloga).
   data.projects.sort((a, b) => (b.status === 'live') - (a.status === 'live') || a._i - b._i);
+  // v2.2.1 · Na strani so samo objavljeni projekti. Nedokončani ostanejo v katalogu (all) za neposredne povezave na podstrani.
+  data.all = data.projects;
+  data.projects = data.all.filter((p) => p.status === 'live');
   return data;
 }
 
 export const catalog = () => data;
 /** Polni naslov aplikacije (deluje tudi v predogledu in na podstraneh z <base>). */
 export const appUrl = (p) => (p.path ? new URL(p.path.replace(/^\//, ''), CONFIG.siteUrl).href : null);
-export const byId = (id) => data.projects.find((p) => p.id === id);
+export const byId = (id) => (data.all || data.projects).find((p) => p.id === id);
 export const typeOf = (p) => data.types[p.type] || { label: { sl: p.type, en: p.type }, accent: '#E0A35B', tint: '#221D19' };
 
 /** Projekt je NOV, če je bil dodan pred manj kot `site.newDays` dnevi. */

@@ -391,11 +391,11 @@
 <rect x="35.00" y="36.00" width="1.00" height="1.00" rx="0.16"/>
 </g>
 <path fill="#14110F" fill-rule="evenodd" d="M4.7,4 h5.6 a0.7,0.7 0 0 1 0.7,0.7 v5.6 a0.7,0.7 0 0 1 -0.7,0.7 h-5.6 a0.7,0.7 0 0 1 -0.7,-0.7 v-5.6 a0.7,0.7 0 0 1 0.7,-0.7 z M5.35,5 h4.3 a0.35,0.35 0 0 1 0.35,0.35 v4.3 a0.35,0.35 0 0 1 -0.35,0.35 h-4.3 a0.35,0.35 0 0 1 -0.35,-0.35 v-4.3 a0.35,0.35 0 0 1 0.35,-0.35 z"/>
-<rect x="6" y="6" width="3" height="3" rx="0.45" fill="#8A4A12"/>
+<rect x="6" y="6" width="3" height="3" rx="0.45" fill="#14783A"/>
 <path fill="#14110F" fill-rule="evenodd" d="M30.7,4 h5.6 a0.7,0.7 0 0 1 0.7,0.7 v5.6 a0.7,0.7 0 0 1 -0.7,0.7 h-5.6 a0.7,0.7 0 0 1 -0.7,-0.7 v-5.6 a0.7,0.7 0 0 1 0.7,-0.7 z M31.35,5 h4.3 a0.35,0.35 0 0 1 0.35,0.35 v4.3 a0.35,0.35 0 0 1 -0.35,0.35 h-4.3 a0.35,0.35 0 0 1 -0.35,-0.35 v-4.3 a0.35,0.35 0 0 1 0.35,-0.35 z"/>
-<rect x="32" y="6" width="3" height="3" rx="0.45" fill="#8A4A12"/>
+<rect x="32" y="6" width="3" height="3" rx="0.45" fill="#14783A"/>
 <path fill="#14110F" fill-rule="evenodd" d="M4.7,30 h5.6 a0.7,0.7 0 0 1 0.7,0.7 v5.6 a0.7,0.7 0 0 1 -0.7,0.7 h-5.6 a0.7,0.7 0 0 1 -0.7,-0.7 v-5.6 a0.7,0.7 0 0 1 0.7,-0.7 z M5.35,31 h4.3 a0.35,0.35 0 0 1 0.35,0.35 v4.3 a0.35,0.35 0 0 1 -0.35,0.35 h-4.3 a0.35,0.35 0 0 1 -0.35,-0.35 v-4.3 a0.35,0.35 0 0 1 0.35,-0.35 z"/>
-<rect x="6" y="32" width="3" height="3" rx="0.45" fill="#8A4A12"/>
+<rect x="6" y="32" width="3" height="3" rx="0.45" fill="#14783A"/>
 <rect x="15.15" y="16.15" width="10.7" height="7.7" rx="1.1" fill="#FBF8F3" stroke="#14110F" stroke-width="0.22"/>
 <rect x="15.840" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#14110F"/>
 <rect x="16.695" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#14110F"/>
@@ -415,17 +415,17 @@
 <rect x="18.404" y="21.322" width="0.775" height="0.775" rx="0.154" fill="#14110F"/>
 <rect x="15.840" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#14110F"/>
 <rect x="19.258" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#14110F"/>
-<rect x="20.967" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="24.385" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="20.967" y="17.904" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="24.385" y="17.904" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="21.822" y="18.758" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="23.531" y="18.758" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="22.676" y="19.613" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="21.822" y="20.467" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="23.531" y="20.467" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="20.967" y="21.322" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="24.385" y="21.322" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="20.967" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
-<rect x="24.385" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#C9782A"/>
+<rect x="20.967" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="24.385" y="17.049" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="20.967" y="17.904" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="24.385" y="17.904" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="21.822" y="18.758" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="23.531" y="18.758" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="22.676" y="19.613" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="21.822" y="20.467" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="23.531" y="20.467" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="20.967" y="21.322" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="24.385" y="21.322" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="20.967" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
+<rect x="24.385" y="22.176" width="0.775" height="0.775" rx="0.154" fill="#2FBF5B"/>
 </svg>

@@ -22,7 +22,7 @@ export const KEYS = {
   ref: 'rx_ref',
   lastOrder: 'rx_last_order',
   demoOrders: 'rx_demo_orders',
-  introSeen: 'rx_intro_seen', // F2
+  introSeen: 'rx_intro_seen', // F2 (od v2.3 se intro predvaja ob vsakem obisku; ključ ostaja zaradi združljivosti)
   view: 'rx_view',           // pogled posnetkov: desktop | mobile
   theme: 'rx_theme',         // barvna tema: dark | light | orange | green
   music: 'rx_music',         // glasba v ozadju: true | false

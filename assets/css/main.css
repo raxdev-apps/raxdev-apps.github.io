@@ -741,7 +741,298 @@ html[data-theme="light"] .pcard,html[data-theme="light"] .ccard{box-shadow:inset
 /* oznaka objave in verzije v barvi vrste izdelka */
 .badge.live{background:color-mix(in srgb,var(--accent,var(--live)) 15%,transparent);color:var(--accent,var(--live));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,var(--live)) 28%,transparent)}
 html[data-theme="light"] .badge.live{color:color-mix(in srgb,var(--accent,var(--live)) 62%,#1a1410);background:color-mix(in srgb,var(--accent,var(--live)) 20%,transparent)}
-.badge.new{background:color-mix(in srgb,#F2A65A 18%,transparent);color:#F2A65A}
+.badge.new{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
 html[data-theme="light"] .badge.new{color:#B8641E;background:color-mix(in srgb,#F2A65A 22%,transparent)}
 /* hero: brskalnik pokaže cel posnetek (16:9), da napis ni na robu */
 .device.browser.d1 .scr{aspect-ratio:16/9}
+
+/* ===== v2.2 · 3D vrtiljak projektov + RX »po kockicah« ===== */
+@property --car-acc{syntax:'<color>';inherits:true;initial-value:#E0A35B}
+@property --car-tint{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,0)}
+.hero-copy{position:relative;z-index:2}
+.car-wash{position:absolute;inset:0;pointer-events:none;transition:--car-acc .9s ease,--car-tint .9s ease;
+  background:radial-gradient(42% 58% at 74% 48%,color-mix(in srgb,var(--car-acc) 20%,transparent),transparent 72%),
+             radial-gradient(64% 86% at 74% 50%,color-mix(in srgb,var(--car-tint) 92%,transparent),transparent 78%)}
+@media (max-width:959px){.car-wash{background:radial-gradient(80% 34% at 50% 74%,color-mix(in srgb,var(--car-acc) 20%,transparent),transparent 72%),radial-gradient(110% 50% at 50% 76%,color-mix(in srgb,var(--car-tint) 92%,transparent),transparent 80%)}}
+html[data-theme="light"] .car-wash{background:radial-gradient(46% 60% at 74% 48%,color-mix(in srgb,var(--car-acc) 17%,transparent),transparent 72%)}
+@media (max-width:959px){html[data-theme="light"] .car-wash{background:radial-gradient(80% 34% at 50% 74%,color-mix(in srgb,var(--car-acc) 17%,transparent),transparent 72%)}}
+
+.hero-visual.car{display:flex;flex-direction:column;align-items:center;height:auto;flex:1 1 100%;z-index:1;--ca:var(--acc)}
+@media (min-width:960px){.hero-visual.car{flex:1 1 440px}}
+.car-stage{position:relative;width:100%;height:var(--sh,260px);perspective:var(--persp,1000px);perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.car-stage.drag{cursor:grabbing}
+.car-stage:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:24px}
+.car-floor{position:absolute;left:8%;right:8%;bottom:4%;height:34%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ca) 26%,transparent),transparent);opacity:.8;pointer-events:none;transition:background .6s}
+.car-ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.cbox{position:absolute;left:calc(var(--bw) / -2);top:calc(var(--bh) / -2);width:var(--bw);height:var(--bh);display:block;color:#fff;transform-style:preserve-3d;transform:rotateY(var(--a)) translateZ(var(--R));transition:transform .55s var(--ease);-webkit-tap-highlight-color:transparent}
+.cbox:hover{color:#fff}
+.cbox.on{transform:rotateY(var(--a)) translateZ(calc(var(--R) + var(--bw) * .2)) scale(1.16)}
+.cf{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .3s ease,box-shadow .5s ease,border-color .5s ease}
+.cf.front,.cf.back{inset:0;border-radius:12px;overflow:hidden}
+.cf.front{transform:translateZ(calc(var(--bd) / 2));background:radial-gradient(90% 90% at 30% 20%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%),var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.08));box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.cf.front img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.cf.back{transform:rotateY(180deg) translateZ(calc(var(--bd) / 2));display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,#0e0c0b),#0c0a09);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.cf.side{top:5px;bottom:5px;left:50%;width:var(--bd);margin-left:calc(var(--bd) / -2);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 62%,#000),color-mix(in srgb,var(--accent) 24%,#000))}
+.cf.sl{transform:rotateY(-90deg) translateZ(calc(var(--bw) / 2 - 3px))}
+.cf.sr{transform:rotateY(90deg) translateZ(calc(var(--bw) / 2 - 3px))}
+.cf.top{left:5px;right:5px;top:50%;height:var(--bd);margin-top:calc(var(--bd) / -2);transform:rotateX(90deg) translateZ(calc(var(--bh) / 2 - 3px));background:color-mix(in srgb,var(--accent) 70%,#fff)}
+.cbox .ini{font-family:var(--f-head);font-weight:700;font-size:calc(var(--bw) * .27);letter-spacing:-1px;color:var(--accent)}
+.cf.front.noimg{display:grid;place-items:center}
+.cf.front.noimg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.035) 12px 24px)}
+.cf.back .ini{color:var(--accent);opacity:.28;font-size:calc(var(--bw) * .2)}
+html[data-theme="light"] .cf.back{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,#fff),#efe9e1)}
+.cbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:18px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.78));font:600 calc(var(--bw) * .062)/1.15 var(--f-head);color:#fff;text-align:left}
+.cbar b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cbar i{flex:none;font:500 calc(var(--bw) * .042)/1 var(--f-mono);font-style:normal;padding:3px 6px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.cbar i.live{background:color-mix(in srgb,var(--accent) 88%,#000);color:#0d0b0a;border-color:transparent}
+.cshade{position:absolute;inset:0;background:#0a0807;opacity:calc((1 - var(--d,1)) * .62);pointer-events:none;transition:opacity .2s linear}
+html[data-theme="light"] .cshade{background:var(--bg);opacity:calc((1 - var(--d,1)) * .55)}
+.cbox.on .cf.front{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 22px 50px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--accent) 55%,transparent),0 0 120px color-mix(in srgb,var(--accent) 25%,transparent)}
+html[data-theme="light"] .cbox .cf.front{box-shadow:0 14px 30px rgba(60,40,20,.2)}
+html[data-theme="light"] .cbox.on .cf.front{box-shadow:0 0 0 1px var(--accent),0 20px 44px rgba(60,40,20,.25),0 0 50px color-mix(in srgb,var(--accent) 45%,transparent)}
+.cbox:focus-visible{outline:none}
+/* Intro / RX: škatle skrite, dokler jih kockice ne izluščijo */
+.car-build .cbox:not(.car-in) .cf{opacity:0}
+.car-build .cbox.car-in .cf{animation:carIn .42s var(--ease) both}
+@keyframes carIn{from{opacity:0;filter:brightness(2.2)}to{opacity:1;filter:none}}
+
+/* Opis in gumbi pod vrtiljakom */
+.car-info{width:100%;max-width:440px;margin-top:4px;text-align:center;min-height:160px}
+.car-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.car-kind{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ca)}
+html[data-theme="light"] .car-kind{color:color-mix(in srgb,var(--ca) 62%,#000)}
+.car-name{margin:6px 0 4px;font-family:var(--f-head);font-weight:600;font-size:24px;line-height:1.15;letter-spacing:-.5px;color:var(--tx)}
+.car-desc{margin:0 auto;max-width:400px;font-size:14.5px;line-height:1.5;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.car-act{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
+.car-open{gap:8px;min-width:132px;justify-content:center;background:var(--ca);color:#14100D;font-weight:600;transition:background .5s,box-shadow var(--t),transform var(--t)}
+.car-open:hover{color:#14100D;transform:translateY(-1px);box-shadow:0 10px 30px color-mix(in srgb,var(--ca) 40%,transparent)}
+.car-nav{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line3);background:color-mix(in srgb,var(--s1) 70%,transparent);color:var(--tx);cursor:pointer;transition:border-color var(--t),background var(--t),transform var(--t)}
+.car-nav:hover{border-color:var(--ca);transform:scale(1.06)}
+.car-count{display:block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--tx3)}
+@media (max-width:959px){.hero-in{gap:28px}.car-name{font-size:22px}}
+
+/* Zmanjšaj gibanje: brez vrtenja, navaden pomik levo/desno */
+.car-flat .car-ring{transform:none !important}
+.car-flat .cbox{transform:translateX(var(--x,0px)) scale(var(--s,1));transition:none}
+.car-flat .cbox.on{transform:translateX(0) scale(1.06)}
+.car-flat .cf.side,.car-flat .cf.top,.car-flat .cf.back{display:none}
+.car-flat .cf.front{transform:none}
+
+/* Canvas animacije RX iz kockic */
+.rx-cubes{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;pointer-events:none}
+.rx-cubes.is-intro{z-index:201;cursor:pointer}
+
+/* v2.4 · Dvoklik na RX: celotna stran razpade v temo, nato se znova naloži prek intra */
+html.rx-leave body{overflow:hidden}
+html.rx-leave .topbar,html.rx-leave main,html.rx-leave .footer,html.rx-leave .rx-circuit{transition:transform .5s cubic-bezier(.6,0,.8,.4),opacity .45s ease,filter .45s ease;transform:scale(.9) translateY(14px);opacity:0;filter:blur(8px)}
+html.rx-leave body::after{content:"";position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--acc) 22%,var(--bg)),var(--bg) 60%);animation:rxLeave .5s ease forwards}
+@keyframes rxLeave{from{opacity:0}to{opacity:1}}
+
+/* v2.5 · Povečava slike */
+.czoom{position:absolute;top:8px;right:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s var(--ease);pointer-events:none}
+.cbox.on .czoom{opacity:1;transform:none}
+.cbox.on{cursor:zoom-in}
+.featured-shot img{cursor:zoom-in}
+html.zoom-on body{overflow:hidden}
+.zoom{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:clamp(14px,4vw,56px);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .26s ease;cursor:zoom-out}
+.zoom.on{opacity:1}
+.zoom[hidden]{display:none}
+.zoom-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(1400px,100%)}
+.zoom-fig img{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:18px;border:1px solid color-mix(in srgb,var(--za) 45%,transparent);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px color-mix(in srgb,var(--za) 30%,transparent);transform-origin:0 0}
+.zoom-fig figcaption{display:flex;align-items:center;gap:16px;font:600 18px/1.2 var(--f-head);color:var(--tx)}
+.zoom-open{background:var(--za);color:#14100D;font-weight:600;cursor:pointer}
+.zoom-open:hover{color:#14100D}
+.zoom-x{position:absolute;top:16px;right:16px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line3);background:var(--s1);color:var(--tx);cursor:pointer}
+.zoom-x:hover{border-color:var(--acc)}
+
+/* ===== v2.5 · Predstran (RX iz kockic + projekti v orbiti) ===== */
+html.rx-gate body::after{animation:none}
+.gate{position:fixed;inset:0;z-index:205;overflow:hidden;color:var(--tx);--gy:62vh}
+.gate-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 70%,#000);transition:opacity .9s ease}
+.gate-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,transparent 30%,rgba(0,0,0,.55) 100%)}
+.gate-bg i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:rxDrift 18s ease-in-out infinite alternate}
+.gate-bg .g1{--c:color-mix(in srgb,var(--acc) 15%,transparent);width:900px;height:900px;left:calc(50% - 450px);top:-260px}
+.gate-bg .g2{--c:color-mix(in srgb,var(--blob2) 8%,transparent);width:620px;height:620px;left:-160px;bottom:-220px;animation-duration:23s}
+.gate-bg .g3{--c:color-mix(in srgb,var(--blob3) 7%,transparent);width:560px;height:560px;right:-160px;top:30%;animation-duration:27s}
+.gate-grid{position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--tx) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--tx) 5%,transparent) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 60% at 50% 38%,#000 20%,transparent 80%);mask-image:radial-gradient(70% 60% at 50% 38%,#000 20%,transparent 80%)}
+.rx-cubes.in-gate{position:absolute;z-index:3;pointer-events:none}
+.gate-orbit{position:absolute;inset:0;perspective:1200px;pointer-events:none}
+.gate-card{position:absolute;left:0;top:0;width:var(--cw,160px);aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(90% 90% at 30% 20%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%),var(--s2);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 34px color-mix(in srgb,var(--accent) 30%,transparent);will-change:transform,opacity;transform-origin:50% 50%;display:grid;place-items:center}
+.gate-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gate-card span{font:700 calc(var(--cw) * .28)/1 var(--f-head);color:var(--accent)}
+.gate-card b{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:600 calc(var(--cw) * .07)/1.1 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="light"] .gate-card{box-shadow:0 14px 30px rgba(60,40,20,.2),0 0 30px color-mix(in srgb,var(--accent) 25%,transparent)}
+.gate-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px)}
+.gate-brand{display:flex;align-items:center;gap:12px;font:600 14px/1 var(--f-mono);letter-spacing:.32em;color:var(--tx)}
+.gate-brand b{font-weight:600}
+.gate-lang{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:color-mix(in srgb,var(--s1) 60%,transparent)}
+.gate-lang button{min-width:40px;height:32px;border:0;border-radius:999px;background:none;color:var(--tx2);font:600 13px/1 var(--f-body);cursor:pointer}
+.gate-lang button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.gate-copy{position:absolute;left:50%;top:var(--gy);z-index:5;width:min(760px,calc(100% - 36px));transform:translateX(-50%);text-align:center;transition:opacity .45s ease,transform .6s var(--ease);animation:gateIn .9s var(--ease) .9s both}
+@keyframes gateIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}
+.gate-eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.34em;color:var(--acc)}
+.gate-title{margin:12px 0 0;font:600 clamp(34px,5vw,64px)/1.02 var(--f-head);letter-spacing:-.03em}
+.gate-title .b{display:block;color:var(--acc)}
+.gate-sub{margin:16px auto 0;max-width:560px;font-size:clamp(15px,1.6vw,18px);color:var(--tx-soft)}
+.gate-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.gate-enter{gap:10px;min-width:180px;justify-content:center;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent);animation:gatePulse 2.4s ease-out 2s infinite}
+@keyframes gatePulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 50%,transparent)}70%{box-shadow:0 0 0 16px color-mix(in srgb,var(--acc) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.gate-enter svg{transition:transform .25s var(--ease)}
+.gate-enter:hover svg{transform:translateX(4px)}
+.gate-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.gate-chips li{padding:6px 14px;border:1px solid var(--line3);border-radius:999px;font-size:13px;color:var(--tx2);background:color-mix(in srgb,var(--s1) 55%,transparent)}
+.gate-chips li[hidden]{display:none}
+.gate-hint{margin-top:14px;font:12px var(--f-mono);letter-spacing:.08em;color:var(--tx3)}
+.gate.leaving .gate-bg{opacity:0;transition-delay:.25s}
+.gate.leaving .gate-copy,.gate.leaving .gate-top{opacity:0;transform:translate(-50%,18px) scale(.97);pointer-events:none}
+.gate.leaving .gate-top{transform:translateY(-10px)}
+.gate.leaving{pointer-events:none}
+@media (max-width:759px){.gate-hint{display:none}.gate-cta .btn{flex:1 1 100%;max-width:320px}.gate-chips li{font-size:12px}}
+@media (max-height:700px){.gate-chips{display:none}}
+.gate.leaving .gate-copy{animation:none}
+
+/* ===== v2.6 · Preklop Računalnik / Telefon, telefoni S25 Ultra, podrobnosti ob lebdenju ===== */
+.car-modes{display:inline-flex;gap:2px;padding:4px;margin-bottom:6px;border:1px solid var(--line2);border-radius:999px;background:color-mix(in srgb,var(--s1) 65%,transparent);position:relative;z-index:3}
+.car-modes button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--tx2);font:500 13px/1 var(--f-body);cursor:pointer;transition:background var(--t),color var(--t)}
+.car-modes button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.car-modes button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.car-swap .cbox .cf{opacity:0 !important;transition:opacity .2s ease}
+/* lebdenje: ustavi, poveča */
+.cbox.hov{transform:rotateY(var(--a)) translateZ(calc(var(--R) + var(--bw) * .34)) scale(1.24)}
+.cbox.hov .cf.front{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 26px 60px rgba(0,0,0,.55),0 0 70px color-mix(in srgb,var(--accent) 60%,transparent)}
+.cbox.hov .cshade{opacity:0}
+.hero-visual.car{position:relative}
+.car-info{transition:opacity .2s ease}
+.pop-on .car-info{opacity:0;pointer-events:none}
+.car-pop{position:absolute;left:0;top:0;z-index:20;width:min(420px,100%);padding:14px 18px 16px;border-radius:20px;background:color-mix(in srgb,var(--s1) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ca) 40%,var(--line2));box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 50px color-mix(in srgb,var(--ca) 18%,transparent);text-align:left;opacity:0;scale:.96;transition:opacity .2s ease,scale .25s var(--ease)}
+.car-pop.on{opacity:1;scale:1}
+.car-pop .car-meta{justify-content:flex-start}
+.car-pop-name{margin:8px 0 2px;font:600 22px/1.15 var(--f-head);color:var(--tx)}
+.car-pop-tag{font:600 14px/1.3 var(--f-head);color:var(--ca)}
+html[data-theme="light"] .car-pop-tag{color:color-mix(in srgb,var(--ca) 62%,#000)}
+.car-pop-desc{margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.car-pop-feat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.car-pop-feat li{padding:5px 10px;border-radius:999px;font-size:12px;color:var(--tx);background:color-mix(in srgb,var(--ca) 14%,transparent);border:1px solid color-mix(in srgb,var(--ca) 35%,transparent)}
+.car-pop-act{display:flex;gap:10px;margin-top:12px}
+.car-pop-act .btn{height:42px;padding:0 18px;font-size:14px}
+.car-pz{gap:8px}
+/* telefon v slogu S25 Ultra: ravni robovi, tanki okvirji, titanov rob, luknjica za kamero */
+.cbox.phone .cf.front{border-radius:calc(var(--bw) * .1);background:#050506;border:0;overflow:hidden;box-shadow:inset 0 0 0 2px #a3a8b0,inset 0 0 0 3.5px #30333a,0 20px 44px rgba(0,0,0,.5)}
+.pscr{position:absolute;inset:calc(var(--bw) * .038);border-radius:calc(var(--bw) * .07);overflow:hidden;background:var(--tint);display:grid;place-items:center}
+.pscr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.punch{position:absolute;top:calc(var(--bw) * .075);left:50%;width:calc(var(--bw) * .06);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08);z-index:2}
+.cbox.phone .cf.back{border-radius:calc(var(--bw) * .1);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,#3a3d44),#17181c 60%);box-shadow:inset 0 0 0 2px #a3a8b0;display:block}
+.pcam{position:absolute;left:12%;top:6%;display:flex;flex-direction:column;gap:calc(var(--bw) * .04)}
+.pcam i{display:block;width:calc(var(--bw) * .2);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a5670 0 12%,#0b1119 30%,#030406 62%);box-shadow:0 0 0 calc(var(--bw) * .018) #8e939b,0 0 0 calc(var(--bw) * .026) #2a2c31}
+.pcam b{position:absolute;left:calc(var(--bw) * .3);top:calc(var(--bw) * .02);width:calc(var(--bw) * .06);aspect-ratio:1;border-radius:50%;background:#f3e7c4;box-shadow:0 0 6px rgba(255,240,200,.6)}
+.plogo{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 calc(var(--bw) * .07)/1 var(--f-mono);letter-spacing:.3em;color:rgba(255,255,255,.4)}
+.cbox.phone .cf.side{top:calc(var(--bw) * .1);bottom:calc(var(--bw) * .1);background:linear-gradient(180deg,#b5bac2,#6f747c 40%,#9da2aa)}
+.cbox.phone .cf.top{left:calc(var(--bw) * .1);right:calc(var(--bw) * .1);background:#9da2aa}
+.cbox.phone.on{transform:rotateY(var(--a)) translateZ(calc(var(--R) + var(--bw) * .3)) scale(1.12)}
+.cbox.phone.hov{transform:rotateY(var(--a)) translateZ(calc(var(--R) + var(--bw) * .45)) scale(1.2)}
+.cbox.phone.on .cf.front,.cbox.phone.hov .cf.front{box-shadow:inset 0 0 0 2px #c9ced6,inset 0 0 0 3.5px #30333a,0 24px 54px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--accent) 55%,transparent)}
+.car-phone .car-floor{bottom:0;height:22%}
+
+/* ===== v2.7 · Dizajni predstrani 2 (Stena) in 3 (Kino) ===== */
+.gate-amb,.gate-beam{display:none}
+/* 2 · Stena: besedilo levo, znak in stena projektov desno */
+@media (min-width:760px){
+  .gate.gv2 .gate-copy{left:clamp(24px,7vw,120px);top:var(--gy);width:min(560px,44vw);transform:translateY(-50%);text-align:left;animation:gateIn2 .9s var(--ease) .9s both}
+  .gate.gv2 .gate-cta,.gate.gv2 .gate-chips{justify-content:flex-start}
+  .gate.gv2 .gate-sub{margin-left:0}
+  .gate.gv2 .gate-title{font-size:clamp(40px,5.4vw,78px)}
+  .gate.gv2.leaving .gate-copy{transform:translate(-20px,-50%);animation:none}
+  .gate.gv2 .gate-bg .g1{left:auto;right:-200px;top:-200px}
+}
+@keyframes gateIn2{from{opacity:0;transform:translate(-24px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+.gate.gv2 .gate-orbit{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 55%);mask-image:linear-gradient(90deg,transparent 30%,#000 55%)}
+@media (max-width:759px){.gate.gv2 .gate-orbit{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 24%,transparent 40%);mask-image:linear-gradient(180deg,#000 0%,#000 24%,transparent 40%)}}
+.gate.gv2 .gate-card{filter:saturate(.8)}
+/* 3 · Kino: snop luči, zamegljena slika projekta, filmski trak */
+.gate.gv3 .gate-amb{display:block;position:absolute;inset:-60px}
+.gate-amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(48px) saturate(1.2);opacity:0;transition:opacity 1.4s ease}
+.gate-amb img.on{opacity:.32}
+html[data-theme="light"] .gate-amb img.on{opacity:.22}
+.gate.gv3 .gate-beam{display:block;position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:85%;transform:translateX(-50%);background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,color-mix(in srgb,var(--acc) 16%,transparent) 14deg,rgba(255,255,255,.12) 20deg,color-mix(in srgb,var(--acc) 16%,transparent) 26deg,transparent 40deg);filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent);animation:beam 7s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.75}to{opacity:1}}
+.gate.gv3 .gate-bg .g1{opacity:.4}
+.gate.gv3 .gate-chips,.gate.gv3 .gate-hint{display:none}
+.gate.gv3 .gate-orbit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--cw) * .625 + 90px);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 70%,#000) 85%);z-index:0}
+.gate.gv3 .gate-card{border-radius:10px}
+
+/* ===== v2.8 · Barvne palete temne teme (html[data-pal]) in efekti ozadja ===== */
+.rx-fx{position:absolute;inset:0;pointer-events:none}
+/* GoalCompound zelena: skoraj črno-zeleno ozadje, svetlo zelen poudarek */
+html[data-pal="emerald"][data-theme="dark"]{
+  --bg:#050907; --bg-alt:#08100B; --s1:#0B140E; --s2:#0F1B13; --s3:#14241A;
+  --line:#18281D; --line2:#203427; --line3:#2A4332; --line4:#35523F;
+  --tx:#EAF5EE; --tx-soft:#CFE3D6; --tx2:#A5C1AF; --tx3:#7A9585;
+  --acc:#2FBF5B; --acc-hi:#47D372; --acc-ink:#03100A; --tx-strong:#FFFFFF;
+  --logo-a:#F2FFF6; --logo-b:#93D6A8; --logo-c:#DAF5E3; --blob2:#14967F; --blob3:#7BE495; --warm-bg:#0E2016; --warm-line:#2A5A3A}
+/* AI Arhitekt: polnočno modra, ciano in vijolična */
+html[data-pal="ai"][data-theme="dark"]{
+  --bg:#03050B; --bg-alt:#060914; --s1:#0A0F1C; --s2:#0E1526; --s3:#131C33;
+  --line:#18223A; --line2:#1F2C4A; --line3:#2A3B63; --line4:#36497A;
+  --tx:#E8F0FF; --tx-soft:#C9D6F0; --tx2:#9DAFD1; --tx3:#7081A6;
+  --acc:#38E1FF; --acc-hi:#72ECFF; --acc-ink:#00121A; --tx-strong:#FFFFFF;
+  --logo-a:#F2FAFF; --logo-b:#8FB4FF; --logo-c:#D6E6FF; --blob2:#8B5CF6; --blob3:#22D3EE; --warm-bg:#0E1530; --warm-line:#2A3B70}
+/* Onyx: skoraj črna z zlatim poudarkom */
+html[data-pal="onyx"][data-theme="dark"]{
+  --bg:#050505; --bg-alt:#090909; --s1:#0E0E0E; --s2:#141414; --s3:#1A1A1A;
+  --line:#202020; --line2:#2A2A2A; --line3:#363636; --line4:#444444;
+  --tx:#F5F2EA; --tx-soft:#DAD5C8; --tx2:#B3AC9C; --tx3:#857F72;
+  --acc:#D9B44A; --acc-hi:#EAC866; --acc-ink:#141005; --tx-strong:#FFFFFF;
+  --logo-a:#FFF8E1; --logo-b:#C9A94E; --logo-c:#F2E2B0; --blob2:#7A5E1C; --blob3:#3A3A3A; --warm-bg:#1A160C; --warm-line:#4A3D1C}
+html[data-pal="ai"][data-theme="dark"] .gate-card,html[data-pal="ai"][data-theme="dark"] .cbox.on .cf.front{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 18px 40px rgba(0,0,0,.6),0 0 40px color-mix(in srgb,var(--accent) 35%,transparent)}
+
+/* ===== v3.1 · Zeleni poudarki predstrani (GoalCompound): STUDIO RAXDEV, »na zaslonu.«, gumb Vstopite ===== */
+:root{--rxg:#2FBF5B;--rxg-dark:#14783A;--rxg-hi:#1A9147}
+html[data-theme="light"]{--rxg:#15803D}
+.gate-eyebrow,.gate-title .b{color:var(--rxg)}
+.gate-enter{background:var(--rxg-dark);color:#F2FFF6;box-shadow:0 0 0 0 rgba(47,191,91,.5);animation-name:gatePulseG}
+.gate-enter:hover{background:var(--rxg-hi);color:#fff;box-shadow:0 10px 30px rgba(47,191,91,.35)}
+@keyframes gatePulseG{0%{box-shadow:0 0 0 0 rgba(47,191,91,.5)}70%{box-shadow:0 0 0 16px rgba(47,191,91,0)}100%{box-shadow:0 0 0 0 rgba(47,191,91,0)}}
+/* v3.2 · svetla tema: predstran brez sive tančice */
+html[data-theme="light"] .gate-bg{background:var(--bg)}
+html[data-theme="light"] .gate-bg::after{background:radial-gradient(70% 70% at 50% 40%,transparent 40%,rgba(120,100,80,.12) 100%)}
+
+/* ===== v3.3 · Temna tema z našo zeleno (GoalCompound) namesto oranžne: gumbi, napisi, poudarki, sij ===== */
+html[data-theme="dark"]{--acc:#2FBF5B;--acc-hi:#47D372;--acc-ink:#04110A;--warm-bg:#132017;--warm-line:#2A5A3A}
+html[data-theme="dark"] .edge:hover span,html[data-theme="dark"] .edge:focus-visible span{color:#04110A}
+html[data-theme="dark"] .btn-light .soon-tag{color:#14532D}
+/* v3.3 · tudi svetla tema z našo zeleno (temnejši odtenek za berljivost na svetlem) */
+html[data-theme="light"]{--acc:#15803D;--acc-hi:#1A9147;--acc-ink:#FFFFFF;--warm-bg:#E7F5EC;--warm-line:#A9D8B8}
+html[data-theme="light"] .btn-light .soon-tag{color:#14532D}
+
+/* ===== v4.0 · Vizitka v zeleni RAXDEV: kovina (črno-zelena), steklo, minimal; grafika: AI načrt + kocke RX ===== */
+.sw-metal{background:linear-gradient(135deg,#1B2A20,#070B08 60%,#2FBF5B)}
+.sw-minimal{background:linear-gradient(135deg,#FBF8F3 70%,#2FBF5B 70%)}
+/* kovina */
+.vc-card[data-style="metal"] .vc-face{background:radial-gradient(120% 90% at 100% 0%,rgba(47,191,91,.22),transparent 55%),linear-gradient(135deg,#17211A 0%,#080C09 45%,#121B15 70%,#24332A 100%);color:#EEF6F0;border:1px solid rgba(47,191,91,.32)}
+.vc-card[data-style="metal"] .vc-front{border-top:0}
+.vc-card[data-style="metal"] .vc-front::before,.vc-card[data-style="glass"] .vc-front::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#14783A,#2FBF5B 45%,#8CF5AE 70%,transparent)}
+.vc-card[data-style="metal"] .vc-lines svg,.vc-card[data-style="glass"] .vc-lines svg{color:#2FBF5B}
+.vc-card[data-style="metal"] .vc-rx{color:#EEF6F0}
+.vc-card[data-style="metal"] .vc-tag{color:#EEF6F0}
+/* grafika: tehnični načrt (mreža + krog) v kotu sprednje strani */
+.vc-front::after{content:"";position:absolute;right:-12%;bottom:-30%;width:62%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  border:1px dashed rgba(47,191,91,.35);box-shadow:0 0 0 18px rgba(47,191,91,.04),0 0 0 19px rgba(47,191,91,.18);
+  background:repeating-linear-gradient(0deg,rgba(47,191,91,.08) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(47,191,91,.08) 0 1px,transparent 1px 14px);
+  -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.vc-card[data-style="minimal"] .vc-front::after{border-color:rgba(21,128,61,.35);box-shadow:0 0 0 18px rgba(21,128,61,.04),0 0 0 19px rgba(21,128,61,.2)}
+.vc-qr{position:relative;z-index:1}
+/* steklo */
+.vc-card[data-style="glass"] .vc-face{background:linear-gradient(135deg,rgba(47,191,91,.24),rgba(255,255,255,.05) 55%,rgba(47,191,91,.12));border:1px solid rgba(47,191,91,.38)}
+.vc-card[data-style="glass"] .vc-shine{background:radial-gradient(55% 75% at var(--sx) var(--sy),rgba(47,191,91,.38),transparent 65%)}
+/* minimal */
+.vc-card[data-style="minimal"] .vc-lines svg{color:#15803D}
+.vc-card[data-style="minimal"] .vc-front::before{background:linear-gradient(180deg,#2FBF5B,#14783A)}
+/* zadnja stran: kocke v zelenem siju in zelen RX */
+.vc-mosaic{opacity:.75;background-image:radial-gradient(circle at 82% 18%,rgba(47,191,91,.45),transparent 48%),radial-gradient(circle at 12% 88%,rgba(47,191,91,.18),transparent 40%)}
+.vc-mosaic::before{opacity:.18;background-image:conic-gradient(from 90deg at 2px 2px,transparent 25%,#2FBF5B 0)}
+.vc-back .vc-rx{color:#2FBF5B;filter:drop-shadow(0 0 18px rgba(47,191,91,.45))}
+.vc-card[data-style="minimal"] .vc-back .vc-rx{color:#15803D;filter:none}
+.vc-back-u{color:#2FBF5B;opacity:.9}
+.vc-card[data-style="minimal"] .vc-back-u{color:#15803D}
+.vc-card .vc-back .vc-rx{color:#2FBF5B;filter:drop-shadow(0 0 18px rgba(47,191,91,.45))}
+.vc-card[data-style="minimal"] .vc-back .vc-rx{color:#15803D;filter:none}
