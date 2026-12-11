@@ -90,7 +90,8 @@ export function bannerCard(p, { clone = false } = {}) {
 }
 
 export function renderFilters(el, active, onPick) {
-  el.replaceChildren(...catalog().filters.map((f) => {
+  // v2.2.1 · Filter brez objavljenih projektov se ne prikaže.
+  el.replaceChildren(...catalog().filters.filter((f) => !f.types || catalog().projects.some((p) => f.types.includes(p.type))).map((f) => {
     const b = h('button', { type: 'button', class: 'filter', 'aria-pressed': String(f.id === active), 'data-filter': f.id, text: pick(f.label) });
     b.addEventListener('click', () => onPick(f.id));
     return b;

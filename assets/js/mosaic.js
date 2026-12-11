@@ -14,6 +14,18 @@ const BUILD = 520;        // ms: val izgradnje od središča do roba
 const HOLD = 260;         // ms: kocke stojijo
 const FALL = 900;         // ms: podiranje
 
+/** v2.2 · Barve kock po izbrani temi (skupne za mozaik in animacijo RX »po kockicah«). */
+export function cubePalette() {
+  const root = document.documentElement;
+  const cs = getComputedStyle(root);
+  const v = (n, f) => cs.getPropertyValue(n).trim() || f;
+  return {
+    a: v('--logo-a', '#F7F4EF'), b: v('--logo-b', '#B3ADA6'), c: v('--logo-c', '#E9E3DC'),
+    acc: v('--acc', '#E0A35B'), bg: v('--bg', '#14110F'),
+    light: root.dataset.theme === 'light'
+  };
+}
+
 export function initMosaic(hero) {
   if (!hero) return;
   const canvas = document.createElement('canvas');
@@ -30,9 +42,8 @@ export function initMosaic(hero) {
   let raf = 0, visible = true, cols = [];
 
   function readColors() {
-    const cs = getComputedStyle(document.documentElement);
-    const v = (n, f) => cs.getPropertyValue(n).trim() || f;
-    cols = [v('--logo-a', '#F7F4EF'), v('--logo-b', '#B3ADA6'), v('--logo-c', '#E9E3DC'), v('--acc', '#E0A35B')];
+    const p = cubePalette();
+    cols = [p.a, p.b, p.c, p.acc];
   }
 
   function resize() {
@@ -56,6 +67,7 @@ export function initMosaic(hero) {
   hero.addEventListener('pointerleave', () => { hoverOn = false; });
   hero.addEventListener('pointerdown', (e) => {
     if (reduce.matches) return;
+    if (e.target.closest?.('.car-stage, .car-info, a, button')) return;   // v2.2: vlečenje vrtiljaka ne sproži mozaika
     const [x, y] = local(e);
     bursts.push({ x, y, t0: performance.now() });
     if (bursts.length > 6) bursts.shift();

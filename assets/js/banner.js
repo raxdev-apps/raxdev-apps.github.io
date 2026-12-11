@@ -9,7 +9,6 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function initBanner({ viewport, track, filtersEl, toggle, msg, edgeL, edgeR }) {
   let filter = 'all';
-  let stage = 'live';     // 'live' = objavljeni (privzeto) | 'dev' = v izdelavi
   let pos = 0;            // natančen odmik (float), scrollLeft zaokrožuje
   let half = 0;           // širina enega kompleta kartic
   let last = 0;
@@ -24,9 +23,10 @@ export function initBanner({ viewport, track, filtersEl, toggle, msg, edgeL, edg
   const running = () => !reduce.matches && !userPaused && !hover && !focus && !touch && visible && !document.hidden && half > 0;
 
   function build() {
-    const items = filterProjects(filter).filter((p) => (stage === 'live') === (p.status === 'live'));
+    // v2.2.1 · Samo objavljeni projekti (katalog nedokončane že izloči), brez stikala Objavljeno / Prihaja kmalu.
+    const items = filterProjects(filter);
     msg.hidden = items.length > 0;
-    msg.textContent = items.length ? '' : t(stage === 'live' ? 'banner.emptyLive' : 'banner.empty');
+    msg.textContent = items.length ? '' : t('banner.empty');
     if (!items.length) { track.replaceChildren(); half = 0; return; }
 
     // Komplet ponovimo, da je vsaj tako širok kot zaslon, nato ga podvojimo za neskončen trak.
@@ -124,20 +124,7 @@ export function initBanner({ viewport, track, filtersEl, toggle, msg, edgeL, edg
 
   window.addEventListener('resize', () => { half = track.scrollWidth / 2; wrapPos(); }, { passive: true });
 
-  // Stikalo Objavljeno / V izdelavi (pred filtri po vrsti), s številom izdelkov.
-  function renderStage() {
-    const all = catalog().projects;
-    const n = { live: all.filter((p) => p.status === 'live').length, dev: all.filter((p) => p.status !== 'live').length };
-    const seg = h('div', { class: 'stage-seg', role: 'group', 'aria-label': t('banner.stage') },
-      ...['live', 'dev'].map((id) => {
-        const b = h('button', { type: 'button', class: `stage-btn stage-${id}`, 'aria-pressed': String(stage === id), 'data-stage': id },
-          h('span', { class: 'stage-dot', 'aria-hidden': 'true' }), h('span', { text: t(`banner.${id}`) }), h('span', { class: 'stage-n', text: String(n[id]) }));
-        b.addEventListener('click', () => { if (stage !== id) { stage = id; draw(); build(); } });
-        return b;
-      }));
-    filtersEl.prepend(seg);
-  }
-  function draw() { renderFilters(filtersEl, filter, setFilter); renderStage(); }
+  function draw() { renderFilters(filtersEl, filter, setFilter); }
 
   function setFilter(id) {
     filter = id;
