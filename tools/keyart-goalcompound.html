@@ -1,37 +1,42 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* GoalCompound v1.2 – predstavitvena slika 1600x1000 (Mat črna: črna, bela, nogometno zelena)
+   Zajem: python3 -m http.server -> /tools/keyart-goalcompound.html?l=sl  (in ?l=en) */
 *{margin:0;box-sizing:border-box}
 html,body{width:1600px;height:1000px;overflow:hidden}
-body{font-family:Inter,sans-serif;color:#EEF6EF;background:
- radial-gradient(900px 700px at 78% 45%,rgba(98,170,104,.32),transparent 65%),
- radial-gradient(700px 500px at 10% 0%,rgba(200,180,120,.10),transparent 60%),
- linear-gradient(135deg,#07120c 0%,#0b1d13 55%,#06100a 100%);position:relative}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(140,200,140,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,200,140,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(900px 700px at 70% 50%,#000,transparent)}
+body{font-family:Inter,'Plus Jakarta Sans',sans-serif;color:#fff;background:
+ radial-gradient(900px 700px at 78% 48%,rgba(47,191,91,.20),transparent 65%),
+ radial-gradient(600px 420px at 8% 0%,rgba(255,255,255,.05),transparent 60%),
+ linear-gradient(135deg,#050505 0%,#0C0D0C 55%,#050505 100%);position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(900px 700px at 70% 50%,#000,transparent)}
 .curve{position:absolute;inset:0}
-.left{position:absolute;left:96px;top:140px;width:640px}
+.left{position:absolute;left:96px;top:136px;width:640px}
 .brand{display:flex;align-items:center;gap:26px}
-.icon{width:112px;height:112px;border-radius:28px;background:linear-gradient(145deg,#8CCB78,#4FA07E);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.name{font-family:'Inter Display',Inter;font-weight:800;font-size:76px;letter-spacing:-2.5px;line-height:1}
-.name b{background:linear-gradient(90deg,#E3D29C,#BFA567);-webkit-background-clip:text;color:transparent;font-weight:800}
-.by{margin-top:14px;font-weight:600;letter-spacing:8px;font-size:20px;color:#9DB8A2}
-h1{margin-top:64px;font-family:'Inter Display',Inter;font-weight:800;font-size:56px;line-height:1.1;letter-spacing:-1.5px}
-h1 span{background:linear-gradient(90deg,#E3D29C,#BFA567);-webkit-background-clip:text;color:transparent}
-p{margin-top:24px;font-size:23px;line-height:1.55;color:#C3D4C6;width:600px}
+.icon{flex:none;width:112px;height:112px;border-radius:28px;background:linear-gradient(145deg,#34C964,#1E9E48);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(47,191,91,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.name{font-weight:800;font-size:76px;letter-spacing:-2.5px;line-height:1}
+.name b{color:#2FBF5B;font-weight:800}
+.by{margin-top:14px;font-weight:600;letter-spacing:8px;font-size:20px;color:#9A9A9A}
+h1{margin-top:60px;font-weight:800;font-size:58px;line-height:1.08;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,#2FBF5B,#9BF0B4);-webkit-background-clip:text;color:transparent}
+p{margin-top:24px;font-size:23px;line-height:1.55;color:#C9C9C9;width:600px}
 .chips{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;width:640px}
-.chip{border:1.5px solid rgba(140,200,140,.35);background:rgba(20,45,30,.6);border-radius:999px;padding:11px 20px;font-weight:600;font-size:19px}
-.chip.g{border-color:rgba(200,180,120,.55);color:#E3D29C}
-.foot{position:absolute;left:96px;bottom:62px;font-weight:700;letter-spacing:10px;font-size:20px;color:#9DB8A2}
-.laptop{position:absolute;left:820px;top:150px;width:800px;transform:perspective(1800px) rotateY(-14deg) rotateX(3deg);transform-origin:left center;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
-.scr{border-radius:18px 18px 0 0;background:#111;padding:14px;border:1px solid #2b3a30}
+.chip{border:1.5px solid #333;background:#141414;border-radius:999px;padding:11px 20px;font-weight:600;font-size:19px}
+.chip.g{border-color:rgba(47,191,91,.6);color:#5BE08A;background:rgba(47,191,91,.08)}
+.foot{position:absolute;left:96px;bottom:62px;font-weight:700;letter-spacing:10px;font-size:20px;color:#8A8A8A}
+.laptop{position:absolute;left:800px;top:140px;width:820px;transform:perspective(1800px) rotateY(-14deg) rotateX(3deg);transform-origin:left center;filter:drop-shadow(0 40px 60px rgba(0,0,0,.75))}
+.scr{border-radius:18px 18px 0 0;background:#0d0d0d;padding:14px;border:1px solid #2a2a2a}
 .scr img{display:block;width:100%;border-radius:6px}
-.base{height:22px;background:linear-gradient(#3a4740,#1a221d);border-radius:0 0 22px 22px;margin:0 -30px}
-.phone{position:absolute;left:1210px;top:290px;width:300px;height:650px;border-radius:46px;background:#1b1f1d;padding:11px;border:2px solid #3b4640;box-shadow:0 40px 80px rgba(0,0,0,.7),inset 0 0 0 2px #0a0c0b;transform:rotate(4deg)}
-.phone .in{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#06110b;padding-top:44px}.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+.base{height:22px;background:linear-gradient(#3a3a3a,#161616);border-radius:0 0 22px 22px;margin:0 -30px}
+.phone{position:absolute;left:1200px;top:270px;width:310px;height:670px;border-radius:48px;background:#141414;padding:11px;border:2px solid #3a3a3a;box-shadow:0 40px 80px rgba(0,0,0,.8),0 0 60px rgba(47,191,91,.12),inset 0 0 0 2px #050505;transform:rotate(4deg)}
+.phone .in{width:100%;height:100%;border-radius:38px;overflow:hidden;background:#0a0a0a}.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:2}
-.badge{position:absolute;left:1050px;top:812px;display:flex;align-items:center;gap:16px;background:#F3F7F1;color:#13251a;border-radius:18px;padding:18px 28px;font-weight:800;font-size:27px;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(-3deg)}
-.badge i{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#8CCB78,#4FA07E);display:grid;place-items:center}
+.badge{position:absolute;left:1020px;top:820px;display:flex;align-items:center;gap:16px;background:#fff;color:#0A0A0A;border-radius:18px;padding:18px 28px;font-weight:800;font-size:27px;box-shadow:0 24px 50px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.badge i{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#34C964,#1E9E48);display:grid;place-items:center}
+.odd{position:absolute;left:790px;top:735px;display:flex;align-items:center;gap:14px;background:#070A08;border:1.5px solid #1C2A21;border-radius:16px;padding:14px 20px;font-weight:700;font-size:21px;box-shadow:0 20px 40px rgba(0,0,0,.6);transform:rotate(2deg)}
+.odd em{font-style:normal;font-family:'JetBrains Mono',monospace;color:#5CFF95;border:1.5px solid #39FF7A;border-radius:10px;padding:4px 12px;text-shadow:0 0 8px #39FF7A,0 0 18px rgba(57,255,122,.8);box-shadow:0 0 16px rgba(57,255,122,.5),inset 0 0 8px rgba(57,255,122,.25)}
+.live{position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,transparent,#E5262D 30%,#FF3B3B 50%,#E5262D 70%,transparent);box-shadow:0 0 14px rgba(255,40,40,.6)}
 </style></head><body>
 <div class="grid"></div>
-<svg class="curve" viewBox="0 0 1600 1000"><path d="M-20 1010 C 500 950, 900 700, 1620 120" fill="none" stroke="#C8B47A" stroke-opacity=".35" stroke-width="3"/></svg>
+<svg class="curve" viewBox="0 0 1600 1000"><path d="M-20 1010 C 500 950, 900 700, 1620 120" fill="none" stroke="#2FBF5B" stroke-opacity=".35" stroke-width="3"/></svg>
 <div class="left">
  <div class="brand">
   <div class="icon"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="1.6" fill="#fff"/><path d="M7 17c3-1 6-4 10-10"/><path d="M12 6.5h5.5V12"/></svg></div>
@@ -39,14 +44,16 @@ p{margin-top:24px;font-size:23px;line-height:1.55;color:#C3D4C6;width:600px}
  </div>
  <h1 id="h1"></h1><p id="p"></p><div class="chips" id="chips"></div>
 </div>
-<div class="laptop"><div class="scr"><img src="../assets/products/goalcompound/d02.webp"></div><div class="base"></div></div>
-<div class="phone"><div class="notch"></div><div class="in"><img src="../assets/products/goalcompound/m04.webp"></div></div>
+<div class="laptop"><div class="scr"><img id="dimg"></div><div class="base"></div></div>
+<div class="phone"><div class="notch"></div><div class="in"><img id="mimg"></div></div>
+<div class="odd"><span id="oddt"></span><em>1.70</em></div>
 <div class="badge"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="badge"></span></div>
 <div class="foot">RAXDEV</div>
 <script>
-const T={sl:{h:'Disciplina,<br><span>ki se obrestuje.</span>',p:'Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.',c:['0–6 stav na dan','Vložek 1R','Javna sled','Slovenščina · English','18+'],b:'Mesečni rebalans 1R'},
-en:{h:'Discipline<br><span>that compounds.</span>',p:'0–6 statistically picked goal bets every day. A fixed 1R stake, a monthly rebalance and a public record of every pick.',c:['0–6 bets a day','1R stake','Public record','Slovenian · English','18+'],b:'Monthly 1R rebalance'}};
-const L=T[new URLSearchParams(location.search).get('l')||'sl'];
-h1.innerHTML=L.h;p.textContent=L.p;badge.textContent=L.b;
+const T={sl:{h:'Disciplina,<br><span>ki se obrestuje.</span>',p:'Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.',c:['0–6 stav na dan','Vložek 1R','Javna sled','Namestljivo + obvestila','100 % brezplačno'],b:'Mesečni rebalans 1R',o:'Albacete over 0.5'},
+en:{h:'Discipline<br><span>that compounds.</span>',p:'0–6 statistically picked goal bets every day. A fixed 1R stake, a monthly rebalance and a public record of every pick.',c:['0–6 bets a day','1R stake','Public record','Installable + alerts','100% free'],b:'Monthly 1R rebalance',o:'Albacete over 0.5'}};
+const l=new URLSearchParams(location.search).get('l')||'sl', L=T[l];
+h1.innerHTML=L.h;p.textContent=L.p;badge.textContent=L.b;oddt.textContent=L.o;
+dimg.src='../assets/products/goalcompound/d02-'+l+'.webp';mimg.src='../assets/products/goalcompound/m04-'+l+'.webp';
 chips.innerHTML=L.c.map((c,i)=>`<span class="chip${i==4?' g':''}">${c}</span>`).join('');
 </script></body></html>
