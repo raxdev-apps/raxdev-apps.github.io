@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAXDEV — spletne strani, aplikacije in igre po meri</title>
-<script>try{var T=JSON.parse(localStorage.getItem('rx_theme')||'null');document.documentElement.dataset.theme=['dark','light','orange','green'].indexOf(T)>-1?T:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var PL=new URLSearchParams(location.search).get('pal')||'amber';document.documentElement.dataset.pal=['amber','emerald','ai','onyx'].indexOf(PL)>-1?PL:'amber'}catch(e){document.documentElement.dataset.pal='amber'}try{var T=JSON.parse(sessionStorage.getItem('rx_theme')||'null');document.documentElement.dataset.theme=['dark','light','orange','green'].indexOf(T)>-1?T:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="description" content="Studio RAXDEV izdeluje spletne strani, aplikacije in igre po meri. Od prve ideje do zagona in nadgradenj. Odgovor v 24 urah.">
 <meta name="theme-color" content="#14110F">
 <meta name="color-scheme" content="dark">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/main.css">
-<script>try{if(!localStorage.getItem('rx_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rx-intro')}catch(e){}try{var v=JSON.parse(localStorage.getItem('rx_view')||'null');document.documentElement.dataset.view=v==='mobile'||v==='desktop'?v:(innerWidth<700?'mobile':'desktop')}catch(e){document.documentElement.dataset.view='desktop'}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rx-intro');if(!sessionStorage.getItem('rx_gate'))document.documentElement.classList.add('rx-gate')}}catch(e){}try{var v=JSON.parse(localStorage.getItem('rx_view')||'null');document.documentElement.dataset.view=v==='mobile'?'mobile':'desktop'}catch(e){document.documentElement.dataset.view='desktop'}</script>
 <link rel="modulepreload" href="assets/js/main.js">
 <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -71,11 +71,12 @@
 
 <main id="vsebina">
 
-<!-- 2. Naslovni del (WOW: polna različica v F2) -->
+<!-- 2. Naslovni del · v2.2: 3D vrtiljak projektov + RX »po kockicah« (klik na logotip) -->
 <section id="vrh" class="hero">
   <div class="hero-bg" aria-hidden="true">
     <div class="lightfield"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
     <div class="glow"></div>
+    <div class="car-wash"></div>
     <div class="gridlines"></div>
   </div>
   <div class="wrap hero-in">
@@ -88,35 +89,11 @@
         <a href="#projekti" class="btn btn-outline btn-lg" data-i18n="cta.projects">Oglejte si projekte</a>
       </div>
     </div>
-    <div class="hero-visual" id="hero-devices" aria-hidden="true"></div>
+    <div class="hero-visual" id="projekti"></div>
   </div>
 </section>
 
-<!-- 3. Pasica produktov -->
-<section id="projekti" class="banner" data-i18n-attr="aria-label:banner.region" aria-label="Pasica izdelkov">
-  <div class="wrap banner-head">
-    <h2 class="h2" data-i18n="banner.title">Vse, kar smo ustvarili</h2>
-    <div class="banner-tools">
-      <div class="viewsw" role="group" data-i18n-attr="aria-label:view.label" aria-label="Pogled posnetkov">
-        <button type="button" data-setview="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="view.desktop">Računalnik</span></button>
-        <button type="button" data-setview="mobile" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span data-i18n="view.mobile">Telefon</span></button>
-      </div>
-      <div class="filters" id="filters" role="group" data-i18n-attr="aria-label:banner.filters" aria-label="Filtrirajte izdelke"></div>
-      <button type="button" class="icon-btn" id="banner-toggle" data-i18n-attr="aria-label:banner.pause" aria-label="Ustavite pomikanje" aria-pressed="false">
-        <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-        <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="banner-stage">
-    <button type="button" class="edge edge-l" id="banner-left" data-i18n-attr="aria-label:banner.left" aria-label="Pomaknite levo"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span></button>
-    <div class="banner-viewport" id="banner-viewport">
-      <div class="banner-track" id="banner-track"></div>
-    </div>
-    <button type="button" class="edge edge-r" id="banner-right" data-i18n-attr="aria-label:banner.right" aria-label="Pomaknite desno"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
-  </div>
-  <p class="wrap banner-msg" id="banner-msg" hidden></p>
-</section>
+<!-- 3. Pasica produktov: v2.3 odstranjena, projekti so v 3D vrtiljaku v naslovnem delu (#projekti). -->
 
 <!-- 4. Izpostavljeni projekt -->
 <section class="wrap section-tight" id="featured" hidden></section>
@@ -371,7 +348,7 @@
 <!-- 11. Noga -->
 <footer class="footer">
   <div class="wrap footer-in">
-    <span>© <span id="year">2026</span> RAXDEV · <span data-i18n="footer.rights">Vse pravice pridržane.</span> · <span class="mono"><span data-i18n="footer.version">verzija</span> <span id="site-version">2.0.1</span></span></span>
+    <span>© <span id="year">2026</span> RAXDEV · <span data-i18n="footer.rights">Vse pravice pridržane.</span> · <span class="mono"><span data-i18n="footer.version">verzija</span> <span id="site-version">4.0.0</span></span></span>
     <nav class="footer-nav">
       <a href="zasebnost.html" data-i18n="footer.privacy">Politika zasebnosti</a>
       <a href="pravice.html" data-i18n="footer.legal">Avtorske pravice</a>

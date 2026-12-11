@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Casino Tycoon key art</title>
+<!-- Naslovna slika 1600×1000 za portal (cover + keyart). Jezik: ?lang=sl | ?lang=en. Posnetek: tools/make-screen.py ali brskalnik. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{position:relative;font-family:Montserrat,Inter,sans-serif;color:#fff;background:
+  radial-gradient(60% 75% at 70% 42%,#5a2a5e 0%,#2a1236 38%,#140b1e 68%,#0a0610 100%)}
+/* art deco žarki in zvezdice */
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from -4deg at 70% 44%,rgba(255,205,110,.075) 0 5deg,transparent 5deg 14deg);-webkit-mask-image:radial-gradient(58% 70% at 70% 44%,#000,transparent 78%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#ffe9b0,transparent),radial-gradient(1.2px 1.2px at 32% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 30%,#ffd98a,transparent),radial-gradient(1.2px 1.2px at 88% 12%,#fff,transparent),radial-gradient(1.8px 1.8px at 94% 46%,#ffe2a0,transparent),radial-gradient(1.2px 1.2px at 22% 66%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 90%,#ffd98a,transparent);opacity:.8}
+.floor{position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(180deg,transparent,rgba(120,14,34,.55) 45%,#3a0814);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+.frame{position:absolute;inset:26px;border:1.5px solid rgba(233,190,110,.32);border-radius:22px}
+.frame::before,.frame::after{content:"";position:absolute;width:70px;height:70px;border:3px solid #e9be6e;opacity:.7}
+.frame::before{left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:22px 0 0 0}
+.frame::after{right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 22px 0}
+/* besedilo */
+.copy{position:absolute;left:100px;top:140px;width:560px}
+.eyebrow{font:700 18px/1 Montserrat;letter-spacing:.42em;color:#e9be6e;opacity:.9}
+.logo{margin-top:26px;font-family:"TeX Gyre Bonum","Lora",serif;font-weight:700;line-height:.86}
+.logo .c{display:inline-block;font-size:142px;letter-spacing:-2px;background:linear-gradient(180deg,#fff3c9 0%,#f2c766 38%,#c58a2c 62%,#f8dc8e 82%,#a8701f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(60,25,5,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.logo .t{display:flex;align-items:center;gap:18px;margin-top:14px;font-size:44px;letter-spacing:.5em;color:#f0cf86}
+.logo .t::before,.logo .t::after{content:"";height:2px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,#e9be6e)}
+.logo .t::after{transform:scaleX(-1)}
+.by{margin-top:18px;font:600 17px/1 Montserrat;letter-spacing:.38em;color:rgba(255,255,255,.6)}
+.tag{margin-top:42px;font:800 40px/1.12 Montserrat;letter-spacing:-.5px}
+.tag b{color:#f2c766}
+.sub{margin-top:18px;font:500 21px/1.5 Montserrat;color:rgba(255,255,255,.8);max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.chips span{padding:11px 20px;border-radius:999px;background:rgba(233,190,110,.1);border:1px solid rgba(233,190,110,.45);font:600 18px/1 Montserrat;color:#ffe7b8}
+.raxdev{position:absolute;left:100px;bottom:70px;font:700 19px/1 Montserrat;letter-spacing:.42em;opacity:.65}
+/* naprave */
+.lap{position:absolute;left:700px;top:240px;width:820px;transform:perspective(2400px) rotateY(-14deg) rotateX(4deg);transform-origin:left center}
+.lap .scr{padding:16px 16px 18px;border-radius:24px 24px 6px 6px;background:linear-gradient(160deg,#2c2733,#0d0b10 60%);box-shadow:0 0 0 2px rgba(233,190,110,.35),0 60px 110px rgba(0,0,0,.6),0 0 140px rgba(242,180,80,.18)}
+.lap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.lap .base{height:26px;margin:0 -50px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#3a3440,#16131a);box-shadow:0 30px 50px rgba(0,0,0,.5)}
+.ph{position:absolute;width:250px;aspect-ratio:540/1198;padding:12px;border-radius:40px;background:linear-gradient(150deg,#3a3440,#0b0a0d 55%);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px rgba(233,190,110,.4)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+.p1{left:1290px;top:330px;transform:rotate(6deg)}
+.p2{left:700px;top:520px;width:200px;transform:rotate(-7deg)}
+/* žetoni */
+.chip{position:absolute;border-radius:50%;background:repeating-conic-gradient(#b3122e 0 22.5deg,#fff 22.5deg 45deg);box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.chip::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,#c8102e 55%,#8e0a20);box-shadow:inset 0 0 0 3px #f2c766}
+.k1{width:120px;height:120px;left:1180px;top:820px;transform:rotateX(55deg) rotate(10deg)}
+.k2{width:96px;height:96px;left:1270px;top:780px;transform:rotateX(55deg) rotate(-20deg);filter:hue-rotate(200deg) saturate(.6) brightness(1.1)}
+.k3{width:84px;height:84px;left:640px;top:880px;transform:rotateX(50deg);filter:hue-rotate(110deg) brightness(.9)}
+.badge{position:absolute;left:1440px;top:220px;padding:12px 20px;border-radius:14px;background:linear-gradient(180deg,#ffd97a,#e0a23a);color:#2a1606;font:800 22px/1 Montserrat;letter-spacing:.06em;box-shadow:0 16px 30px rgba(0,0,0,.4);transform:rotate(8deg)}
+</style></head><body>
+<div class="rays"></div><div class="stars"></div><div class="floor"></div><div class="frame"></div>
+<div class="copy">
+  <div class="eyebrow" data-t="eyebrow">ZGRADI · UPRAVLJAJ · OSVOJI SVET</div>
+  <div class="logo"><span class="c">CASINO</span><span class="t">TYCOON</span></div>
+  <div class="by">BY RAXDEV</div>
+  <div class="tag" data-t="tag"></div>
+  <p class="sub" data-t="sub"></p>
+  <div class="chips" data-t="chips"></div>
+</div>
+<div class="raxdev">RAXDEV</div>
+<div class="lap"><div class="scr"><img data-src="d02"></div><div class="base"></div></div>
+<div class="ph p2"><img data-src="m01"></div>
+<div class="ph p1"><img data-src="m03"></div>
+<div class="chip k1"></div><div class="chip k2"></div><div class="chip k3"></div>
+<div class="badge">BETA</div>
+<script>
+const L = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'sl';
+const T = {
+  sl: { eyebrow: 'IGRA UPRAVLJANJA KAZINOJA', tag: 'Od treh avtomatov<br>do <b>resorta v Las Vegasu.</b>', sub: 'Hotel, live mize, strešni bazen in arena. Vsaka odločitev je vaša. Igrate v brskalniku in na telefonu.', chips: ['93+ naprav in miz', 'Več nadstropij', 'Brskalnik · telefon'] },
+  en: { eyebrow: 'CASINO MANAGEMENT GAME', tag: 'From three slot machines<br>to a <b>Las Vegas resort.</b>', sub: 'Hotel, live tables, rooftop pool and arena. Every decision is yours. Play in your browser and on your phone.', chips: ['93+ machines & tables', 'Multiple floors', 'Browser · phone'] }
+}[L];
+document.querySelector('[data-t=eyebrow]').textContent = T.eyebrow;
+document.querySelector('[data-t=tag]').innerHTML = T.tag;
+document.querySelector('[data-t=sub]').textContent = T.sub;
+document.querySelector('[data-t=chips]').innerHTML = T.chips.map((c) => `<span>${c}</span>`).join('');
+document.querySelectorAll('[data-src]').forEach((i) => { i.src = `../assets/products/casino-tycoon/${i.dataset.src}-${L}.webp`; });
+</script>
+</body></html>

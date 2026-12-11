@@ -255,5 +255,19 @@
     "download": "QR code for print",
     "copied": "Link copied.",
     "shareTitle": "RAXDEV · websites, apps and games"
+  },
+  "carousel": {
+    "label": "Project carousel",
+    "roledesc": "carousel",
+    "open": "Open",
+    "prev": "Previous project",
+    "next": "Next project",
+    "hint": "Drag, spin or pick a project",
+    "item": "{n} of {t}",
+    "rx": "Assemble the RX mark",
+    "zoom": "Enlarge image",
+    "close": "Close",
+    "zoomBtn": "Enlarge",
+    "mode": "Project view: computer or phone"
   }
 }

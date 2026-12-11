@@ -255,5 +255,19 @@
     "download": "Koda QR za tisk",
     "copied": "Povezava je kopirana.",
     "shareTitle": "RAXDEV · spletne strani, aplikacije in igre"
+  },
+  "carousel": {
+    "label": "Vrtiljak projektov",
+    "roledesc": "vrtiljak",
+    "open": "Odpri",
+    "prev": "Prejšnji projekt",
+    "next": "Naslednji projekt",
+    "hint": "Povlecite, zavrtite ali izberite projekt",
+    "item": "{n} od {t}",
+    "rx": "Sestavite znak RX",
+    "zoom": "Povečajte sliko",
+    "close": "Zaprite",
+    "zoomBtn": "Povečaj",
+    "mode": "Prikaz projektov: računalnik ali telefon"
   }
 }
