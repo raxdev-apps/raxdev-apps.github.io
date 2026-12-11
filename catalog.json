@@ -1528,10 +1528,17 @@
         "sl": "Vsak dan 0–6 statistično izbranih stav na gole, fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
         "en": "Every day 0–6 statistically picked goal bets, a fixed 1R stake, a monthly rebalance and a public record of every pick."
       },
-      "screens": null,
+      "screens": {
+        "desktop": "assets/screens/goalcompound.webp",
+        "mobile": "assets/screens/goalcompound-m.webp"
+      },
       "accent": "#7CC47F",
       "tint": "#0E1F15",
       "page": {
+        "keyart": {
+          "sl": "assets/products/goalcompound/keyart-sl.webp",
+          "en": "assets/products/goalcompound/keyart-en.webp"
+        },
         "tagline": {
           "sl": "Disciplina, ki se obrestuje.",
           "en": "Discipline that compounds."
@@ -1665,7 +1672,109 @@
               "en": "1.0.0"
             }
           }
+        ],
+        "gallery": [
+          {
+            "src": "assets/products/goalcompound/d01.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/d02.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon v aplikaciji",
+              "en": "App home screen"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/d03.webp",
+            "device": "desktop",
+            "cap": {
+              "sl": "Današnji izbor stav",
+              "en": "Today's picks"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m01.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m02.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon v aplikaciji",
+              "en": "App home screen"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m03.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Današnji izbor stav",
+              "en": "Today's picks"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m04.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Predlog: poštena kvota, ponujena kvota in prednost",
+              "en": "A pick: fair odds, offered odds and edge"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m05.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Bankroll in odštevanje do rebalansa",
+              "en": "Bankroll and countdown to the rebalance"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m06.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Kalkulator rasti",
+              "en": "Growth calculator"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m07.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Rezultati modela",
+              "en": "Model results"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m08.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Videz: trije dizajni, temno in svetlo",
+              "en": "Appearance: three designs, dark and light"
+            }
+          },
+          {
+            "src": "assets/products/goalcompound/m09.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Vodič po korakih",
+              "en": "Step-by-step guide"
+            }
+          }
         ]
+      },
+      "cover": {
+        "sl": "assets/products/goalcompound/keyart-sl.webp",
+        "en": "assets/products/goalcompound/keyart-en.webp"
       }
     },
     {
