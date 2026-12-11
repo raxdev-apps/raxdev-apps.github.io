@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "site": {
-  "version": "2.1.0",
+  "version": "4.0.0",
   "newDays": 30
  },
  "types": {
@@ -160,13 +160,13 @@
     "mobile": "assets/screens/casino-tycoon-m.webp"
    },
    "cover": {
-    "sl": "assets/products/casino-tycoon/d01-sl.webp",
-    "en": "assets/products/casino-tycoon/d01-en.webp"
+    "sl": "assets/products/casino-tycoon/keyart-sl.webp",
+    "en": "assets/products/casino-tycoon/keyart-en.webp"
    },
    "page": {
     "keyart": {
-     "sl": "assets/products/casino-tycoon/d01-sl.webp",
-     "en": "assets/products/casino-tycoon/d01-en.webp"
+     "sl": "assets/products/casino-tycoon/keyart-sl.webp",
+     "en": "assets/products/casino-tycoon/keyart-en.webp"
     },
     "tagline": {
      "sl": "Zgradi. Upravljaj. Osvoji svet.",
