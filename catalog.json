@@ -1833,7 +1833,7 @@
    "status": "live",
    "version": "3.0.1",
    "path": "https://raxdev-apps.github.io/chefdice/",
-   "added": "2026-12-11",
+   "added": "2026-10-01",
    "desc": {
     "sl": "Povej, kaj imaš doma, vrzi kocke in dobi recept v 10 sekundah. 168 receptov v 7 jezikih, brez računa in brez spleta.",
     "en": "Tell it what you have at home, roll the dice and get a recipe in 10 seconds. 168 recipes in 7 languages, no account, works offline."
@@ -1846,8 +1846,8 @@
     "desktop": "assets/screens/chefdice.webp",
     "mobile": "assets/screens/chefdice-m.webp"
    },
-   "accent": "#F2603A",
-   "tint": "#2A1712",
+   "accent": "#FFD60A",
+   "tint": "#14110A",
    "cover": {
     "sl": "assets/products/chefdice/keyart-sl.webp",
     "en": "assets/products/chefdice/keyart-en.webp"
