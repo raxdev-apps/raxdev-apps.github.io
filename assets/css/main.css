@@ -1036,3 +1036,12 @@ html[data-theme="light"] .btn-light .soon-tag{color:#14532D}
 .vc-card[data-style="minimal"] .vc-back-u{color:#15803D}
 .vc-card .vc-back .vc-rx{color:#2FBF5B;filter:drop-shadow(0 0 18px rgba(47,191,91,.45))}
 .vc-card[data-style="minimal"] .vc-back .vc-rx{color:#15803D;filter:none}
+
+/* v4.5 · gumb svetla/temna na predstrani */
+.gate-tools{display:inline-flex;align-items:center;gap:8px}
+.gate-theme{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:color-mix(in srgb,var(--s1) 60%,transparent);color:var(--tx);cursor:pointer;transition:border-color var(--t),transform var(--t)}
+.gate-theme:hover{border-color:var(--rxg);transform:rotate(-12deg)}
+.gate-theme .i-sun{display:none}
+html:not([data-theme="light"]) .gate-theme .i-sun{display:block}
+html:not([data-theme="light"]) .gate-theme .i-moon{display:none}
+.gate-bg{transition:opacity .9s ease,background-color .5s ease}

@@ -4,7 +4,7 @@ import { loadCatalog, catalog } from './catalog.js';
 import { renderFeatured, renderCategories } from './render.js';
 import { initForm } from './form.js';
 import { initMenu, initActions } from './ui.js';
-import { runIntro, replayIntro, connectCarousel } from './intro.js';
+import { runIntro, connectCarousel } from './intro.js';
 import { initCarousel } from './carousel.js';
 import { initZoom } from './zoom.js';
 import { initFx } from './fx.js';
@@ -38,19 +38,10 @@ async function boot() {
   initVcard();
   initTheme();
   initZoom();
-  // Klik na logotip RX: na vrh, nato se znak RX sestavi iz kockic in razprši v škatle vrtiljaka (v2.2).
-  // v2.4 · Hiter dvoklik: celotna stran se animira (razpade) in znova naloži prek intra RX iz kockic.
-  let brandTimer = 0, brandLast = 0;
+  // v4.4 · En klik na logotip RX: celotna stran se animira (razpade) in znova naloži prek predstrani z RX iz kockic.
   document.querySelector('.brand')?.addEventListener('click', (e) => {
     e.preventDefault();
-    const now = performance.now();
-    if (now - brandLast < 380) { clearTimeout(brandTimer); brandLast = 0; reloadWithIntro(); return; }
-    brandLast = now;
-    brandTimer = setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      history.replaceState(null, '', location.pathname + location.search);
-      replayIntro();
-    }, 260);
+    reloadWithIntro();
   });
   $('year').textContent = new Date().getFullYear();
 
