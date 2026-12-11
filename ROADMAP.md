@@ -94,6 +94,14 @@ Stanje: **v2.0.0** (11. 12. 2026) · stran: https://raxdev-apps.github.io/
 - **Celoten paket** `raxdev-v2.0.0.zip` je sestavljen iz v1.9.7 + v1.9.8 (Life Path) + v1.9.9 (GoalCompound) + LooLoot; podstrani znova ustvarjene z `tools/make-pages.py`.
 - GoalCompound s slikami (iz v1.9.9) je v paketu; `tools/keyart-goalcompound.html` dodan.
 
+## ✅ v2.0.1 · GoalCompound 1.2 – nove slike (11. 12. 2026)
+- GoalCompound posodobljen na **v1.2.0** (skupina Programi & orodja, modra; filter Aplikacije), barva kartice nogometno zelena `#2FBF5B`.
+- Nova predstavitvena slika SL/EN v dizajnu Mat črna (`tools/keyart-goalcompound.html`, zajem 1600×1000 s `?l=sl` / `?l=en`).
+- Kartica in mobilni posnetek (`assets/screens/goalcompound.webp`, `goalcompound-m.webp`) iz v1.2.
+- Galerija 3 računalnik + 10 telefon, zdaj v **SL in EN** (`assets/products/goalcompound/d01–d03-*`, `m01–m10-*`).
+- Opis, 6 funkcij (svetleče kvote, igrano/spremljano, namestitev in obvestila, 4 dizajni) in različica 1.2.0 v `catalog.json`.
+- Stari posnetki brez jezika (`d01.webp`, `m01.webp` …) in `tools/goalcompound-slike.json` odstranjeni.
+
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
 - Natisljiva vizitka in nalepka (PDF 85 × 55 mm, s kodo QR) za tisk.
