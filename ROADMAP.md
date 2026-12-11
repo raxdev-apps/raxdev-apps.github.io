@@ -92,8 +92,7 @@ Stanje: **v2.0.0** (11. 12. 2026) · stran: https://raxdev-apps.github.io/
 - Opomba: na strani je bila objavljena še v1.9.7, zato v1.9.8 (Life Path) in v1.9.9 (GoalCompound) obiskovalci niso videli.
   Po objavi v nogi preverite »verzija 2.0.0«.
 - **Celoten paket** `raxdev-v2.0.0.zip` je sestavljen iz v1.9.7 + v1.9.8 (Life Path) + v1.9.9 (GoalCompound) + LooLoot; podstrani znova ustvarjene z `tools/make-pages.py`.
-- **GoalCompound brez slik:** slik GoalCompound ni bilo v nobeni varnostni kopiji, zato ima kartica začetnici GC, podstran pa opis, funkcije in podatke brez galerije.
-  Ko so slike v `assets/products/goalcompound/` in `assets/screens/`, vrednosti iz `tools/goalcompound-slike.json` vrnite v `catalog.json`.
+- GoalCompound s slikami (iz v1.9.9) je v paketu; `tools/keyart-goalcompound.html` dodan.
 
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
