@@ -6,8 +6,8 @@ import { pick, detectLang } from './i18n.js';
 import { initFx } from './fx.js';
 
 const TXT = {
-  sl: { eyebrow: 'STUDIO RAXDEV', t1: 'Ideje, ki zaživijo', t2: 'na zaslonu.', sub: 'Spletne strani, aplikacije in igre po meri. Vstopite in zavrtite naše projekte.', enter: 'Vstopite', order: 'Naročite projekt', hint: 'ali pritisnite Enter', kinds: 'Igre · Aplikacije', reply: 'Odgovor v 24 urah' },
-  en: { eyebrow: 'STUDIO RAXDEV', t1: 'Ideas that come', t2: 'alive on screen.', sub: 'Custom websites, apps and games. Step inside and spin through our projects.', enter: 'Enter', order: 'Order a project', hint: 'or press Enter', kinds: 'Games · Apps', reply: 'Reply within 24 h' }
+  sl: { toDark: 'Temna tema', toLight: 'Svetla tema', eyebrow: 'STUDIO RAXDEV', t1: 'Ideje, ki zaživijo', t2: 'na zaslonu.', sub: 'Spletne strani, aplikacije in igre po meri. Vstopite in zavrtite naše projekte.', enter: 'Vstopite', order: 'Naročite projekt', hint: 'ali pritisnite Enter', kinds: 'Igre · Aplikacije', reply: 'Odgovor v 24 urah' },
+  en: { toDark: 'Dark theme', toLight: 'Light theme', eyebrow: 'STUDIO RAXDEV', t1: 'Ideas that come', t2: 'alive on screen.', sub: 'Custom websites, apps and games. Step inside and spin through our projects.', enter: 'Enter', order: 'Order a project', hint: 'or press Enter', kinds: 'Games · Apps', reply: 'Reply within 24 h' }
 };
 // v2.7 · Dizajn predstrani: 1 = Orbita, 2 = Stena, 3 = Kino. v3.0: izbrana Orbita; za ogled drugega ?gate=2.
 const DEFAULT_DESIGN = '1';
@@ -33,7 +33,7 @@ export function buildGate({ onEnter, onOrder }) {
     <div class="gate-orbit" aria-hidden="true"></div>
     <div class="gate-top">
       <span class="gate-brand"><svg width="40" height="27" viewBox="0 0 48 32" aria-hidden="true"><use href="#rx-logo"/></svg><b>RAXDEV</b></span>
-      <span class="gate-lang" role="group"><button type="button" data-gl="sl">SL</button><button type="button" data-gl="en">EN</button></span>
+      <span class="gate-tools"><button type="button" class="gate-theme"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span class="gate-lang" role="group"><button type="button" data-gl="sl">SL</button><button type="button" data-gl="en">EN</button></span></span>
     </div>
     <div class="gate-copy">
       <p class="gate-eyebrow"></p>
@@ -67,6 +67,8 @@ export function buildGate({ onEnter, onOrder }) {
     $('.gate-chips .n').textContent = n ? count(n, lang) : '';
     $('.gate-chips .n').hidden = !n;
     el.querySelectorAll('[data-gl]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gl === lang)));
+    const dark = document.documentElement.dataset.theme !== 'light';
+    const tb = $('.gate-theme'); tb.setAttribute('aria-label', dark ? T.toLight : T.toDark); tb.title = tb.getAttribute('aria-label');
   }
   text();
 
@@ -77,6 +79,12 @@ export function buildGate({ onEnter, onOrder }) {
     setTimeout(fill, 350);
   }));
   $('.gate-enter').addEventListener('click', () => onEnter());
+  // v4.5 · preklop svetla ↔ temna (enako kot krogi v zgornji vrstici strani; izbira velja do zaprtja zavihka)
+  $('.gate-theme').addEventListener('click', () => {
+    const want = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.querySelector(`[data-theme-set="${want}"]`)?.click();
+    text();
+  });
   $('.gate-order').addEventListener('click', () => onOrder());
   document.addEventListener('rx:lang', (e) => { lang = e.detail.lang; text(); fill(); });
 

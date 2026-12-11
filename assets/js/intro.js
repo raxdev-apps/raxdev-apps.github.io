@@ -59,13 +59,14 @@ function tier() {
   const save = navigator.connection && navigator.connection.saveData;
   const mem = navigator.deviceMemory || 8;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  if (save || cores <= 2 || mem <= 2) return { cols: 18, rows: 9, dpr: 1, sparks: 40 };
-  if (innerWidth < 760 || cores <= 4) return { cols: 24, rows: 12, dpr: Math.min(dpr, 1.75), sparks: 70 };
-  return { cols: 36, rows: 18, dpr, sparks: 120 };
+  // v4.4 · telefon dobi enak znak kot računalnik (36 × 18); prej je pri 24 × 12 lok R in diagonale X razpadle.
+  // Samo res šibke naprave dobijo 30 × 15 z rahlo odebeljenimi črkami (še vedno cel R in X).
+  if (save || cores <= 2 || mem <= 2) return { cols: 30, rows: 15, dpr: 1, sparks: 40, stroke: 0.2, thr: 10 };
+  return { cols: 36, rows: 18, dpr: innerWidth < 760 ? Math.min(dpr, 2) : dpr, sparks: innerWidth < 760 ? 80 : 120, stroke: 0, thr: 11 };
 }
 
 /** Celice mreže, ki jih pokriva znak RX (izris pisave izven zaslona). */
-function rxCells(cols, rows) {
+function rxCells(cols, rows, stroke = 0, thr = 11) {
   const S = 10, c = document.createElement('canvas');
   c.width = cols * S; c.height = rows * S;
   const o = c.getContext('2d', { willReadFrequently: true });
@@ -79,13 +80,15 @@ function rxCells(cols, rows) {
   m = o.measureText('RX');
   const asc = m.actualBoundingBoxAscent || fs * 0.7, des = m.actualBoundingBoxDescent || 0;
   o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'alphabetic';
-  o.fillText('RX', c.width / 2, (c.height + asc - des) / 2);
+  const ty = (c.height + asc - des) / 2;
+  o.fillText('RX', c.width / 2, ty);
+  if (stroke) { o.strokeStyle = '#fff'; o.lineWidth = S * stroke; o.lineJoin = 'round'; o.strokeText('RX', c.width / 2, ty); }
   const d = o.getImageData(0, 0, c.width, c.height).data;
   const out = [];
   for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
     let n = 0;
     for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (d[((r * S + y) * c.width + q * S + x) * 4 + 3] > 128) n++;
-    if (n >= 11) out.push([q, r]);                     // ≥ 44 % celice
+    if (n >= thr) out.push([q, r]);                    // dovolj pokrita celica
   }
   return out;
 }
@@ -111,12 +114,17 @@ async function play(mode) {
   (gate ? gate.el : document.body).append(canvas);
 
   // Barve po temi: preliv logotipa (a → b → c) + nekaj kock v barvi poudarka.
-  const pal = cubePalette();
   // v3.2 · Znak RX: večina kock v barvah logotipa (bele, v svetli temi temne), manjšina v zeleni GoalCompound.
-  pal.acc = pal.light ? '#15803D' : '#2FBF5B';
-  const A = rgb(pal.a, ctx), B = rgb(pal.b, ctx), C = rgb(pal.c, ctx), ACC = rgb(pal.acc, ctx);
-  const WHITE = pal.light ? ACC : [255, 255, 255];
-  const glowMode = pal.light ? 'source-over' : 'lighter';
+  // v4.5 · barve se preberejo znova ob menjavi teme (preklop svetla/temna na predstrani)
+  let pal, A, B, C, ACC, WHITE, glowMode;
+  function readPal() {
+    pal = cubePalette();
+    pal.acc = pal.light ? '#15803D' : '#2FBF5B';
+    A = rgb(pal.a, ctx); B = rgb(pal.b, ctx); C = rgb(pal.c, ctx); ACC = rgb(pal.acc, ctx);
+    WHITE = pal.light ? ACC : [255, 255, 255];
+    glowMode = pal.light ? 'source-over' : 'lighter';
+  }
+  readPal();
 
   // Postavitev znaka.
   let cx = W / 2, cy = H / 2, rxW = Math.min(W * 0.72, 560);
@@ -136,15 +144,14 @@ async function play(mode) {
       rxW = Math.min(s.width * 0.86, W * 0.84, 520);
     }
   }
-  const cells = rxCells(T.cols, T.rows);
+  const cells = rxCells(T.cols, T.rows, T.stroke, T.thr);
   const cell = rxW / T.cols, size = cell * 0.84;
   const ox = cx - rxW / 2, oy = cy - (cell * T.rows) / 2;
 
   const ANIM = animStyle();
   const cubes = cells.map(([q, r], k) => {
     const g = clamp01((q / T.cols) * 0.65 + (r / T.rows) * 0.35);
-    let col = g < 0.55 ? mix(A, B, g / 0.55) : mix(B, C, (g - 0.55) / 0.45);
-    if (Math.random() < 0.1) col = mix(col, ACC, 0.85);
+    const ac = Math.random() < 0.1;
     const ang = Math.random() * Math.PI * 2, dist = Math.max(W, H) * rnd(0.55, 1.05);
     return {
       q, r, k,
@@ -153,7 +160,7 @@ async function play(mode) {
       sx: cx + Math.cos(ang) * dist, sy: cy + Math.sin(ang) * dist, sz: rnd(-700, 650),
       rx0: rnd(-1, 1) * Math.PI * 2, ry0: rnd(-1, 1) * Math.PI * 2, rz0: rnd(-1, 1) * Math.PI,
       d: (q / T.cols) * 0.55 + Math.random() * 0.25,          // val od leve proti desni (0..0.8)
-      col: css(col), side: css(mix(col, [0, 0, 0], 0.42)), hi: css(mix(col, WHITE, 0.9)),
+      g, ac, col: '', side: '', hi: '',
       box: -1, bx: 0, by: 0, arc: rnd(90, 260), sp: rnd(-1, 1) * Math.PI * 2, pz: rnd(-1, 1),
       // B · dež
       fall: H * rnd(0.6, 1.15),
@@ -161,6 +168,16 @@ async function play(mode) {
       th0: rnd(0, Math.PI * 2), rad0: Math.max(W, H) * rnd(0.35, 0.7), zc: rnd(150, 520)
     };
   });
+  function paint() {
+    for (const c of cubes) {
+      let col = c.g < 0.55 ? mix(A, B, c.g / 0.55) : mix(B, C, (c.g - 0.55) / 0.45);
+      if (c.ac) col = mix(col, ACC, 0.85);
+      c.col = css(col); c.side = css(mix(col, [0, 0, 0], 0.42)); c.hi = css(mix(col, WHITE, 0.9));
+    }
+  }
+  paint();
+  const onTheme = () => { readPal(); paint(); };
+  document.addEventListener('rx:theme', onTheme);
   if (ANIM === 'B') cubes.forEach((c) => { c.d = (c.q / T.cols) * 0.5 + ((T.rows - c.r) / T.rows) * 0.12 + Math.random() * 0.12; });
   if (ANIM === 'D') cubes.forEach((c) => { c.d = (c.r / T.rows) * 0.85 + Math.random() * 0.06; });
   if (ANIM === 'E') cubes.forEach((c) => { const a = Math.random() * Math.PI * 2, m = Math.max(W, H) * rnd(0.18, 0.48); c.bx0 = cx + Math.cos(a) * m; c.by0 = cy + Math.sin(a) * m * 0.8; c.d = Math.random() * 0.22; });
@@ -401,6 +418,7 @@ async function play(mode) {
     removeEventListener('pointerdown', skip, true);
     removeEventListener('keydown', skip, true);
     removeEventListener('keydown', gateKey, true);
+    document.removeEventListener('rx:theme', onTheme);
     canvas.remove();
     if (gate) { gate.remove(); root.classList.remove('rx-gate'); }
     if (goOrder) setTimeout(() => document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' }), 120);

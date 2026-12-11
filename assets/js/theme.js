@@ -12,15 +12,23 @@ export function initTheme() {
   const buttons = [...document.querySelectorAll('[data-theme-set]')];
   const meta = document.querySelector('meta[name="theme-color"]');
 
-  function apply(name, save) {
+  let apply = function (name, save) {
     if (!THEMES.includes(name)) name = 'dark';
     root.dataset.theme = name;
     if (meta) meta.setAttribute('content', BAR[name]);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === name)));
     if (save) session.set(KEYS.theme, name);
     document.dispatchEvent(new CustomEvent('rx:theme', { detail: name }));
-  }
+  };
 
   buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.themeSet, true)));
-  apply(root.dataset.theme, false);
+  // v4.6 · tema je naša izbira (shranjena v seji, sicer temna). Če jo kdo od zunaj prepiše
+  // (npr. okvir predogleda nastavi data-theme po svoji temi), jo takoj vrnemo.
+  const saved = session.get(KEYS.theme);
+  let current = THEMES.includes(saved) ? saved : 'dark';
+  const origApply = apply;
+  apply = (name, save) => { current = THEMES.includes(name) ? name : 'dark'; origApply(current, save); };
+  new MutationObserver(() => { if (root.dataset.theme !== current) origApply(current, false); })
+    .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  apply(current, false);
 }

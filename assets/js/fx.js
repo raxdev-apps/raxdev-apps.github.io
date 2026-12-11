@@ -99,6 +99,8 @@ export function initFx(host, kind = fxKind(), { focus = null, ptrHost = null } =
     const cx = f.x, cy = f.y, R = f.r;
     // v3.2 · načrt je črn (temnejše črte na temnem ozadju, brez »megle«); oznake v sivi barvi besedila
     const acc = light ? [20, 18, 16] : [0, 0, 0], ink = tx;
+    // v4.5 · premikajoči se deli (radar, črtkani loki, vozlišča) so v temni temi zeleni in rahlo vidni
+    const mv = light ? acc : [47, 191, 91];
     // mreža: drobna + glavna
     ctx.lineWidth = 1;
     for (const [step, a] of [[24, light ? 0.08 : 0.32], [120, light ? 0.18 : 0.6]]) {
@@ -114,7 +116,7 @@ export function initFx(host, kind = fxKind(), { focus = null, ptrHost = null } =
     ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([4, 8]); ctx.lineDashOffset = -s * 20;
-    ctx.strokeStyle = rgba(acc, light ? 0.45 : 0.85);
+    ctx.strokeStyle = rgba(mv, light ? 0.45 : 0.38);
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.55, s * 0.2, s * 0.2 + Math.PI * 1.4); ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.9, -s * 0.12, -s * 0.12 + Math.PI * 0.9); ctx.stroke();
     ctx.setLineDash([]);
@@ -125,7 +127,7 @@ export function initFx(host, kind = fxKind(), { focus = null, ptrHost = null } =
     const a = s * 0.9;
     const g = ctx.createConicGradient ? ctx.createConicGradient(a - 0.6, cx, cy) : null;
     if (g) {
-      g.addColorStop(0, rgba(acc, 0)); g.addColorStop(0.09, rgba(acc, light ? 0.1 : 0.35)); g.addColorStop(0.1, rgba(acc, 0)); g.addColorStop(1, rgba(acc, 0));
+      g.addColorStop(0, rgba(mv, 0)); g.addColorStop(0.09, rgba(mv, light ? 0.1 : 0.17)); g.addColorStop(0.1, rgba(mv, 0)); g.addColorStop(1, rgba(mv, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.9, 0, Math.PI * 2); ctx.fill();
     }
     // merilne črte z oznakami
@@ -149,7 +151,7 @@ export function initFx(host, kind = fxKind(), { focus = null, ptrHost = null } =
     // vozlišča na krogu
     for (let i = 0; i < 6; i++) {
       const q = s * 0.2 + (i / 6) * Math.PI * 2, x = cx + Math.cos(q) * R * 1.55, y = cy + Math.sin(q) * R * 1.55;
-      ctx.fillStyle = rgba(ink, 0.5); ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+      ctx.fillStyle = light ? rgba(ink, 0.5) : rgba(mv, 0.6); ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
     }
     // zbledi proti robovom: načrt ostane okoli znaka oz. vrtiljaka
     ctx.globalCompositeOperation = 'destination-in';
