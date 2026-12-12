@@ -1521,7 +1521,7 @@
    "category": "programi",
    "type": "app",
    "status": "live",
-   "version": "1.2.0",
+   "version": "1.3.0",
    "path": "https://raxdev-apps.github.io/goalcompound/",
    "added": "2026-11-01",
    "desc": {
@@ -1545,12 +1545,12 @@
     },
     "about": {
      "sl": [
-      "GoalCompound je aplikacija za disciplinirano stavljenje na gole. Statistični model vsak dan ob 8:07 pregleda tekme naslednjih 24 ur in izbere 0–6 single stav (min. kvota 1,50), pri katerih je poštena kvota nižja od ponujene. Ob 23:07 samodejno obračuna končane tekme. Pri vsakem predlogu vidite verjetnost, pošteno in ponujeno kvoto, prednost, zadnjih 5 tekem in pričakovane gole.",
-      "Vložek je vedno 1R (1 % bankrolla), velikost R se izračuna znova ob mesečnem rebalansu. Ko je kvota vaše stavnice prenizka, stavo samo spremljate – po mesecu vidite, kaj bi prinesle. Vsak objavljen predlog se zapiše v javno sled z rezultatom, ki je ni mogoče popraviti. Aplikacijo namestite na začetni zaslon in vklopite obvestila. Samo za polnoletne: stave vedno nosijo tveganje izgube, stavite odgovorno."
+      "GoalCompound je aplikacija za disciplinirano stavljenje na gole. Algoritem vsak dan išče stave, kjer imamo resnično prednost: majhno tveganje in dobro ponujeno vrednost kvote na trgu. Igrate samo takšne, vse ostalo samo spremljate, brez denarja. Pri vsakem predlogu vidite verjetnost, pošteno in ponujeno kvoto, prednost, zadnjih 5 tekem in pričakovane gole.",
+      "Vložek je vedno 1R (1 % bankrolla), velikost R se izračuna znova ob mesečnem rebalansu. Ko kvota vaše stavnice ne doseže zahtevane, stavo samo spremljate – po mesecu vidite, kaj bi prinesla. Vsak objavljen predlog se zapiše v javno sled z rezultatom, ki je ni mogoče popraviti. Nastavitve omogočajo izbiro formata kvot (decimalne, ulomek, ameriške) ter izvoz in uvoz statistike. Aplikacijo namestite na začetni zaslon in vklopite obvestila. Samo za polnoletne: stave vedno nosijo tveganje izgube, stavite odgovorno."
      ],
      "en": [
-      "GoalCompound is an app for disciplined betting on goals. Every day at 8:07 a statistical model scans the next 24 hours of fixtures and picks 0–6 single bets (min. odds 1.50) where the fair odds are lower than the offered odds. At 23:07 it settles finished matches automatically. Each pick shows the probability, fair and offered odds, the edge, the last 5 matches and expected goals.",
-      "The stake is always 1R (1 % of the bankroll), and R is recalculated at the monthly rebalance. When your bookmaker's odds are too low, you just track the bet – after a month you see what those bets would have returned. Every published pick goes into a public record with its result, which cannot be edited. Install the app to your home screen and turn on notifications. Adults only: betting always carries a risk of loss, so bet responsibly."
+      "GoalCompound is an app for disciplined betting on goals. Every day the algorithm looks for bets where we have a real edge: low risk and good value in the odds offered on the market. You play only those and just track the rest, with no money. Each pick shows the probability, fair and offered odds, the edge, the last 5 matches and expected goals.",
+      "The stake is always 1R (1 % of the bankroll), and R is recalculated at the monthly rebalance. When your bookmaker's odds don't reach the required level, you just track the bet – after a month you see what it would have returned. Every published pick goes into a public record with its result, which cannot be edited. Settings let you choose the odds format (decimal, fractional, American) and export or import your statistics. Install the app to your home screen and turn on notifications. Adults only: betting always carries a risk of loss, so bet responsibly."
      ]
     },
     "features": [
@@ -1612,12 +1612,12 @@
      {
       "icon": "globe",
       "t": {
-       "sl": "4 dizajni, SL in EN",
-       "en": "4 designs, SL and EN"
+       "sl": "3 dizajni, SL in EN",
+       "en": "3 designs, SL and EN"
       },
       "d": {
-       "sl": "Mat črna, Titan, Grafit in Terminal, temno ali svetlo, demo način in vodič po korakih.",
-       "en": "Matte black, Titan, Graphite and Terminal, dark or light, a demo mode and a step-by-step guide."
+       "sl": "Mat črna, Titan in Grafit, temno ali svetlo, format kvot po izbiri, demo način in vodič po korakih.",
+       "en": "Matte black, Titan and Graphite, dark or light, your choice of odds format, a demo mode and a step-by-step guide."
       }
      }
     ],
@@ -1668,8 +1668,8 @@
        "en": "Version"
       },
       "v": {
-       "sl": "1.2.0",
-       "en": "1.2.0"
+       "sl": "1.3.0",
+       "en": "1.3.0"
       }
      }
     ],
@@ -1802,8 +1802,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Videz: štirje dizajni, temno in svetlo",
-       "en": "Appearance: four designs, dark and light"
+       "sl": "Nastavitve: dizajn, format kvot, izvoz statistike",
+       "en": "Settings: design, odds format, statistics export"
       }
      },
      {
