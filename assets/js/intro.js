@@ -145,7 +145,7 @@ async function play(mode) {
     }
   }
   const cells = rxCells(T.cols, T.rows, T.stroke, T.thr);
-  const cell = rxW / T.cols, size = cell * 0.84;
+  const cell = rxW / T.cols, size = cell * 0.9;
   const ox = cx - rxW / 2, oy = cy - (cell * T.rows) / 2;
 
   const ANIM = animStyle();
@@ -165,14 +165,19 @@ async function play(mode) {
       // B · dež
       fall: H * rnd(0.6, 1.15),
       // C · vrtinec
-      th0: rnd(0, Math.PI * 2), rad0: Math.max(W, H) * rnd(0.35, 0.7), zc: rnd(150, 520)
+      th0: rnd(0, Math.PI * 2), rad0: Math.max(W, H) * rnd(0.35, 0.7), zc: rnd(150, 520),
+      // v4.7 · mehke kocke: vsaka malo zamaknjena, zasukana in drugače velika ter rahlo lebdi
+      jx: rnd(-0.1, 0.1) * cell, jy: rnd(-0.1, 0.1) * cell, jr: rnd(-0.14, 0.14), js: rnd(0.88, 1.03),
+      ph: rnd(0, Math.PI * 2), ph2: rnd(0, Math.PI * 2), fr: rnd(0.75, 1.3)
     };
   });
   function paint() {
     for (const c of cubes) {
       let col = c.g < 0.55 ? mix(A, B, c.g / 0.55) : mix(B, C, (c.g - 0.55) / 0.45);
       if (c.ac) col = mix(col, ACC, 0.85);
+      if (!c.ac && !pal.light) col = mix(col, [205, 205, 200], 0.18);   // v4.7 · mehkejša, rahlo siva bela
       c.col = css(col); c.side = css(mix(col, [0, 0, 0], 0.42)); c.hi = css(mix(col, WHITE, 0.9));
+      c.top = css(mix(col, [255, 255, 255], 0.35)); c.low = css(mix(col, [0, 0, 0], 0.22));
     }
   }
   paint();
@@ -264,7 +269,14 @@ async function play(mode) {
   const promise = new Promise((r) => (resolveP = r));
   current = { promise };
 
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
   function drawCube(x, y, z, s0, ax, ay, az, c, alpha, flash) {
+    // v4.7 · mehka kocka: lastni zamik, zasuk in velikost + počasno lebdenje (enako na predstrani, introu in telefonu)
+    const f = done ? 0 : 1, tt = (performance.now() - t0) * c.fr;
+    x += c.jx + Math.sin(tt / 900 + c.ph) * cell * 0.07 * f;
+    y += c.jy + Math.cos(tt / 1100 + c.ph2) * cell * 0.07 * f;
+    az += c.jr + Math.sin(tt / 1300 + c.ph2) * 0.07 * f;
+    s0 *= c.js;
     const k = F / (F - z);
     const px = cx + (x - cx) * k, py = cy + (y - cy) * k, s = s0 * k;
     if (s < 0.4 || alpha <= 0.01) return;
@@ -272,17 +284,26 @@ async function play(mode) {
     const w = s * Math.max(0.08, Math.abs(cb)), hh = s * Math.max(0.08, Math.abs(ca));
     const dx = Math.sin(ay) * s * 0.55, dy = -Math.sin(ax) * s * 0.55;
     const cz = Math.cos(az) * dpr, sz = Math.sin(az) * dpr;
+    const R = Math.min(w, hh) * 0.2;
     ctx.setTransform(cz, sz, -sz, cz, px * dpr, py * dpr);
+    // mehka senca pod kocko
+    ctx.globalAlpha = alpha * (pal.light ? 0.18 : 0.4);
+    ctx.fillStyle = '#000';
+    rr(-w / 2 + s * 0.06, -hh / 2 + s * 0.09, w, hh, R); ctx.fill();
     ctx.globalAlpha = alpha;
     if (Math.abs(dx) + Math.abs(dy) > 0.5) {                      // stranska ploskev (globina kocke)
       ctx.fillStyle = c.side;
-      ctx.fillRect(-w / 2 + Math.min(0, dx), -hh / 2 + Math.min(0, dy), w + Math.abs(dx), hh + Math.abs(dy));
+      rr(-w / 2 + Math.min(0, dx), -hh / 2 + Math.min(0, dy), w + Math.abs(dx), hh + Math.abs(dy), R); ctx.fill();
     }
+    ctx.fillStyle = c.low;                                        // spodnji rob (relief)
+    rr(-w / 2, -hh / 2, w, hh, R); ctx.fill();
     ctx.fillStyle = c.col;
-    ctx.fillRect(-w / 2, -hh / 2, w, hh);
+    rr(-w / 2, -hh / 2, w, hh * 0.9, R); ctx.fill();
+    ctx.globalAlpha = alpha * 0.55; ctx.fillStyle = c.top;        // svetel zgornji rob
+    rr(-w / 2 + w * 0.08, -hh / 2 + hh * 0.06, w * 0.84, hh * 0.18, R * 0.6); ctx.fill();
     const shade = 1 - Math.abs(ca * cb);
-    if (shade > 0.05) { ctx.globalAlpha = alpha * shade * 0.35; ctx.fillStyle = '#000'; ctx.fillRect(-w / 2, -hh / 2, w, hh); }
-    if (flash > 0.02) { ctx.globalAlpha = alpha * flash; ctx.fillStyle = c.hi; ctx.fillRect(-w / 2, -hh / 2, w, hh); }
+    if (shade > 0.05) { ctx.globalAlpha = alpha * shade * 0.35; ctx.fillStyle = '#000'; rr(-w / 2, -hh / 2, w, hh, R); ctx.fill(); }
+    if (flash > 0.02) { ctx.globalAlpha = alpha * flash; ctx.fillStyle = c.hi; rr(-w / 2, -hh / 2, w, hh, R); ctx.fill(); }
   }
 
   function frame(now) {
