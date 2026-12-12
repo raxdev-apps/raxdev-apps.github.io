@@ -1,3 +1,4 @@
+// v4.8 · klik/dotik na znak RX na predstrani: udarni val, kocke se razletijo in vrnejo.
 // v2.2 · RX »po kockicah« (razširjen intro iz F2).
 // Znak RX je razdeljen na mrežo kockic (telefon 24×12, zmogljiv računalnik 36×18, šibka naprava 18×9).
 // 1. Kockice priletijo iz naključnih smeri in globin (3D, rotacija, zakasnitev po valu) in se zložijo v RX.
@@ -24,11 +25,18 @@ const DEFAULT_ANIM = 'C';   // v3.0: izbrano »Vrtinec«
 function animStyle() {
   try {
     const v = (new URLSearchParams(location.search).get('anim') || '').toUpperCase();
-    return ['A', 'B', 'C', 'D', 'E'].includes(v) ? v : DEFAULT_ANIM;
+    return ['A', 'B', 'C', 'D', 'E', 'F'].includes(v) ? v : DEFAULT_ANIM;
   } catch { return DEFAULT_ANIM; }
 }
 const bounce = (x) => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375; return n * (x -= 2.625 / d) * x + 0.984375; };
 
+// v4.8 · Slog odziva na klik na RX (predstran): A = Udarni val, B = Črna luknja, C = Digitalni preobrat, D = Vrtinec, E = Razlet in vrnitev, F = Menjava RX ⇄ RAXDEV prek vrtinca. ?wow=B ali sessionStorage rx_wow.
+function wowStyle() {
+  try {
+    const v = (new URLSearchParams(location.search).get('wow') || sessionStorage.getItem('rx_wow') || '').toUpperCase();
+    return ['A', 'B', 'C', 'D', 'E', 'F'].includes(v) ? v : 'F';
+  } catch { return 'F'; }
+}
 let car = null;
 const waiting = [];
 /** main.js poveže vrtiljak, ko je katalog naložen. */
@@ -168,9 +176,11 @@ async function play(mode) {
       th0: rnd(0, Math.PI * 2), rad0: Math.max(W, H) * rnd(0.35, 0.7), zc: rnd(150, 520),
       // v4.7 · mehke kocke: vsaka malo zamaknjena, zasukana in drugače velika ter rahlo lebdi
       jx: rnd(-0.1, 0.1) * cell, jy: rnd(-0.1, 0.1) * cell, jr: rnd(-0.14, 0.14), js: rnd(0.88, 1.03),
-      ph: rnd(0, Math.PI * 2), ph2: rnd(0, Math.PI * 2), fr: rnd(0.75, 1.3)
+      ph: rnd(0, Math.PI * 2), ph2: rnd(0, Math.PI * 2), fr: rnd(0.75, 1.3),
+      kx: 0, ky: 0, kz: 0, kr: 0, kvx: 0, kvy: 0, kvz: 0, kvr: 0, kf: 0, flipT: -1, swT: -1, swA: 0, swX: 0, swY: 0, exT: -1, exX: 0, exY: 0, exZ: 0, exR: 0, exD: 0, gx: 0, gy: 0, gs: 1, gT: -1, fx: 0, fy: 0, fs: 1, nx: 0, ny: 0, ns: 1, gd: 0
     };
   });
+  cubes.forEach((c) => { c.gx = c.tx; c.gy = c.ty; });
   function paint() {
     for (const c of cubes) {
       let col = c.g < 0.55 ? mix(A, B, c.g / 0.55) : mix(B, C, (c.g - 0.55) / 0.45);
@@ -253,6 +263,8 @@ async function play(mode) {
   async function enter() {
     if (!gate || entered) return;
     entered = true;
+    for (const c of cubes) { if (c.gT >= 0) { c.gx = c.nx; c.gy = c.ny; c.gs = c.ns; c.gT = -1; } c.tx = c.gx; c.ty = c.gy; }
+    for (const c of cubes) { c.kx = c.ky = c.kz = c.kr = c.kvx = c.kvy = c.kvz = c.kvr = c.kf = 0; c.flipT = -1; c.swT = -1; c.exT = -1; }
     try { sessionStorage.setItem('rx_gate', '1'); } catch { /* prezri */ }
     await prepareDisperse();
     const now = performance.now() - t0;
@@ -273,10 +285,56 @@ async function play(mode) {
   function drawCube(x, y, z, s0, ax, ay, az, c, alpha, flash) {
     // v4.7 · mehka kocka: lastni zamik, zasuk in velikost + počasno lebdenje (enako na predstrani, introu in telefonu)
     const f = done ? 0 : 1, tt = (performance.now() - t0) * c.fr;
+    x += c.kx; y += c.ky; z += c.kz; az += c.kr; if (c.kf > flash) flash = c.kf;   // v4.8 · odziv na klik
+    if (c.flipT >= 0) {                                            // C · preobrat: kocka se obrne za 360° in zasveti
+      const u = (performance.now() - t0 - c.flipT) / 900;
+      if (u >= 1) c.flipT = -1;
+      else if (u > 0) { const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; ay += Math.PI * 2 * e; z += Math.sin(u * Math.PI) * 260; flash = Math.max(flash, Math.sin(u * Math.PI)); }
+    }
     x += c.jx + Math.sin(tt / 900 + c.ph) * cell * 0.07 * f;
     y += c.jy + Math.cos(tt / 1100 + c.ph2) * cell * 0.07 * f;
     az += c.jr + Math.sin(tt / 1300 + c.ph2) * 0.07 * f;
     s0 *= c.js;
+    if (c.swT >= 0) {                                              // D · tornado: kocke se dvignejo v lijak, krožijo 1–2 s, se umirijo in vsaka se vrne na svoje mesto
+      const DUR = 2700, u = (performance.now() - t0 - c.swT) / DUR;
+      if (u >= 1) c.swT = -1;
+      else if (u > 0) {
+        const eio = (q) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
+        const tail = 0.66 + c.exD * 0.55, w = u < 0.2 ? eio(u / 0.2) : u < tail ? 1 : 1 - eio((u - tail) / (1 - tail));
+        const gh = cell * T.rows, h = (c.ty - (oy + gh / 2)) / (gh / 2);                 // −1 zgoraj … +1 spodaj
+        const hh0 = (1 - h) / 2, R = rxW * (0.07 + 0.36 * hh0 * hh0 + 0.05 * hh0);        // lijak: širok zgoraj, ozek spodaj
+        const sec = u * DUR / 1000, om = 8.5 - 3.2 * hh0, phi = c.ph + om * sec * (u < tail ? 1 : 1 - eio((u - tail) / (1 - tail)) * 0.85) + c.swA * u;
+        const fx = c.swX + Math.cos(phi) * R, fy = oy + gh / 2 + h * gh * 0.62 + Math.sin(phi) * R * 0.3, fz = Math.sin(phi) * R * 1.1;
+        x += (fx - c.tx) * w; y += (fy - c.ty) * w; z += fz * w;
+        az += phi * 0.4 * w; flash = Math.max(flash, w * (0.25 + 0.35 * Math.max(0, Math.sin(phi))));
+      }
+    }
+    {                                                              // F · menjava RX ⇄ RAXDEV: kocke prek vrtinca zamenjajo položaj; mirujoče stojijo na c.gx/c.gy
+      let gxo = c.gx - c.tx, gyo = c.gy - c.ty, gsc = c.gs;
+      if (c.gT >= 0) {
+        const u = (performance.now() - t0 - c.gT) / G_DUR;
+        if (u >= 1) { c.gx = c.nx; c.gy = c.ny; c.gs = c.ns; c.gT = -1; gxo = c.gx - c.tx; gyo = c.gy - c.ty; gsc = c.gs; }
+        else if (u <= 0) { gxo = c.fx - c.tx; gyo = c.fy - c.ty; gsc = c.fs; }
+        else {
+          const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, sn = Math.sin(u * Math.PI);
+          const r0 = Math.hypot(c.fx - cx, c.fy - cy), a0 = Math.atan2(c.fy - cy, c.fx - cx), r1 = Math.hypot(c.nx - cx, c.ny - cy), a1 = Math.atan2(c.ny - cy, c.nx - cx);
+          let da = (a1 - a0) % (Math.PI * 2); if (da < 0) da += Math.PI * 2; da += Math.PI * 2 * 1.1;
+          const r = r0 + (r1 - r0) * e + sn * rxW * 0.2, a = a0 + da * e;
+          gxo = cx + Math.cos(a) * r - c.tx; gyo = cy + Math.sin(a) * r * 0.82 - c.ty;
+          gsc = c.fs + (c.ns - c.fs) * e; z += sn * 240; flash = Math.max(flash, 0.55 * sn); az += sn * 1.2 * (c.jr > 0 ? 1 : -1);
+        }
+      }
+      x += gxo; y += gyo; s0 *= gsc;
+    }
+    if (c.exT >= 0) {                                              // E · razlet: kocka odleti daleč in se zlaga nazaj na svoje mesto
+      const u = (performance.now() - t0 - c.exT) / 1700;
+      if (u >= 1) c.exT = -1;
+      else if (u > 0) {
+        const out = 0.26, ret = out + c.exD;
+        const f = u < out ? 1 - Math.pow(1 - u / out, 3) : u < ret ? 1 : 1 - (() => { const q = (u - ret) / (1 - ret); return q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; })();
+        x += c.exX * f; y += c.exY * f; z += c.exZ * f; az += c.exR * f; ay += c.exR * 0.6 * f; flash = Math.max(flash, 0.55 * f * (1 - f) * 4);
+      }
+    }
     const k = F / (F - z);
     const px = cx + (x - cx) * k, py = cy + (y - cy) * k, s = s0 * k;
     if (s < 0.4 || alpha <= 0.01) return;
@@ -306,8 +364,189 @@ async function play(mode) {
     if (flash > 0.02) { ctx.globalAlpha = alpha * flash; ctx.fillStyle = c.hi; rr(-w / 2, -hh / 2, w, hh, R); ctx.fill(); }
   }
 
+
+  // v4.8 · WOW ob kliku/dotiku na znak RX (predstran): udarni val odrine kocke, te se z vzmetjo vrnejo, ob valu zasvetijo.
+  const bursts = [], rings = [];
+  let lastT = 0;
+  function inRx(px, py) { const m = cell * 2.5; return px >= ox - m && px <= ox + rxW + m && py >= oy - m && py <= oy + cell * T.rows + m; }
+  // F · RAXDEV iz kock: mreža z več vrsticami, da so črke pravilnih oblik; število celic ≈ število kock (RX).
+  let wordPos = null, wordScale = 1, wordShown = false, vortex = null;
+  const G_DUR = 1150;
+  function buildWord() {
+    const n = cubes.length, S = 10, cv = document.createElement('canvas');
+    const o0 = cv.getContext('2d', { willReadFrequently: true });
+    const font = (v) => `700 ${v}px "Space Grotesk", Arial, sans-serif`;
+    o0.font = font(100); try { o0.letterSpacing = '4px'; } catch { /* prezri */ }
+    const m0 = o0.measureText('RAXDEV'), asp = m0.width / ((m0.actualBoundingBoxAscent || 70) + (m0.actualBoundingBoxDescent || 0));
+    let best = null;
+    for (let rows = 7; rows <= 18; rows++) {
+      const cols = Math.round(rows * asp);
+      cv.width = cols * S; cv.height = rows * S;
+      const o = cv.getContext('2d', { willReadFrequently: true });
+      let fs = cv.height; o.font = font(fs); try { o.letterSpacing = (fs * 0.04) + 'px'; } catch { /* prezri */ }
+      let m = o.measureText('RAXDEV'); const hgt = (m.actualBoundingBoxAscent || fs * 0.7) + (m.actualBoundingBoxDescent || 0);
+      fs *= Math.min((cv.width * 0.985) / m.width, (cv.height * 0.97) / hgt); o.font = font(fs); try { o.letterSpacing = (fs * 0.04) + 'px'; } catch { /* prezri */ }
+      m = o.measureText('RAXDEV');
+      const asc = m.actualBoundingBoxAscent || fs * 0.7, des = m.actualBoundingBoxDescent || 0;
+      o.clearRect(0, 0, cv.width, cv.height); o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'alphabetic';
+      o.fillText('RAXDEV', cv.width / 2, (cv.height + asc - des) / 2);
+      const d = o.getImageData(0, 0, cv.width, cv.height).data, pts = [];
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+        let hit = 0;
+        for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (d[((r * S + y) * cv.width + q * S + x) * 4 + 3] > 128) hit++;
+        if (hit >= 9) pts.push([q - cols / 2 + 0.5, r - rows / 2 + 0.5, hit]);
+      }
+      best = { pts, cols, rows };
+      if (pts.length >= n * 0.97) break;
+    }
+    let pts = best.pts; const cellW = Math.min(rxW * 1.3, innerWidth * 0.9) / best.cols;
+    if (pts.length > n) pts = pts.sort((a, b) => b[2] - a[2]).slice(0, n);
+    const base = pts.length; while (pts.length < n) pts.push(pts[(Math.random() * base) | 0].slice());       // nekaj presežnih kock se prekrije
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const order = cubes.map((_, i) => i).sort((i, j) => cubes[i].tx - cubes[j].tx || cubes[i].ty - cubes[j].ty);
+    wordPos = new Array(n); order.forEach((ci, k) => { wordPos[ci] = [cx + pts[k][0] * cellW, cy + pts[k][1] * cellW]; });
+    wordScale = (cellW * 0.9) / size;
+  }
+  function toggleWord() {
+    const t = performance.now() - t0;
+    if (cubes.some((c) => c.gT >= 0)) return;                      // vrtinec še teče
+    if (!wordPos) buildWord();
+    wordShown = !wordShown;
+    const ord = cubes.map((_, i) => i).sort(() => Math.random() - 0.5);
+    ord.forEach((ci, k) => {
+      const c = cubes[ci];
+      c.fx = c.gx; c.fy = c.gy; c.fs = c.gs;
+      c.nx = wordShown ? wordPos[ci][0] : c.tx; c.ny = wordShown ? wordPos[ci][1] : c.ty; c.ns = wordShown ? wordScale : 1;
+      c.gd = (k / cubes.length) * 900; c.gT = t + c.gd;                // kocko po kocko
+    });
+    vortex = { t, end: t + 900 + G_DUR };
+    try { navigator.vibrate && navigator.vibrate(14); } catch { /* prezri */ }
+  }
+  function drawVortex(t) {
+    if (!vortex) return;
+    const u = (t - vortex.t) / (vortex.end - vortex.t);
+    if (u >= 1) { vortex = null; return; }
+    const al = u < 0.15 ? u / 0.15 : u > 0.8 ? (1 - u) / 0.2 : 1, R = rxW * 0.78, ang = u * 9;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = glowMode; ctx.strokeStyle = css(ACC); ctx.lineCap = 'round';
+    ctx.globalAlpha = al * 0.9; ctx.lineWidth = 2.5;
+    for (let a = 0; a < 4; a++) { ctx.beginPath(); ctx.arc(cx, cy * 1, R, ang + a * 1.571, ang + a * 1.571 + 0.9); ctx.stroke(); }
+    ctx.globalAlpha = al * 0.35; ctx.lineWidth = 1.2; ctx.setLineDash([4, 9]);
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.82, -ang * 0.7, -ang * 0.7 + 5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  function burst(bx, by) {
+    const id = bursts.length;
+    const ty = wowStyle();
+    bursts.push({ x: bx, y: by, ty, t: performance.now() - t0, done: new Uint8Array(cubes.length), done2: new Uint8Array(cubes.length) });
+    rings.push({ x: bx, y: by, ty, t: performance.now() - t0 });
+    for (let i = 0; i < (ty === 'C' ? 6 : Math.min(28, T.sparks / 3)); i++) {
+      const a = Math.random() * Math.PI * 2, v = rnd(120, 420);
+      sparks.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: rnd(500, 1000), s: rnd(1.4, 3.2), c: Math.random() < 0.65 ? css(ACC) : css(WHITE) });
+    }
+    try { navigator.vibrate && navigator.vibrate(14); } catch { /* prezri */ }
+    if (bursts.length > 6) bursts.shift();
+  }
+  function applyBursts(t) {
+    const R = rxW * 0.55, speed = rxW * 1.6 / 1000;              // px/ms hitrost vala
+    for (const b of bursts) {
+      for (let i = 0; i < cubes.length; i++) {
+        const c = cubes[i], dx = c.tx - b.x, dy = c.ty - b.y, d = Math.hypot(dx, dy) || 1;
+        const fo = Math.exp(-Math.pow(d / R, 2)) * 0.85 + 0.15;
+        if (b.ty === 'B') {                                        // Črna luknja: kocke se posrkajo v točko, nato eksplodirajo
+          if (!b.done[i] && t - b.t >= d / (speed * 2.2)) {
+            b.done[i] = 1;
+            const pw = cell * 30 * (0.5 + fo);
+            c.kvx -= (dx / d) * pw; c.kvy -= (dy / d) * pw; c.kvz -= 500 * fo; c.kvr += rnd(-1, 1) * 18; c.kf = Math.max(c.kf, 0.5);
+          }
+          if (!b.done2[i] && t - b.t >= 420 + d / (speed * 4)) {
+            b.done2[i] = 1;
+            const pw = cell * 62 * fo * rnd(0.7, 1.3);
+            c.kvx += (dx / d) * pw; c.kvy += (dy / d) * pw; c.kvz += 1500 * fo; c.kvr += rnd(-1, 1) * 22 * fo; c.kf = 1;
+          }
+        } else if (b.ty === 'C') {                                 // Digitalni preobrat: val obrne vsako kocko, brez odboja
+          if (!b.done[i] && t - b.t >= d / (speed * 1.3)) {
+            b.done[i] = 1; c.flipT = t; c.kf = Math.max(c.kf, 0.4);
+          }
+        } else if (b.ty === 'D') {                                 // Tornado: lijak se zavrti okoli točke klika
+          if (!b.done[i] && t - b.t >= d / (speed * 2.2)) {
+            b.done[i] = 1; c.swT = t; c.swX = ox + Math.max(rxW * 0.25, Math.min(rxW * 0.75, b.x - ox)); c.swA = rnd(-0.6, 0.6); c.exD = Math.random(); c.kf = Math.max(c.kf, 0.2);
+          }
+        } else if (b.ty === 'E') {                                 // Razlet in vrnitev: daleč ven, nato zlaganje nazaj
+          if (!b.done[i] && t - b.t >= d / (speed * 1.6)) {
+            b.done[i] = 1; c.exT = t;
+            const dist = Math.max(innerWidth, innerHeight) * rnd(0.22, 0.5) * (0.55 + fo * 0.6);
+            c.exX = (dx / d) * dist + rnd(-1, 1) * cell * 4; c.exY = (dy / d) * dist + rnd(-1, 1) * cell * 4;
+            c.exZ = rnd(100, 650); c.exR = rnd(-1, 1) * 6; c.exD = rnd(0.05, 0.34);
+          }
+        } else if (!b.done[i] && t - b.t >= d / speed) {            // A · Udarni val
+          b.done[i] = 1;
+          const pw = cell * 36 * fo * rnd(0.7, 1.3);
+          c.kvx += (dx / d) * pw; c.kvy += (dy / d) * pw;
+          c.kvz += 1100 * fo * rnd(0.6, 1.2);
+          c.kvr += rnd(-1, 1) * 14 * fo;
+          c.kf = Math.max(c.kf, 0.95 * fo + 0.05);
+        }
+      }
+    }
+  }
+  function stepKinetics(dt) {
+    const k = 38, damp = 4.2, g = Math.exp(-dt * 2.4);
+    for (const c of cubes) {
+      c.kvx += (-k * c.kx - damp * c.kvx) * dt; c.kx += c.kvx * dt;
+      c.kvy += (-k * c.ky - damp * c.kvy) * dt; c.ky += c.kvy * dt;
+      c.kvz += (-k * c.kz - damp * c.kvz) * dt; c.kz += c.kvz * dt;
+      c.kvr += (-k * c.kr - damp * c.kvr) * dt; c.kr += c.kvr * dt;
+      c.kf *= g;
+    }
+  }
+  function drawRings(t) {
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i], u = Math.max(0, (t - r.t) / (r.ty === 'B' ? 1100 : r.ty === 'D' || r.ty === 'E' ? 1500 : 900));
+      if (u >= 1) { rings.splice(i, 1); continue; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = glowMode;
+      if (r.ty === 'B') {                                          // jedro: najprej se stisne, nato eksplodira v obroč
+        const pre = clamp01(u / 0.38), post = clamp01((u - 0.38) / 0.62);
+        const rad = u < 0.38 ? (1 - pre) * rxW * 0.3 + 6 : easeOut(post) * rxW * 1.1;
+        ctx.globalAlpha = u < 0.38 ? 0.35 + 0.5 * pre : (1 - post) * 0.9;
+        ctx.strokeStyle = css(ACC); ctx.lineWidth = u < 0.38 ? 2 : 4 * (1 - post) + 1;
+        ctx.beginPath(); ctx.arc(r.x, r.y, Math.max(1, rad), 0, Math.PI * 2); ctx.stroke();
+        if (u < 0.5) { const g = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 60); g.addColorStop(0, `rgba(${ACC[0]},${ACC[1]},${ACC[2]},${0.7 * pre})`); g.addColorStop(1, `rgba(${ACC[0]},${ACC[1]},${ACC[2]},0)`); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(r.x - 60, r.y - 60, 120, 120); }
+      } else if (r.ty === 'D') {                                   // vrteči se loki
+        const rad = (0.25 + easeOut(u) * 0.75) * rxW * 0.7, ang = u * 5;
+        ctx.strokeStyle = css(ACC); ctx.lineWidth = 3 * (1 - u) + 1;
+        for (let a = 0; a < 3; a++) { ctx.globalAlpha = (1 - u) * 0.85; ctx.beginPath(); ctx.arc(r.x, r.y, rad, ang + a * 2.09, ang + a * 2.09 + 1.1); ctx.stroke(); }
+        ctx.globalAlpha = (1 - u) * 0.3; ctx.beginPath(); ctx.arc(r.x, r.y, rad * 0.6, -ang, -ang + 4.2); ctx.stroke();
+      } else if (r.ty === 'C') {                                   // tanka skenirna črta v obliki obroča
+        const e = easeOut(u), rad = e * rxW * 0.95;
+        ctx.globalAlpha = (1 - u) * 0.9; ctx.strokeStyle = css(ACC); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = (1 - u) * 0.4; ctx.setLineDash([6, 10]); ctx.beginPath(); ctx.arc(r.x, r.y, rad * 0.86, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      } else {
+        const e = 1 - Math.pow(1 - u, 3), rad = e * rxW * 0.9;
+        ctx.globalAlpha = (1 - u) * 0.8; ctx.strokeStyle = css(ACC); ctx.lineWidth = 3 * (1 - u) + 1;
+        ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = (1 - u) * 0.25; ctx.lineWidth = 14 * (1 - u);
+        ctx.beginPath(); ctx.arc(r.x, r.y, rad * 0.92, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  function onGateDown(e) {
+    if (!gate || entered || done || reduce.matches) return;
+    if (e.target.closest && e.target.closest('button, a, input, select, textarea, [role="button"]')) return;
+    if (performance.now() - t0 < tHold) return;                   // šele ko se znak sestavi
+    if (e.target.closest && e.target.closest('.gate-brand')) return wowStyle() === 'F' ? toggleWord() : burst(cx, cy);   // klik na majhen logotip → val iz središča znaka
+    if (wowStyle() === 'F') { if (Math.hypot(e.clientX - cx, e.clientY - cy) < rxW * 0.8) toggleWord(); return; }
+    if (!inRx(e.clientX, e.clientY)) return;
+    burst(e.clientX, e.clientY);
+  }
+  if (gate) gate.el.addEventListener('pointerdown', onGateDown);
+
   function frame(now) {
     const t = now - t0;
+    if (gate && !entered && t > tHold) { const dt = Math.min(0.05, Math.max(0.001, (t - lastT) / 1000)); applyBursts(t); stepKinetics(dt); }
+    lastT = t;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -407,6 +646,9 @@ async function play(mode) {
         drawCube(x, y, z, size * (1 - 0.45 * k), c.sp * k, -c.sp * k * 0.7, c.sp * k * 0.4, c, alpha, k < 0.15 ? 0.3 * (1 - k / 0.15) : 0);
       }
     }
+
+    if (gate && rings.length) drawRings(t);
+    if (gate && vortex) drawVortex(t);
 
     // Delci
     if (sparks.length) {
