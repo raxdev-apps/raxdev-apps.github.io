@@ -20,7 +20,7 @@
   var SB_KEY = 'sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp';
   var SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
   var TOKEN_KEY = 'sb-aruqrtbptaypfivhpoxe-auth-token';
-  var TABLE = 'game_saves';
+  var TABLE = 'app_saves';
   var DEBOUNCE = 3000;
 
   var T = {
@@ -109,7 +109,7 @@
   }
 
   function fetchCloud(c) {
-    return c.from(TABLE).select('data, updated_at').eq('user_id', user.id).eq('game', opt.app).maybeSingle()
+    return c.from(TABLE).select('data, updated_at').eq('user_id', user.id).eq('app', opt.app).maybeSingle()
       .then(function (r) { if (r.error) throw r.error; return r.data; });
   }
   function upload(snap) {
@@ -119,7 +119,7 @@
     status = { state: 'saving', at: status.at }; emit();
     return sb().then(function (c) {
       var now = new Date().toISOString();
-      return c.from(TABLE).upsert({ user_id: user.id, game: opt.app, data: { v: 1, keys: snap }, updated_at: now }, { onConflict: 'user_id,game' })
+      return c.from(TABLE).upsert({ user_id: user.id, app: opt.app, data: { v: 1, keys: snap }, updated_at: now }, { onConflict: 'user_id,app' })
         .then(function (r) {
           if (r.error) throw r.error;
           meta({ hash: h, cloudAt: now, uid: user.id }); lastHash = h;
@@ -309,7 +309,7 @@
   /* ---------- init ---------- */
   function init(o) {
     opt = o || {};
-    if (!opt.app) throw new Error('RXCloud.init: app is required');
+    if (!opt.app || String(opt.app).length > 40) throw new Error('RXCloud.init: app is required (max 40 chars)');
     setLang();
     // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
     try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
