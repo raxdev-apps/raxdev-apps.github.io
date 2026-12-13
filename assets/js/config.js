@@ -5,8 +5,8 @@ export const CONFIG = {
   contactEmail: 'janez.rakovec28@gmail.com',
   siteUrl: 'https://raxdev-apps.github.io/',
   supabase: {
-    url: '',      // npr. https://xxxx.supabase.co
-    anonKey: ''   // javni anon ključ
+    url: 'https://aruqrtbptaypfivhpoxe.supabase.co',
+    anonKey: 'sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp' // javni publishable ključ (zaščita je v RLS)
   },
   form: {
     rateLimitSeconds: 60   // najmanjši razmik med dvema oddajama iz istega brskalnika

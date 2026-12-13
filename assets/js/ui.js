@@ -1,6 +1,7 @@
 // Meni, okno za prijavo (demo), deljenje kode priporočila, obvestila.
 import { CONFIG } from './config.js';
 import { t } from './i18n.js';
+import { signInWithGoogle } from './auth.js';
 
 let toastTimer = 0;
 export function toast(msg) {
@@ -37,8 +38,12 @@ export function initActions() {
     const action = el.dataset.action;
 
     if (action === 'login') {
-      // F4: tukaj se sproži supabase.auth.signInWithOAuth({ provider: 'google' }).
-      if (dialog?.showModal) dialog.showModal(); else toast(t('toast.demo'));
+      try {
+        const started = await signInWithGoogle();
+        if (!started && dialog?.showModal) dialog.showModal();
+      } catch (err) {
+        toast(err?.message || t('toast.demo'));
+      }
     }
 
     if (action === 'copy-ref') {
