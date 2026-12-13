@@ -558,7 +558,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/casino-tycoon.png"
     },
     {
       "id": "ratescape",
@@ -857,7 +858,8 @@
         "sl": "assets/products/ratescape/keyart-sl.webp",
         "en": "assets/products/ratescape/keyart-en.webp"
       },
-      "version": "2.0.0"
+      "version": "2.0.0",
+      "icon": "assets/icons/apps/ratescape.png"
     },
     {
       "id": "cutreceipt",
@@ -1080,7 +1082,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/cutreceipt.png"
     },
     {
       "id": "cleanscan-studio",
@@ -1303,7 +1306,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/cleanscan-studio.png"
     },
     {
       "id": "life-path",
@@ -1606,7 +1610,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/life-path.png"
     },
     {
       "id": "goalcompound",
@@ -1916,7 +1921,8 @@
       "cover": {
         "sl": "assets/products/goalcompound/keyart-sl.webp",
         "en": "assets/products/goalcompound/keyart-en.webp"
-      }
+      },
+      "icon": "assets/icons/apps/goalcompound.png"
     },
     {
       "id": "welcomi360",
@@ -2139,7 +2145,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/welcomi360.png"
     },
     {
       "id": "chefdice",
@@ -2431,7 +2438,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/chefdice.png"
     },
     {
       "id": "rakagame",
@@ -2795,7 +2803,8 @@
             }
           }
         ]
-      }
+      },
+      "icon": "assets/icons/apps/looloot.png"
     }
   ],
   "banner": {

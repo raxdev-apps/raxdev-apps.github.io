@@ -288,7 +288,7 @@
   }
 
   /* ---------- moje aplikacije ---------- */
-  var ICON = { cutreceipt: 'icon.svg', chefdice: 'img/icon-192.png' };   // drugje: icons/icon-192.png
+  var ICON = { cutreceipt: 'icon.svg', chefdice: 'img/icon-192.png', 'cleanscan-studio': 'icon-192.png', welcomi360: 'icons/logo.svg' };   // drugje: icons/icon-192.png
   function catalog() {
     if (!CAT) CAT = fetch('/catalog.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (c) { return (c && c.projects) || []; }).catch(function () { CAT = null; return []; });
@@ -309,7 +309,8 @@
     var id = String(p.id || ''), hue = 0;
     for (var i = 0; i < id.length; i++) hue = (hue * 31 + id.charCodeAt(i)) % 360;
     var ini = p.initials || id.replace(/[^a-z0-9]/gi, ' ').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
-    var src = p.path ? p.path + (ICON[id] || 'icons/icon-192.png') : '';
+    /* prava ikona aplikacije: catalog.json → icon (kopija v /assets/icons/apps/), sicer ikona iz mape aplikacije */
+    var src = p.icon ? '/' + String(p.icon).replace(/^\//, '') : p.path ? p.path + (ICON[id] || 'icons/icon-192.png') : '';
     return '<span class="rxc-ic2" style="--h:' + hue + '" aria-hidden="true"><em>' + esc(ini) + '</em>' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
   }
   function tile(p, r) {
