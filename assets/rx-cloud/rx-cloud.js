@@ -12,6 +12,11 @@
  * Neobvezno: lang ('sl'|'en'), theme ('dark'|'light'|'auto'), describe(snapshot) → kratek opis
  *            napredka (izbira ob sporu in seznam »Moje aplikacije«), onRestore() → kaj storiti po
  *            prenosu iz oblaka (privzeto reload).
+ * slot:  CSS selektor praznega mesta v glavi (za aplikacije, ki glavo pogosto na novo izrišejo): en sam gumb
+ *        se sam prestavi v prvo vidno mesto, odprt meni ostane odprt.
+ * every: najmanj toliko sekund med dvema sprotnima pošiljanjema v oblak (igre, ki shranjujejo nenehno).
+   pack / unpack: (keys, localKeys) - zasebna polja, ki nikoli ne zapustijo naprave
+ * theme: tudi 'bg' – svetla/temna tema po barvi ozadja strani.
  * Okence računa pokaže vse aplikacije s shranjenim napredkom (čas uporabe, zadnja uporaba, opis)
  * in ostale aplikacije iz /catalog.json. Podatki drugega računa na isti napravi se nikoli ne
  * prenesejo v nov račun (shranijo se v rx_backup_<app>).
@@ -62,7 +67,7 @@
 
   var opt = {}, L = T.sl, sbPromise = null, user = null, syncing = false, timer = 0;
   var ready = false, base = {}, hubHtml = '', hubAt = 0, CAT = null;
-  var lastError = '', log = [], status = { state: 'idle', at: 0 }, listeners = [], lastHash = null, conflictOpen = false;
+  var lastError = '', log = [], status = { state: 'idle', at: 0 }, listeners = [], lastHash = null, conflictOpen = false, lastUp = 0;
 
   /* ---------- helpers ---------- */
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -93,7 +98,12 @@
     if (typeof K === 'function') return !!K(k);
     return false;
   }
+  // pack: kaj sme zapustiti napravo (zasebna polja odstranimo); unpack: ob prenosu jih vrnemo iz naprave.
   function snapshot() {
+    var out = rawSnapshot();
+    return typeof opt.pack === 'function' && Object.keys(out).length ? opt.pack(out) : out;
+  }
+  function rawSnapshot() {
     var out = {};
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (matchKey(k)) out[k] = localStorage.getItem(k); } } catch (e) {}
     return out;
@@ -136,6 +146,7 @@
     // Praznega stanja nikoli ne pošljemo: izbrisani podatki na napravi ne smejo pobrisati oblaka.
     if (opt.hubOnly || !user || isEmpty(snap)) return Promise.resolve();
     var body = stable(snap), h = hash(body);
+    lastUp = Date.now();
     status = { state: 'saving', at: status.at }; emit();
     var p = usage(), st = statsFor(p);
     var sum = typeof opt.describe === 'function' ? String(safe(opt.describe, snap) || '').slice(0, 140) : '';
@@ -179,14 +190,18 @@
       .finally(function () { syncing = false; });
   }
   function restore(cloud, at, quiet) {
+    // quiet = drug račun na tej napravi: tujih zasebnih polj ne prenašamo vanj
+    var full = !quiet && typeof opt.unpack === 'function' ? opt.unpack(cloud, rawSnapshot()) : cloud;
     var removed = Object.keys(snapshot()).filter(function (k) { return !(k in cloud); });
-    applySnapshot(cloud);
+    applySnapshot(full);
     var h = hash(stable(cloud));
     meta({ hash: h, cloudAt: at, uid: user.id }); lastHash = h;
     if (!quiet) ls('rx_cloud_restored', '1');
-    if (typeof opt.onRestore === 'function') { opt.onRestore(cloud); if (!quiet) toast(L.restored); status = { state: at ? 'saved' : 'idle', at: at ? Date.parse(at) : 0 }; emit(); }
+    if (typeof opt.onRestore === 'function') { opt.onRestore(full); if (!quiet) toast(L.restored); status = { state: at ? 'saved' : 'idle', at: at ? Date.parse(at) : 0 }; emit(); }
     else {
-      try { sessionStorage.setItem('rx_cloud_pending', JSON.stringify({ set: cloud, remove: removed })); } catch (e) {}
+      try { sessionStorage.setItem('rx_cloud_pending', JSON.stringify({ set: full, remove: removed })); } catch (e) {}
+      // Igra ob zapiranju strani lahko še enkrat shrani staro stanje: to ne sme priti v oblak.
+      ready = false; clearTimeout(timer);
       location.reload();
     }
   }
@@ -196,6 +211,7 @@
   function check() {
     if (opt.hubOnly || !user || !ready || syncing || conflictOpen) return;
     var snap = snapshot(), h = hash(stable(snap));
+    if (opt.every && Date.now() - lastUp < opt.every * 1000) return;
     if (h !== lastHash || (usage().d || 0) >= 300) upload(snap);
   }
   function flush() { clearTimeout(timer); if (opt.hubOnly || !user || !ready || syncing || conflictOpen) return Promise.resolve(); var s = snapshot(), h = hash(stable(s)); return h !== lastHash || (usage().d || 0) >= 30 ? upload(s) : Promise.resolve(); }
@@ -223,6 +239,7 @@
     '.rxc-a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-tx);white-space:nowrap}' +
     '.rxc-av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 60%,transparent);display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#04120a;font-weight:700}' +
     '.rxc-dot{width:8px;height:8px;border-radius:50%;background:#8E918F;flex:none}.rxc-dot[data-s=saved]{background:#34A853}.rxc-dot[data-s=saving]{background:#FBBC05}.rxc-dot[data-s=offline]{background:#EA4335}' +
+    '[data-rx-slot]{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:var(--rxc-s,40px);min-height:var(--rxc-s,40px)}.rxc-holder{display:inline-flex}' +
     '.rxc-pop{position:absolute;z-index:2147483000;top:calc(100% + 8px);right:0;min-width:290px;max-width:92vw;padding:16px;border-radius:16px;background:var(--p-bg);color:var(--p-tx);border:1px solid var(--p-line);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:left}' +
     '.rxc-pop[hidden]{display:none}.rxc-pop b{display:block;font-size:15px;margin-bottom:2px}.rxc-pop small{display:block;color:var(--p-tx2);font-size:13px;font-weight:400;word-break:break-all}' +
     '.rxc-st{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px;color:var(--p-tx2);font-weight:400}' +
@@ -236,7 +253,7 @@
     '.rxc[data-compact] .rxc-a{position:relative;width:var(--rxc-s,40px);height:var(--rxc-s,40px);min-height:0;padding:0;justify-content:center;gap:0}' +
     '.rxc[data-compact] .rxc-a .rxc-av{width:calc(var(--rxc-s,40px) - 8px);height:calc(var(--rxc-s,40px) - 8px)}' +
     '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
-    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}' +
+    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 84px);overflow:auto}' +
     '.rxc-hh{margin:16px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-tx2);font-weight:600}' +
     '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
     '.rxc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
@@ -264,6 +281,15 @@
 
   function theme() {
     var t = typeof opt.theme === 'function' ? safeCall(opt.theme) || 'dark' : (opt.theme || 'auto');
+    if (t === 'bg') {
+      t = 'dark';
+      [document.body, document.documentElement].some(function (el) {
+        var c = el && getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (!c || (c.length > 3 && +c[3] === 0)) return false;
+        if (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 140) t = 'light';
+        return true;
+      });
+    }
     if (t === 'auto') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     return t;
   }
@@ -448,6 +474,34 @@
   }
 
   /* ---------- init ---------- */
+  function slots() {
+    var holder = document.createElement('span'); holder.className = 'rxc-holder';
+    var queued = false, popY = 0;
+    // igra lahko svojo glavo med tekom izriše na novo: gumb in odprt meni takoj (pred izrisom) vrnemo nazaj
+    holder.addEventListener('scroll', function (e) { popY = e.target.scrollTop; }, true);
+    function place() {
+      queued = false;
+      var all = document.querySelectorAll(opt.slot), to = null;
+      // prednost ima mesto, ki je res na vrhu (ne skrito za začetnim zaslonom); sicer ostane, kjer je
+      var shown = [].filter.call(all, function (el) { return el.getClientRects().length; });
+      for (var i = 0; i < shown.length && !to; i++) {
+        var r = shown[i].getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && shown[i].contains(hit)) to = shown[i];
+      }
+      if (!to && shown.indexOf(holder.parentNode) < 0) to = shown[0] || null;
+      if (to && holder.parentNode !== to) {
+        var pop = holder.querySelector('.rxc-pop'), y = pop ? popY : 0;
+        to.appendChild(holder); if (pop) pop.scrollTop = y;
+      }
+      if (holder.firstChild && holder.firstChild.dataset.theme !== theme()) render();
+    }
+    function later() { if (!queued) { queued = true; setTimeout(place, 30); } }
+    mount(holder);
+    new MutationObserver(function () { if (holder.isConnected) later(); else place(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    window.addEventListener('resize', later);
+    setInterval(place, 1000);
+    place();
+  }
   function init(o) {
     opt = o || {};
     if (!opt.app || String(opt.app).length > 40) throw new Error('RXCloud.init: app is required (max 40 chars)');
@@ -456,7 +510,7 @@
     // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
     try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var ready = function () { mount(opt.mount); };
+    var ready = function () { mount(opt.mount); if (opt.slot) slots(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
     if (!opt.hubOnly) watch();
 
