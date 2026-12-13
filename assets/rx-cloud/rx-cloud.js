@@ -134,7 +134,7 @@
   }
   function upload(snap) {
     // Praznega stanja nikoli ne pošljemo: izbrisani podatki na napravi ne smejo pobrisati oblaka.
-    if (!user || isEmpty(snap)) return Promise.resolve();
+    if (opt.hubOnly || !user || isEmpty(snap)) return Promise.resolve();
     var body = stable(snap), h = hash(body);
     status = { state: 'saving', at: status.at }; emit();
     var p = usage(), st = statsFor(p);
@@ -153,7 +153,7 @@
 
   /** Prva uskladitev po prijavi / ob nalaganju. */
   function reconcile() {
-    if (!user || syncing) return Promise.resolve();
+    if (opt.hubOnly || !user || syncing) return Promise.resolve();
     syncing = true;
     return sb().then(fetchCloud).then(function (row) {
       var local = snapshot(), localStr = stable(local), localH = hash(localStr), m = meta();
@@ -194,11 +194,11 @@
   /* ---------- spremljanje sprememb ---------- */
   function schedule() { clearTimeout(timer); timer = setTimeout(check, DEBOUNCE); }
   function check() {
-    if (!user || !ready || syncing || conflictOpen) return;
+    if (opt.hubOnly || !user || !ready || syncing || conflictOpen) return;
     var snap = snapshot(), h = hash(stable(snap));
     if (h !== lastHash || (usage().d || 0) >= 300) upload(snap);
   }
-  function flush() { clearTimeout(timer); if (!user || !ready || syncing || conflictOpen) return Promise.resolve(); var s = snapshot(), h = hash(stable(s)); return h !== lastHash || (usage().d || 0) >= 30 ? upload(s) : Promise.resolve(); }
+  function flush() { clearTimeout(timer); if (opt.hubOnly || !user || !ready || syncing || conflictOpen) return Promise.resolve(); var s = snapshot(), h = hash(stable(s)); return h !== lastHash || (usage().d || 0) >= 30 ? upload(s) : Promise.resolve(); }
   function watch() {
     try {
       var orig = Storage.prototype.setItem, origRm = Storage.prototype.removeItem;
@@ -378,8 +378,8 @@
       box.innerHTML = '<button type="button" class="rxc-a" aria-haspopup="true" aria-label="' + esc(L.account + ': ' + p.email) + '">' + avatar(p) +
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
-        '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>' +
-        '<div class="rxc-row"><button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button><button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div><div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
+        (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
+        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div><div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
       box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) loadHub(); };
       pop.onclick = function (e) {
@@ -451,13 +451,13 @@
     opt = o || {};
     if (!opt.app || String(opt.app).length > 40) throw new Error('RXCloud.init: app is required (max 40 chars)');
     setLang();
-    var p0 = usage(); p0.s = (p0.s || 0) + 1; usage(p0);
+    if (!opt.hubOnly) { var p0 = usage(); p0.s = (p0.s || 0) + 1; usage(p0); }
     // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
     try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var ready = function () { mount(opt.mount); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
-    watch();
+    if (!opt.hubOnly) watch();
 
     var params = new URLSearchParams(location.search);
     var returning = params.has('code');
