@@ -22,6 +22,8 @@ def main():
     # Glava: <base>, brez intra in modulepreload, drug vstopni skript.
     top = top.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../">', 1)
     top = re.sub(r"try\{if\(!localStorage\.getItem\('rx_intro_seen'\).*?catch\(e\)\{\}", '', top, count=1, flags=re.S)
+    # Novejša glava: vrata za uvodno animacijo (rx-intro / rx-gate) na podstraneh zaklenejo drsenje, zato jih odstranimo.
+    top = re.sub(r"try\{if\(!matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)\{.*?rx-gate'\)\}\}catch\(e\)\{\}", '', top, count=1, flags=re.S)
     top = top.replace('<link rel="modulepreload" href="assets/js/main.js">\n', '')
     top = top.replace('<script type="module" src="assets/js/main.js"></script>', '<script type="module" src="assets/js/product.js"></script>')
     top = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="https://raxdev-apps.github.io/izdelki/{ID}/">', top)
