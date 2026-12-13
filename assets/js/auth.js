@@ -61,20 +61,11 @@ function render() {
   const p = user ? profile(user) : null;
   document.documentElement.classList.toggle('rx-signed-in', !!user);
 
+  // Prijavljen: gumb z Googlom zamenja račun iz skupne knjižnice RXCloud (okence »Moje aplikacije«).
   document.querySelectorAll('.btn-google[data-action="login"]').forEach((btn) => {
-    let acc = btn.nextElementSibling?.classList.contains('btn-account') ? btn.nextElementSibling : null;
-    if (!user) { btn.hidden = false; acc?.remove(); return; }
-    btn.hidden = true;
-    if (!acc) {
-      acc = document.createElement('button');
-      acc.type = 'button';
-      acc.className = 'btn-account';
-      acc.dataset.action = 'account';
-      btn.after(acc);
-    }
-    acc.setAttribute('aria-label', `${t('auth.account')}: ${p.email}`);
-    acc.title = p.email;
-    acc.innerHTML = `${avatarHtml(p)}<span>${esc(p.first)}</span>`;
+    btn.hidden = !!user;
+    const mnt = btn.nextElementSibling?.classList.contains('rx-mount') ? btn.nextElementSibling : null;
+    if (mnt) mnt.hidden = !user;
   });
 
   // Kartica »En račun za vse igre«.
@@ -102,7 +93,18 @@ function render() {
   }
 }
 
-/** Ob vsakem nalaganju: obdela vrnitev z Googla (?code=…) in obnovi shranjeno sejo. */
+function loadRx() {
+  return new Promise((resolve, reject) => {
+    if (window.RXCloud) return resolve(window.RXCloud);
+    const el = document.createElement('script');
+    el.src = '/assets/rx-cloud/rx-cloud.js';
+    el.onload = () => resolve(window.RXCloud);
+    el.onerror = reject;
+    document.head.appendChild(el);
+  });
+}
+
+/** Ob vsakem nalaganju: prijavo in okence »Moje aplikacije« prevzame skupna knjižnica RXCloud (ista seja kot v igrah). */
 export async function initAuth({ onToast } = {}) {
   const params = new URLSearchParams(location.search);
   const returning = params.has('code');
@@ -118,22 +120,27 @@ export async function initAuth({ onToast } = {}) {
   document.addEventListener('rx:lang', render);
   if (!returning && !hasStored) return; // anonimni obiskovalec: knjižnice ne nalagamo po nepotrebnem
 
-  const sb = await getClient();
-  if (!sb) return;
-  sb.auth.onAuthStateChange((event, session) => {
-    const was = !!user;
-    user = session?.user || null;
+  // Mesto za račun ob vsakem gumbu »Prijava z Google«.
+  document.querySelectorAll('.btn-google[data-action="login"]').forEach((btn) => {
+    if (btn.nextElementSibling?.classList.contains('rx-mount')) return;
+    const m = document.createElement('span');
+    m.className = 'rx-mount';
+    m.hidden = true;
+    btn.after(m);
+  });
+
+  let RX;
+  try { RX = await loadRx(); } catch { return; }
+  RX.onChange(({ user: u }) => {
+    user = u || null;
     render();
-    if (event === 'SIGNED_OUT' && was) location.reload();
     document.dispatchEvent(new CustomEvent('rx:auth', { detail: { user } }));
   });
-  const { data } = await sb.auth.getSession();
-  user = data?.session?.user || null;
-  render();
-  if (returning && location.search.includes('code=')) history.replaceState(null, '', returnUrl() + location.hash);
-  if (t('auth.welcome') === 'auth.welcome') {
-    await new Promise((r) => { document.addEventListener('rx:lang', r, { once: true }); setTimeout(r, 4000); });
-    render();
-  }
-  if (returning) onToast?.(user ? `${t('auth.welcome')}, ${profile(user).first}!` : t('auth.failed'));
+  RX.init({
+    app: 'raxdev-home',
+    hubOnly: true,
+    mount: '.rx-mount',
+    theme: () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'),
+    lang: () => document.documentElement.lang || 'sl'
+  });
 }
