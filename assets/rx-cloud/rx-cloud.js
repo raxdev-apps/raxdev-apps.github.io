@@ -10,7 +10,11 @@
  * mount: element ali CSS selektor (ali več), kamor se vstavi gumb »Prijava z Google«.
  *        Namesto tega lahko v HTML dodaš <div data-rx-login></div>.
  * Neobvezno: lang ('sl'|'en'), theme ('dark'|'light'|'auto'), describe(snapshot) → kratek opis
- *            napredka za izbiro ob sporu, onRestore() → kaj storiti po prenosu iz oblaka (privzeto reload).
+ *            napredka (izbira ob sporu in seznam »Moje aplikacije«), onRestore() → kaj storiti po
+ *            prenosu iz oblaka (privzeto reload).
+ * Okence računa pokaže vse aplikacije s shranjenim napredkom (čas uporabe, zadnja uporaba, opis)
+ * in ostale aplikacije iz /catalog.json. Podatki drugega računa na isti napravi se nikoli ne
+ * prenesejo v nov račun (shranijo se v rx_backup_<app>).
  */
 (function () {
   'use strict';
@@ -30,14 +34,18 @@
       welcome: 'Dobrodošli', failed: 'Prijava ni uspela', restored: 'Napredek je prenesen iz oblaka',
       conflictT: 'Kateri napredek obdržim?', conflictP: 'Na tej napravi in v oblaku je shranjen različen napredek.',
       device: 'Ta naprava', cloud: 'Oblak', keep: 'Obdrži', cancel: 'Odloči kasneje',
-      hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.' },
+      hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.',
+      apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
+      priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
     en: { login: 'Sign in with Google', account: 'Account', logout: 'Sign out', syncNow: 'Sync now',
       saved: 'Saved to cloud', saving: 'Saving …', offline: 'Offline – saved on this device',
       never: 'Not saved to cloud yet', ago: '', justNow: 'just now', min: 'min ago', h: 'h ago',
       welcome: 'Welcome', failed: 'Sign-in failed', restored: 'Progress restored from the cloud',
       conflictT: 'Which progress should I keep?', conflictP: 'This device and the cloud have different progress saved.',
       device: 'This device', cloud: 'Cloud', keep: 'Keep', cancel: 'Decide later',
-      hint: 'Sign in and your progress is saved to the cloud – available on all devices.' }
+      hint: 'Sign in and your progress is saved to the cloud – available on all devices.',
+      apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
+      priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
   };
 
   /* Prenos iz oblaka še enkrat zapišemo ob naslednjem nalaganju, PREDEN se igra zažene
@@ -53,6 +61,7 @@
   } catch (e) {}
 
   var opt = {}, L = T.sl, sbPromise = null, user = null, syncing = false, timer = 0;
+  var ready = false, base = {}, hubHtml = '', hubAt = 0, CAT = null;
   var lastError = '', log = [], status = { state: 'idle', at: 0 }, listeners = [], lastHash = null, conflictOpen = false;
 
   /* ---------- helpers ---------- */
@@ -65,9 +74,20 @@
   function fail(where) { return function (e) { lastError = where + ': ' + ((e && (e.message || e.error_description || e.code)) || String(e)); note('ERR ' + lastError); status = { state: 'offline', at: status.at }; emit(); }; }
   function emit() { listeners.forEach(function (f) { try { f({ user: user, status: status }); } catch (e) {} }); render(); }
 
+  function statKey() { return 'rx_stat_' + opt.app; }
+  function usage(p) {
+    if (p) { ls(statKey(), JSON.stringify(p)); return p; }
+    try { return JSON.parse(ls(statKey())) || { d: 0, s: 0 }; } catch (e) { return { d: 0, s: 0 }; }
+  }
+  function tick() { if (document.visibilityState !== 'visible') return; var p = usage(); p.d = (p.d || 0) + 15; usage(p); }
+  function statsFor(p) {
+    var now = new Date().toISOString();
+    return { secs: Math.round((base.secs || 0) + (p.d || 0)), sessions: (base.sessions || 0) + (p.s || 0), first: base.first || now, last: now };
+  }
+
   function matchKey(k) {
     var K = opt.keys;
-    if (!k || k.indexOf('sb-') === 0 || k.indexOf('rx_sync_') === 0) return false;
+    if (!k || k.indexOf('sb-') === 0 || /^rx_(sync|stat|backup|cloud)_/.test(k)) return false;
     if (Array.isArray(K)) return K.indexOf(k) > -1;
     if (K instanceof RegExp) return K.test(k);
     if (typeof K === 'function') return !!K(k);
@@ -117,12 +137,15 @@
     if (!user || isEmpty(snap)) return Promise.resolve();
     var body = stable(snap), h = hash(body);
     status = { state: 'saving', at: status.at }; emit();
+    var p = usage(), st = statsFor(p);
+    var sum = typeof opt.describe === 'function' ? String(safe(opt.describe, snap) || '').slice(0, 140) : '';
     return sb().then(function (c) {
       var now = new Date().toISOString();
-      return c.from(TABLE).upsert({ user_id: user.id, app: opt.app, data: { v: 1, keys: snap }, updated_at: now }, { onConflict: 'user_id,app' })
+      return c.from(TABLE).upsert({ user_id: user.id, app: opt.app, data: { v: 1, keys: snap, stats: st, summary: sum }, updated_at: now }, { onConflict: 'user_id,app' })
         .then(function (r) {
           if (r.error) throw r.error;
-          meta({ hash: h, cloudAt: now, uid: user.id }); lastHash = h;
+          base = st; var q = usage(); usage({ d: Math.max(0, (q.d || 0) - (p.d || 0)), s: Math.max(0, (q.s || 0) - (p.s || 0)) });
+          meta({ hash: h, cloudAt: now, uid: user.id }); lastHash = h; hubAt = 0;
           status = { state: 'saved', at: Date.now() }; emit();
         });
     }).catch(fail('upload'));
@@ -137,7 +160,13 @@
       var cloud = row && row.data && row.data.keys ? row.data.keys : null;
       var sameUser = m.uid === user.id;
       note('reconcile local=' + Object.keys(local).length + ' cloud=' + (cloud ? Object.keys(cloud).length : 0));
-      lastHash = localH;
+      lastHash = localH; ready = true;
+      base = (row && row.data && row.data.stats) || {};
+      if (m.uid && m.uid !== user.id && !isEmpty(local)) {
+        note('data of another account on this device -> backup, not uploaded');
+        ls('rx_backup_' + opt.app, JSON.stringify({ uid: m.uid, at: new Date().toISOString(), keys: local }));
+        return restore(cloud && !isEmpty(cloud) ? cloud : {}, row ? row.updated_at : null, true);
+      }
       if (!cloud || isEmpty(cloud)) { if (!isEmpty(local)) return upload(local); status = { state: 'idle', at: 0 }; return emit(); }
       var cloudH = hash(stable(cloud));
       if (cloudH === localH) { meta({ hash: localH, cloudAt: row.updated_at, uid: user.id }); status = { state: 'saved', at: Date.parse(row.updated_at) }; return emit(); }
@@ -149,13 +178,13 @@
     }).catch(fail('reconcile'))
       .finally(function () { syncing = false; });
   }
-  function restore(cloud, at) {
+  function restore(cloud, at, quiet) {
     var removed = Object.keys(snapshot()).filter(function (k) { return !(k in cloud); });
     applySnapshot(cloud);
     var h = hash(stable(cloud));
     meta({ hash: h, cloudAt: at, uid: user.id }); lastHash = h;
-    ls('rx_cloud_restored', '1');
-    if (typeof opt.onRestore === 'function') { opt.onRestore(cloud); toast(L.restored); status = { state: 'saved', at: Date.parse(at) }; emit(); }
+    if (!quiet) ls('rx_cloud_restored', '1');
+    if (typeof opt.onRestore === 'function') { opt.onRestore(cloud); if (!quiet) toast(L.restored); status = { state: at ? 'saved' : 'idle', at: at ? Date.parse(at) : 0 }; emit(); }
     else {
       try { sessionStorage.setItem('rx_cloud_pending', JSON.stringify({ set: cloud, remove: removed })); } catch (e) {}
       location.reload();
@@ -165,18 +194,18 @@
   /* ---------- spremljanje sprememb ---------- */
   function schedule() { clearTimeout(timer); timer = setTimeout(check, DEBOUNCE); }
   function check() {
-    if (!user || syncing || conflictOpen) return;
+    if (!user || !ready || syncing || conflictOpen) return;
     var snap = snapshot(), h = hash(stable(snap));
-    if (h !== lastHash) upload(snap);
+    if (h !== lastHash || (usage().d || 0) >= 300) upload(snap);
   }
-  function flush() { clearTimeout(timer); if (!user || syncing || conflictOpen) return Promise.resolve(); var s = snapshot(), h = hash(stable(s)); return h !== lastHash ? upload(s) : Promise.resolve(); }
+  function flush() { clearTimeout(timer); if (!user || !ready || syncing || conflictOpen) return Promise.resolve(); var s = snapshot(), h = hash(stable(s)); return h !== lastHash || (usage().d || 0) >= 30 ? upload(s) : Promise.resolve(); }
   function watch() {
     try {
       var orig = Storage.prototype.setItem, origRm = Storage.prototype.removeItem;
       Storage.prototype.setItem = function (k) { var r = orig.apply(this, arguments); if (this === window.localStorage && matchKey(k)) schedule(); return r; };
       Storage.prototype.removeItem = function (k) { var r = origRm.apply(this, arguments); if (this === window.localStorage && matchKey(k)) schedule(); return r; };
     } catch (e) {}
-    setInterval(check, 30000);
+    setInterval(check, 30000); setInterval(tick, 15000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); else if (user) reconcile(); });
     window.addEventListener('pagehide', flush);
     window.addEventListener('online', function () { if (user) reconcile(); });
@@ -207,6 +236,30 @@
     '.rxc[data-compact] .rxc-a{position:relative;width:var(--rxc-s,40px);height:var(--rxc-s,40px);min-height:0;padding:0;justify-content:center;gap:0}' +
     '.rxc[data-compact] .rxc-a .rxc-av{width:calc(var(--rxc-s,40px) - 8px);height:calc(var(--rxc-s,40px) - 8px)}' +
     '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
+    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}' +
+    '.rxc-hh{margin:16px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-tx2);font-weight:600}' +
+    '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
+    '.rxc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
+    '.rxc-pop .rxc-app{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:14px;border:1px solid var(--p-line);color:var(--p-tx);text-decoration:none;text-align:center;min-width:0;transition:border-color .2s,transform .2s,background .2s}' +
+    '.rxc-pop a.rxc-app:hover{border-color:var(--acc);transform:translateY(-2px)}' +
+    '.rxc-pop .rxc-app.here{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent)}' +
+    '.rxc-pop .rxc-app b{font-size:12.5px;margin:2px 0 0;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.rxc-pop .rxc-app small{font-size:11px;line-height:1.25;word-break:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.rxc-pop .rxc-app .rxc-sum{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--p-tx)}' +
+    '.rxc-ic2{position:relative;width:48px;height:48px;border-radius:13px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,hsl(var(--h) 62% 44%),hsl(calc(var(--h) + 40) 58% 26%));box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
+    '.rxc-ic2 em{font-style:normal;font-weight:800;color:#fff;font-size:16px;letter-spacing:.02em}' +
+    '.rxc-ic2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--p-bg)}' +
+    '.rxc-tx{display:flex;flex-direction:column;align-items:inherit;min-width:0;max-width:100%;gap:2px}' +
+    '.rxc-list{display:grid;gap:8px}.rxc-pop .rxc-list .rxc-app{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px 26px 10px 10px}' +
+    '.rxc-list .rxc-tx{align-items:flex-start}.rxc-pop .rxc-list .rxc-app b{font-size:14px;margin:0}.rxc-pop .rxc-list .rxc-app small{font-size:12px}' +
+    '.rxc-pop .rxc-list a.rxc-app:hover{transform:translateX(2px)}' +
+    '.rxc-here{top:50%!important;right:12px!important;margin-top:-4px}' +
+    '.rxc-grid.sm .rxc-ic2{width:40px;height:40px;border-radius:11px}' +
+    '.rxc-here{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}' +
+    '@media (max-width:520px){.rxc:not(.rxc-modal)>.rxc-pop{position:fixed!important;top:64px!important;left:10px!important;right:10px!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:calc(100vh - 84px);overflow:auto}}' +
+    '.rxc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.rxc-foot a{color:var(--p-tx2);font-size:12px;text-decoration:underline;text-underline-offset:3px}' +
+    '.rxc-del{padding:4px 0;background:none;border:0;color:var(--p-tx2);font-size:12px!important;text-decoration:underline;text-underline-offset:3px}.rxc-del:hover{color:#EA4335}' +
+    '.rxc-btn.dng{background:#D93025;border-color:#D93025;color:#fff;font-weight:600}.rxc-btn:disabled{opacity:.6;cursor:wait}' +
     '.rxc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483002;padding:12px 18px;border-radius:999px;background:#131314;color:#e3e3e3;border:1px solid #3c3c3f;font:500 14px/1.2 Inter,Roboto,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}';
 
   function theme() {
@@ -232,6 +285,65 @@
     if (!status.at) return L.never;
     var s = (Date.now() - status.at) / 1000, when = s < 60 ? L.justNow : s < 3600 ? (L.ago + ' ' + Math.round(s / 60) + ' ' + L.min) : (L.ago + ' ' + Math.round(s / 3600) + ' ' + L.h);
     return L.saved + ' · ' + when.trim();
+  }
+
+  /* ---------- moje aplikacije ---------- */
+  var ICON = { cutreceipt: 'icon.svg', chefdice: 'img/icon-192.png' };   // drugje: icons/icon-192.png
+  function catalog() {
+    if (!CAT) CAT = fetch('/catalog.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (c) { return (c && c.projects) || []; }).catch(function () { CAT = null; return []; });
+    return CAT;
+  }
+  function dur(s) {
+    var m = Math.round((s || 0) / 60); if (!s) return '';
+    if (m < 1) return '< 1 min'; if (m < 60) return m + ' min';
+    return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
+  }
+  function when(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var a = new Date(); a.setHours(0, 0, 0, 0); var b = new Date(d); b.setHours(0, 0, 0, 0);
+    var n = Math.round((a - b) / 864e5);
+    return n <= 0 ? L.today : n === 1 ? L.yest : d.toLocaleDateString(L === T.en ? 'en-GB' : 'sl-SI', { day: 'numeric', month: 'numeric' });
+  }
+  function iconHtml(p) {
+    var id = String(p.id || ''), hue = 0;
+    for (var i = 0; i < id.length; i++) hue = (hue * 31 + id.charCodeAt(i)) % 360;
+    var ini = p.initials || id.replace(/[^a-z0-9]/gi, ' ').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    var src = p.path ? p.path + (ICON[id] || 'icons/icon-192.png') : '';
+    return '<span class="rxc-ic2" style="--h:' + hue + '" aria-hidden="true"><em>' + esc(ini) + '</em>' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+  }
+  function tile(p, r) {
+    var here = p.id === opt.app, st = (r && r.stats) || {};
+    var url = p.path || ('/' + p.id + '/');
+    var info = r ? [dur(st.secs), when(r.updated_at)].filter(Boolean).join(' · ') : '';
+    var inner = iconHtml(p) + '<span class="rxc-tx"><b>' + esc(p.name || p.id) + '</b>' + (info ? '<small>' + esc(info) + '</small>' : '') +
+      (r && r.summary ? '<small class="rxc-sum">' + esc(r.summary) + '</small>' : '') + '</span>' + (here ? '<i class="rxc-here" title="' + esc(L.here) + '"></i>' : '');
+    return here ? '<div class="rxc-app here" aria-current="page">' + inner + '</div>' : '<a class="rxc-app" href="' + esc(url) + '">' + inner + '</a>';
+  }
+  function hubView(rows, projects) {
+    var byId = {}, has = {};
+    projects.forEach(function (p) { byId[p.id] = p; });
+    rows = rows.filter(function (r) { return r.app !== 'rx-cloud-test' || r.app === opt.app; });
+    rows.forEach(function (r) { has[r.app] = 1; });
+    var mine = rows.map(function (r) { return tile(byId[r.app] || { id: r.app, name: r.app }, r); }).join('');
+    var more = projects.filter(function (p) { return p.status === 'live' && !has[p.id]; }).map(function (p) { return tile(p, null); }).join('');
+    return '<div class="rxc-hh">' + esc(L.apps) + '</div>' + (mine ? '<div class="rxc-list">' + mine + '</div>' : '<div class="rxc-hl">' + esc(L.noApps) + '</div>') +
+      (more ? '<div class="rxc-hh">' + esc(L.more) + '</div><div class="rxc-grid sm">' + more + '</div>' : '');
+  }
+  function paintHub() { mounts.forEach(function (b) { var h = b.querySelector('.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
+  function loadHub() {
+    if (!user || (hubAt && Date.now() - hubAt < 60000)) return;
+    hubAt = Date.now();
+    if (!hubHtml) { hubHtml = '<div class="rxc-hl">' + esc(L.loading) + '</div>'; paintHub(); }
+    var uid = user.id;
+    Promise.all([
+      sb().then(function (c) { return c.from(TABLE).select('app,updated_at,stats:data->stats,summary:data->summary').eq('user_id', uid).order('updated_at', { ascending: false }); }),
+      catalog()
+    ]).then(function (r) {
+      if (r[0].error) throw r[0].error;
+      if (!user || user.id !== uid) return;
+      hubHtml = hubView(r[0].data || [], r[1]); paintHub();
+    }).catch(function (e) { hubAt = 0; note('hub ' + ((e && e.message) || e)); hubHtml = ''; paintHub(); });
   }
 
   var mounts = [];
@@ -267,14 +379,15 @@
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>' +
-        '<div class="rxc-row"><button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button><button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div></div>';
+        '<div class="rxc-row"><button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button><button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div><div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
-      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; };
+      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) loadHub(); };
       pop.onclick = function (e) {
         e.stopPropagation();
         var a = e.target.closest('[data-a]'); if (!a) return;
-        if (a.dataset.a === 'sync') flush().then(reconcile);
+        if (a.dataset.a === 'sync') { hubAt = 0; flush().then(reconcile).then(loadHub); }
         if (a.dataset.a === 'out') signOut();
+        if (a.dataset.a === 'del') askDelete();
       };
     });
   }
@@ -299,6 +412,33 @@
       };
     });
   }
+  /* ---------- izbris računa (funkcija public.delete_my_account v bazi) ---------- */
+  function askDelete() {
+    mounts.forEach(function (b) { var p = b.querySelector('.rxc-pop'); if (p) p.hidden = true; });
+    var wrap = document.createElement('div'); wrap.className = 'rxc rxc-modal'; wrap.dataset.theme = theme();
+    wrap.innerHTML = '<div class="rxc-pop" role="dialog" aria-modal="true"><b>' + esc(L.delT) + '</b><small style="word-break:normal">' + esc(L.delP) + '</small>' +
+      '<div class="rxc-row" style="margin-top:16px"><button type="button" class="rxc-btn" data-k="no">' + esc(L.no) + '</button><button type="button" class="rxc-btn dng" data-k="yes">' + esc(L.delYes) + '</button></div></div>';
+    document.body.appendChild(wrap);
+    wrap.onclick = function (e) {
+      var b = e.target.closest('[data-k]');
+      if (!b) { if (e.target === wrap) wrap.remove(); return; }
+      if (b.dataset.k === 'no') return wrap.remove();
+      [].forEach.call(wrap.querySelectorAll('button'), function (x) { x.disabled = true; });
+      deleteAccount().catch(function (err) { wrap.remove(); toast(L.delFail); fail('delete')(err); });
+    };
+  }
+  function deleteAccount() {
+    return sb().then(function (c) {
+      return c.rpc('delete_my_account').then(function (r) { if (r.error) throw r.error; return c; });
+    }).then(function (c) {
+      clearTimeout(timer); user = null;
+      Object.keys(snapshot()).forEach(function (k) { ls(k, null); });
+      ls(metaKey(), null); ls(statKey(), null); ls('rx_backup_' + opt.app, null);
+      ls('rx_cloud_deleted', '1');
+      return c.auth.signOut({ scope: 'local' }).catch(function () {});
+    }).then(function () { ls(TOKEN_KEY, null); location.reload(); });
+  }
+
   function safe(f, x) { try { return f(x); } catch (e) { return ''; } }
 
   function setLang() {
@@ -311,6 +451,7 @@
     opt = o || {};
     if (!opt.app || String(opt.app).length > 40) throw new Error('RXCloud.init: app is required (max 40 chars)');
     setLang();
+    var p0 = usage(); p0.s = (p0.s || 0) + 1; usage(p0);
     // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
     try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -322,6 +463,7 @@
     var returning = params.has('code');
     var err = params.get('error_description') || params.get('error');
     if (err) { toast(L.failed + ': ' + err); history.replaceState(null, '', returnUrl() + location.hash); }
+    if (ls('rx_cloud_deleted')) { ls('rx_cloud_deleted', null); setTimeout(function () { toast(L.deleted); }, 600); }
     if (ls('rx_cloud_restored')) { ls('rx_cloud_restored', null); setTimeout(function () { toast(L.restored); }, 600); }
     // Prijava v drugem zavihku ali na drugi RAXDEV strani → zaznaj jo tudi tukaj.
     window.addEventListener('storage', function (e) { if (e.key === TOKEN_KEY && e.newValue && !started) start(false); });
@@ -337,6 +479,7 @@
     return sb().then(function (c) {
       c.auth.onAuthStateChange(function (ev, session) {
         var was = user && user.id; user = session ? session.user : null;
+        if (!user || user.id !== was) { hubHtml = ''; hubAt = 0; }
         note('auth ' + ev);
         if (user && user.id !== was) setTimeout(reconcile, 0);
         emit();

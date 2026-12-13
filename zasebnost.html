@@ -63,6 +63,7 @@
     <li><code>rx_demo_orders</code> — zadnja naročila, shranjena samo v vašem brskalniku, dokler obrazec ni povezan s strežnikom,</li>
     <li><code>rx_intro_seen</code> — ali ste uvodno animacijo že videli,</li>
     <li><code>rx_view</code>, <code>rx_theme</code>, <code>rx_music</code>, <code>rx_card</code> — izbrani pogled posnetkov, barvna tema, ali naj glasba igra, in slog vizitke.</li>
+    <li>v aplikacijah z RAXDEV prijavo še <code>sb-…-auth-token</code> (prijava), <code>rx_sync_*</code> (stanje uskladitve z oblakom), <code>rx_stat_*</code> (čas uporabe, ki še ni poslan) in <code>rx_backup_*</code> (varnostna kopija napredka drugega računa na isti napravi, ki se nikoli ne pošlje v vaš račun).</li>
   </ul>
   <p>Vse to lahko kadarkoli izbrišete v nastavitvah brskalnika.</p>
 
@@ -71,11 +72,13 @@
     <li><strong>GitHub Pages</strong> gosti to stran. Ob obisku strežnik prejme tehnične podatke, kot je naslov IP.</li>
     <li><strong>Google Fonts</strong> zagotavlja pisave. Ob nalaganju pisav Google prejme vaš naslov IP.</li>
     <li><strong>Supabase</strong> (strežnik v EU, regija Irska) hrani račun in shranjeni napredek iger.</li>
-    <li><strong>Google</strong> izvede prijavo z vašim Google računom. Od Googla prejmemo ime, e-poštni naslov in ID računa.</li>
+    <li><strong>Google</strong> izvede prijavo z vašim Google računom. Od Googla prejmemo ime, e-poštni naslov, profilno sliko in ID računa.</li>
+    <li><strong>jsDelivr</strong> dostavi knjižnico za prijavo. Ob nalaganju prejme vaš naslov IP.</li>
   </ul>
 
   <h2>Prijava in shranjeni napredek</h2>
-  <p>Ob prijavi z Google shranimo ime, e-poštni naslov in ID računa, da lahko napredek vaših iger shranimo na vaš račun. Napredek je viden samo vam. Račun in vse shranjene podatke izbrišemo na vašo zahtevo brez nepotrebnega odlašanja, pošljete jo na zgornji naslov.</p>
+  <p>Ob prijavi z Google shranimo ime, e-poštni naslov in ID računa ter napredek aplikacij, ki jih uporabljate (na primer Denarnico v GoalCompound ali stanje igre). Za vsako aplikacijo shranimo tudi skupni čas uporabe (šteje se samo, ko je aplikacija odprta na zaslonu), število obiskov, datum zadnje uporabe in kratek opis napredka. Te podatke vidite samo vi, v okencu »Moje aplikacije« ob svojem računu. Ne uporabljamo jih za oglaševanje in jih ne delimo z drugimi.</p>
+  <p>Račun in vse shranjene podatke lahko kadarkoli izbrišete sami: v kateri koli RAXDEV aplikaciji kliknite svojo sliko in izberite »Izbriši račun«. Izbris je takojšen in ga ni mogoče razveljaviti. Za izbris nam lahko tudi pišete na zgornji naslov.</p>
 
   <h2>Vaše pravice</h2>
   <p>Imate pravico do dostopa do svojih podatkov, popravka, izbrisa, omejitve obdelave, prenosljivosti in ugovora ter pravico, da privolitev kadarkoli prekličete. Pišite nam na zgornji naslov. Če menite, da kršimo vaše pravice, se lahko pritožite pri Informacijskem pooblaščencu Republike Slovenije.</p>
@@ -117,6 +120,7 @@
     <li><code>rx_demo_orders</code> — recent orders stored only in your browser, until the form is connected to a server,</li>
     <li><code>rx_intro_seen</code> — whether you've already seen the intro animation,</li>
     <li><code>rx_view</code>, <code>rx_theme</code>, <code>rx_music</code>, <code>rx_card</code> — your chosen screenshot view, colour theme, whether music should play, and business card style.</li>
+    <li>in apps with RAXDEV sign-in also <code>sb-…-auth-token</code> (sign-in), <code>rx_sync_*</code> (cloud sync state), <code>rx_stat_*</code> (usage time not yet sent) and <code>rx_backup_*</code> (a backup of another account's progress on the same device, never sent to your account).</li>
   </ul>
   <p>You can delete all of this at any time in your browser settings.</p>
 
@@ -125,11 +129,13 @@
     <li><strong>GitHub Pages</strong> hosts this site. When you visit, the server receives technical data such as your IP address.</li>
     <li><strong>Google Fonts</strong> provides the fonts. When fonts load, Google receives your IP address.</li>
     <li><strong>Supabase</strong> (EU server, Ireland region) stores your account and saved game progress.</li>
-    <li><strong>Google</strong> performs the sign-in with your Google account. We receive your name, email address and account ID from Google.</li>
+    <li><strong>Google</strong> performs the sign-in with your Google account. We receive your name, email address, profile picture and account ID from Google.</li>
+    <li><strong>jsDelivr</strong> delivers the sign-in library. When it loads, it receives your IP address.</li>
   </ul>
 
   <h2>Sign-in and saved progress</h2>
-  <p>When you sign in with Google, we store your name, email address and account ID so we can save your game progress to your account. Progress is visible only to you. We delete your account and all stored data without undue delay when you ask us to, by writing to the address above.</p>
+  <p>When you sign in with Google, we store your name, email address and account ID, and the progress of the apps you use (for example your Wallet in GoalCompound or a game's state). For each app we also store the total usage time (counted only while the app is open on screen), the number of visits, the date of last use and a short progress summary. Only you can see this, in the “My apps” panel of your account. We do not use it for advertising and do not share it with anyone.</p>
+  <p>You can delete your account and all stored data yourself at any time: in any RAXDEV app, click your picture and choose “Delete account”. Deletion is immediate and cannot be undone. You can also ask us to delete it by writing to the address above.</p>
 
   <h2>Your rights</h2>
   <p>You have the right to access, correct and delete your data, to restrict processing, to data portability and to object, and you can withdraw your consent at any time. Write to us at the address above. If you believe we are violating your rights, you can lodge a complaint with the Information Commissioner of the Republic of Slovenia.</p>
