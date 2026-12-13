@@ -182,7 +182,7 @@
   },
   "login": {
     "title": "Sign in with Google",
-    "text": "Sign-in is coming soon. One account will save your progress in every RAXDEV game to the cloud. Until then, games save progress in your browser.",
+    "text": "With one Google account, your progress in every RAXDEV game is saved to the cloud and available on any device.",
     "close": "Close"
   },
   "toast": {
@@ -269,5 +269,13 @@
     "close": "Close",
     "zoomBtn": "Enlarge",
     "mode": "Project view: computer or phone"
+  },
+  "auth": {
+    "account": "Account",
+    "cardText": "You are signed in. Progress in RAXDEV games is saved to the cloud and available on all your devices.",
+    "logout": "Sign out",
+    "welcome": "Welcome",
+    "failed": "Sign-in failed",
+    "signedOut": "You are signed out"
   }
 }

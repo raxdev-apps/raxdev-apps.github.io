@@ -182,7 +182,7 @@
   },
   "login": {
     "title": "Prijava z Google",
-    "text": "Prijava bo na voljo kmalu. Z enim računom boste shranjevali napredek vseh iger RAXDEV v oblak. Do takrat igre shranjujejo napredek v vašem brskalniku.",
+    "text": "Z enim Google računom se napredek vseh iger RAXDEV shrani v oblak in je na voljo na vsaki napravi.",
     "close": "Zaprite"
   },
   "toast": {
@@ -269,5 +269,13 @@
     "close": "Zaprite",
     "zoomBtn": "Povečaj",
     "mode": "Prikaz projektov: računalnik ali telefon"
+  },
+  "auth": {
+    "account": "Račun",
+    "cardText": "Prijavljeni ste. Napredek iger RAXDEV se shranjuje v oblak in je na voljo na vseh vaših napravah.",
+    "logout": "Odjava",
+    "welcome": "Dobrodošli",
+    "failed": "Prijava ni uspela",
+    "signedOut": "Odjavljeni ste"
   }
 }
