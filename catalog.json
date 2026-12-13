@@ -1692,8 +1692,8 @@
       },
       "device": "desktop",
       "cap": {
-       "sl": "Začetni zaslon s trakom kvot in rezultatov",
-       "en": "App home with the odds and results ticker"
+       "sl": "Domov: rezultat modela in zadnja posodobitev",
+       "en": "Home: model result and latest update"
       }
      },
      {
@@ -1736,8 +1736,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Današnji izbor in navodila po korakih",
-       "en": "Today's picks and step-by-step help"
+       "sl": "Jutranji pregled in Moja statistika",
+       "en": "Morning summary and My statistics"
       }
      },
      {
@@ -1747,8 +1747,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Predlog: poštena kvota, ponujena kvota in prednost",
-       "en": "A pick: fair odds, offered odds and edge"
+       "sl": "Današnji izbor",
+       "en": "Today's picks"
       }
      },
      {
@@ -1758,8 +1758,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Bankroll in odštevanje do rebalansa",
-       "en": "Bankroll and countdown to the rebalance"
+       "sl": "Predlog: verjetnost, zahtevana kvota in vpis tvoje kvote",
+       "en": "A pick: probability, required odds and entering your price"
       }
      },
      {
@@ -1769,8 +1769,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Kalkulator rasti",
-       "en": "Growth calculator"
+       "sl": "Rezultati modela",
+       "en": "Model results"
       }
      },
      {
@@ -1780,8 +1780,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Rezultati modela",
-       "en": "Model results"
+       "sl": "Denarnica in odštevanje do rebalansa",
+       "en": "Wallet and countdown to the rebalance"
       }
      },
      {
@@ -1791,8 +1791,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Zadnji predlogi: igrano in spremljano",
-       "en": "Latest picks: played and tracked"
+       "sl": "Kalkulator rasti",
+       "en": "Growth calculator"
       }
      },
      {
@@ -1802,8 +1802,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Nastavitve: dizajn, format kvot, izvoz statistike",
-       "en": "Settings: design, odds format, statistics export"
+       "sl": "Google račun: Moje aplikacije",
+       "en": "Google account: My apps"
       }
      },
      {
@@ -1813,8 +1813,8 @@
       },
       "device": "mobile",
       "cap": {
-       "sl": "Namestitev in obvestila",
-       "en": "Install and notifications"
+       "sl": "Prvi koraki za nove uporabnike",
+       "en": "First steps for new users"
       }
      }
     ]
