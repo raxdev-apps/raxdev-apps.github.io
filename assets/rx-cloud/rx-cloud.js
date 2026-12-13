@@ -53,7 +53,7 @@
   } catch (e) {}
 
   var opt = {}, L = T.sl, sbPromise = null, user = null, syncing = false, timer = 0;
-  var status = { state: 'idle', at: 0 }, listeners = [], lastHash = null, conflictOpen = false;
+  var lastError = '', log = [], status = { state: 'idle', at: 0 }, listeners = [], lastHash = null, conflictOpen = false;
 
   /* ---------- helpers ---------- */
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -61,6 +61,8 @@
   function hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + str.length; }
   function metaKey() { return 'rx_sync_' + opt.app; }
   function meta(m) { if (m) ls(metaKey(), JSON.stringify(m)); else { try { return JSON.parse(ls(metaKey()) || '{}'); } catch (e) { return {}; } } }
+  function note(m) { log.push(new Date().toTimeString().slice(0, 8) + ' ' + m); if (log.length > 20) log.shift(); }
+  function fail(where) { return function (e) { lastError = where + ': ' + ((e && (e.message || e.error_description || e.code)) || String(e)); note('ERR ' + lastError); status = { state: 'offline', at: status.at }; emit(); }; }
   function emit() { listeners.forEach(function (f) { try { f({ user: user, status: status }); } catch (e) {} }); render(); }
 
   function matchKey(k) {
@@ -122,7 +124,7 @@
           meta({ hash: h, cloudAt: now, uid: user.id }); lastHash = h;
           status = { state: 'saved', at: Date.now() }; emit();
         });
-    }).catch(function () { status = { state: 'offline', at: status.at }; emit(); });
+    }).catch(fail('upload'));
   }
 
   /** Prva uskladitev po prijavi / ob nalaganju. */
@@ -133,6 +135,7 @@
       var local = snapshot(), localStr = stable(local), localH = hash(localStr), m = meta();
       var cloud = row && row.data && row.data.keys ? row.data.keys : null;
       var sameUser = m.uid === user.id;
+      note('reconcile local=' + Object.keys(local).length + ' cloud=' + (cloud ? Object.keys(cloud).length : 0));
       lastHash = localH;
       if (!cloud || isEmpty(cloud)) { if (!isEmpty(local)) return upload(local); status = { state: 'idle', at: 0 }; return emit(); }
       var cloudH = hash(stable(cloud));
@@ -142,7 +145,7 @@
       if (isEmpty(local) || localUnchanged) return restore(cloud, row.updated_at);
       if (cloudUnchanged) return upload(local);
       return askConflict(local, cloud, row.updated_at);
-    }).catch(function () { status = { state: 'offline', at: status.at }; emit(); })
+    }).catch(fail('reconcile'))
       .finally(function () { syncing = false; });
   }
   function restore(cloud, at) {
@@ -304,22 +307,34 @@
     var err = params.get('error_description') || params.get('error');
     if (err) { toast(L.failed + ': ' + err); history.replaceState(null, '', returnUrl() + location.hash); }
     if (ls('rx_cloud_restored')) { ls('rx_cloud_restored', null); setTimeout(function () { toast(L.restored); }, 600); }
+    // Prijava v drugem zavihku ali na drugi RAXDEV strani → zaznaj jo tudi tukaj.
+    window.addEventListener('storage', function (e) { if (e.key === TOKEN_KEY && e.newValue && !started) start(false); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !started && ls(TOKEN_KEY)) start(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && user) reconcile(); });
     if (!returning && !ls(TOKEN_KEY)) return Promise.resolve(null); // ni prijave → knjižnice ne nalagamo
+    return start(returning);
+  }
 
+  var started = false;
+  function start(returning) {
+    started = true;
     return sb().then(function (c) {
       c.auth.onAuthStateChange(function (ev, session) {
         var was = user && user.id; user = session ? session.user : null;
+        note('auth ' + ev);
         if (user && user.id !== was) setTimeout(reconcile, 0);
         emit();
       });
       return c.auth.getSession();
     }).then(function (r) {
+      if (r && r.error) fail('session')(r.error);
       user = r && r.data && r.data.session ? r.data.session.user : null;
+      note('start returning=' + returning + ' user=' + (user ? 'yes' : 'no'));
       if (returning) { history.replaceState(null, '', returnUrl() + location.hash); toast(user ? L.welcome + ', ' + profile().first + '!' : L.failed); }
       emit();
       if (user) return reconcile().then(function () { return user; });
       return null;
-    }).catch(function () { return null; });
+    }).catch(function (e) { started = false; fail('init')(e); return null; });
   }
 
   window.RXCloud = {
@@ -330,6 +345,7 @@
     user: function () { return user; },
     status: function () { return status; },
     onChange: function (f) { listeners.push(f); },
-    mount: mount
+    mount: mount,
+    debug: function () { return { user: user && user.email, status: status, lastError: lastError, log: log.slice(), ua: navigator.userAgent }; }
   };
 })();
