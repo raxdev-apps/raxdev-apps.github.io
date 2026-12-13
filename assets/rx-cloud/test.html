@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RAXDEV Cloud · test</title>
+<!-- rx-cloud.js vedno v <head>, pred kodo igre -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0f0c;color:#eaf5ee;font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+  header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #1c2a20}
+  header strong{letter-spacing:.2em}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+  .n{font-size:96px;font-weight:700;line-height:1}
+  .row{display:flex;gap:12px}
+  .row button{min-width:64px;min-height:56px;border-radius:16px;border:1px solid #2a4332;background:#122019;color:#eaf5ee;font-size:24px;cursor:pointer}
+  .row button.p{background:#2FBF5B;color:#03100a;border-color:#2FBF5B}
+  p{max-width:440px;color:#a5c1af;margin:0}
+  input{width:min(360px,90vw);padding:12px 14px;border-radius:12px;border:1px solid #2a4332;background:#0f1b13;color:#eaf5ee;font:inherit}
+</style>
+</head>
+<body>
+<header><strong>RX · CLOUD TEST</strong><div id="login"></div></header>
+<main>
+  <div class="n" id="n">0</div>
+  <div class="row">
+    <button type="button" id="minus">−</button>
+    <button type="button" id="plus" class="p">+</button>
+    <button type="button" id="reset">0</button>
+  </div>
+  <input id="note" placeholder="Zapiši karkoli – shrani se v oblak" maxlength="200">
+  <p>Prijavi se, spremeni števec in zapis, nato odpri to stran na drugi napravi in se prijavi z istim Google računom. Isti napredek mora biti tam.</p>
+</main>
+<script>
+  // »Igra«: stanje hrani v localStorage kot vsaka običajna igra.
+  var KEY = 'rxtest_state';
+  var s = JSON.parse(localStorage.getItem(KEY) || '{"n":0,"note":""}');
+  var $ = function (id) { return document.getElementById(id); };
+  function draw() { $('n').textContent = s.n; $('note').value = s.note; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(s)); draw(); }
+  $('plus').onclick = function () { s.n++; save(); };
+  $('minus').onclick = function () { s.n--; save(); };
+  $('reset').onclick = function () { s.n = 0; save(); };
+  $('note').oninput = function (e) { s.note = e.target.value; localStorage.setItem(KEY, JSON.stringify(s)); };
+  draw();
+
+  RXCloud.init({
+    app: 'rx-cloud-test',
+    keys: [KEY],
+    mount: '#login',
+    theme: 'dark',
+    describe: function (snap) { try { var x = JSON.parse(snap[KEY]); return 'Števec: ' + x.n + (x.note ? ' · „' + x.note.slice(0, 24) + '“' : ''); } catch (e) { return ''; } }
+  });
+</script>
+</body>
+</html>
