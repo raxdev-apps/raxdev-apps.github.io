@@ -30,6 +30,7 @@
     <button type="button" id="reset">0</button>
   </div>
   <input id="note" placeholder="Zapiši karkoli – shrani se v oblak" maxlength="200">
+  <pre id="dbg" style="max-width:92vw;white-space:pre-wrap;text-align:left;font:12px/1.4 ui-monospace,monospace;color:#7a9585;background:#0f1b13;border:1px solid #1c2a20;border-radius:12px;padding:10px 12px;margin:0"></pre>
   <p>Prijavi se, spremeni števec in zapis, nato odpri to stran na drugi napravi in se prijavi z istim Google računom. Isti napredek mora biti tam.</p>
 </main>
 <script>
@@ -52,6 +53,10 @@
     theme: 'dark',
     describe: function (snap) { try { var x = JSON.parse(snap[KEY]); return 'Števec: ' + x.n + (x.note ? ' · „' + x.note.slice(0, 24) + '“' : ''); } catch (e) { return ''; } }
   });
+  setInterval(function () {
+    var d = RXCloud.debug();
+    $('dbg').textContent = 'Uporabnik: ' + (d.user || '—') + '\nStanje: ' + d.status.state + (d.lastError ? '\nNapaka: ' + d.lastError : '') + '\n' + d.log.slice(-6).join('\n') + '\n' + d.ua.slice(0, 90);
+  }, 1000);
 </script>
 </body>
 </html>
