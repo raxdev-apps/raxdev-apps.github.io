@@ -79,7 +79,8 @@
     return out;
   }
   function stable(o) { return JSON.stringify(Object.keys(o).sort().reduce(function (a, k) { a[k] = o[k]; return a; }, {})); }
-  function isEmpty(o) { return !o || !Object.keys(o).length; }
+  function isEmpty(o) { if (!o || !Object.keys(o).length) return true; return typeof opt.isEmpty === 'function' ? !!safeCall(opt.isEmpty, o) : false; }
+  function safeCall(f, x) { try { return f(x); } catch (e) { return false; } }
   function applySnapshot(data) {
     try {
       Object.keys(snapshot()).forEach(function (k) { if (!(k in data)) localStorage.removeItem(k); });
@@ -202,10 +203,14 @@
     '.rxc-modal .rxc-pop{position:static;max-width:420px;width:100%}' +
     '.rxc-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.rxc-ch button{padding:12px;border-radius:12px;border:1px solid var(--p-line);background:transparent;color:var(--p-tx);text-align:left}.rxc-ch button:hover{border-color:var(--acc)}' +
     '.rxc-ch span{display:block;font-size:12px;color:var(--p-tx2);font-weight:400;margin-top:4px}' +
+    '.rxc[data-compact] .rxc-ic{width:var(--rxc-s,40px);height:var(--rxc-s,40px);min-height:0;padding:0;gap:0}' +
+    '.rxc[data-compact] .rxc-a{position:relative;width:var(--rxc-s,40px);height:var(--rxc-s,40px);min-height:0;padding:0;justify-content:center;gap:0}' +
+    '.rxc[data-compact] .rxc-a .rxc-av{width:calc(var(--rxc-s,40px) - 8px);height:calc(var(--rxc-s,40px) - 8px)}' +
+    '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
     '.rxc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483002;padding:12px 18px;border-radius:999px;background:#131314;color:#e3e3e3;border:1px solid #3c3c3f;font:500 14px/1.2 Inter,Roboto,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}';
 
   function theme() {
-    var t = opt.theme || 'auto';
+    var t = typeof opt.theme === 'function' ? safeCall(opt.theme) || 'dark' : (opt.theme || 'auto');
     if (t === 'auto') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     return t;
   }
@@ -248,14 +253,18 @@
     var p = user ? profile() : null;
     mounts.forEach(function (box) {
       box.dataset.theme = theme();
+      if (opt.compact) box.dataset.compact = '1';
+      if (opt.size) box.style.setProperty('--rxc-s', opt.size + 'px');
       var open = box.querySelector('.rxc-pop') && !box.querySelector('.rxc-pop').hidden;
       if (!user) {
-        box.innerHTML = '<button type="button" class="rxc-g" title="' + esc(L.hint) + '">' + G + '<span>' + esc(L.login) + '</span></button>';
+        box.innerHTML = opt.compact
+          ? '<button type="button" class="rxc-g rxc-ic" aria-label="' + esc(L.login) + '" title="' + esc(L.login + ' – ' + L.hint) + '">' + G + '</button>'
+          : '<button type="button" class="rxc-g" title="' + esc(L.hint) + '">' + G + '<span>' + esc(L.login) + '</span></button>';
         box.firstChild.onclick = signIn;
         return;
       }
       box.innerHTML = '<button type="button" class="rxc-a" aria-haspopup="true" aria-label="' + esc(L.account + ': ' + p.email) + '">' + avatar(p) +
-        '<span>' + esc(p.first) + '</span><i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
+        (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>' +
         '<div class="rxc-row"><button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button><button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div></div>';
@@ -292,11 +301,18 @@
   }
   function safe(f, x) { try { return f(x); } catch (e) { return ''; } }
 
+  function setLang() {
+    var l = typeof opt.lang === 'function' ? safeCall(opt.lang) : opt.lang;
+    L = T[l] || T[(document.documentElement.lang || navigator.language || 'sl').slice(0, 2).toLowerCase()] || T.en;
+  }
+
   /* ---------- init ---------- */
   function init(o) {
     opt = o || {};
     if (!opt.app) throw new Error('RXCloud.init: app is required');
-    L = T[opt.lang] || T[(document.documentElement.lang || navigator.language || 'sl').slice(0, 2)] || T.en;
+    setLang();
+    // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
+    try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var ready = function () { mount(opt.mount); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
