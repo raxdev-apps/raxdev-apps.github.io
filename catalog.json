@@ -1924,6 +1924,161 @@
       },
       "icon": "assets/icons/apps/goalcompound.png"
     },
+    
+    {
+      "id": "edge1x2",
+      "name": "Edge 1X2",
+      "initials": "E1",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "1.0.0",
+      "path": "https://raxdev-apps.github.io/edge1x2/",
+      "added": "2026-12-14",
+      "desc": {
+        "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
+        "en": "Daily 1X2 & Double Chance (1, 2, 1X, X2) scanner with Edge Score, Top 10 bookmaker comparison, 1R monthly rebalance and model calibration. Free."
+      },
+      "accent": "#FF7A1A",
+      "tint": "#1F140B",
+      "icon": "edge1x2/icons/logo.svg",
+      "page": {
+        "tagline": {
+          "sl": "Prednost 1X2, ki se obrestuje.",
+          "en": "1X2 edge that compounds."
+        },
+        "about": {
+          "sl": [
+            "Edge 1X2 je statistični skener vrednostnih stav za trge 1, 2, 1X in X2. Vsak dan pregleda prihajajoče tekme, primerja kvote Top 10 stavnic in izloči samo stave z merljivo prednostjo, stabilno formo (PPG ≥ 1.83) ter Edge Scorom ≥ 68.",
+            "Vložek se dinamično prilagaja od 0.75 R do 1.50 R, 1R pa ostane 1 % bankrolla do mesečnega rebalansa. Vključuje interaktivni analizator forme zadnjih 6 tekem, dnevnik s CLV in kalibracijo po pasovih kvot. Samo za polnoletne (18+)."
+          ],
+          "en": [
+            "Edge 1X2 is a statistical value-bet scanner for 1, 2, 1X and X2 markets. Every day it scans upcoming fixtures, compares Top 10 bookmaker odds and surfaces bets with measurable edge, solid form (PPG ≥ 1.83) and Edge Score ≥ 68.",
+            "Stakes scale dynamically from 0.75 R to 1.50 R while 1R stays anchored to 1% of bankroll until the monthly rebalance. Includes a live 6-match form analyzer, CLV journal and odds-band calibration. Adults only (18+)."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Skener kandidatov",
+              "en": "Candidate scanner"
+            },
+            "d": {
+              "sl": "Pregled tekem z Edge Scorom 0–100, pošteno kvoto, robom modela in prilagojenim EV.",
+              "en": "Scans fixtures with Edge Score 0–100, fair odds, model edge and adjusted EV."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kvote Top 10 stavnic",
+              "en": "Top 10 bookmaker odds"
+            },
+            "d": {
+              "sl": "Primerjava do 10 stavnic za vsak trg, z označbo odstopajočih kvot in vnosom lastne kvote.",
+              "en": "Compare up to 10 bookmakers per market, with outlier flagging and custom odds entry."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Dinamični 1R in rebalans",
+              "en": "Dynamic 1R & rebalance"
+            },
+            "d": {
+              "sl": "Vložek 0.75–1.50 R glede na kakovost signala in mesečni rebalans bankrolla.",
+              "en": "0.75–1.50 R sizing by signal strength and monthly bankroll rebalancing."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Kalibracija modela",
+              "en": "Model calibration"
+            },
+            "d": {
+              "sl": "Vsaka stava beleži verjetnost modela, verjetnost trga, prilagojen EV in CLV.",
+              "en": "Every bet logs model probability, market probability, adjusted EV and CLV."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Analizator forme v živo",
+              "en": "Live form analyzer"
+            },
+            "d": {
+              "sl": "Ročno testiranje W/D/L forme zadnjih 6 tekem in vseh 4 trgov v realnem času.",
+              "en": "Interactive 6-match W/D/L form matrix and real-time 4-market evaluation."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "RAXDEV račun in SL/EN",
+              "en": "RAXDEV account & SL/EN"
+            },
+            "d": {
+              "sl": "Sinhronizacija denarnice in stav v oblaku, temna ali svetla tema, slovenščina in angleščina.",
+              "en": "Cloud wallet and bet sync across devices, dark/light mode, Slovenian and English."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik)",
+              "en": "Phone and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "18+",
+              "en": "18+"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.0.0",
+              "en": "1.0.0"
+            }
+          }
+        ]
+      }
+    },
     {
       "id": "welcomi360",
       "name": "Welcomi360",
