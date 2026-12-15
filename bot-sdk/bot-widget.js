@@ -1,13 +1,13 @@
 /**
  * RAXDEV BotHQ - Produkcijski Portalni Gradnik (<raxdev-bot-companion>)
- * Verzija: 2.5.0 (Live Supabase + 3D GLB Model-Viewer)
+ * Verzija: 3.0.0 (Visoka ostrina + RX valuta)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
 
   const CONFIG = {
-    SUPABASE_URL: window.RAXDEV_SUPABASE_URL || 'https://nokzwxurhvsjpsuhzglb.supabase.co',
-    SUPABASE_ANON_KEY: window.RAXDEV_SUPABASE_ANON_KEY || 'sb_publishable_jmmwtQ9YNgSALxs2ZfNMug_vLIYUbLO',
+    SUPABASE_URL: 'https://nokzwxurhvsjpsuhzglb.supabase.co',
+    SUPABASE_ANON_KEY: 'sb_publishable_jmmwtQ9YNgSALxs2ZfNMug_vLIYUbLO',
     MODELS_BASE_PATH: '/bothq/models/',
     COMMAND_CENTER_URL: '/bothq/',
     PORTAL_BONUS_COOLDOWN_MS: 60000,
@@ -16,28 +16,24 @@
   const AGENT_MAP = {
     bozicek: {
       name: 'Božiček Bot',
-      role: 'Sezonski Vodja',
       file: 'Bozicek_Bot_3D.glb',
       accent: '#FF453A',
       quote: 'Ho-ho! Tvoji agenti pridno zbirajo podatke v ozadju.',
     },
     scout: {
       name: 'Scout Bot',
-      role: 'Raziskovalec Trga',
       file: 'Scout_Bot_3D.glb',
       accent: '#30D158',
       quote: 'Skeniram trende in nove priložnosti za RAXDEV.',
     },
     creator: {
       name: 'Creator Bot',
-      role: 'Vsebinski Kreator',
       file: 'Creator_Bot_3D.glb',
       accent: '#BF5AF2',
       quote: 'Pripravljam nove skripte in vizuale za objavo.',
     },
     manager: {
       name: 'Manager Bot',
-      role: 'Koordinator & Nadzor',
       file: 'Manager_Bot_3D.glb',
       accent: '#FF9F0A',
       quote: 'Vsi sistemi delujejo optimalno. Čakam na tvojo odobritev.',
@@ -88,7 +84,7 @@
         await this.syncSessionAndData();
         this.attachEvents();
       } catch (err) {
-        console.error('[BotHQ Widget] Napaka pri inicializaciji:', err);
+        console.error('[BotHQ Widget] Napaka:', err);
       }
     }
 
@@ -167,7 +163,7 @@
           if (this.profile && typeof data.new_balance === 'number') {
             this.profile.coins = data.new_balance;
           }
-          this.showToast(`+${data.amount || 25} RAX za raziskovanje portala!`);
+          this.showToast(`+${data.amount || 25} RX za raziskovanje portala!`);
         }
       } catch (_) {}
     }
@@ -176,9 +172,7 @@
       if (!this.supabase) return;
       const { error } = await this.supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: {
-          redirectTo: window.location.href,
-        },
+        options: { redirectTo: window.location.href },
       });
       if (error) {
         this.showToast('Prijava ni uspela. Poskusi znova.');
@@ -214,7 +208,7 @@
       clearTimeout(this._toastTimer);
       this._toastTimer = setTimeout(() => {
         toast.classList.remove('visible');
-      }, 3400);
+      }, 3500);
     }
 
     renderSkeleton() {
@@ -224,9 +218,8 @@
       this.shadowRoot.innerHTML = `
         <style>
           :host {
-            --bg-oled: #000000;
-            --bg-card: rgba(14, 14, 18, 0.94);
-            --border-subtle: rgba(255, 255, 255, 0.12);
+            --bg-card: rgba(12, 12, 16, 0.97);
+            --border-subtle: rgba(255, 255, 255, 0.14);
             --text-primary: #F5F5F7;
             --text-secondary: #98989D;
             --gold: #FFD60A;
@@ -240,32 +233,33 @@
           }
           * { box-sizing: border-box; }
           .bot-orb {
-            width: 78px;
-            height: 78px;
+            width: 88px;
+            height: 88px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #1c1c24, #000000 75%);
+            background: radial-gradient(circle at 50% 35%, #1d1d26, #000000 85%);
             border: 2px solid var(--accent);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.95), 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent);
             cursor: pointer;
             position: relative;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: visible;
+            overflow: hidden;
           }
-          .bot-orb:hover { transform: scale(1.07) translateY(-2px); }
+          .bot-orb:hover { transform: scale(1.06) translateY(-2px); }
           model-viewer#orb-viewer {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
+            width: 112px;
+            height: 112px;
+            margin-top: 10px;
             pointer-events: none;
             --poster-color: transparent;
+            filter: contrast(1.18) saturate(1.22);
           }
           .badge {
             position: absolute;
-            top: -4px;
-            right: -4px;
+            top: 2px;
+            right: 2px;
             min-width: 22px;
             height: 22px;
             padding: 0 6px;
@@ -278,22 +272,22 @@
             align-items: center;
             justify-content: center;
             border: 2px solid #000;
-            box-shadow: 0 2px 8px rgba(255, 69, 58, 0.6);
+            z-index: 3;
           }
           .badge.active { display: flex; }
           .bot-panel {
             position: absolute;
-            bottom: 92px;
+            bottom: 102px;
             right: 0;
             width: 320px;
             background: var(--bg-card);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border-subtle);
             border-radius: 24px;
             padding: 16px;
             color: var(--text-primary);
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.95);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.98);
             opacity: 0;
             transform: translateY(14px) scale(0.95);
             pointer-events: none;
@@ -336,17 +330,19 @@
           }
           .stage-box {
             width: 100%;
-            height: 150px;
-            background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--accent) 22%, #000), #000000 78%);
+            height: 190px;
+            background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--accent) 28%, #111116), #000000 85%);
             border-radius: 18px;
-            border: 1px solid rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.08);
             position: relative;
             margin-bottom: 12px;
+            overflow: hidden;
           }
           model-viewer#stage-viewer {
             width: 100%;
             height: 100%;
             --poster-color: transparent;
+            filter: contrast(1.15) saturate(1.18);
           }
           .agent-quote {
             font-size: 12px;
@@ -410,7 +406,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: transform 0.15s, opacity 0.15s;
+            transition: transform 0.15s;
           }
           .primary-btn:active { transform: scale(0.98); }
           .btn-google { background: #FFFFFF; color: #000000; }
@@ -421,7 +417,7 @@
           }
           .toast {
             position: fixed;
-            bottom: 108px;
+            bottom: 118px;
             right: 20px;
             background: #141418;
             border: 1px solid var(--gold);
@@ -460,12 +456,16 @@
               src="${modelUrl}"
               alt="${agent.name}"
               auto-rotate
-              rotation-per-second="24deg"
+              rotation-per-second="20deg"
               camera-controls
               disable-zoom
-              shadow-intensity="1"
-              environment-image="neutral"
-              exposure="1.15"
+              camera-orbit="0deg 78deg 75%"
+              field-of-view="24deg"
+              tone-mapping="neutral"
+              shadow-intensity="1.4"
+              shadow-softness="0.7"
+              exposure="0.68"
+              render-scale="2"
             ></model-viewer>
           </div>
 
@@ -506,10 +506,15 @@
             src="${modelUrl}"
             alt="RAXDEV Agent"
             auto-rotate
-            rotation-per-second="30deg"
+            rotation-per-second="24deg"
             interaction-prompt="none"
-            environment-image="neutral"
-            exposure="1.15"
+            camera-orbit="0deg 78deg 65%"
+            camera-target="0m 0.55m 0m"
+            field-of-view="20deg"
+            tone-mapping="neutral"
+            shadow-intensity="1.4"
+            exposure="0.68"
+            render-scale="2"
           ></model-viewer>
         </div>
       `;
