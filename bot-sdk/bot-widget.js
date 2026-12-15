@@ -1,6 +1,6 @@
 /**
- * RAXDEV RX Bot - Portalni Gradnik (<raxdev-bot-companion>)
- * Verzija: 5.1.0 (Popravljen SVG render + Offline SL/EN klepet + Google Sync)
+ * RAXDEV RX Bot - Voxel 3D Cube Edition (<raxdev-bot-companion>)
+ * Verzija: 6.0.0 (Mehak Voxel RX Bot iz kockic + Offline SL/EN klepet + Google Sync)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -12,50 +12,82 @@
     PORTAL_BONUS_COOLDOWN_MS: 60000,
   };
 
-  function getBotSvg(uid) {
+  /**
+   * Generator mehkega 3D Voxel RX Bota iz kockic (po vzoru RX / RAXDEV mozaika)
+   * Barve:
+   * W = topla svetlo siva / slonokoščena kocka (#E7E5E0)
+   * S = senčena siva kocka (#C7C4BC)
+   * D = temni vizir (#18181B)
+   * G = RAXDEV zelena kocka (#22C55E)
+   * L = svetla RAXDEV zelena kocka (#4ADE80)
+   */
+  function getVoxelBotSvg(uid) {
+    const grid = [
+      "......LL......", // 0: antena vrh
+      "......GG......", // 1: antena steber
+      "...WWWWWWWW...", // 2: vrh glave
+      "..WWWWWWWWWW..", // 3: glava
+      ".GWWDDDDDDWWG.", // 4: ušesa + vizir zgoraj
+      ".GWWDDLLDDWWG.", // 5: ušesa + sijoče zelene oči
+      "..WWDDGGDDWW..", // 6: oči spodaj
+      "..WWWWWWWWWW..", // 7: brada
+      "...SSSSSSSS...", // 8: vrat
+      "..WWWWWWWWWW..", // 9: ramena
+      ".SWWWGLLGWWWS.", // 10: roke + RX jedro
+      ".SWWWGGGGWWWS.", // 11: roke + trebuh
+      "..WWWWWWWWWW..", // 12: spodnji del trupa
+      "...SSS..SSS...", // 13: nogi
+      "...WWW..WWW..."  // 14: stopala
+    ];
+
+    const colors = {
+      W: { top: '#F5F4F0', main: '#DFDDD6', side: '#B8B5AC' },
+      S: { top: '#D6D3CB', main: '#BDB9B0', side: '#969288' },
+      D: { top: '#27272A', main: '#141417', side: '#09090B' },
+      G: { top: '#4ADE80', main: '#22C55E', side: '#15803D' },
+      L: { top: '#86EFAC', main: '#4ADE80', side: '#16A34A' }
+    };
+
+    const size = 7.4;
+    const gap = 1.1;
+    const step = size + gap;
+    const offsetX = 6;
+    const offsetY = 4;
+
+    let cubesSvg = '';
+
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[r].length; c++) {
+        const ch = grid[r][c];
+        if (ch === '.') continue;
+
+        const palette = colors[ch];
+        const x = offsetX + c * step;
+        const y = offsetY + r * step;
+
+        // Rahla organska rotacija posamezne kockice (kot pri RX logotipu)
+        const rot = ((r * 7 + c * 13) % 5) - 2;
+        const isEye = (r === 5 || r === 6) && (ch === 'L' || ch === 'G');
+        const eyeClass = isEye ? ' class="voxel-eye"' : '';
+
+        cubesSvg += `
+          <g${eyeClass} transform="translate(${x + size / 2}, ${y + size / 2}) rotate(${rot}) translate(${-size / 2}, ${-size / 2})">
+            <!-- 3D globina spodaj/desno -->
+            <rect x="0.8" y="1.2" width="${size}" height="${size}" rx="1.8" fill="${palette.side}"/>
+            <!-- Glavna ploskev kocke -->
+            <rect x="0" y="0" width="${size}" height="${size}" rx="1.8" fill="${palette.main}"/>
+            <!-- Svetel zgornji rob za mehak 3D občutek -->
+            <rect x="0.6" y="0.4" width="${size - 1.2}" height="1.6" rx="0.8" fill="${palette.top}" opacity="0.85"/>
+          </g>
+        `;
+      }
+    }
+
     return `
-      <svg viewBox="0 0 120 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="body-${uid}" cx="38%" cy="28%" r="70%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="55%" stop-color="#E5E7EB"/>
-            <stop offset="100%" stop-color="#9CA3AF"/>
-          </radialGradient>
-          <radialGradient id="head-${uid}" cx="35%" cy="25%" r="75%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="60%" stop-color="#F3F4F6"/>
-            <stop offset="100%" stop-color="#B0B7C3"/>
-          </radialGradient>
-          <linearGradient id="visor-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1E293B"/>
-            <stop offset="100%" stop-color="#05070B"/>
-          </linearGradient>
-          <radialGradient id="eye-${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#7DD3FC"/>
-            <stop offset="65%" stop-color="#0EA5E9"/>
-            <stop offset="100%" stop-color="#0284C7"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="60" cy="118" rx="26" ry="5" fill="rgba(56, 189, 248, 0.35)"/>
-        <rect x="16" y="42" width="12" height="24" rx="6" fill="#38BDF8"/>
-        <rect x="92" y="42" width="12" height="24" rx="6" fill="#38BDF8"/>
-        <line x1="60" y1="22" x2="60" y2="11" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="60" cy="9" r="5" fill="#38BDF8"/>
-        <rect x="34" y="76" width="52" height="34" rx="17" fill="url(#body-${uid})"/>
-        <circle cx="60" cy="93" r="9" fill="#0F172A"/>
-        <circle cx="60" cy="93" r="5" fill="#38BDF8"/>
-        <rect x="20" y="79" width="12" height="22" rx="6" transform="rotate(14 26 90)" fill="url(#body-${uid})"/>
-        <rect x="88" y="79" width="12" height="22" rx="6" transform="rotate(-14 94 90)" fill="url(#body-${uid})"/>
-        <rect x="22" y="20" width="76" height="58" rx="28" fill="url(#head-${uid})"/>
-        <rect x="30" y="31" width="60" height="36" rx="18" fill="url(#visor-${uid})"/>
-        <path d="M 38 36 Q 60 32 82 36" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <g class="bot-eyes">
-          <circle cx="46" cy="49" r="7.5" fill="url(#eye-${uid})"/>
-          <circle cx="43.5" cy="46.5" r="2.5" fill="#FFFFFF"/>
-          <circle cx="74" cy="49" r="7.5" fill="url(#eye-${uid})"/>
-          <circle cx="71.5" cy="46.5" r="2.5" fill="#FFFFFF"/>
-        </g>
-        <path d="M 54 57 Q 60 62 66 57" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <svg viewBox="0 0 132 142" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Mehka zelena senca lebdenja pod nogami -->
+        <ellipse cx="66" cy="136" rx="32" ry="5" fill="rgba(34, 197, 94, 0.32)"/>
+        ${cubesSvg}
       </svg>
     `;
   }
@@ -96,7 +128,7 @@
 
       await Promise.all([
         loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
-        loadScript('/bot-sdk/raxdev-brain.js?v=3'),
+        loadScript('/bot-sdk/raxdev-brain.js?v=4'),
       ]);
 
       this.updateUI();
@@ -241,8 +273,8 @@
     initChatWelcome() {
       const welcomeMsg =
         this.lang === 'sl'
-          ? 'Živijo! Sem RX Bot, tvoj pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
-          : "Hi! I'm RX Bot, your RAXDEV assistant. How can I help you?";
+          ? 'Živijo! Sem RX Bot, tvoj kockasti pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
+          : "Hi! I'm RX Bot, your voxel assistant on RAXDEV. How can I help you?";
       this.chatHistory = [{ sender: 'bot', text: welcomeMsg }];
       this.renderChat();
     }
@@ -314,23 +346,25 @@
       this.shadowRoot.innerHTML = `
         <style>
           :host {
-            --bg-card: rgba(10, 10, 14, 0.98);
+            --bg-card: rgba(10, 10, 12, 0.98);
             --border-subtle: rgba(255, 255, 255, 0.12);
             --text-primary: #F5F5F7;
             --text-secondary: #98989D;
             --gold: #FFD60A;
-            --accent: #0EA5E9;
+            --accent: #22C55E;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             position: fixed;
-            bottom: 16px;
-            right: 16px;
+            bottom: 22px;
+            right: 22px;
             z-index: 99999;
             user-select: none;
           }
           * { box-sizing: border-box; }
+
+          /* Prosto lebdeči Voxel RX Bot brez odrezanih robov */
           .bot-orb {
-            width: 82px;
-            height: 90px;
+            width: 88px;
+            height: 96px;
             background: transparent;
             cursor: pointer;
             position: relative;
@@ -338,22 +372,31 @@
             align-items: center;
             justify-content: center;
             animation: floatBob 3.2s ease-in-out infinite;
-            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.9));
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           }
-          .bot-orb:hover { transform: scale(1.08) translateY(-4px); animation-play-state: paused; }
+          .bot-orb:hover {
+            transform: scale(1.08) translateY(-4px);
+            animation-play-state: paused;
+          }
+
           @keyframes floatBob {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-7px); }
           }
-          .bot-eyes { transform-origin: 60px 49px; animation: blinkEyes 4.5s infinite; }
-          @keyframes blinkEyes {
-            0%, 94%, 100% { transform: scaleY(1); }
-            97% { transform: scaleY(0.12); }
+
+          /* Živahno mežikanje zelenih voxel oči */
+          .voxel-eye {
+            animation: voxelBlink 4.2s infinite;
           }
+          @keyframes voxelBlink {
+            0%, 92%, 100% { opacity: 1; }
+            95% { opacity: 0.15; }
+          }
+
           .bot-panel {
             position: absolute;
-            bottom: 102px;
+            bottom: 108px;
             right: 0;
             width: 330px;
             background: var(--bg-card);
@@ -373,6 +416,7 @@
             gap: 10px;
           }
           .bot-panel.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
           .panel-header {
             display: flex;
             align-items: center;
@@ -381,10 +425,11 @@
             padding-bottom: 10px;
           }
           .header-left { display: flex; align-items: center; gap: 8px; }
-          .bot-mini-avatar { width: 30px; height: 32px; }
+          .bot-mini-avatar { width: 32px; height: 34px; }
           .bot-name { font-size: 14px; font-weight: 700; }
-          .bot-status { font-size: 10px; color: #30D158; display: flex; align-items: center; gap: 4px; }
-          .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #30D158; }
+          .bot-status { font-size: 10px; color: #22C55E; display: flex; align-items: center; gap: 4px; }
+          .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px #22C55E; }
+
           .header-right { display: flex; align-items: center; gap: 6px; }
           .lang-toggle {
             display: flex;
@@ -403,7 +448,7 @@
             border-radius: 6px;
             cursor: pointer;
           }
-          .lang-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
+          .lang-btn.active { background: rgba(34, 197, 94, 0.22); color: #4ADE80; }
           .close-btn {
             background: rgba(255,255,255,0.08);
             border: none;
@@ -414,6 +459,7 @@
             cursor: pointer;
             font-size: 12px;
           }
+
           .chat-box {
             height: 175px;
             overflow-y: auto;
@@ -430,7 +476,8 @@
           .msg.user { align-items: flex-end; }
           .msg-bubble { max-width: 86%; padding: 8px 12px; border-radius: 14px; font-size: 12px; line-height: 1.4; }
           .bot .msg-bubble { background: rgba(255,255,255,0.08); color: #E5E5EA; border-bottom-left-radius: 4px; }
-          .user .msg-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+          .user .msg-bubble { background: #16A34A; color: #fff; border-bottom-right-radius: 4px; }
+
           .chips-container { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
           .chips-container::-webkit-scrollbar { display: none; }
           .chip-btn {
@@ -444,7 +491,8 @@
             white-space: nowrap;
             cursor: pointer;
           }
-          .chip-btn:hover { background: rgba(255,255,255,0.14); border-color: var(--accent); }
+          .chip-btn:hover { background: rgba(34, 197, 94, 0.16); border-color: #22C55E; }
+
           .input-row {
             display: flex;
             gap: 6px;
@@ -455,31 +503,33 @@
           }
           .chat-input { flex: 1; background: none; border: none; color: #fff; padding: 7px 10px; font-size: 12px; outline: none; }
           .send-btn {
-            background: var(--accent);
+            background: #22C55E;
             border: none;
-            color: #fff;
+            color: #052e16;
             border-radius: 10px;
             padding: 0 12px;
             cursor: pointer;
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 13px;
+            font-weight: 800;
           }
+
           .wallet-section {
             background: #000000;
-            border: 1px solid rgba(255, 214, 10, 0.25);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             border-radius: 14px;
             padding: 9px 12px;
           }
           .wallet-info { display: flex; justify-content: space-between; align-items: center; }
-          .coin-val { font-size: 14px; font-weight: 800; color: var(--gold); }
+          .coin-val { font-size: 14px; font-weight: 800; color: #4ADE80; }
           .lvl-badge {
             font-size: 10px;
             font-weight: 700;
-            color: #64D2FF;
-            background: rgba(100, 210, 255, 0.12);
+            color: #E7E5E0;
+            background: rgba(255, 255, 255, 0.12);
             padding: 3px 8px;
             border-radius: 8px;
           }
+
           .btn-google {
             width: 100%;
             background: #FFFFFF;
@@ -497,7 +547,7 @@
           }
           .btn-hq {
             width: 100%;
-            background: linear-gradient(135deg, #0EA5E9, #2563EB);
+            background: linear-gradient(135deg, #22C55E, #15803D);
             color: #FFFFFF;
             padding: 10px;
             border-radius: 12px;
@@ -508,6 +558,7 @@
             display: block;
             margin-top: 6px;
           }
+
           .user-meta {
             display: flex;
             justify-content: space-between;
@@ -517,13 +568,14 @@
             color: var(--text-secondary);
           }
           .logout-link { background: none; border: none; color: #FF453A; font-size: 10px; cursor: pointer; padding: 0; }
+
           .toast {
             position: fixed;
-            bottom: 118px;
-            right: 16px;
+            bottom: 126px;
+            right: 22px;
             background: #141418;
-            border: 1px solid var(--gold);
-            color: var(--gold);
+            border: 1px solid #22C55E;
+            color: #4ADE80;
             padding: 8px 14px;
             border-radius: 12px;
             font-size: 11px;
@@ -535,6 +587,11 @@
             transition: all 0.25s;
           }
           .toast.visible { opacity: 1; transform: translateY(0); }
+
+          @media (max-width: 420px) {
+            :host { bottom: 16px; right: 16px; }
+            .bot-panel { width: calc(100vw - 32px); right: 0; }
+          }
         </style>
 
         <div id="bot-toast" class="toast"></div>
@@ -542,7 +599,7 @@
         <div id="bot-panel" class="bot-panel" role="dialog" aria-label="RX Bot Assistant">
           <div class="panel-header">
             <div class="header-left">
-              <div class="bot-mini-avatar">${getBotSvg('mini')}</div>
+              <div class="bot-mini-avatar">${getVoxelBotSvg('mini')}</div>
               <div>
                 <div class="bot-name" id="ui-bot-name">RX Bot</div>
                 <div class="bot-status"><span class="status-dot"></span><span id="ui-status-text">Aktiven</span></div>
@@ -591,7 +648,7 @@
         </div>
 
         <div id="bot-orb" class="bot-orb" title="RX Bot Assistant">
-          ${getBotSvg('main')}
+          ${getVoxelBotSvg('main')}
         </div>
       `;
     }
