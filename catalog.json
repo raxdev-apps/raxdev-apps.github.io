@@ -1925,7 +1925,7 @@
       "icon": "assets/icons/apps/goalcompound.png"
     },
     
-    {  
+    {
   "id": "edge1x2",
   "name": "Edge 1X2",
   "initials": "E1",
@@ -1934,7 +1934,7 @@
   "status": "live",
   "version": "2.9.0",
   "path": "https://raxdev-apps.github.io/edge1x2/",
-  "added": "2026-11-30",
+  "added": "2026-12-15",
   "desc": {
     "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, podrobno statistiko tekem, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
     "en": "Daily 1X2 & Double Chance (1, 2, 1X, X2) scanner with Edge Score, deep match stats, Top 10 bookmaker comparison, 1R monthly rebalance and model calibration. Free."
@@ -2079,8 +2079,8 @@
           "en": "Version"
         },
         "v": {
-          "sl": "1.0.0",
-          "en": "1.0.0"
+          "sl": "2.9.0",
+          "en": "2.9.0"
         }
       }
     ],
@@ -2116,6 +2116,17 @@
         "cap": {
           "sl": "Kandidati: 1X2/dvojna priložnost, Top 10 stavnic in podrobna statistika",
           "en": "Candidates: 1X2/double chance, Top 10 books and deep stats"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/edge1x2/d04-sl.webp",
+          "en": "assets/products/edge1x2/d04-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Svetli način: kandidati, podrobna statistika in Top 10 evropskih stavnic",
+          "en": "Light mode: candidates, deep match stats and Top 10 European books"
         }
       },
       {
@@ -2216,6 +2227,17 @@
           "sl": "Kalkulator rasti (mesečni rebalans 1R)",
           "en": "Growth calculator (monthly 1R rebalance)"
         }
+      },
+      {
+        "src": {
+          "sl": "assets/products/edge1x2/m10-sl.webp",
+          "en": "assets/products/edge1x2/m10-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Svetli način: podrobna statistika in primerjava evropskih stavnic",
+          "en": "Light mode: deep match stats and European bookmaker comparison"
+        }
       }
     ]
   },
@@ -2225,6 +2247,7 @@
   },
   "icon": "assets/icons/apps/edge1x2.png"
 }
+
 ,
     {
       "id": "welcomi360",
