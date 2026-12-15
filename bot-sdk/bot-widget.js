@@ -1,6 +1,6 @@
 /**
  * RAXDEV BotHQ - Produkcijski Portalni Gradnik (<raxdev-bot-companion>)
- * Verzija: 3.1.0 (Prosto lebdeči 3D robot brez kroga in ozadja + RX valuta)
+ * Verzija: 3.2.0 (Zanesljiva Google OAuth prijava + samodejna obnova profila)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -101,7 +101,11 @@
       this.supabase.auth.onAuthStateChange(async (event, session) => {
         this.user = session?.user || null;
         if (this.user) {
-          await this.fetchPlayerState();
+          // Počisti ?code= iz URL vrstice po uspešni Google prijavi
+          if (window.location.search.includes('code=')) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+          await this.fetchOrCreatePlayerState();
           await this.tryAwardPortalBonus();
         } else {
           this.profile = null;
@@ -117,26 +121,40 @@
       this.user = data?.session?.user || null;
 
       if (this.user) {
-        await this.fetchPlayerState();
+        await this.fetchOrCreatePlayerState();
         await this.tryAwardPortalBonus();
       }
       this.updateUI();
     }
 
-    async fetchPlayerState() {
+    async fetchOrCreatePlayerState() {
       if (!this.supabase || !this.user) return;
 
       const { data: profileData, error: profileErr } = await this.supabase
         .from('profiles')
         .select('username, coins, gems, active_agent_id, xp, level')
         .eq('id', this.user.id)
-        .single();
+        .maybeSingle();
 
-      if (!profileErr && profileData) {
+      if (profileData) {
         this.profile = profileData;
-        if (profileData.active_agent_id && AGENT_MAP[profileData.active_agent_id]) {
-          this.activeAgentKey = profileData.active_agent_id;
-        }
+      } else {
+        // Če profil še ne obstaja, ga nastavi lokalno in poskusi zapisati v bazo
+        const fallbackProfile = {
+          id: this.user.id,
+          username: this.user.user_metadata?.full_name || this.user.email?.split('@')[0] || 'Igralec',
+          coins: 250,
+          gems: 10,
+          active_agent_id: 'bozicek',
+          xp: 0,
+          level: 1,
+        };
+        this.profile = fallbackProfile;
+        await this.supabase.from('profiles').upsert(fallbackProfile);
+      }
+
+      if (this.profile.active_agent_id && AGENT_MAP[this.profile.active_agent_id]) {
+        this.activeAgentKey = this.profile.active_agent_id;
       }
 
       const { count } = await this.supabase
@@ -170,13 +188,27 @@
 
     async handleGoogleLogin() {
       if (!this.supabase) return;
+      const btn = this.shadowRoot.getElementById('btn-google-login');
+      if (btn) btn.textContent = 'Povezovanje z Google...';
+
       const { error } = await this.supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.href },
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+        },
       });
       if (error) {
-        this.showToast('Prijava ni uspela. Poskusi znova.');
+        this.showToast('Napaka pri prijavi: ' + error.message);
       }
+    }
+
+    async handleLogout() {
+      if (!this.supabase) return;
+      await this.supabase.auth.signOut();
+      this.user = null;
+      this.profile = null;
+      this.updateUI();
+      this.showToast('Uspešno odjavljen.');
     }
 
     async handleSwitchAgent(agentKey) {
@@ -232,14 +264,11 @@
             user-select: none;
           }
           * { box-sizing: border-box; }
-
-          /* Prosto lebdeči robot brez kroga, obrobe in ozadja */
           .bot-orb {
             width: 112px;
             height: 128px;
             background: transparent;
             border: none;
-            box-shadow: none;
             cursor: pointer;
             position: relative;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -248,9 +277,7 @@
             justify-content: center;
             overflow: visible;
           }
-          .bot-orb:hover {
-            transform: scale(1.06) translateY(-4px);
-          }
+          .bot-orb:hover { transform: scale(1.06) translateY(-4px); }
           model-viewer#orb-viewer {
             width: 112px;
             height: 128px;
@@ -259,7 +286,6 @@
             --poster-color: transparent;
             filter: contrast(1.14) saturate(1.16) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.85));
           }
-
           .badge {
             position: absolute;
             top: 6px;
@@ -279,7 +305,6 @@
             z-index: 3;
           }
           .badge.active { display: flex; }
-
           .bot-panel {
             position: absolute;
             bottom: 136px;
@@ -388,7 +413,7 @@
             border: 1px solid rgba(255, 214, 10, 0.25);
             border-radius: 14px;
             padding: 10px 12px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
           }
           .coin-val { font-size: 14px; font-weight: 800; color: var(--gold); }
           .lvl-badge {
@@ -419,6 +444,22 @@
             background: linear-gradient(135deg, var(--accent), #0A84FF);
             color: #FFFFFF;
             text-decoration: none;
+          }
+          .user-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-secondary);
+          }
+          .logout-link {
+            background: none;
+            border: none;
+            color: #FF453A;
+            font-size: 11px;
+            cursor: pointer;
+            padding: 0;
           }
           .toast {
             position: fixed;
@@ -502,6 +543,10 @@
             <a href="${CONFIG.COMMAND_CENTER_URL}" class="primary-btn btn-hq">
               Odpri BotHQ Komandni Center →
             </a>
+            <div class="user-meta">
+              <span id="ui-user-email">Prijavljen</span>
+              <button id="btn-logout" class="logout-link">Odjava</button>
+            </div>
           </div>
         </div>
 
@@ -530,6 +575,7 @@
       const orb = this.shadowRoot.getElementById('bot-orb');
       const closeBtn = this.shadowRoot.getElementById('btn-close');
       const loginBtn = this.shadowRoot.getElementById('btn-google-login');
+      const logoutBtn = this.shadowRoot.getElementById('btn-logout');
       const switcherBtns = this.shadowRoot.querySelectorAll('.switcher-btn');
 
       orb.addEventListener('click', () => {
@@ -544,6 +590,7 @@
       });
 
       loginBtn.addEventListener('click', () => this.handleGoogleLogin());
+      if (logoutBtn) logoutBtn.addEventListener('click', () => this.handleLogout());
 
       switcherBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -591,11 +638,14 @@
       const guestBox = this.shadowRoot.getElementById('ui-guest-box');
       const userBox = this.shadowRoot.getElementById('ui-user-box');
 
-      if (this.user && this.profile) {
+      if (this.user) {
         guestBox.style.display = 'none';
         userBox.style.display = 'block';
-        this.shadowRoot.getElementById('ui-coins').textContent = `${this.formatNumber(this.profile.coins)} RX`;
-        this.shadowRoot.getElementById('ui-level').textContent = `LVL ${this.profile.level || 1}`;
+        const coins = this.profile?.coins ?? 250;
+        const level = this.profile?.level ?? 1;
+        this.shadowRoot.getElementById('ui-coins').textContent = `${this.formatNumber(coins)} RX`;
+        this.shadowRoot.getElementById('ui-level').textContent = `LVL ${level}`;
+        this.shadowRoot.getElementById('ui-user-email').textContent = this.user.email || 'Prijavljen';
       } else {
         guestBox.style.display = 'block';
         userBox.style.display = 'none';
