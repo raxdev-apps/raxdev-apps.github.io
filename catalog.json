@@ -1932,9 +1932,9 @@
   "category": "programi",
   "type": "app",
   "status": "live",
-  "version": "1.0.0",
+  "version": "2.9.0",
   "path": "https://raxdev-apps.github.io/edge1x2/",
-  "added": "2026-12-15",
+  "added": "2026-11-30",
   "desc": {
     "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, podrobno statistiko tekem, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
     "en": "Daily 1X2 & Double Chance (1, 2, 1X, X2) scanner with Edge Score, deep match stats, Top 10 bookmaker comparison, 1R monthly rebalance and model calibration. Free."
