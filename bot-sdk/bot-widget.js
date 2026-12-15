@@ -1,6 +1,6 @@
 /**
- * RAXDEV RX Bot - Voxel 3D Cube Edition (<raxdev-bot-companion>)
- * Verzija: 6.0.0 (Mehak Voxel RX Bot iz kockic + Offline SL/EN klepet + Google Sync)
+ * RAXDEV RX Bot - HD Three.js 3D Voxel Edition (<raxdev-bot-companion>)
+ * Verzija: 7.0.0 (Pravi 3D HD Voxel robot iz zaobljenih kockic + Offline SL/EN klepet + Google Sync)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -12,87 +12,7 @@
     PORTAL_BONUS_COOLDOWN_MS: 60000,
   };
 
-  /**
-   * Generator mehkega 3D Voxel RX Bota iz kockic (po vzoru RX / RAXDEV mozaika)
-   * Barve:
-   * W = topla svetlo siva / slonokoščena kocka (#E7E5E0)
-   * S = senčena siva kocka (#C7C4BC)
-   * D = temni vizir (#18181B)
-   * G = RAXDEV zelena kocka (#22C55E)
-   * L = svetla RAXDEV zelena kocka (#4ADE80)
-   */
-  function getVoxelBotSvg(uid) {
-    const grid = [
-      "......LL......", // 0: antena vrh
-      "......GG......", // 1: antena steber
-      "...WWWWWWWW...", // 2: vrh glave
-      "..WWWWWWWWWW..", // 3: glava
-      ".GWWDDDDDDWWG.", // 4: ušesa + vizir zgoraj
-      ".GWWDDLLDDWWG.", // 5: ušesa + sijoče zelene oči
-      "..WWDDGGDDWW..", // 6: oči spodaj
-      "..WWWWWWWWWW..", // 7: brada
-      "...SSSSSSSS...", // 8: vrat
-      "..WWWWWWWWWW..", // 9: ramena
-      ".SWWWGLLGWWWS.", // 10: roke + RX jedro
-      ".SWWWGGGGWWWS.", // 11: roke + trebuh
-      "..WWWWWWWWWW..", // 12: spodnji del trupa
-      "...SSS..SSS...", // 13: nogi
-      "...WWW..WWW..."  // 14: stopala
-    ];
-
-    const colors = {
-      W: { top: '#F5F4F0', main: '#DFDDD6', side: '#B8B5AC' },
-      S: { top: '#D6D3CB', main: '#BDB9B0', side: '#969288' },
-      D: { top: '#27272A', main: '#141417', side: '#09090B' },
-      G: { top: '#4ADE80', main: '#22C55E', side: '#15803D' },
-      L: { top: '#86EFAC', main: '#4ADE80', side: '#16A34A' }
-    };
-
-    const size = 7.4;
-    const gap = 1.1;
-    const step = size + gap;
-    const offsetX = 6;
-    const offsetY = 4;
-
-    let cubesSvg = '';
-
-    for (let r = 0; r < grid.length; r++) {
-      for (let c = 0; c < grid[r].length; c++) {
-        const ch = grid[r][c];
-        if (ch === '.') continue;
-
-        const palette = colors[ch];
-        const x = offsetX + c * step;
-        const y = offsetY + r * step;
-
-        // Rahla organska rotacija posamezne kockice (kot pri RX logotipu)
-        const rot = ((r * 7 + c * 13) % 5) - 2;
-        const isEye = (r === 5 || r === 6) && (ch === 'L' || ch === 'G');
-        const eyeClass = isEye ? ' class="voxel-eye"' : '';
-
-        cubesSvg += `
-          <g${eyeClass} transform="translate(${x + size / 2}, ${y + size / 2}) rotate(${rot}) translate(${-size / 2}, ${-size / 2})">
-            <!-- 3D globina spodaj/desno -->
-            <rect x="0.8" y="1.2" width="${size}" height="${size}" rx="1.8" fill="${palette.side}"/>
-            <!-- Glavna ploskev kocke -->
-            <rect x="0" y="0" width="${size}" height="${size}" rx="1.8" fill="${palette.main}"/>
-            <!-- Svetel zgornji rob za mehak 3D občutek -->
-            <rect x="0.6" y="0.4" width="${size - 1.2}" height="1.6" rx="0.8" fill="${palette.top}" opacity="0.85"/>
-          </g>
-        `;
-      }
-    }
-
-    return `
-      <svg viewBox="0 0 132 142" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <!-- Mehka zelena senca lebdenja pod nogami -->
-        <ellipse cx="66" cy="136" rx="32" ry="5" fill="rgba(34, 197, 94, 0.32)"/>
-        ${cubesSvg}
-      </svg>
-    `;
-  }
-
-  function loadScript(src) {
+  function loadScript(src, type = 'text/javascript') {
     return new Promise((resolve) => {
       if (document.querySelector(`script[src="${src}"]`)) {
         resolve();
@@ -100,11 +20,247 @@
       }
       const script = document.createElement('script');
       script.src = src;
+      script.type = type;
       script.async = true;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.appendChild(script);
     });
+  }
+
+  /**
+   * Zgradi pravi HD 3D Voxel RX Bot v Three.js z zaobljenimi kockicami (v stilu RX mozaika)
+   */
+  function initThreeVoxelBot(container) {
+    if (!window.THREE || !container) return null;
+    const THREE = window.THREE;
+
+    const width = container.clientWidth || 110;
+    const height = container.clientHeight || 124;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.4, 15.5);
+    camera.lookAt(0, -0.2, 0);
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    // Studijska 3D osvetlitev
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.8);
+    keyLight.position.set(6, 10, 10);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x4ade80, 1.2);
+    rimLight.position.set(-8, 4, -6);
+    scene.add(rimLight);
+
+    const greenCoreLight = new THREE.PointLight(0x22c55e, 1.8, 8);
+    greenCoreLight.position.set(0, 0.5, 2.5);
+    scene.add(greenCoreLight);
+
+    // Funkcija za izdelavo mehko zaobljene 3D kocke (Rounded Box)
+    function createRoundedBoxGeometry(size, radius, smoothness) {
+      const shape = new THREE.Shape();
+      const eps = 0.00001;
+      const r = radius - eps;
+      const half = size / 2 - radius;
+      shape.absarc(-half, -half, r, Math.PI, Math.PI * 1.5, false);
+      shape.absarc(half, -half, r, Math.PI * 1.5, Math.PI * 2, false);
+      shape.absarc(half, half, r, 0, Math.PI * 0.5, false);
+      shape.absarc(-half, half, r, Math.PI * 0.5, Math.PI, false);
+
+      const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: size - radius * 2,
+        bevelEnabled: true,
+        bevelSegments: smoothness,
+        steps: 1,
+        bevelSize: radius,
+        bevelThickness: radius,
+        curveSegments: smoothness,
+      });
+      geometry.center();
+      return geometry;
+    }
+
+    const cubeGeo = createRoundedBoxGeometry(0.46, 0.09, 3);
+
+    // Materiali po vzoru RX mozaika (topla slonokoščena, senčena siva, temni vizir, neonsko zelena)
+    const matWhite = new THREE.MeshStandardMaterial({ color: 0xe6e4dd, roughness: 0.32, metalness: 0.1 });
+    const matSilver = new THREE.MeshStandardMaterial({ color: 0xb5b2a8, roughness: 0.38, metalness: 0.25 });
+    const matDark = new THREE.MeshStandardMaterial({ color: 0x111216, roughness: 0.2, metalness: 0.6 });
+    const matGreen = new THREE.MeshStandardMaterial({
+      color: 0x22c55e,
+      emissive: 0x16a34a,
+      emissiveIntensity: 0.65,
+      roughness: 0.25,
+    });
+    const matGlowEye = new THREE.MeshStandardMaterial({
+      color: 0x86efac,
+      emissive: 0x22c55e,
+      emissiveIntensity: 1.4,
+      roughness: 0.1,
+    });
+
+    const botGroup = new THREE.Group();
+    const headGroup = new THREE.Group();
+    const bodyGroup = new THREE.Group();
+    const leftArmGroup = new THREE.Group();
+    const rightArmGroup = new THREE.Group();
+    const eyeMeshes = [];
+
+    const step = 0.52;
+
+    function addCube(parent, x, y, z, mat, isEye = false, jitter = true) {
+      const mesh = new THREE.Mesh(cubeGeo, mat);
+      mesh.position.set(x * step, y * step, z * step);
+      if (jitter) {
+        mesh.rotation.set(
+          (Math.sin(x * 3 + y) * 0.06),
+          (Math.cos(y * 2 + z) * 0.06),
+          (Math.sin(x + z * 4) * 0.06)
+        );
+      }
+      parent.add(mesh);
+      if (isEye) eyeMeshes.push(mesh);
+      return mesh;
+    }
+
+    // 1. GLAVA (3D volumen: širina 9, višina 6, globina 6)
+    for (let y = 0; y < 6; y++) {
+      for (let x = -4; x <= 4; x++) {
+        for (let z = -2; z <= 3; z++) {
+          // Zaobljeni vogali 3D glave
+          const isCornerX = Math.abs(x) === 4;
+          const isCornerY = y === 0 || y === 5;
+          const isCornerZ = z === -2 || z === 3;
+          if ((isCornerX && isCornerY) || (isCornerX && isCornerZ) || (isCornerY && isCornerZ)) continue;
+
+          // Sprednji vizir (z === 3, x od -3 do 3, y od 1 do 4)
+          if (z === 3 && Math.abs(x) <= 3 && y >= 1 && y <= 4) {
+            // Sijoče RAXDEV zelene oči
+            if ((x === -2 || x === 2) && (y === 2 || y === 3)) {
+              addCube(headGroup, x, y, z + 0.08, y === 3 ? matGlowEye : matGreen, true, false);
+            } else {
+              addCube(headGroup, x, y, z, matDark, false, false);
+            }
+          } else {
+            // Naključni zeleni poudarki v mozaiku glave (kot v RX logotipu!)
+            const hash = Math.abs((x * 17 + y * 31 + z * 13) % 19);
+            const mat = hash === 0 ? matGreen : hash % 4 === 0 ? matSilver : matWhite;
+            addCube(headGroup, x, y, z, mat);
+          }
+        }
+      }
+    }
+
+    // Slušalke / ušesa levo in desno
+    [-5, 5].forEach((sideX) => {
+      addCube(headGroup, sideX, 2, 0, matGreen);
+      addCube(headGroup, sideX, 3, 0, matGreen);
+      addCube(headGroup, sideX, 2, 1, matSilver);
+      addCube(headGroup, sideX, 3, 1, matSilver);
+    });
+
+    // Antena na vrhu glave
+    addCube(headGroup, 0, 6, 0, matSilver);
+    addCube(headGroup, 0, 7, 0, matGlowEye, true);
+
+    headGroup.position.y = 0.8;
+    botGroup.add(headGroup);
+
+    // 2. TELO / TRUP (širina 7, višina 5, globina 4)
+    for (let y = -5; y <= -1; y++) {
+      for (let x = -3; x <= 3; x++) {
+        for (let z = -1; z <= 2; z++) {
+          if (Math.abs(x) === 3 && (y === -5 || y === -1)) continue;
+          // RX zeleno energijsko jedro na prsih
+          if (z === 2 && Math.abs(x) <= 1 && (y === -2 || y === -3)) {
+            addCube(bodyGroup, x, y, z + 0.06, y === -2 && x === 0 ? matGlowEye : matGreen, false, false);
+          } else {
+            const hash = Math.abs((x * 11 + y * 23 + z * 7) % 15);
+            const mat = hash === 0 ? matGreen : hash % 3 === 0 ? matSilver : matWhite;
+            addCube(bodyGroup, x, y, z, mat);
+          }
+        }
+      }
+    }
+
+    // Lebdeči pogonski podstavek spodaj
+    for (let x = -2; x <= 2; x++) {
+      for (let z = 0; z <= 1; z++) {
+        addCube(bodyGroup, x, -6, z, Math.abs(x) <= 1 ? matGreen : matSilver);
+      }
+    }
+    botGroup.add(bodyGroup);
+
+    // 3. LEVA IN DESNA 3D ROKA
+    for (let y = -2; y >= -4; y--) {
+      addCube(leftArmGroup, -4, y, 0.5, y === -4 ? matGreen : matWhite);
+      addCube(rightArmGroup, 4, y, 0.5, y === -4 ? matGreen : matWhite);
+    }
+    botGroup.add(leftArmGroup);
+    botGroup.add(rightArmGroup);
+
+    scene.add(botGroup);
+
+    // Interakcija z miško
+    let targetRotY = -0.22;
+    let targetRotX = 0.08;
+    const onPointerMove = (e) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 260));
+      targetRotY = dx * 0.55;
+      targetRotX = dy * 0.35;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    // 60fps animacijska zanka
+    let clock = new THREE.Clock();
+    let frameId;
+    function animate() {
+      frameId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Nežno lebdenje celega robota
+      botGroup.position.y = Math.sin(t * 2.4) * 0.28;
+
+      // Mehko obračanje proti kazalcu + rahlo raziskovanje
+      const idleYaw = Math.sin(t * 1.1) * 0.18;
+      botGroup.rotation.y += (targetRotY + idleYaw - botGroup.rotation.y) * 0.06;
+      botGroup.rotation.x += (targetRotX - botGroup.rotation.x) * 0.06;
+
+      // Nežno zamahovanje rok
+      leftArmGroup.rotation.x = Math.sin(t * 2.4 + 0.5) * 0.14;
+      rightArmGroup.rotation.x = -Math.sin(t * 2.4 + 0.5) * 0.14;
+
+      // Mežikanje zelenih voxel oči vsake 4 sekunde
+      const blinkCycle = t % 4.2;
+      const eyeScaleY = blinkCycle > 4.0 && blinkCycle < 4.14 ? 0.15 : 1.0;
+      eyeMeshes.forEach((m) => {
+        m.scale.y = eyeScaleY;
+      });
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('pointermove', onPointerMove);
+      renderer.dispose();
+    };
   }
 
   class RaxdevBotCompanion extends HTMLElement {
@@ -127,9 +283,14 @@
       this.initChatWelcome();
 
       await Promise.all([
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'),
         loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
-        loadScript('/bot-sdk/raxdev-brain.js?v=4'),
+        loadScript('/bot-sdk/raxdev-brain.js?v=5'),
       ]);
+
+      // Zaženi HD Three.js 3D Voxel Bota v kotu zaslona
+      const stage = this.shadowRoot.getElementById('three-bot-stage');
+      initThreeVoxelBot(stage);
 
       this.updateUI();
       this.initSupabase();
@@ -273,8 +434,8 @@
     initChatWelcome() {
       const welcomeMsg =
         this.lang === 'sl'
-          ? 'Živijo! Sem RX Bot, tvoj kockasti pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
-          : "Hi! I'm RX Bot, your voxel assistant on RAXDEV. How can I help you?";
+          ? 'Živijo! Sem RX Bot, tvoj 3D pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
+          : "Hi! I'm RX Bot, your 3D assistant on RAXDEV. How can I help you?";
       this.chatHistory = [{ sender: 'bot', text: welcomeMsg }];
       this.renderChat();
     }
@@ -354,49 +515,38 @@
             --accent: #22C55E;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             position: fixed;
-            bottom: 22px;
-            right: 22px;
+            bottom: 18px;
+            right: 18px;
             z-index: 99999;
             user-select: none;
           }
           * { box-sizing: border-box; }
 
-          /* Prosto lebdeči Voxel RX Bot brez odrezanih robov */
+          /* HD Three.js 3D Voxel Bot v kotu zaslona */
           .bot-orb {
-            width: 88px;
-            height: 96px;
+            width: 112px;
+            height: 126px;
             background: transparent;
             cursor: pointer;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: floatBob 3.2s ease-in-out infinite;
-            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.92));
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           }
           .bot-orb:hover {
-            transform: scale(1.08) translateY(-4px);
-            animation-play-state: paused;
+            transform: scale(1.07) translateY(-4px);
           }
-
-          @keyframes floatBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
-          }
-
-          /* Živahno mežikanje zelenih voxel oči */
-          .voxel-eye {
-            animation: voxelBlink 4.2s infinite;
-          }
-          @keyframes voxelBlink {
-            0%, 92%, 100% { opacity: 1; }
-            95% { opacity: 0.15; }
+          #three-bot-stage {
+            width: 112px;
+            height: 126px;
+            pointer-events: none;
           }
 
           .bot-panel {
             position: absolute;
-            bottom: 108px;
+            bottom: 134px;
             right: 0;
             width: 330px;
             background: var(--bg-card);
@@ -425,7 +575,19 @@
             padding-bottom: 10px;
           }
           .header-left { display: flex; align-items: center; gap: 8px; }
-          .bot-mini-avatar { width: 32px; height: 34px; }
+          .rx-cube-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #22C55E, #15803D);
+            color: #fff;
+            font-weight: 800;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+          }
           .bot-name { font-size: 14px; font-weight: 700; }
           .bot-status { font-size: 10px; color: #22C55E; display: flex; align-items: center; gap: 4px; }
           .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px #22C55E; }
@@ -571,7 +733,7 @@
 
           .toast {
             position: fixed;
-            bottom: 126px;
+            bottom: 148px;
             right: 22px;
             background: #141418;
             border: 1px solid #22C55E;
@@ -589,8 +751,8 @@
           .toast.visible { opacity: 1; transform: translateY(0); }
 
           @media (max-width: 420px) {
-            :host { bottom: 16px; right: 16px; }
-            .bot-panel { width: calc(100vw - 32px); right: 0; }
+            :host { bottom: 14px; right: 14px; }
+            .bot-panel { width: calc(100vw - 28px); right: 0; }
           }
         </style>
 
@@ -599,9 +761,9 @@
         <div id="bot-panel" class="bot-panel" role="dialog" aria-label="RX Bot Assistant">
           <div class="panel-header">
             <div class="header-left">
-              <div class="bot-mini-avatar">${getVoxelBotSvg('mini')}</div>
+              <div class="rx-cube-badge">RX</div>
               <div>
-                <div class="bot-name" id="ui-bot-name">RX Bot</div>
+                <div class="bot-name" id="ui-bot-name">RX Bot 3D</div>
                 <div class="bot-status"><span class="status-dot"></span><span id="ui-status-text">Aktiven</span></div>
               </div>
             </div>
@@ -647,8 +809,9 @@
           </div>
         </div>
 
-        <div id="bot-orb" class="bot-orb" title="RX Bot Assistant">
-          ${getVoxelBotSvg('main')}
+        <!-- Pravi HD Three.js 3D Voxel Bot -->
+        <div id="bot-orb" class="bot-orb" title="RX Bot 3D">
+          <div id="three-bot-stage"></div>
         </div>
       `;
     }
