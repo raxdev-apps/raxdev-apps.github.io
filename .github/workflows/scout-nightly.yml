@@ -1,0 +1,26 @@
+name: RAXDEV Nightly Scout Bot
+
+on:
+  schedule:
+    # Vsak dan ob 02:00 UTC (03:00 po zimskem / 04:00 po letnem času v Sloveniji)
+    - cron: "0 2 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  run-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Scout Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/scout-bot.mjs
