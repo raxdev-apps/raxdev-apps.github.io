@@ -1,6 +1,6 @@
 /**
  * RAXDEV BotHQ - Produkcijski Portalni Gradnik (<raxdev-bot-companion>)
- * Verzija: 3.0.0 (Visoka ostrina + RX valuta)
+ * Verzija: 3.1.0 (Prosto lebdeči 3D robot brez kroga in ozadja + RX valuta)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -226,40 +226,44 @@
             --accent: ${agent.accent};
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 14px;
+            right: 14px;
             z-index: 99999;
             user-select: none;
           }
           * { box-sizing: border-box; }
+
+          /* Prosto lebdeči robot brez kroga, obrobe in ozadja */
           .bot-orb {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 50% 35%, #1d1d26, #000000 85%);
-            border: 2px solid var(--accent);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.95), 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent);
+            width: 112px;
+            height: 128px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             cursor: pointer;
             position: relative;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            overflow: visible;
           }
-          .bot-orb:hover { transform: scale(1.06) translateY(-2px); }
+          .bot-orb:hover {
+            transform: scale(1.06) translateY(-4px);
+          }
           model-viewer#orb-viewer {
             width: 112px;
-            height: 112px;
-            margin-top: 10px;
+            height: 128px;
+            background: transparent;
             pointer-events: none;
             --poster-color: transparent;
-            filter: contrast(1.18) saturate(1.22);
+            filter: contrast(1.14) saturate(1.16) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.85));
           }
+
           .badge {
             position: absolute;
-            top: 2px;
-            right: 2px;
+            top: 6px;
+            right: 8px;
             min-width: 22px;
             height: 22px;
             padding: 0 6px;
@@ -275,9 +279,10 @@
             z-index: 3;
           }
           .badge.active { display: flex; }
+
           .bot-panel {
             position: absolute;
-            bottom: 102px;
+            bottom: 136px;
             right: 0;
             width: 320px;
             background: var(--bg-card);
@@ -330,8 +335,8 @@
           }
           .stage-box {
             width: 100%;
-            height: 190px;
-            background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--accent) 28%, #111116), #000000 85%);
+            height: 195px;
+            background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--accent) 24%, #0c0c10), #000000 85%);
             border-radius: 18px;
             border: 1px solid rgba(255,255,255,0.08);
             position: relative;
@@ -342,7 +347,7 @@
             width: 100%;
             height: 100%;
             --poster-color: transparent;
-            filter: contrast(1.15) saturate(1.18);
+            filter: contrast(1.14) saturate(1.16);
           }
           .agent-quote {
             font-size: 12px;
@@ -417,8 +422,8 @@
           }
           .toast {
             position: fixed;
-            bottom: 118px;
-            right: 20px;
+            bottom: 145px;
+            right: 16px;
             background: #141418;
             border: 1px solid var(--gold);
             color: var(--gold);
@@ -434,8 +439,8 @@
           }
           .toast.visible { opacity: 1; transform: translateY(0); }
           @media (max-width: 420px) {
-            :host { bottom: 14px; right: 14px; }
-            .bot-panel { width: calc(100vw - 28px); right: 0; }
+            :host { bottom: 10px; right: 10px; }
+            .bot-panel { width: calc(100vw - 20px); right: 0; }
           }
         </style>
 
@@ -459,11 +464,12 @@
               rotation-per-second="20deg"
               camera-controls
               disable-zoom
-              camera-orbit="0deg 78deg 75%"
-              field-of-view="24deg"
+              camera-orbit="0deg 80deg 105%"
+              camera-target="auto auto auto"
+              field-of-view="26deg"
               tone-mapping="neutral"
-              shadow-intensity="1.4"
-              shadow-softness="0.7"
+              shadow-intensity="1.2"
+              shadow-softness="0.8"
               exposure="0.68"
               render-scale="2"
             ></model-viewer>
@@ -508,11 +514,11 @@
             auto-rotate
             rotation-per-second="24deg"
             interaction-prompt="none"
-            camera-orbit="0deg 78deg 65%"
-            camera-target="0m 0.55m 0m"
-            field-of-view="20deg"
+            camera-orbit="0deg 80deg 108%"
+            camera-target="auto auto auto"
+            field-of-view="26deg"
             tone-mapping="neutral"
-            shadow-intensity="1.4"
+            shadow-intensity="1.2"
             exposure="0.68"
             render-scale="2"
           ></model-viewer>
