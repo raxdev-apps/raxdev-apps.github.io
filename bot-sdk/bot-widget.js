@@ -445,6 +445,8 @@
       this.chatHistory.push({ sender: 'user', text });
       this.renderChat();
 
+      const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
       const brain = window.RAXDEV_BRAIN?.[this.lang] || {
         fallback:
           this.lang === 'sl'
@@ -468,13 +470,19 @@
           return cleanInput.includes(cleanKw) || cleanKw.includes(cleanInput);
         });
         if (matches) {
-          matchedResponse = entry.response;
+          matchedResponse = Array.isArray(entry.responses)
+            ? pickRandom(entry.responses)
+            : entry.response;
           break;
         }
       }
 
+      const fallbackReply = Array.isArray(brain.fallback)
+        ? pickRandom(brain.fallback)
+        : brain.fallback;
+
       setTimeout(() => {
-        this.chatHistory.push({ sender: 'bot', text: matchedResponse || brain.fallback });
+        this.chatHistory.push({ sender: 'bot', text: matchedResponse || fallbackReply });
         this.renderChat();
       }, 250);
     }
