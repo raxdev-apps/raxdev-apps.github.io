@@ -489,7 +489,7 @@
             <div class="wallet-row">
               <div>
                 <div style="font-size: 10px; color: var(--text-secondary);">DENARNICA</div>
-                <div class="coin-val" id="ui-coins">0 RAX</div>
+                <div class="coin-val" id="ui-coins">0 RX</div>
               </div>
               <div class="lvl-badge" id="ui-level">LVL 1</div>
             </div>
@@ -583,7 +583,7 @@
       if (this.user && this.profile) {
         guestBox.style.display = 'none';
         userBox.style.display = 'block';
-        this.shadowRoot.getElementById('ui-coins').textContent = `${this.formatNumber(this.profile.coins)} RAX`;
+        this.shadowRoot.getElementById('ui-coins').textContent = `${this.formatNumber(this.profile.coins)} RX`;
         this.shadowRoot.getElementById('ui-level').textContent = `LVL ${this.profile.level || 1}`;
       } else {
         guestBox.style.display = 'block';
