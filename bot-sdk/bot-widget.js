@@ -251,15 +251,16 @@
       this.initChatWelcome();
 
       const initDeferred = async () => {
-        await Promise.all([
-          loadScript('/bot-sdk/raxdev-brain.js?v=9'),
-          loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
-        ]);
-        this.updateUI();
-        this.initSupabase();
-        await this.syncSessionAndData();
-        this.observeLanguageChange();
-      };
+  await Promise.all([
+    loadScript('/bot-sdk/raxdev-engine.js?v=2'),
+    loadScript('/bot-sdk/raxdev-brain.js?v=2'),
+    loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
+  ]);
+  this.updateUI();
+  this.initSupabase();
+  await this.syncSessionAndData();
+  this.observeLanguageChange();
+};
 
       if ('requestIdleCallback' in window) {
         requestIdleCallback(() => initDeferred(), { timeout: 1500 });
@@ -410,7 +411,7 @@
       this.renderChat();
     }
 
-    handleUserMessage(text) {
+   handleUserMessage(text) {
       if (!text || !text.trim()) return;
       this.chatHistory.push({ sender: 'user', text });
       this.renderChat();
@@ -426,36 +427,36 @@
         entries: [],
       };
 
-      const cleanInput = text
-        .toLowerCase()
-        .replace(/[čć]/g, 'c')
-        .replace(/[š]/g, 's')
-        .replace(/[ž]/g, 'z')
-        .replace(/[?!.,]/g, '')
-        .trim();
+      const reply = window.RAXDEV_ENGINE
+        ? window.RAXDEV_ENGINE.resolveReply(text, this.lang, window.RAXDEV_BRAIN || { [this.lang]: brain })
+        : (() => {
+            const cleanInput = text
+              .toLowerCase()
+              .replace(/[čć]/g, 'c')
+              .replace(/[š]/g, 's')
+              .replace(/[ž]/g, 'z')
+              .replace(/[?!.,]/g, '')
+              .trim();
 
-      let matchedResponse = null;
-      for (const entry of brain.entries) {
-        const matches = entry.keywords.some((kw) => {
-          const cleanKw = kw.toLowerCase().replace(/[čć]/g, 'c').replace(/[š]/g, 's').replace(/[ž]/g, 'z');
-          return cleanInput.includes(cleanKw) || cleanKw.includes(cleanInput);
-        });
-        if (matches) {
-          matchedResponse = Array.isArray(entry.responses)
-            ? pickRandom(entry.responses)
-            : entry.response;
-          break;
-        }
-      }
+            for (const entry of brain.entries || []) {
+              const items = entry.items || entry.responses || [];
+              const matches = (entry.keywords || []).some((kw) => {
+                const cleanKw = kw.toLowerCase().replace(/[čć]/g, 'c').replace(/[š]/g, 's').replace(/[ž]/g, 'z');
+                return cleanInput.includes(cleanKw) || cleanKw.includes(cleanInput);
+              });
+              if (matches && items.length > 0) {
+                const chosen = pickRandom(items);
+                return typeof chosen === 'string' ? chosen : chosen.text;
+              }
+            }
 
-      const fallbackReply = Array.isArray(brain.fallback)
-        ? pickRandom(brain.fallback)
-        : brain.fallback;
+            return Array.isArray(brain.fallback) ? pickRandom(brain.fallback) : brain.fallback;
+          })();
 
       setTimeout(() => {
-        this.chatHistory.push({ sender: 'bot', text: matchedResponse || fallbackReply });
+        this.chatHistory.push({ sender: 'bot', text: reply });
         this.renderChat();
-      }, 200);
+      }, 180);
     }
 
     renderChat() {
