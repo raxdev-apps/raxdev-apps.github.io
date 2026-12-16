@@ -2,9 +2,8 @@
  * RAXDEV Avtonomni Scout Bot (GitHub Actions + Gemini API + Supabase)
  */
 
-const FALLBACK_SUPABASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
+const SUPABASE_BASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
-const SUPABASE_URL = ((process.env.SUPABASE_URL || "").trim() || FALLBACK_SUPABASE_URL).replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
 if (!GEMINI_API_KEY) {
@@ -13,14 +12,15 @@ if (!GEMINI_API_KEY) {
 }
 
 if (!SUPABASE_SERVICE_ROLE_KEY) {
-  console.error("Manjka SUPABASE_SERVICE_ROLE_KEY v GitHub Secrets (vrednost je prazna).");
+  console.error("Manjka SUPABASE_SERVICE_ROLE_KEY v GitHub Secrets.");
   process.exit(1);
 }
 
 async function callGeminiModel(modelName, prompt) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const url = new URL(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`);
+  url.searchParams.set("key", GEMINI_API_KEY);
 
-  const response = await fetch(endpoint, {
+  const response = await fetch(url.toString(), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -63,7 +63,9 @@ async function askGemini(prompt) {
 }
 
 async function insertSupabaseRow(table, payload) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+  const endpoint = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL).toString();
+
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
