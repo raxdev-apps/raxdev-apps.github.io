@@ -1,6 +1,6 @@
 /**
  * RAXDEV RX Astro-Buddy - Organic Living Mosaic Edition (<raxdev-bot-companion>)
- * Verzija: 11.0.0 (Žive premikajoče se kockice po vzoru RX logotipa + 0% obremenitve telefona + SL/EN klepet + Google Sync)
+ * Verzija: 11.1.0 (Celoten robotek viden brez odrezanih nog + Žive premikajoče se kockice + SL/EN klepet + Google Sync)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -28,22 +28,19 @@
   }
 
   /**
-   * Živi mozaik kockic po vzoru glavnega RX logotipa (vsaka kockica rahlo diha in niha posebej)
+   * Živi mozaik kockic po vzoru glavnega RX logotipa (z dodatnim spodnjim robom za noge in senco)
    */
   function initOrganicMosaicBot(canvas) {
     if (!canvas) return null;
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const logicalW = 64;
-    const logicalH = 76;
+    const logicalW = 66;
+    const logicalH = 84;
 
     canvas.width = logicalW * dpr;
     canvas.height = logicalH * dpr;
     ctx.scale(dpr, dpr);
 
-    // Mreža kockic za RX Astro-Buddyja s kapo in nasmehom
-    // C = kapa, V = šilt kape, G = RAXDEV zelena, L = svetla zelena,
-    // W = slonokoščena čelada, S = senčena siva, D = temni vizir
     const grid = [
       "......LL......", // 0: gumbek kape
       "....CCCCCC....", // 1: kapa zgoraj
@@ -75,11 +72,11 @@
       L: { top: '#BBF7D0', main: '#4ADE80', side: '#16A34A' }
     };
 
-    const cubeSize = 3.55;
-    const gap = 0.62;
+    const cubeSize = 3.45;
+    const gap = 0.6;
     const step = cubeSize + gap;
     const offsetX = (logicalW - grid[0].length * step + gap) / 2;
-    const offsetY = 3.5;
+    const offsetY = 2.6;
 
     const voxels = [];
     for (let r = 0; r < grid.length; r++) {
@@ -87,7 +84,6 @@
         const ch = grid[r][c];
         if (ch === '.') continue;
 
-        // Rahlo naključni odtenki na čeladi in trupu, kot pri glavnem RX napisu
         let colorKey = ch;
         if (ch === 'W' && ((r * 7 + c * 11) % 6 === 0)) {
           colorKey = 'S';
@@ -97,7 +93,6 @@
         const isVisor = ch === 'D' || ch === 'V' || ch === 'C';
         const isRightArm = (r === 13 || r === 14) && c === 12;
 
-        // Vsaka kocka dobi svojo edinstveno fazo, hitrost in osnovni nagib (kot RX na sredini)
         const seed = r * 17.3 + c * 31.7;
         voxels.push({
           r,
@@ -108,14 +103,13 @@
           phase: seed,
           speed: 1.8 + (Math.abs(Math.sin(seed)) * 1.4),
           baseAngle: isVisor ? 0 : Math.sin(seed * 1.3) * 0.08,
-          ampX: isVisor ? 0.12 : 0.48,
-          ampY: isVisor ? 0.15 : 0.55,
+          ampX: isVisor ? 0.12 : 0.45,
+          ampY: isVisor ? 0.15 : 0.5,
           ampRot: isVisor ? 0.01 : 0.075,
           isEye,
           isRightArm,
-          // Vektor razpršitve ob dotiku/hoverju
-          scatterX: (c - 6.5) * 0.85,
-          scatterY: (r - 8.5) * 0.85,
+          scatterX: (c - 6.5) * 0.8,
+          scatterY: (r - 8.5) * 0.8,
         });
       }
     }
@@ -136,19 +130,16 @@
       const half = s / 2;
       const rad = 0.85;
 
-      // 3D globina (spodnji/desni rob)
       ctx.fillStyle = colors.side;
       ctx.beginPath();
       ctx.roundRect(-half + 0.45, -half + 0.65, s, s, rad);
       ctx.fill();
 
-      // Glavna ploskev kocke
       ctx.fillStyle = colors.main;
       ctx.beginPath();
       ctx.roundRect(-half, -half, s, s, rad);
       ctx.fill();
 
-      // Svetel zgornji rob za mehak 3D odsev
       ctx.fillStyle = colors.top;
       ctx.globalAlpha = 0.78;
       ctx.beginPath();
@@ -167,25 +158,22 @@
 
       ctx.clearRect(0, 0, logicalW, logicalH);
 
-      // Mehka zelena senca spodaj
-      const floatY = Math.sin(t * 2.4) * 1.4;
+      // Mehka zelena senca pod podplati z dovolj prostora spodaj
+      const floatY = Math.sin(t * 2.4) * 1.2 - 0.6;
       ctx.save();
-      ctx.fillStyle = 'rgba(34, 197, 94, 0.32)';
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.34)';
       ctx.beginPath();
-      ctx.ellipse(logicalW / 2, logicalH - 3, 14 - floatY * 0.6, 2.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(logicalW / 2, logicalH - 4.5, 14 - floatY * 0.6, 2.3, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Mežikanje oči vsake ~4 sekunde
       const blinkMod = t % 4.1;
       const eyeScaleY = blinkMod > 3.92 && blinkMod < 4.04 ? 0.18 : 1;
-
       const isWaving = t < waveTimer;
 
       for (let i = 0; i < voxels.length; i++) {
         const v = voxels[i];
 
-        // Nežno organsko valovanje vsake posamezne kocke (enako kot RX logotip)
         const ox = Math.sin(t * v.speed + v.phase) * v.ampX + v.scatterX * scatterAmount;
         const oy = Math.cos(t * (v.speed * 0.9) + v.phase) * v.ampY + floatY + v.scatterY * scatterAmount;
         let rot = v.baseAngle + Math.sin(t * v.speed + v.phase * 1.4) * v.ampRot + scatterAmount * Math.sin(v.phase) * 0.35;
@@ -209,7 +197,6 @@
       }
     }
 
-    // Pavziraj animacijo, ko zavihek ni viden (prihranek baterije)
     const onVisibility = () => {
       isVisible = !document.hidden;
       if (isVisible) {
@@ -506,16 +493,16 @@
             --accent: #16a34a;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             position: fixed;
-            bottom: 14px;
-            right: 14px;
+            bottom: 24px;
+            right: 18px;
             z-index: 99999;
             user-select: none;
           }
           * { box-sizing: border-box; }
 
           .bot-orb {
-            width: 64px;
-            height: 76px;
+            width: 66px;
+            height: 84px;
             background: transparent;
             cursor: pointer;
             position: relative;
@@ -525,14 +512,14 @@
             filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.88));
           }
           #rx-mosaic-canvas {
-            width: 64px;
-            height: 76px;
+            width: 66px;
+            height: 84px;
             display: block;
           }
 
           .bot-panel {
             position: absolute;
-            bottom: 84px;
+            bottom: 92px;
             right: 0;
             width: 320px;
             background: var(--bg-card);
@@ -716,8 +703,8 @@
 
           .toast {
             position: fixed;
-            bottom: 92px;
-            right: 14px;
+            bottom: 102px;
+            right: 18px;
             background: #141418;
             border: 1px solid #22C55E;
             color: #4ADE80;
@@ -733,9 +720,9 @@
           .toast.visible { opacity: 1; transform: translateY(0); }
 
           @media (max-width: 480px) {
-            :host { bottom: 10px; right: 10px; }
-            .bot-orb, #rx-mosaic-canvas { width: 52px; height: 62px; }
-            .bot-panel { width: calc(100vw - 20px); bottom: 70px; right: 0; }
+            :host { bottom: 18px; right: 12px; }
+            .bot-orb, #rx-mosaic-canvas { width: 54px; height: 68px; }
+            .bot-panel { width: calc(100vw - 24px); bottom: 78px; right: 0; }
           }
         </style>
 
