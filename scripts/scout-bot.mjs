@@ -29,7 +29,22 @@ async function askGemini(prompt) {
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`Gemini API napaka (${response.status}): ${errText}`); }  const data = await response.json(); const text = data?.candidates?.[0]?.content?.parts?.[0]?.text; if (!text) throw new Error("Gemini ni vrnil vsebine."); return text.trim(); }  async function insertSupabaseRow(table, payload) { const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    throw new Error(`Gemini API napaka (${response.status}): ${errText}`);
+  }
+
+  const data = await response.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error("Gemini ni vrnil vsebine.");
+  return text.trim();
+}
+
+async function insertSupabaseRow(table, payload) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
       Prefer: "return=representation",
     },
     body: JSON.stringify(payload),
@@ -47,7 +62,7 @@ async function runScout() {
 
   const prompt = `
 Ti si Scout Bot, izvidniški AI agent na razvojnem portalu RAXDEV (kjer ustvarjamo spletne aplikacije in igre, kot so GoalCompound, CleanScan, Cut Receipt, Casino Tycoon in BotHQ).
-Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenščini v obliki čistega JSON objekta (brez markdown oznak \`\`\`json):
+Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenščini v obliki čistega JSON objekta (brez markdown oznak):
 {
   "summary": "Kratek povzetek (do 2 stavka) o aktualnih trendih spletnih aplikacij, mini iger ali uporabnih orodij.",
   "proposal_title": "Kratek naslov konkretnega predloga za RAXDEV (do 7 besed)",
@@ -57,8 +72,11 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
 `.trim();
 
   const rawText = await askGemini(prompt);
-  const cleanedJson = rawText.replace(/^
-```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+  const cleanedJson = rawText
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```$/i, "")
+    .trim();
 
   let parsed;
   try {
