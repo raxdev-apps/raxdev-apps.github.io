@@ -1,14 +1,19 @@
 /**
  * RAXDEV Avtonomni Scout Bot (GitHub Actions + Gemini API + Supabase)
- * Teče 1x na noč in v `agent_logs` ter `approvals` zapiše sveže ideje/novice za portal RAXDEV.
  */
 
+const FALLBACK_SUPABASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim();
+const SUPABASE_URL = ((process.env.SUPABASE_URL || "").trim() || FALLBACK_SUPABASE_URL).replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
-if (!GEMINI_API_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  console.error("Manjkajo obvezne okoljske spremenljivke: GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
+if (!GEMINI_API_KEY) {
+  console.error("Manjka GEMINI_API_KEY v GitHub Secrets.");
+  process.exit(1);
+}
+
+if (!SUPABASE_SERVICE_ROLE_KEY) {
+  console.error("Manjka SUPABASE_SERVICE_ROLE_KEY v GitHub Secrets (vrednost je prazna).");
   process.exit(1);
 }
 
@@ -58,8 +63,7 @@ async function askGemini(prompt) {
 }
 
 async function insertSupabaseRow(table, payload) {
-  const cleanUrl = SUPABASE_URL.replace(/\/+$/, "");
-  const res = await fetch(`${cleanUrl}/rest/v1/${table}`, {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
