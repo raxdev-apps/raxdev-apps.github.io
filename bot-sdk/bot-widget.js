@@ -1,6 +1,6 @@
 /**
- * RAXDEV RX Astro-Buddy - Ultra-Fast Lite Edition (<raxdev-bot-companion>)
- * Verzija: 10.0.0 (2.5x manjši, 0% obremenitve GPU/telefona, brez Three.js, 60fps CSS animacija)
+ * RAXDEV RX Astro-Buddy - Organic Living Mosaic Edition (<raxdev-bot-companion>)
+ * Verzija: 11.0.0 (Žive premikajoče se kockice po vzoru RX logotipa + 0% obremenitve telefona + SL/EN klepet + Google Sync)
  */
 (function () {
   if (customElements.get('raxdev-bot-companion')) return;
@@ -28,22 +28,32 @@
   }
 
   /**
-   * Ultra-lahek 3D-senčen Voxel SVG za RX Astro-Buddyja s kapo in nasmehom (0 KB dodatnih knjižnic)
+   * Živi mozaik kockic po vzoru glavnega RX logotipa (vsaka kockica rahlo diha in niha posebej)
    */
-  function getAstroBuddySvg() {
-    // Mreža kockic:
-    // C = kapa (gunmetal #272930), V = šilt kape (#18181B), G = RAXDEV zelena (#22C55E), L = svetlo zelena (#4ADE80)
-    // W = čista slonokoščena čelada (#EAE8E1), S = senčena srebrna (#C5C2B8), D = temni vizir (#0F1115)
+  function initOrganicMosaicBot(canvas) {
+    if (!canvas) return null;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const logicalW = 64;
+    const logicalH = 76;
+
+    canvas.width = logicalW * dpr;
+    canvas.height = logicalH * dpr;
+    ctx.scale(dpr, dpr);
+
+    // Mreža kockic za RX Astro-Buddyja s kapo in nasmehom
+    // C = kapa, V = šilt kape, G = RAXDEV zelena, L = svetla zelena,
+    // W = slonokoščena čelada, S = senčena siva, D = temni vizir
     const grid = [
       "......LL......", // 0: gumbek kape
-      "....CCCCCC....", // 1: vrh kape
-      "...CCCGCCCC...", // 2: kapa + RX emblem
+      "....CCCCCC....", // 1: kapa zgoraj
+      "...CCCGCCCC...", // 2: kapa + RX znak
       "..CCCCCCCCCC..", // 3: kapa
       "..VVVVVVVVVV..", // 4: šilt kape
       "..WWWWWWWWWW..", // 5: čelo čelade
-      ".SWWDDDDDDWWS.", // 6: vizir zgoraj + slušalke
+      ".SWWDDDDDDWWS.", // 6: vizir + slušalke
       ".SWWDLDDLDDWS.", // 7: sijoče zelene oči
-      ".SWWDGDDGDDWS.", // 8: spodnji del oči
+      ".SWWDGDDGDDWS.", // 8: oči spodaj
       "..WWDGDDGDWW..", // 9: zelena lička + nasmeh
       "..WWWWWWWWWW..", // 10: brada
       "...SSSSSSSS...", // 11: vrat
@@ -55,50 +65,178 @@
       "...GGG..GGG..."  // 17: zeleni podplati
     ];
 
-    const colors = {
-      W: { top: '#F7F6F2', main: '#E6E4DD', side: '#BEBBAF' },
-      S: { top: '#DCD9D0', main: '#C4C1B7', side: '#9B988E' },
-      C: { top: '#3F424D', main: '#272930', side: '#16171B' },
-      V: { top: '#27272A', main: '#141417', side: '#09090B' },
-      D: { top: '#1E2028', main: '#0D0F13', side: '#050507' },
+    const palette = {
+      W: { top: '#FAF9F5', main: '#E6E4DD', side: '#B8B5AB' },
+      S: { top: '#DFDDD5', main: '#C4C1B7', side: '#959288' },
+      C: { top: '#434652', main: '#272930', side: '#141519' },
+      V: { top: '#2B2B30', main: '#16161A', side: '#09090B' },
+      D: { top: '#22252E', main: '#0E1015', side: '#050608' },
       G: { top: '#4ADE80', main: '#22C55E', side: '#15803D' },
       L: { top: '#BBF7D0', main: '#4ADE80', side: '#16A34A' }
     };
 
-    const size = 5.4;
-    const gap = 0.75;
-    const step = size + gap;
-    const ox = 5;
-    const oy = 3;
+    const cubeSize = 3.55;
+    const gap = 0.62;
+    const step = cubeSize + gap;
+    const offsetX = (logicalW - grid[0].length * step + gap) / 2;
+    const offsetY = 3.5;
 
-    let cubes = '';
+    const voxels = [];
     for (let r = 0; r < grid.length; r++) {
       for (let c = 0; c < grid[r].length; c++) {
         const ch = grid[r][c];
         if (ch === '.') continue;
-        const p = colors[ch];
-        const x = ox + c * step;
-        const y = oy + r * step;
-        const isEye = (r === 7 || r === 8) && (ch === 'L' || ch === 'G');
-        const isRightArm = (r === 13 || r === 14) && c === 12;
-        const cls = isEye ? ' class="astro-eye"' : isRightArm ? ' class="astro-wave"' : '';
 
-        cubes += `
-          <g${cls}>
-            <rect x="${x + 0.6}" y="${y + 0.9}" width="${size}" height="${size}" rx="1.3" fill="${p.side}"/>
-            <rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1.3" fill="${p.main}"/>
-            <rect x="${x + 0.4}" y="${y + 0.3}" width="${size - 0.8}" height="1.2" rx="0.6" fill="${p.top}" opacity="0.85"/>
-          </g>
-        `;
+        // Rahlo naključni odtenki na čeladi in trupu, kot pri glavnem RX napisu
+        let colorKey = ch;
+        if (ch === 'W' && ((r * 7 + c * 11) % 6 === 0)) {
+          colorKey = 'S';
+        }
+
+        const isEye = (r === 7 || r === 8) && (ch === 'L' || ch === 'G');
+        const isVisor = ch === 'D' || ch === 'V' || ch === 'C';
+        const isRightArm = (r === 13 || r === 14) && c === 12;
+
+        // Vsaka kocka dobi svojo edinstveno fazo, hitrost in osnovni nagib (kot RX na sredini)
+        const seed = r * 17.3 + c * 31.7;
+        voxels.push({
+          r,
+          c,
+          bx: offsetX + c * step + cubeSize / 2,
+          by: offsetY + r * step + cubeSize / 2,
+          colors: palette[colorKey],
+          phase: seed,
+          speed: 1.8 + (Math.abs(Math.sin(seed)) * 1.4),
+          baseAngle: isVisor ? 0 : Math.sin(seed * 1.3) * 0.08,
+          ampX: isVisor ? 0.12 : 0.48,
+          ampY: isVisor ? 0.15 : 0.55,
+          ampRot: isVisor ? 0.01 : 0.075,
+          isEye,
+          isRightArm,
+          // Vektor razpršitve ob dotiku/hoverju
+          scatterX: (c - 6.5) * 0.85,
+          scatterY: (r - 8.5) * 0.85,
+        });
       }
     }
 
-    return `
-      <svg viewBox="0 0 96 118" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="48" cy="114" rx="22" ry="3.5" fill="rgba(34, 197, 94, 0.35)"/>
-        ${cubes}
-      </svg>
-    `;
+    let scatterAmount = 0;
+    let targetScatter = 0;
+    let waveTimer = 2.2;
+    let rafId = null;
+    let isVisible = true;
+    const startTime = performance.now();
+
+    function drawRoundedCube(x, y, s, angle, colors, scaleY = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(1, scaleY);
+
+      const half = s / 2;
+      const rad = 0.85;
+
+      // 3D globina (spodnji/desni rob)
+      ctx.fillStyle = colors.side;
+      ctx.beginPath();
+      ctx.roundRect(-half + 0.45, -half + 0.65, s, s, rad);
+      ctx.fill();
+
+      // Glavna ploskev kocke
+      ctx.fillStyle = colors.main;
+      ctx.beginPath();
+      ctx.roundRect(-half, -half, s, s, rad);
+      ctx.fill();
+
+      // Svetel zgornji rob za mehak 3D odsev
+      ctx.fillStyle = colors.top;
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.roundRect(-half + 0.35, -half + 0.25, s - 0.7, 0.9, 0.4);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function render(now) {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(render);
+
+      const t = (now - startTime) * 0.001;
+      scatterAmount += (targetScatter - scatterAmount) * 0.14;
+
+      ctx.clearRect(0, 0, logicalW, logicalH);
+
+      // Mehka zelena senca spodaj
+      const floatY = Math.sin(t * 2.4) * 1.4;
+      ctx.save();
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(logicalW / 2, logicalH - 3, 14 - floatY * 0.6, 2.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Mežikanje oči vsake ~4 sekunde
+      const blinkMod = t % 4.1;
+      const eyeScaleY = blinkMod > 3.92 && blinkMod < 4.04 ? 0.18 : 1;
+
+      const isWaving = t < waveTimer;
+
+      for (let i = 0; i < voxels.length; i++) {
+        const v = voxels[i];
+
+        // Nežno organsko valovanje vsake posamezne kocke (enako kot RX logotip)
+        const ox = Math.sin(t * v.speed + v.phase) * v.ampX + v.scatterX * scatterAmount;
+        const oy = Math.cos(t * (v.speed * 0.9) + v.phase) * v.ampY + floatY + v.scatterY * scatterAmount;
+        let rot = v.baseAngle + Math.sin(t * v.speed + v.phase * 1.4) * v.ampRot + scatterAmount * Math.sin(v.phase) * 0.35;
+
+        let extraX = 0;
+        let extraY = 0;
+        if (v.isRightArm && isWaving) {
+          extraX = 1.4;
+          extraY = -1.8 + Math.sin(t * 11) * 0.9;
+          rot -= 0.45 + Math.sin(t * 11) * 0.25;
+        }
+
+        drawRoundedCube(
+          v.bx + ox + extraX,
+          v.by + oy + extraY,
+          cubeSize,
+          rot,
+          v.colors,
+          v.isEye ? eyeScaleY : 1
+        );
+      }
+    }
+
+    // Pavziraj animacijo, ko zavihek ni viden (prihranek baterije)
+    const onVisibility = () => {
+      isVisible = !document.hidden;
+      if (isVisible) {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    rafId = requestAnimationFrame(render);
+
+    return {
+      pulseScatter() {
+        targetScatter = 1;
+        waveTimer = (performance.now() - startTime) * 0.001 + 2.0;
+        setTimeout(() => {
+          targetScatter = 0;
+        }, 240);
+      },
+      setHover(hovering) {
+        targetScatter = hovering ? 0.38 : 0;
+      },
+      destroy() {
+        cancelAnimationFrame(rafId);
+        document.removeEventListener('visibilitychange', onVisibility);
+      },
+    };
   }
 
   class RaxdevBotCompanion extends HTMLElement {
@@ -111,19 +249,23 @@
       this.lang = 'sl';
       this.isExpanded = false;
       this.chatHistory = [];
+      this.mosaicCtrl = null;
       this.lastBonusTime = Number(localStorage.getItem('raxdev_last_portal_bonus') || 0);
     }
 
     connectedCallback() {
       this.detectLanguage();
       this.renderSkeleton();
+
+      const canvas = this.shadowRoot.getElementById('rx-mosaic-canvas');
+      this.mosaicCtrl = initOrganicMosaicBot(canvas);
+
       this.attachEvents();
       this.initChatWelcome();
 
-      // Naloži skripte šele ko brskalnik konča z izrisom glavne strani (0% vpliva na hitrost strani)
       const initDeferred = async () => {
         await Promise.all([
-          loadScript('/bot-sdk/raxdev-brain.js?v=8'),
+          loadScript('/bot-sdk/raxdev-brain.js?v=9'),
           loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
         ]);
         this.updateUI();
@@ -275,8 +417,8 @@
     initChatWelcome() {
       const welcomeMsg =
         this.lang === 'sl'
-          ? 'Živijo! Sem RX Bot, tvoj pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
-          : "Hi! I'm RX Bot, your assistant on RAXDEV. How can I help you?";
+          ? 'Živijo! Sem RX Bot, tvoj kockasti pomočnik na portalu RAXDEV. Kako ti lahko pomagam?'
+          : "Hi! I'm RX Bot, your voxel assistant on RAXDEV. How can I help you?";
       this.chatHistory = [{ sender: 'bot', text: welcomeMsg }];
       this.renderChat();
     }
@@ -285,6 +427,7 @@
       if (!text || !text.trim()) return;
       this.chatHistory.push({ sender: 'user', text });
       this.renderChat();
+      if (this.mosaicCtrl) this.mosaicCtrl.pulseScatter();
 
       const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -370,51 +513,26 @@
           }
           * { box-sizing: border-box; }
 
-          /* Kompakten 2.5x manjši RX Astro-Buddy z 0% obremenitve GPU */
           .bot-orb {
-            width: 54px;
-            height: 64px;
+            width: 64px;
+            height: 76px;
             background: transparent;
             cursor: pointer;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
-            animation: buddyBounce 2.6s ease-in-out infinite;
-            will-change: transform;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.88));
           }
-          .bot-orb:hover {
-            transform: scale(1.1) translateY(-3px);
-            animation-play-state: paused;
-          }
-
-          @keyframes buddyBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-          }
-
-          .astro-eye {
-            animation: eyeBlink 4.2s infinite;
-          }
-          @keyframes eyeBlink {
-            0%, 92%, 100% { opacity: 1; }
-            95% { opacity: 0.1; }
-          }
-
-          .astro-wave {
-            transform-box: fill-box;
-            transform-origin: top left;
-            animation: handWave 2.6s ease-in-out infinite;
-          }
-          @keyframes handWave {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-16deg); }
+          #rx-mosaic-canvas {
+            width: 64px;
+            height: 76px;
+            display: block;
           }
 
           .bot-panel {
             position: absolute;
-            bottom: 74px;
+            bottom: 84px;
             right: 0;
             width: 320px;
             background: var(--bg-card);
@@ -598,7 +716,7 @@
 
           .toast {
             position: fixed;
-            bottom: 84px;
+            bottom: 92px;
             right: 14px;
             background: #141418;
             border: 1px solid #22C55E;
@@ -616,8 +734,8 @@
 
           @media (max-width: 480px) {
             :host { bottom: 10px; right: 10px; }
-            .bot-orb { width: 46px; height: 54px; }
-            .bot-panel { width: calc(100vw - 20px); bottom: 64px; right: 0; }
+            .bot-orb, #rx-mosaic-canvas { width: 52px; height: 62px; }
+            .bot-panel { width: calc(100vw - 20px); bottom: 70px; right: 0; }
           }
         </style>
 
@@ -675,7 +793,7 @@
         </div>
 
         <div id="bot-orb" class="bot-orb" title="RX Bot">
-          ${getAstroBuddySvg()}
+          <canvas id="rx-mosaic-canvas"></canvas>
         </div>
       `;
     }
@@ -690,9 +808,17 @@
       const langSl = this.shadowRoot.getElementById('lang-sl');
       const langEn = this.shadowRoot.getElementById('lang-en');
 
+      orb.addEventListener('pointerenter', () => {
+        if (this.mosaicCtrl) this.mosaicCtrl.setHover(true);
+      });
+      orb.addEventListener('pointerleave', () => {
+        if (this.mosaicCtrl) this.mosaicCtrl.setHover(false);
+      });
+
       orb.addEventListener('click', () => {
         this.isExpanded = !this.isExpanded;
         this.shadowRoot.getElementById('bot-panel').classList.toggle('open', this.isExpanded);
+        if (this.mosaicCtrl) this.mosaicCtrl.pulseScatter();
         if (this.isExpanded) setTimeout(() => chatInput.focus(), 120);
       });
 
