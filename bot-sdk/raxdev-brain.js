@@ -1,235 +1,364 @@
 /**
- * RAXDEV RX Bot - Razširjena Offline Baza Znanja z osebnostjo in humorjem (SL / EN)
- * Verzija: 3.0.0 (0 API stroškov, dinamični odgovori, humor + celoten RAXDEV ekosistem)
+ * RAXDEV Offline Knowledge Base - Paket 1 (SL / EN)
+ * Bogati koristni odgovori, vodniki, nasveti in šale za RAXDEV ter vse aplikacije in igre.
  */
-
 window.RAXDEV_BRAIN = {
   sl: {
-    fallback: [
-      "Tole pa presega moje kockasto vezje! Sem specializiran RX Bot in poznam vse skrivnosti RAXDEV portala, naših aplikacij (GoalCompound, CleanScan, Cut Receipt, Casino Tycoon, BotHQ) ter RX točk. Vprašaj me kaj o tem!",
-      "Hmm, za to vprašanje nimam vgrajenega čipa. Znam pa povedati vse o naših aplikacijah, igrah, RX točkah ali ti stresti kakšno programersko šalo!",
-      "Moje 3D kockice trenutno nimajo odgovora na to. Če te zanima karkoli o RAXDEV projektih ali kako nabrati več RX točk, pa sem takoj na voljo!"
-    ],
-    placeholder: "Vprašaj me o projektih ali reci za šalo...",
+    placeholder: 'Vprašaj me o RAXDEV, aplikacijah, igrah ali šali...',
     quickChips: [
-      "Kaj je RAXDEV?",
-      "Vsi projekti",
-      "Kaj je BotHQ?",
-      "Kako dobim RX?",
-      "Povej šalo",
-      "Naročilo projekta"
+      'Kaj je RAXDEV?',
+      'GoalCompound & Edge 1X2',
+      'CleanScan & Cut Receipt',
+      'Casino Tycoon & BotHQ',
+      'Povej šalo',
+    ],
+    fallback: [
+      'Za to natančno vprašanje še nimam posebnega zapisa — lahko pa ti razložim RAXDEV portal, aplikacije (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi) ali igre (Casino Tycoon, Ratescape, BotHQ).',
+      'Tega še ne vem z gotovostjo. Vprašaj me o katerem koli RAXDEV projektu, kako delujejo orodja ali pa reci "povej šalo" za hiter odklop.',
+      'Nisem čisto prepričan, kaj misliš — poskusi vprašati z imenom aplikacije ali igre (npr. CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, BotHQ) ali pa pojasni, kaj želiš doseči.',
     ],
     entries: [
-      // --- POZDRAVI IN KLEPET ---
       {
-        keywords: ["zivjo", "zdravo", "hej", "dober dan", "dobro jutro", "dober vecer", "kako si", "kaj dogaja", "hello", "hi"],
-        responses: [
-          "Živijo! Moje zelene kocke so na 100 % baterije. Kateri RAXDEV projekt raziskuješ danes?",
-          "Hej! Ravnokar sem zložil svoje 3D kockice v vrsto. Kako ti lahko pomagam na portalu RAXDEV?",
-          "Pozdravljen na RAXDEV! Sem tvoj kockasti vodnik. Vprašaj me o naših aplikacijah ali igri BotHQ!"
-        ]
-      },
-      // --- HUMOR IN ŠALE ---
-      {
-        keywords: ["sala", "vic", "hec", "smešno", "nasmej", "povej nekaj smesnega", "dolgcas"],
-        responses: [
-          "Zakaj programerji vedno zamenjajo noč čarovnic in božič? Ker je Oct 31 = Dec 25! 😉",
-          "Koliko 3D kock je potrebnih, da zamenjajo žarnico? Nobene — na RAXDEV imamo OLED črno temo, da varčujemo z baterijo!",
-          "Moj šef pravi, da sem sestavljen iz kock, ampak jaz temu pravim 'modularna arhitektura'! 🟩",
-          "Vprašal sem Casino Tycoon robota, kakšne so možnosti za glavni dobitek. Rekel je: '100 %, če si ti lastnik igralnice!'"
-        ]
-      },
-      {
-        keywords: ["kdo si", "kdo te je naredil", "kdo je tvoj sef", "kdo te je ustvaril", "starost"],
-        responses: [
-          "Sem RX Bot, uradni 3D Voxel pomočnik studia RAXDEV. Narejen sem iz natančno zloženih kock, poganja me koda brez API stroškov, rad pa imam črno OLED ozadje in zelene poudarke!",
-          "Ustvarjen sem bil v laboratoriju RAXDEV, da obiskovalcem pomagam odkrivati naše aplikacije in igre — in da občasno preverim, ali so vse kocke na svojem mestu."
-        ]
+        id: 'raxdev_about',
+        intent: 'about',
+        keywords: ['raxdev', 'portal', 'ekosistem', 'kdo ste', 'kaj je to', 'o strani'],
+        tags: ['portal', 'raxdev'],
+        items: [
+          {
+            id: 'rd_a_1',
+            text: 'RAXDEV je neodvisen razvojni portal za spletne aplikacije, pametna orodja in igre — poudarek je na hitrem delovanju, jasnem vmesniku in praktični uporabnosti brez nepotrebne navlake.',
+          },
+          {
+            id: 'rd_a_2',
+            text: 'V RAXDEV ekosistemu se združujejo analitična orodja, vsakdanje uporabne aplikacije (kot sta CleanScan in Cut Receipt) ter tycoon in simulacijske igre (npr. Casino Tycoon, Ratescape in BotHQ).',
+          },
+          {
+            id: 'rd_a_3',
+            text: 'Filozofija RAXDEV je preprosta: stvari morajo delovati hitro, tekoče tudi na telefonu in imeti jasen namen — bodisi da ti prihranijo čas, dajo boljši vpogled ali te sprostijo.',
+          },
+        ],
       },
       {
-        keywords: ["super", "odlicno", "hvala", "kul", "vsec si mi", "priden", "bravo", "top"],
-        responses: [
-          "Hvala! Moje zelene oči so pravkar zasvetile še malo močneje. 😊",
-          "Me veseli! Če boš potreboval še kakšen namig za RAXDEV ali RX točke, samo klikni name.",
-          "Z veseljem! Skupaj gradimo prihodnost na RAXDEV."
-        ]
-      },
-      // --- RAXDEV PORTAL ---
-      {
-        keywords: ["kaj je raxdev", "kaj je to", "predstavi", "raxdev portal", "o studiu", "o vas"],
-        responses: [
-          "RAXDEV je neodvisni razvojni studio in spletni portal, kjer nastajajo hitre spletne aplikacije, pametna orodja za vsakdan in 3D igre. Vse naše rešitve so zasnovane z mislijo na preglednost, hitrost in uporabnost na telefonu ter računalniku."
-        ]
-      },
-      // --- BOTHQ IN 6 AGENTOV ---
-      {
-        keywords: ["kaj je bothq", "bothq", "command center", "agenti", "kateri agenti", "kako deluje bothq"],
-        responses: [
-          "BotHQ (RAXDEV AI Agent Command Center) je hibridna 3D igra in upravljalni center! V njej vodiš ekipo 6 specializiranih AI agentov:\n• Scout (raziskuje trg in trende)\n• Creator (ustvarja vsebine in ideje)\n• Closer (sklepa dogovore)\n• Manager (skrbi za red in ekipo)\n• Analyst (analizira številke)\n• Architect (gradi nove sisteme)\nAgenti delajo tudi, ko te ni, in ti prinašajo RX točke!"
-        ]
-      },
-      // --- RX TOČKE IN DENARNICA ---
-      {
-        keywords: ["rx", "tocke", "zetoni", "coins", "valuta", "denarnica", "zasluzi", "kako dobiti", "bonus"],
-        responses: [
-          "RX so uradne točke portala RAXDEV! Nabiraš jih lahko na več načinov:\n1. Z Google prijavo v RX Botu (+250 RX dobrodošlice)\n2. Z raziskovanjem različnih strani na portalu (+25 RX bonusa)\n3. Z zbiranjem zaslužkov svojih 6 AI agentov v igri BotHQ\n4. Z igranjem iger in sodelovanjem v tedenskih ligah!"
-        ]
-      },
-      // --- VSI PROJEKTI ---
-      {
-        keywords: ["projekti", "aplikacije", "igre", "kaj delate", "kaj ponujate", "vsi projekti", "seznam"],
-        responses: [
-          "Na portalu RAXDEV trenutno najdeš te projekte:\n• GoalCompound – sledenje ciljem in navadam z obrestno-obrestnim učinkom\n• CleanScan – hitri skener sestavin in alergenov v brskalniku\n• Cut Receipt – pametni delilnik skupnih računov in stroškov\n• Casino Tycoon – strateška tajkunska simulacija igralnice\n• BotHQ – 3D AI Agent Command Center\nKaterega ti podrobneje opišem?"
-        ]
-      },
-      // --- POSAMEZNI PROJEKTI ---
-      {
-        keywords: ["goalcompound", "goal compound", "disciplina", "navade", "cilji"],
-        responses: [
-          "GoalCompound temelji na pravilu, da se 1 % napredka vsak dan čez leto dni pomnoži v velik rezultat. Aplikacija ti pomaga slediti vsakodnevnim navadam, ohranjati serijo (streak) in vizualno spremljati svojo disciplino."
-        ]
+        id: 'raxdev_howto',
+        intent: 'howto',
+        keywords: ['kako uporabljati', 'navigacija', 'prijava', 'google', 'denarnica', 'rx', 'racun'],
+        tags: ['portal', 'wallet', 'login'],
+        items: [
+          {
+            id: 'rd_h_1',
+            text: 'Na RAXDEV strani lahko brskaš med aplikacijami in igrami neposredno v brskalniku, z Google prijavo v mojem okencu pa lahko spremljaš svojo RX denarnico in stopnjo (LVL).',
+          },
+          {
+            id: 'rd_h_2',
+            text: 'Če se ti kdaj zdi, da katera od strani kaže staro različico, naredi trdo osvežitev (Ctrl + F5 oziroma ponovno odpri zavihek), da brskalnik potegne najnovejše datoteke.',
+          },
+          {
+            id: 'rd_h_3',
+            text: 'Nasvet za hiter pregled: najprej izberi, ali iščeš praktično orodje za vsakdan (računi, sestavine, športna statistika) ali igro za sprostitev oziroma učenje.',
+          },
+        ],
       },
       {
-        keywords: ["cleanscan", "clean scan", "cistost", "skeniranje", "sestavine", "alergeni"],
-        responses: [
-          "CleanScan je hitro spletno orodje za pregledovanje sestavin na izdelkih. Preprosto posnameš deklaracijo, aplikacija pa s pomočjo lokalnega OCR prepoznavanja takoj označi morebitne alergene, sladkor, gluten ali laktozo — vse neposredno v tvojem brskalniku."
-        ]
+        id: 'goalcompound',
+        intent: 'about',
+        keywords: ['goalcompound', 'goal compound', 'stave', 'kvote', 'value', 'verjetnost', 'poisson'],
+        tags: ['goalcompound', 'analytics', 'sport'],
+        items: [
+          {
+            id: 'gc_a_1',
+            text: 'GoalCompound je analitična spletna aplikacija za vrednotenje nogometnih kvot in verjetnosti — namesto ugibanja na občutek primerja statistično ocenjeno verjetnost s ponudbo stavnic.',
+          },
+          {
+            id: 'gc_a_2',
+            text: 'Glavna prednost GoalCompound je disciplina: pomaga prepoznati primere, kjer je kvota višja od ocenjene verjetnosti (value), in spremljati učinek doslednega upravljanja bankrolla.',
+          },
+          {
+            id: 'gc_a_3',
+            text: 'Nasvet pri uporabi GoalCompound: nikoli ne presojaj modela po enem samem zadetku ali zgrešeni tekmi — smisel se pokaže šele na večjem vzorcu in ob strogem obvladovanju tveganja.',
+          },
+        ],
       },
       {
-        keywords: ["cut receipt", "cutreceipt", "racuni", "racun", "deljenje racuna", "stroski"],
-        responses: [
-          "Cut Receipt reši večno težavo po skupni večerji ali nakupu: fotografiraš račun, aplikacija prebere postavke, ti pa z enim dotikom določiš, kdo je kaj naročil, in takoj izračuna točen znesek za vsakega."
-        ]
+        id: 'edge_1x2',
+        intent: 'about',
+        keywords: ['edge 1x2', 'edge1x2', 'dvojna sansa', '1x2', 'analizator'],
+        tags: ['edge1x2', 'analytics'],
+        items: [
+          {
+            id: 'e1_a_1',
+            text: 'Edge 1X2 je specializiran analizator za nogometne izide 1X2 in dvojno priložnost (1X, X2, 12), ki pomaga hitro oceniti, kje se skriva realna statistična prednost.',
+          },
+          {
+            id: 'e1_a_2',
+            text: 'Namesto da loviš visoke kvote za vsako ceno, Edge 1X2 spodbuja primerjavo med pričakovano verjetnostjo dogodka in ponujeno kvoto.',
+          },
+          {
+            id: 'e1_a_3',
+            text: 'Koristen nasvet: vedno preveri še kontekst tekme (motivacija, poškodbe, zgostitev tekem), saj statistika ne vidi garderobe.',
+          },
+        ],
       },
       {
-        keywords: ["casino tycoon", "casino", "kazino", "tycoon", "igra casino"],
-        responses: [
-          "Casino Tycoon je strateška simulacija, kjer začneš z majhno igralnico in jo postopoma razvijaš v prestižni kompleks. Kupuješ mize in igralne avtomate, skrbiš za VIP goste, najemaš osebje in optimiziraš dobiček."
-        ]
+        id: 'cleanscan',
+        intent: 'about',
+        keywords: ['cleanscan', 'clean scan', 'sestavine', 'alergeni', 'ocr', 'skener', 'hrana'],
+        tags: ['cleanscan', 'scanner', 'health'],
+        items: [
+          {
+            id: 'cs_a_1',
+            text: 'CleanScan je orodje za hiter pregled sestavin in alergenov — zasnovano tako, da lahko takoj preveriš, ali izdelek ustreza tvojim omejitvam (npr. brez sladkorja, laktoze, glutena ali alergenov).',
+          },
+          {
+            id: 'cs_a_2',
+            text: 'Velik plus CleanScan je lokalna obdelava kar v brskalniku (OCR), kar pomeni hitrost, preprostost in več zasebnosti brez nepotrebnega pošiljanja podatkov.',
+          },
+          {
+            id: 'cs_a_3',
+            text: 'Nasvet ob nakupovanju: poskrbi za dobro osvetlitev deklaracije in poravnano sliko, da bo prepoznavanje besedila kar se da natančno.',
+          },
+        ],
       },
-      // --- NAROČILO PROJEKTA / KONTAKT ---
       {
-        keywords: ["kontakt", "narocilo", "narocite", "sodelovanje", "email", "mail", "kako narociti", "izdelava", "cena"],
-        responses: [
-          "Imaš idejo za svojo spletno aplikacijo, predstavitev ali igro po meri? Klikni gumb 'Naročite projekt' na vrhu strani in opiši svojo zamisel. Skupaj lahko pripravimo hiter prototip ali končni izdelek!"
-        ]
+        id: 'cut_receipt',
+        intent: 'about',
+        keywords: ['cut receipt', 'racun', 'deljenje racuna', 'stroski', 'skupinski racun'],
+        tags: ['cutreceipt', 'finance', 'tools'],
+        items: [
+          {
+            id: 'cr_a_1',
+            text: 'Cut Receipt je aplikacija za hitro in pošteno deljenje skupnih računov — idealna za večerje, izlete, dopust ali skupne nakupe, ko vsak vzame nekaj drugega.',
+          },
+          {
+            id: 'cr_a_2',
+            text: 'Namesto ročnega seštevanja na kalkulatorju in prepiranja, kdo je naročil pijačo ali predjed, Cut Receipt razdeli postavke pregledno in brez stresa.',
+          },
+          {
+            id: 'cr_a_3',
+            text: 'Nasvet: pred zaključkom delitve vedno preveri, ali so vključeni skupni stroški (npr. napitnina ali dostava) in ali se vsota ujema s končnim zneskom računa.',
+          },
+        ],
       },
-      // --- GOOGLE PRIJAVA ---
       {
-        keywords: ["google", "prijava", "login", "sinhronizacija", "racun", "shranjevanje"],
-        responses: [
-          "Z Google prijavo spodaj v oknu povežeš svoj profil s strežnikom Supabase. Takoj dobiš začetnih 250 RX, tvoja denarnica pa se samodejno sinhronizira med portalom in igro BotHQ."
-        ]
-      }
-    ]
+        id: 'lojalna_slovenija',
+        intent: 'about',
+        keywords: ['lojalna slovenija', 'lojalnost', 'restavracije', 'tocke', 'pwa', 'kuponi'],
+        tags: ['lojalna', 'pwa', 'loyalty'],
+        items: [
+          {
+            id: 'ls_a_1',
+            text: 'Lojalna Slovenija je regionalni lojalnostni sistem v obliki PWA aplikacije, namenjen gostinskim lokalom in stalnim gostom, ki želijo preprosto zbiranje ugodnosti brez težkih plastičnih kartic.',
+          },
+          {
+            id: 'ls_a_2',
+            text: 'Kot PWA deluje neposredno v mobilnem brskalniku, se hitro nalaga in omogoča enostavno namestitev na začetni zaslon telefona.',
+          },
+          {
+            id: 'ls_a_3',
+            text: 'Nasvet za lokale: najboljši lojalnostni program je tisti, ki ga gost razume v treh sekundah in nagrado doseže v razumnem številu obiskov.',
+          },
+        ],
+      },
+      {
+        id: 'recovr',
+        intent: 'about',
+        keywords: ['recovr', 'regeneracija', 'trening', 'obrok', 'okrevanje', 'fitnes'],
+        tags: ['recovr', 'fitness', 'recovery'],
+        items: [
+          {
+            id: 'rc_a_1',
+            text: 'Recovr pomaga načrtovati obroke in regeneracijo po treningu, da telo hitreje nadomesti energijo in se lažje pripravi na naslednji napor.',
+          },
+          {
+            id: 'rc_a_2',
+            text: 'Dober trening je le polovica zgodbe — prava razlika pri moči, vzdržljivosti in počutju nastane v urah med treningi.',
+          },
+          {
+            id: 'rc_a_3',
+            text: 'Nasvet: po težjem treningu ne pozabi na hidracijo, kakovosten obrok in spanec — noben dodatek ne nadomesti osnov.',
+          },
+        ],
+      },
+      {
+        id: 'ai_mojster_dokazi',
+        intent: 'about',
+        keywords: ['ai mojster', 'predracun', 'pdf', 'dokazi', 'prove it', 'izziv', 'fitnes izziv'],
+        tags: ['aimojster', 'dokazi', 'tools'],
+        items: [
+          {
+            id: 'am_a_1',
+            text: 'AI Mojster je hiter generator ponudb in predračunov v PDF obliki za mojstre in storitvene dejavnosti — cilj je prihraniti večerni čas za papirologijo.',
+          },
+          {
+            id: 'am_a_2',
+            text: 'Dokazi (Prove It) pa je izzivna aplikacija za dokazovanje rezultatov in napredka pri fizičnih ali vsakodnevnih ciljih — kjer šteje izvedba, ne le obljube.',
+          },
+          {
+            id: 'am_a_3',
+            text: 'Oba projekta sledita isti ideji: manj praznega tipkanja, več jasnega, konkretnega rezultata.',
+          },
+        ],
+      },
+      {
+        id: 'casino_tycoon',
+        intent: 'about',
+        keywords: ['casino tycoon', 'kazino', 'ruleto', 'tycoon', 'upravljanje', 'igralnica'],
+        tags: ['casinotycoon', 'game', 'tycoon'],
+        items: [
+          {
+            id: 'ct_a_1',
+            text: 'Casino Tycoon je upravljavska tycoon igra, kjer gradiš, širiš in optimiziraš svojo igralnico, skrbiš za zadovoljstvo gostov, ravnovesje miz in rast prihodkov.',
+          },
+          {
+            id: 'ct_a_2',
+            text: 'V dobrem tycoonu ni dovolj le hitro klikanje — pomembno je, kako razporediš naložbe, vzdržuješ zanimanje obiskovalcev in vlagaš dobiček v naslednjo raven.',
+          },
+          {
+            id: 'ct_a_3',
+            text: 'Nasvet: najprej utrdi stabilen denarni tok in osnovne postaje, šele nato pa agresivno širi ponudbo.',
+          },
+        ],
+      },
+      {
+        id: 'ratescape_bothq',
+        intent: 'about',
+        keywords: ['ratescape', 'bothq', 'bot hq', 'podganja dirka', 'financna igra', 'agenti', 'simulator'],
+        tags: ['ratescape', 'bothq', 'games'],
+        items: [
+          {
+            id: 'rb_a_1',
+            text: 'Ratescape je finančna simulacijska igra v slogu izhoda iz podganje dirke, kjer z odločitvami o prihodkih, stroških, naložbah in pasivnem toku gradiš finančno svobodo.',
+          },
+          {
+            id: 'rb_a_2',
+            text: 'BotHQ pa je poveljniški center v slogu tople 2.5D/3D delavnice, kjer spremljaš AI agente, dnevne predloge (npr. Scout Bot) in napredek.',
+          },
+          {
+            id: 'rb_a_3',
+            text: 'V RAXDEV nastajajo tudi drugi tematski tycoon in življenjski simulatorji — vsak s svojim ritmom, nadgradnjami in ekonomijo.',
+          },
+        ],
+      },
+      {
+        id: 'troubleshoot',
+        intent: 'troubleshoot',
+        keywords: ['ne dela', 'napaka', 'bug', 'pocasi', 'steje', 'zasteka', 'tezava'],
+        tags: ['help', 'bug'],
+        items: [
+          {
+            id: 'tr_1',
+            text: 'Če se katerakoli spletna aplikacija na RAXDEV obnaša čudno, najprej osveži stran, preveri, ali brskalnik ne blokira skript ali piškotkov, in po potrebi počisti predpomnilnik za to stran.',
+          },
+          {
+            id: 'tr_2',
+            text: 'Pri OCR orodjih (kot je CleanScan) je najpogostejši vzrok za slabši rezultat slaba svetloba, bleščanje ali premik fotoaparata med zajemom.',
+          },
+          {
+            id: 'tr_3',
+            text: 'Če opaziš konkretno napako na strani, si zapiši, katero aplikacijo si odprl in kaj točno se je zgodilo — tako jo je najlažje hitro odpraviti.',
+          },
+        ],
+      },
+      {
+        id: 'jokes_sl',
+        intent: 'joke',
+        keywords: ['sala', 'vic', 'hec', 'nasmej', 'fora', 'smeh'],
+        tags: ['joke', 'humor'],
+        items: [
+          {
+            id: 'jk_sl_1',
+            text: 'Zakaj razvijalec nikoli ne gre spat ob 22:00? Ker ob 21:58 pomisli: "Samo še tole malenkost popravim, pa bo!" — ura je pa nenadoma 01:30.',
+          },
+          {
+            id: 'jk_sl_2',
+            text: 'Kaj reče koda, ko deluje v prvem poskusu? Nič — ker je to očitno kakšna čudna halucinacija.',
+          },
+          {
+            id: 'jk_sl_3',
+            text: 'Zakaj ima RX Bot rad kocke? Ker se nikoli ne skotalijo pod kavč, ko mu padejo na tla.',
+          },
+          {
+            id: 'jk_sl_4',
+            text: 'Razlika med optimističnim in realističnim razvijalcem: optimist misli, da bo pol ure dovolj; realist ve, da bodo iz tega nastale tri ure.',
+          },
+          {
+            id: 'jk_sl_5',
+            text: 'Kaj je najdražja beseda v programiranju? "Dela na mojem računalniku."',
+          },
+        ],
+      },
+    ],
   },
-
   en: {
-    fallback: [
-      "That's a bit beyond my voxel circuits! I'm a specialized RX Bot and know everything about the RAXDEV portal, our apps (GoalCompound, CleanScan, Cut Receipt, Casino Tycoon, BotHQ), and RX points. Ask me anything about those!",
-      "Hmm, I don't have a cube programmed for that topic yet. I can tell you all about our apps, games, RX points, or crack a developer joke!",
-      "My 3D voxels don't have the answer to that one. Feel free to ask about RAXDEV projects or how to earn more RX points!"
-    ],
-    placeholder: "Ask about projects or say 'tell a joke'...",
+    placeholder: 'Ask me about RAXDEV, apps, games, or a joke...',
     quickChips: [
-      "What is RAXDEV?",
-      "All projects",
-      "What is BotHQ?",
-      "How to get RX?",
-      "Tell a joke",
-      "Order a project"
+      'What is RAXDEV?',
+      'GoalCompound & Edge 1X2',
+      'CleanScan & Cut Receipt',
+      'Casino Tycoon & BotHQ',
+      'Tell me a joke',
+    ],
+    fallback: [
+      "I don't have a specific entry for that exact question yet—ask me about RAXDEV, our apps (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi), or games (Casino Tycoon, Ratescape, BotHQ).",
+      "Not sure about that one yet. Ask me how any RAXDEV app or game works, or say 'tell me a joke' for a quick break.",
+      'Try asking with the name of a specific app or game (like CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, or BotHQ).',
     ],
     entries: [
       {
-        keywords: ["hello", "hi", "hey", "good morning", "good evening", "how are you", "whats up"],
-        responses: [
-          "Hi there! My green voxels are charged to 100%. Which RAXDEV project are you exploring today?",
-          "Hey! Just aligned my 3D cubes. How can I help you around the RAXDEV portal?",
-          "Welcome to RAXDEV! I'm your voxel guide. Ask me about our apps or BotHQ!"
-        ]
+        id: 'en_raxdev_about',
+        intent: 'about',
+        keywords: ['raxdev', 'portal', 'ecosystem', 'about', 'what is this'],
+        tags: ['portal', 'raxdev'],
+        items: [
+          {
+            id: 'en_rd_1',
+            text: 'RAXDEV is an independent web portal for apps, practical tools, and games—built around speed, clean UI, and real utility without bloat.',
+          },
+          {
+            id: 'en_rd_2',
+            text: 'Inside RAXDEV you will find analytics tools, everyday utilities (such as CleanScan and Cut Receipt), and tycoon or simulation games (such as Casino Tycoon, Ratescape, and BotHQ).',
+          },
+        ],
       },
       {
-        keywords: ["joke", "funny", "laugh", "humor", "bored"],
-        responses: [
-          "Why do programmers always mix up Halloween and Christmas? Because Oct 31 == Dec 25! 😉",
-          "How many 3D cubes does it take to change a lightbulb? None — at RAXDEV we use pure OLED black to save battery!",
-          "My boss says I'm made of blocks, but I prefer calling it 'modular architecture'! 🟩",
-          "I asked the Casino Tycoon bot about the odds of winning the jackpot. It said: '100%, if you own the casino!'"
-        ]
+        id: 'en_apps_games',
+        intent: 'about',
+        keywords: ['goalcompound', 'edge 1x2', 'cleanscan', 'cut receipt', 'casino tycoon', 'ratescape', 'bothq', 'recovr'],
+        tags: ['apps', 'games'],
+        items: [
+          {
+            id: 'en_ag_1',
+            text: 'GoalCompound and Edge 1X2 focus on probability vs. odds value analysis for football markets, emphasizing disciplined bankroll thinking over gut feeling.',
+          },
+          {
+            id: 'en_ag_2',
+            text: 'CleanScan helps check ingredients and allergens fast with local browser OCR, while Cut Receipt makes splitting shared bills painless.',
+          },
+          {
+            id: 'en_ag_3',
+            text: 'Casino Tycoon, Ratescape, and BotHQ bring management, financial simulation, and AI agent command center mechanics into interactive browser play.',
+          },
+        ],
       },
       {
-        keywords: ["who are you", "who made you", "creator", "boss", "age"],
-        responses: [
-          "I'm RX Bot, the official 3D Voxel assistant of RAXDEV studio. Built from smooth 3D cubes, running offline with zero API costs, and powered by OLED black & neon green energy!"
-        ]
+        id: 'en_jokes',
+        intent: 'joke',
+        keywords: ['joke', 'funny', 'humor', 'laugh'],
+        tags: ['joke', 'humor'],
+        items: [
+          {
+            id: 'en_jk_1',
+            text: 'Why do developers hate nature? Too many bugs.',
+          },
+          {
+            id: 'en_jk_2',
+            text: "A QA engineer walks into a bar. Orders a beer. Orders 0 beers. Orders 999999999 beers. Orders a lizard. Orders -1 beers.",
+          },
+          {
+            id: 'en_jk_3',
+            text: 'Why does RX Bot love voxels? Because they never roll away when dropped.',
+          },
+        ],
       },
-      {
-        keywords: ["awesome", "great", "thanks", "thank you", "cool", "nice", "good job"],
-        responses: [
-          "Thank you! My green eyes just glowed a little brighter. 😊",
-          "Glad to help! Click on me anytime you need tips on RAXDEV or RX points."
-        ]
-      },
-      {
-        keywords: ["what is raxdev", "what is this", "introduce", "raxdev portal", "about"],
-        responses: [
-          "RAXDEV is an independent development studio and web portal creating fast web applications, everyday smart tools, and 3D games — all optimized for smooth performance on mobile and desktop."
-        ]
-      },
-      {
-        keywords: ["what is bothq", "bothq", "command center", "agents", "which agents", "how does bothq"],
-        responses: [
-          "BotHQ (RAXDEV AI Agent Command Center) is a hybrid 3D game and management hub! You command 6 specialized AI agents:\n• Scout (market & trend researcher)\n• Creator (content & ideas)\n• Closer (deals & partnerships)\n• Manager (operations & team)\n• Analyst (data & metrics)\n• Architect (system builder)\nThey work even while you're offline and earn you RX points!"
-        ]
-      },
-      {
-        keywords: ["rx", "points", "tokens", "coins", "wallet", "earn", "how to get", "bonus"],
-        responses: [
-          "RX are the official points of the RAXDEV portal! You can earn them by:\n1. Signing in with Google in RX Bot (+250 RX welcome bonus)\n2. Exploring pages across the portal (+25 RX bonus)\n3. Collecting idle earnings from your 6 AI agents in BotHQ\n4. Playing games and competing in weekly leagues!"
-        ]
-      },
-      {
-        keywords: ["projects", "apps", "games", "what do you do", "all projects", "list"],
-        responses: [
-          "Here are the current projects on RAXDEV:\n• GoalCompound – habit & goal tracker powered by compound discipline\n• CleanScan – instant browser-based ingredient & allergen scanner\n• Cut Receipt – smart shared bill & receipt splitter\n• Casino Tycoon – strategic casino management simulation\n• BotHQ – 3D AI Agent Command Center\nWhich one would you like to know more about?"
-        ]
-      },
-      {
-        keywords: ["goalcompound", "goal compound", "discipline", "habits", "goals"],
-        responses: [
-          "GoalCompound is built on the principle that 1% daily improvement compounds into massive results over time. Track your daily habits, maintain streaks, and visualize your discipline."
-        ]
-      },
-      {
-        keywords: ["cleanscan", "clean scan", "ingredients", "scan", "allergens"],
-        responses: [
-          "CleanScan is a fast browser tool for checking product labels. Snap a photo of the ingredients list and local OCR highlights potential allergens, sugar, gluten, or lactose right on your device."
-        ]
-      },
-      {
-        keywords: ["cut receipt", "cutreceipt", "receipt", "receipts", "split", "bill"],
-        responses: [
-          "Cut Receipt solves splitting shared dinner or grocery bills: scan the receipt, tap who ordered which item, and instantly calculate everyone's exact share."
-        ]
-      },
-      {
-        keywords: ["casino tycoon", "casino", "tycoon", "game"],
-        responses: [
-          "Casino Tycoon is a strategic tycoon simulation where you grow a small gaming floor into a luxury resort — managing tables, slots, VIP guests, staff, and revenue."
-        ]
-      },
-      {
-        keywords: ["contact", "order", "custom", "cooperation", "email", "how to order", "price"],
-        responses: [
-          "Have an idea for a custom web app, landing page, or game? Click the 'Order a project' button at the top of the portal and share your idea!"
-        ]
-      },
-      {
-        keywords: ["google", "sign in", "login", "sync", "account"],
-        responses: [
-          "Sign in with Google below to link your profile with Supabase. You immediately receive 250 RX, and your wallet stays synced between the portal and BotHQ."
-        ]
-      }
-    ]
-  }
+    ],
+  },
 };
