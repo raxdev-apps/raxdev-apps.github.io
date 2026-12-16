@@ -255,6 +255,7 @@
     loadScript('/bot-sdk/raxdev-engine.js?v=2'),
     loadScript('/bot-sdk/raxdev-brain.js?v=2'),
     loadScript('/bot-sdk/raxdev-brain-apps.js?v=1'),
+    loadScript('/bot-sdk/raxdev-brain-games.js?v=1'),
     loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),
   ]);
   this.updateUI();
