@@ -862,7 +862,7 @@
       "icon": "assets/icons/apps/ratescape.png"
     },
 
-    {
+   {
   "id": "ratescape-academy",
   "name": "Ratescape Academy",
   "initials": "RA",
@@ -876,20 +876,20 @@
     "en": "Financial literacy academy and interactive companion to the RATESCAPE board game — cash-flow dashboard, money school, Deal ROI lab, 27 synced knowledge cards, and Freedom Date simulator."
   },
   "screens": {
-    "desktop": "assets/products/ratescape-academy/keyart.jpg",
-    "mobile": "assets/products/ratescape/m03-sl.webp"
+    "desktop": "assets/products/ratescape-academy/d01-sl.webp",
+    "mobile": "assets/screens/ratescape-academy-m.webp"
   },
   "accent": "#14875B",
   "tint": "#12241B",
   "cover": {
-    "sl": "assets/products/ratescape-academy/keyart.jpg",
-    "en": "assets/products/ratescape-academy/keyart.jpg"
+    "sl": "assets/products/ratescape-academy/keyart-sl.webp",
+    "en": "assets/products/ratescape-academy/keyart-en.webp"
   },
-  "icon": "assets/icons/apps/ratescape-academy.jpg",
+  "icon": "assets/icons/apps/ratescape-academy.png",
   "page": {
     "keyart": {
-      "sl": "assets/products/ratescape-academy/keyart.jpg",
-      "en": "assets/products/ratescape-academy/keyart.jpg"
+      "sl": "assets/products/ratescape-academy/keyart-sl.webp",
+      "en": "assets/products/ratescape-academy/keyart-en.webp"
     },
     "tagline": {
       "sl": "Paket RATESCAPE + Academy: od prve plače do finančne svobode.",
@@ -998,62 +998,140 @@
     "gallery": [
       {
         "src": {
-          "sl": "assets/products/ratescape-academy/keyart.jpg",
-          "en": "assets/products/ratescape-academy/keyart.jpg"
+          "sl": "assets/products/ratescape-academy/d01-sl.webp",
+          "en": "assets/products/ratescape-academy/d01-en.webp"
         },
         "device": "desktop",
         "cap": {
-          "sl": "Paket RATESCAPE + Academy: zbirateljska škatla in digitalna akademija",
-          "en": "RATESCAPE + Academy Bundle: collector box & digital academy"
+          "sl": "Začetni zaslon akademije s paketom RATESCAPE + Academy in hitrim zagonom igre",
+          "en": "Academy home screen with RATESCAPE + Academy bundle and quick game launch"
         }
       },
       {
         "src": {
-          "sl": "assets/products/ratescape/d04-sl.webp",
-          "en": "assets/products/ratescape/d04-en.webp"
+          "sl": "assets/products/ratescape-academy/d02-sl.webp",
+          "en": "assets/products/ratescape-academy/d02-en.webp"
         },
         "device": "desktop",
         "cap": {
-          "sl": "Igralna plošča, denarni tok in bilanca v realnem času",
-          "en": "Board and live money mat on desktop & tablet"
+          "sl": "Osebna plošča bega: dvojni merilnik svobode, denarni tok in dnevni izziv",
+          "en": "Personal Escape Dashboard: dual freedom gauge, cash flow, and daily challenge"
         }
       },
       {
         "src": {
-          "sl": "assets/products/ratescape/d06-sl.webp",
-          "en": "assets/products/ratescape/d06-en.webp"
+          "sl": "assets/products/ratescape-academy/d03-sl.webp",
+          "en": "assets/products/ratescape-academy/d03-en.webp"
         },
         "device": "desktop",
         "cap": {
-          "sl": "Projektorski način za šole in 45-minutno učno uro",
-          "en": "Classroom projector mode for 45-minute lessons"
+          "sl": "Laboratorij priložnosti (ROI): interaktivni izračun Cash-on-Cash donosa",
+          "en": "Deal ROI Lab: interactive Cash-on-Cash return calculator"
         }
       },
       {
         "src": {
-          "sl": "assets/products/ratescape/m03-sl.webp",
-          "en": "assets/products/ratescape/m03-en.webp"
+          "sl": "assets/products/ratescape-academy/d04-sl.webp",
+          "en": "assets/products/ratescape-academy/d04-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Album znanja z vsemi 27 karticami, dvosmerno sinhroniziran z igro RATESCAPE",
+          "en": "Knowledge Album with all 27 cards synced two-way with RATESCAPE"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/d05-sl.webp",
+          "en": "assets/products/ratescape-academy/d05-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Simulator finančne svobode, obrestno obrestovanje in CashCoin trgovina",
+          "en": "Freedom Date simulator, compounding chart, and CashCoin Store"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/d06-sl.webp",
+          "en": "assets/products/ratescape-academy/d06-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Interaktivna Gospodarska ura in celozaslonski zagon igre v temni temi",
+          "en": "Interactive Economy Clock and full-screen game launch in dark mode"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/m01-sl.webp",
+          "en": "assets/products/ratescape-academy/m01-en.webp"
         },
         "device": "mobile",
         "cap": {
-          "sl": "Pladenj z gotovino, merilnik bega in tok denarja",
-          "en": "Cash tray, escape meter and monthly cash flow"
+          "sl": "Začetni zaslon na telefonu z enotno RAXDEV Google prijavo",
+          "en": "Home screen on a phone with unified RAXDEV Google sign-in"
         }
       },
       {
         "src": {
-          "sl": "assets/products/ratescape/m05-sl.webp",
-          "en": "assets/products/ratescape/m05-en.webp"
+          "sl": "assets/products/ratescape-academy/m02-sl.webp",
+          "en": "assets/products/ratescape-academy/m02-en.webp"
         },
         "device": "mobile",
         "cap": {
-          "sl": "Album znanja z vsemi 27 karticami (sinhroniziran z Akademijo)",
-          "en": "Knowledge Album with all 27 cards synced with Academy"
+          "sl": "Osebna plošča bega in dvojni merilnik svobode na telefonu",
+          "en": "Personal Escape Dashboard and dual freedom gauge on mobile"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/m03-sl.webp",
+          "en": "assets/products/ratescape-academy/m03-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Finančna šola s 5 praktičnimi moduli in interaktivnimi kvizi",
+          "en": "Money School with 5 practical modules and scenario quizzes"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/m04-sl.webp",
+          "en": "assets/products/ratescape-academy/m04-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Laboratorij priložnosti (Cash-on-Cash ROI) na dlani",
+          "en": "Deal ROI Lab right in your pocket"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/m05-sl.webp",
+          "en": "assets/products/ratescape-academy/m05-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Sinhroniziran Album znanja (27 kartic) na telefonu",
+          "en": "Synced 27-card Knowledge Album on mobile"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/m06-sl.webp",
+          "en": "assets/products/ratescape-academy/m06-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Simulator svobode in trgovina v temni temi",
+          "en": "Freedom Simulator and store in dark theme"
         }
       }
     ]
   }
 }
+
 
     ,
     {
