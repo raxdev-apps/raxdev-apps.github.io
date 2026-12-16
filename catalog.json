@@ -861,6 +861,201 @@
       "version": "2.0.0",
       "icon": "assets/icons/apps/ratescape.png"
     },
+
+    {
+  "id": "ratescape-academy",
+  "name": "Ratescape Academy",
+  "initials": "RA",
+  "category": "programi",
+  "type": "app",
+  "status": "live",
+  "version": "2.0.0",
+  "path": "/ratescapeacademy/",
+  "desc": {
+    "sl": "Finančna akademija in interaktivni spremljevalec družabne igre RATESCAPE — sledilnik denarnega toka, šola vlaganja, Laboratorij ROI, 27 kartic znanja in simulator svobode.",
+    "en": "Financial literacy academy and interactive companion to the RATESCAPE board game — cash-flow dashboard, money school, Deal ROI lab, 27 synced knowledge cards, and Freedom Date simulator."
+  },
+  "screens": {
+    "desktop": "assets/products/ratescape-academy/keyart.jpg",
+    "mobile": "assets/products/ratescape/m03-sl.webp"
+  },
+  "accent": "#14875B",
+  "tint": "#12241B",
+  "cover": {
+    "sl": "assets/products/ratescape-academy/keyart.jpg",
+    "en": "assets/products/ratescape-academy/keyart.jpg"
+  },
+  "icon": "assets/icons/apps/ratescape-academy.jpg",
+  "page": {
+    "keyart": {
+      "sl": "assets/products/ratescape-academy/keyart.jpg",
+      "en": "assets/products/ratescape-academy/keyart.jpg"
+    },
+    "tagline": {
+      "sl": "Paket RATESCAPE + Academy: od prve plače do finančne svobode.",
+      "en": "The RATESCAPE + Academy Bundle: from paycheck to financial freedom."
+    },
+    "about": {
+      "sl": [
+        "Ratescape Academy je celovita izobraževalna spletna aplikacija, zasnovana kot neposreden dodatek in učni pospeševalnik za družabno igro RATESCAPE (10+). Povezuje zabavno mehaniko Podganje dirke in Kroga svobode z resničnimi osebnimi financami.",
+        "Uporabniki v enem okolju vodijo svoj osebni mesečni denarni tok, rešujejo 5 interaktivnih modulov z izračuni Cash-on-Cash ROI, zbirajo vseh 27 kartic Albuma znanja (dvosmerno povezanih z igro), merijo svoj datum finančne svobode ter igrajo igro RATESCAPE neposredno v celozaslonskem načinu ob mirni meditativni glasbi."
+      ],
+      "en": [
+        "Ratescape Academy is an interactive financial education web app designed as the official learning companion and accelerator to the RATESCAPE board game (10+). It translates Rat Race and Freedom Ring mechanics directly into real-life money clarity.",
+        "Learners track real monthly cash flow, master 5 practical modules with a live Deal ROI Lab, collect all 27 Knowledge Album cards (synced two-way with the board game), project their Freedom Date, and launch full-screen RATESCAPE sessions backed by calm meditative focus music and unified RAXDEV Google sync."
+      ]
+    },
+    "features": [
+      {
+        "icon": "flow",
+        "t": {
+          "sl": "Osebna plošča bega & Tok denarja",
+          "en": "Escape Dashboard & Cash-Flow Map"
+        },
+        "d": {
+          "sl": "Dvojni merilnik bega (100 %) in Ocene svobode (3× stroški), 6-mesečni grafikon ter ločevanje sredstev od razvad.",
+          "en": "Dual-ring Rat Race Escape (100%) and Freedom Score (3× expenses) gauge, 6-month chart, and asset-vs-liability tracking."
+        }
+      },
+      {
+        "icon": "deal",
+        "t": {
+          "sl": "5 modulov & Laboratorij priložnosti",
+          "en": "5 Modules & Live Deal ROI Lab"
+        },
+        "d": {
+          "sl": "Praktični kvizi in interaktivni kalkulator Cash-on-Cash donosa za nepremičnine, podjetja, dividende in projekte.",
+          "en": "Scenario quizzes plus an interactive Cash-on-Cash return lab across real estate, businesses, dividends, and projects."
+        }
+      },
+      {
+        "icon": "star",
+        "t": {
+          "sl": "Sinhroniziran Album 27 kartic",
+          "en": "27-Card Synced Knowledge Album"
+        },
+        "d": {
+          "sl": "Kartice, odklenjene v šoli ali med igro RATESCAPE, se takoj prikažejo v obeh aplikacijah.",
+          "en": "Cards unlocked in Academy lessons or during a RATESCAPE board match stay synced across both."
+        }
+      },
+      {
+        "icon": "globe",
+        "t": {
+          "sl": "Celozaslonska igra + Gospodarska ura",
+          "en": "Full-Screen Game & Economy Clock"
+        },
+        "d": {
+          "sl": "Zaženi RATESCAPE v2 neposredno čez cel zaslon in preuči vseh 5 faz gospodarskega cikla.",
+          "en": "Launch live RATESCAPE v2 full-screen inside the Academy and explore all 5 Economy Clock phases."
+        }
+      },
+      {
+        "icon": "monitor",
+        "t": {
+          "sl": "Mirna meditativna glasba & Fokus",
+          "en": "Calm Meditative Audio & Focus Timer"
+        },
+        "d": {
+          "sl": "Tri zvočne kulise (Miren fokus, Jutranji zen, Večerni tok) z vgrajenim 25-minutnim časovnikom učenja.",
+          "en": "Three procedural ambient soundscapes paired with a built-in 25-minute study focus timer."
+        }
+      },
+      {
+        "icon": "users",
+        "t": {
+          "sl": "Enotni RAXDEV račun & Učiteljski vodič",
+          "en": "Unified RAXDEV Cloud & Teacher Guide"
+        },
+        "d": {
+          "sl": "Enotna prijava z Google računom prek RAXDEV oblaka ter pripravljen načrt za 45-minutno šolsko uro.",
+          "en": "One-click unified RAXDEV Google sync plus a structured 45-minute classroom lesson plan."
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": { "sl": "Vrsta", "en": "Type" },
+        "v": { "sl": "Finančna akademija & Paket", "en": "Finance Academy & Bundle" }
+      },
+      {
+        "k": { "sl": "Starost", "en": "Age" },
+        "v": { "sl": "10+ · Družine in šole", "en": "10+ · Families & Schools" }
+      },
+      {
+        "k": { "sl": "Vsebina", "en": "Contents" },
+        "v": { "sl": "5 modulov · ROI Lab · 27 kartic · Igra", "en": "5 Modules · ROI Lab · 27 Cards · Game" }
+      },
+      {
+        "k": { "sl": "Račun", "en": "Account" },
+        "v": { "sl": "RAXDEV Google Oblak", "en": "RAXDEV Google Cloud" }
+      },
+      {
+        "k": { "sl": "Jezika", "en": "Languages" },
+        "v": { "sl": "SL · EN", "en": "SL · EN" }
+      }
+    ],
+    "gallery": [
+      {
+        "src": {
+          "sl": "assets/products/ratescape-academy/keyart.jpg",
+          "en": "assets/products/ratescape-academy/keyart.jpg"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Paket RATESCAPE + Academy: zbirateljska škatla in digitalna akademija",
+          "en": "RATESCAPE + Academy Bundle: collector box & digital academy"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape/d04-sl.webp",
+          "en": "assets/products/ratescape/d04-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Igralna plošča, denarni tok in bilanca v realnem času",
+          "en": "Board and live money mat on desktop & tablet"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape/d06-sl.webp",
+          "en": "assets/products/ratescape/d06-en.webp"
+        },
+        "device": "desktop",
+        "cap": {
+          "sl": "Projektorski način za šole in 45-minutno učno uro",
+          "en": "Classroom projector mode for 45-minute lessons"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape/m03-sl.webp",
+          "en": "assets/products/ratescape/m03-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Pladenj z gotovino, merilnik bega in tok denarja",
+          "en": "Cash tray, escape meter and monthly cash flow"
+        }
+      },
+      {
+        "src": {
+          "sl": "assets/products/ratescape/m05-sl.webp",
+          "en": "assets/products/ratescape/m05-en.webp"
+        },
+        "device": "mobile",
+        "cap": {
+          "sl": "Album znanja z vsemi 27 karticami (sinhroniziran z Akademijo)",
+          "en": "Knowledge Album with all 27 cards synced with Academy"
+        }
+      }
+    ]
+  }
+}
+
+    ,
     {
       "id": "cutreceipt",
       "name": "CutReceipt",
