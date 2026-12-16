@@ -1,18 +1,14 @@
 /**
  * RAXDEV Avtonomni Scout Bot (GitHub Actions + Gemini API + Supabase)
+ * Samodejno zazna obstoječe stolpce v Supabase tabelah `agent_logs` in `approvals`.
  */
 
 const SUPABASE_BASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
-if (!GEMINI_API_KEY) {
-  console.error("Manjka GEMINI_API_KEY v GitHub Secrets.");
-  process.exit(1);
-}
-
-if (!SUPABASE_SERVICE_ROLE_KEY) {
-  console.error("Manjka SUPABASE_SERVICE_ROLE_KEY v GitHub Secrets.");
+if (!GEMINI_API_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
+  console.error("Manjkata GEMINI_API_KEY ali SUPABASE_SERVICE_ROLE_KEY v GitHub Secrets.");
   process.exit(1);
 }
 
@@ -40,7 +36,7 @@ async function callGeminiModel(modelName, prompt) {
   const data = JSON.parse(bodyText);
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) {
-    throw new Error(`Model ${modelName} -> Prazen odgovor: ${JSON.stringify(data).slice(0, 300)}`);
+    throw new Error(`Model ${modelName} -> Prazen odgovor.`);
   }
   return text.trim();
 }
@@ -58,13 +54,45 @@ async function askGemini(prompt) {
       lastError = err;
     }
   }
-
   throw lastError || new Error("Noben Gemini model ni uspel.");
 }
 
-async function insertSupabaseRow(table, payload) {
-  const endpoint = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL).toString();
+async function getTableColumns(table) {
+  const url = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL);
+  url.searchParams.set("select", "*");
+  url.searchParams.set("limit", "1");
 
+  const res = await fetch(url.toString(), {
+    headers: {
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    },
+  });
+
+  if (!res.ok) return null;
+  const rows = await res.json();
+  if (Array.isArray(rows) && rows.length > 0) {
+    return Object.keys(rows[0]);
+  }
+  return null;
+}
+
+function filterPayload(candidate, allowedColumns) {
+  if (!allowedColumns || allowedColumns.length === 0) return candidate;
+  const filtered = {};
+  for (const key of Object.keys(candidate)) {
+    if (allowedColumns.includes(key)) {
+      filtered[key] = candidate[key];
+    }
+  }
+  return filtered;
+}
+
+async function insertSupabaseRow(table, candidatePayload) {
+  const cols = await getTableColumns(table);
+  const payload = filterPayload(candidatePayload, cols);
+
+  const endpoint = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL).toString();
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -116,25 +144,39 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
     };
   }
 
+  const logMessage = `[${today}] ${parsed.summary}`;
+  const nowIso = new Date().toISOString();
+
+  // 1. Zapiši v agent_logs (upošteva dejanske stolpce v tvoji tabeli)
   await insertSupabaseRow("agent_logs", {
     agent_id: "scout",
     agent_name: "Scout",
-    action_type: "nightly_scan",
-    message: `[${today}] ${parsed.summary}`,
-    created_at: new Date().toISOString(),
+    agent: "Scout",
+    type: "nightly_scan",
+    status: "info",
+    message: logMessage,
+    log: logMessage,
+    content: logMessage,
+    details: logMessage,
+    created_at: nowIso,
   });
 
+  // 2. Zapiši v approvals (upošteva dejanske stolpce v tvoji tabeli)
   await insertSupabaseRow("approvals", {
     agent_id: "scout",
     agent_name: "Scout",
+    agent: "Scout",
+    project: "raxdev",
     title: parsed.proposal_title || `Scout predlog ${today}`,
     description: parsed.proposal_description || parsed.summary,
+    details: parsed.proposal_description || parsed.summary,
     reward_coins: Number(parsed.rx_reward) || 50,
+    reward: Number(parsed.rx_reward) || 50,
     status: "pending",
-    created_at: new Date().toISOString(),
+    created_at: nowIso,
   });
 
-  console.log("Scout Bot je uspešno zabeležil poročilo in predlog v Supabase.");
+  console.log("Scout Bot je uspešno zabeležil poročilo in predlog v Supabase!");
 }
 
 runScout().catch((err) => {
