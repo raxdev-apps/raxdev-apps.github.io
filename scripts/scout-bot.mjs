@@ -3,17 +3,17 @@
  * Teče 1x na noč in v `agent_logs` ter `approvals` zapiše sveže ideje/novice za portal RAXDEV.
  */
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim();
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
 if (!GEMINI_API_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  console.error("Manjkajo obvezne okoljske spremenljivke (GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY).");
+  console.error("Manjkajo obvezne okoljske spremenljivke: GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
   process.exit(1);
 }
 
-async function askGemini(prompt) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+async function callGeminiModel(modelName, prompt) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
   const response = await fetch(endpoint, {
     method: "POST",
@@ -27,19 +27,39 @@ async function askGemini(prompt) {
     }),
   });
 
+  const bodyText = await response.text();
   if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini API napaka (${response.status}): ${errText}`);
+    throw new Error(`Model ${modelName} -> HTTP ${response.status}: ${bodyText}`);
   }
 
-  const data = await response.json();
+  const data = JSON.parse(bodyText);
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error("Gemini ni vrnil vsebine.");
+  if (!text) {
+    throw new Error(`Model ${modelName} -> Prazen odgovor: ${JSON.stringify(data).slice(0, 300)}`);
+  }
   return text.trim();
 }
 
+async function askGemini(prompt) {
+  const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"];
+  let lastError = null;
+
+  for (const model of models) {
+    try {
+      console.log(`Poskušam Gemini model: ${model}`);
+      return await callGeminiModel(model, prompt);
+    } catch (err) {
+      console.warn(err.message);
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error("Noben Gemini model ni uspel.");
+}
+
 async function insertSupabaseRow(table, payload) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+  const cleanUrl = SUPABASE_URL.replace(/\/+$/, "");
+  const res = await fetch(`${cleanUrl}/rest/v1/${table}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -90,7 +110,6 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
     };
   }
 
-  // 1. Zapiši v agent_logs
   await insertSupabaseRow("agent_logs", {
     agent_id: "scout",
     agent_name: "Scout",
@@ -99,7 +118,6 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
     created_at: new Date().toISOString(),
   });
 
-  // 2. Zapiši v approvals za jutranjo potrditev
   await insertSupabaseRow("approvals", {
     agent_id: "scout",
     agent_name: "Scout",
