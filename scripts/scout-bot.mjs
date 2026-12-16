@@ -46,7 +46,7 @@ async function callGeminiModel(modelName, prompt) {
 }
 
 async function askGemini(prompt) {
-  const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
   let lastError = null;
 
   for (const model of models) {
@@ -54,7 +54,7 @@ async function askGemini(prompt) {
       console.log(`Poskušam Gemini model: ${model}`);
       return await callGeminiModel(model, prompt);
     } catch (err) {
-      console.warn(err.message);
+      console.error(err.message);
       lastError = err;
     }
   }
