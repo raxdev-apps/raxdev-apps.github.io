@@ -1,6 +1,5 @@
 /**
  * RAXDEV Avtonomni Scout Bot (GitHub Actions + Gemini API + Supabase)
- * Samodejno zazna obstoječe stolpce v Supabase tabelah `agent_logs` in `approvals`.
  */
 
 const SUPABASE_BASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
@@ -42,7 +41,7 @@ async function callGeminiModel(modelName, prompt) {
 }
 
 async function askGemini(prompt) {
-  const models = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
+  const models = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
   let lastError = null;
 
   for (const model of models) {
@@ -50,65 +49,54 @@ async function askGemini(prompt) {
       console.log(`Poskušam Gemini model: ${model}`);
       return await callGeminiModel(model, prompt);
     } catch (err) {
-      console.error(err.message);
+      console.warn(err.message);
       lastError = err;
     }
   }
   throw lastError || new Error("Noben Gemini model ni uspel.");
 }
 
-async function getTableColumns(table) {
-  const url = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL);
-  url.searchParams.set("select", "*");
-  url.searchParams.set("limit", "1");
-
-  const res = await fetch(url.toString(), {
-    headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-    },
-  });
-
-  if (!res.ok) return null;
-  const rows = await res.json();
-  if (Array.isArray(rows) && rows.length > 0) {
-    return Object.keys(rows[0]);
-  }
-  return null;
-}
-
-function filterPayload(candidate, allowedColumns) {
-  if (!allowedColumns || allowedColumns.length === 0) return candidate;
-  const filtered = {};
-  for (const key of Object.keys(candidate)) {
-    if (allowedColumns.includes(key)) {
-      filtered[key] = candidate[key];
-    }
-  }
-  return filtered;
-}
-
-async function insertSupabaseRow(table, candidatePayload) {
-  const cols = await getTableColumns(table);
-  const payload = filterPayload(candidatePayload, cols);
-
+async function insertSupabaseRow(table, initialPayload) {
+  const payload = { ...initialPayload };
   const endpoint = new URL(`/rest/v1/${table}`, SUPABASE_BASE_URL).toString();
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-      Prefer: "return=representation",
-    },
-    body: JSON.stringify(payload),
-  });
 
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Supabase napaka pri tabeli ${table} (${res.status}): ${body}`);
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.ok) {
+      console.log(`Uspešno vpisano v tabelo '${table}' s stolpci:`, Object.keys(payload).join(", "));
+      return res.json();
+    }
+
+    const bodyText = await res.text();
+    let parsedErr = null;
+    try {
+      parsedErr = JSON.parse(bodyText);
+    } catch (_) {}
+
+    const msg = parsedErr?.message || bodyText;
+    const match = msg.match(/Could not find the '([^']+)' column/);
+
+    if (res.status === 400 && match && match[1] && match[1] in payload) {
+      const missingCol = match[1];
+      console.warn(`Stolpec '${missingCol}' v '${table}' ne obstaja — odstranim in poskusim znova.`);
+      delete payload[missingCol];
+      continue;
+    }
+
+    throw new Error(`Supabase napaka pri tabeli ${table} (${res.status}): ${bodyText}`);
   }
-  return res.json();
+
+  throw new Error(`Preveč poskusov pri prilagajanju stolpcev za tabelo ${table}.`);
 }
 
 async function runScout() {
@@ -147,7 +135,6 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
   const logMessage = `[${today}] ${parsed.summary}`;
   const nowIso = new Date().toISOString();
 
-  // 1. Zapiši v agent_logs (upošteva dejanske stolpce v tvoji tabeli)
   await insertSupabaseRow("agent_logs", {
     agent_id: "scout",
     agent_name: "Scout",
@@ -161,7 +148,6 @@ Pripravi današnje (${today}) kratko, jedrnato izvidniško poročilo v slovenš�
     created_at: nowIso,
   });
 
-  // 2. Zapiši v approvals (upošteva dejanske stolpce v tvoji tabeli)
   await insertSupabaseRow("approvals", {
     agent_id: "scout",
     agent_name: "Scout",
