@@ -13,7 +13,7 @@ const TXT = {
 };
 
 const GCSS = `
-.gate-orbit{perspective:1500px!important;perspective-origin:50% 38%}
+.gate-title{font-size:clamp(30px,min(5vw,7.2vh),64px)!important}.gate-sub{font-size:clamp(14px,min(1.6vw,2.3vh),18px)!important;margin-top:min(16px,1.6vh)!important}.gate-cta{margin-top:min(26px,2.6vh)!important}@media (max-height:820px){.gate-hint{display:none}}@media (max-width:759px){.gate-cta{gap:10px!important}.gate-cta .btn{min-height:48px}}@media (max-width:759px) and (max-height:760px){.gate-chips{display:none}}.gate-orbit{perspective:1500px!important;perspective-origin:50% 38%}
 .gate-card.gbox{will-change:transform!important;overflow:visible;background:none;border:0;box-shadow:none;border-radius:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;display:block;--gd:calc(var(--cw) * .2);--gh:calc(var(--cw) * .625)}
 .gbox > i{opacity:var(--go,1);position:absolute;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .gbox .gf{inset:0;transform:translateZ(calc(var(--gd) / 2));border-radius:6px;overflow:hidden;display:grid;place-items:center;
@@ -35,7 +35,7 @@ const GCSS = `
 html[data-theme="light"] .gbox .gf{box-shadow:0 0 28px color-mix(in srgb,var(--accent) 22%,transparent)}
 `;
 const DEFAULT_DESIGN = '1';
-const MAX_ORBIT_CARDS = 7; // Omejeno na 7 velikih, ostrih kartic v orbiti -> nič več drobnih, zamegljenih kartic!
+const MAX_ORBIT_CARDS = 24; // Omejeno na 7 velikih, ostrih kartic v orbiti -> nič več drobnih, zamegljenih kartic!
 
 export function gateDesign() {
   try {
@@ -156,25 +156,50 @@ export function buildGate({ onEnter, onOrder }) {
       cards.push({ el: card, i, x: 0, y: 0, s: 1 });
     });
     text();
+    if (lastL) layout(lastL);
   }
 
+  // Velikost škatle glede na velikost znaka RX (vse se skupaj prilagodi oknu in povečavi brskalnika).
+  function cwFor(gw, small) {
+    const n = Math.max(cards.length, (catalog() && catalog().projects.length) || 7);
+    const dense = n > 8 ? Math.max(0.82, 1 - (n - 8) * 0.025) : 1;
+    return (small ? Math.max(80, Math.min(124, gw * 0.5)) : Math.max(120, Math.min(200, gw * 0.46))) * dense;
+  }
+  // Znak RX + orbita + besedilo morajo biti vedno v celoti na zaslonu.
   function place(W, H, small) {
-    return { x: W / 2, y: H * (small ? 0.27 : 0.29), w: Math.min(W * (small ? 0.62 : 0.3), H * (small ? 0.5 : 0.42), 440) };
+    const copy = el.querySelector('.gate-copy');
+    const copyH = (copy && copy.offsetHeight) || (small ? 330 : 300);
+    const top = small ? 62 : 70, gap = small ? 10 : 18, bottom = small ? 10 : 16;
+    const avail = Math.max(160, H - top - copyH - gap - bottom);
+    let gw = Math.min(W * (small ? 0.6 : 0.3), 440);
+    for (let k = 0; k < 30; k++) {                        // zmanjšuj, dokler kompozicija ne gre v višino
+      const ch = cwFor(gw, small) * 0.625;
+      if (gw * 0.5 + ch * 2.55 <= avail || gw <= (small ? 120 : 170)) break;
+      gw *= 0.95;
+    }
+    const ch = cwFor(gw, small) * 0.625;
+    const ry = gw * 0.25 + ch * 0.76;
+    return { x: W / 2, y: top + ry + ch * 0.5 + 4, w: gw };
   }
 
   let cx = 0, cy = 0, rx = 0, ry = 0, cw = 180;
+  let lastL = null;
   function layout({ x, y, gw, gh }) {
+    lastL = { x, y, gw, gh };
     cx = x; cy = y;
     const W = innerWidth, H = innerHeight, small = W < 760;
     if (!fx) fx = initFx(el.querySelector('.gate-bg'), undefined, { focus: () => ({ x: cx, y: cy, r: gw / 2 }), ptrHost: el });
 
     // Večje, kristalno ostre kartice (renderirane pri 1:1 polni velikosti, v ozadju se le pomanjšajo)
-    cw = small ? Math.max(104, Math.min(132, W * 0.29)) : Math.max(168, Math.min(206, W * 0.145));
+    cw = cwFor(gw, small);
     const ch = cw * 0.625;
-    rx = Math.max(Math.min(W * (small ? 0.46 : 0.39), 620), gw / 2 + cw * 0.66);
-    ry = Math.max(rx * 0.22, gh / 2 + ch * 0.65);
+    // Orbita je vedno zaklenjena na središče znaka RX in ostane znotraj zaslona (tudi na telefonu).
+    const edge = W / 2 - cw * 0.5 - (small ? 6 : 24);
+    rx = small ? Math.min(edge, Math.max(W * 0.4, gw / 2 + cw * 0.3)) : Math.min(edge, Math.max(Math.min(W * 0.36, 600), gw / 2 + cw * 0.66));
+    ry = gh / 2 + ch * 0.76;
+    orbit.style.perspectiveOrigin = `${Math.round(cx)}px ${Math.round(cy)}px`;
     el.style.setProperty('--cw', Math.round(cw) + 'px');
-    el.style.setProperty('--gy', Math.round(cy + ry + ch * 0.5 + (small ? 26 : 34)) + 'px');
+    el.style.setProperty('--gy', Math.round(cy + ry + ch * 0.5 + (small ? 10 : 18)) + 'px');
   }
 
   let px = 0, py = 0;
