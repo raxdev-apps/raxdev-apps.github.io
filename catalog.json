@@ -559,7 +559,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/casino-tycoon.png"
+      "icon": "assets/icons/apps/casino-tycoon.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/casino-tycoon/back-sl.webp",
+          "en": "assets/products/casino-tycoon/back-en.webp"
+        }
+      }
     },
     {
       "id": "ratescape",
@@ -859,7 +865,13 @@
         "en": "assets/products/ratescape/keyart-en.webp"
       },
       "version": "2.0.0",
-      "icon": "assets/icons/apps/ratescape.png"
+      "icon": "assets/icons/apps/ratescape.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/ratescape/back-sl.webp",
+          "en": "assets/products/ratescape/back-en.webp"
+        }
+      }
     },
     {
       "id": "ratescape-academy",
@@ -1158,6 +1170,12 @@
             }
           }
         ]
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/ratescape-academy/back-sl.webp",
+          "en": "assets/products/ratescape-academy/back-en.webp"
+        }
       }
     },
     {
@@ -1557,7 +1575,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/cutreceipt.png"
+      "icon": "assets/icons/apps/cutreceipt.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/cutreceipt/back-sl.webp",
+          "en": "assets/products/cutreceipt/back-en.webp"
+        }
+      }
     },
     {
       "id": "cleanscan-studio",
@@ -1781,7 +1805,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/cleanscan-studio.png"
+      "icon": "assets/icons/apps/cleanscan-studio.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/cleanscan-studio/back-sl.webp",
+          "en": "assets/products/cleanscan-studio/back-en.webp"
+        }
+      }
     },
     {
       "id": "life-path",
@@ -2085,7 +2115,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/life-path.png"
+      "icon": "assets/icons/apps/life-path.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/life-path/back-sl.webp",
+          "en": "assets/products/life-path/back-en.webp"
+        }
+      }
     },
     {
       "id": "rakagame",
@@ -2604,7 +2640,13 @@
         "sl": "assets/products/goalcompound/keyart-sl.webp",
         "en": "assets/products/goalcompound/keyart-en.webp"
       },
-      "icon": "assets/icons/apps/goalcompound.png"
+      "icon": "assets/icons/apps/goalcompound.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/goalcompound/back-sl.webp",
+          "en": "assets/products/goalcompound/back-en.webp"
+        }
+      }
     },
     {
       "id": "edge1x2",
@@ -2926,7 +2968,13 @@
         "sl": "assets/products/edge1x2/keyart-sl.webp",
         "en": "assets/products/edge1x2/keyart-en.webp"
       },
-      "icon": "assets/icons/apps/edge1x2.png"
+      "icon": "assets/icons/apps/edge1x2.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/edge1x2/back-sl.webp",
+          "en": "assets/products/edge1x2/back-en.webp"
+        }
+      }
     },
     {
       "id": "welcomi360",
@@ -3150,7 +3198,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/welcomi360.png"
+      "icon": "assets/icons/apps/welcomi360.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/welcomi360/back-sl.webp",
+          "en": "assets/products/welcomi360/back-en.webp"
+        }
+      }
     },
     {
       "id": "chefdice",
@@ -3443,7 +3497,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/chefdice.png"
+      "icon": "assets/icons/apps/chefdice.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/chefdice/back-sl.webp",
+          "en": "assets/products/chefdice/back-en.webp"
+        }
+      }
     },
     {
       "id": "recovr",
@@ -3790,7 +3850,13 @@
           }
         ]
       },
-      "icon": "assets/icons/apps/looloot.png"
+      "icon": "assets/icons/apps/looloot.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/looloot/back-sl.webp",
+          "en": "assets/products/looloot/back-en.webp"
+        }
+      }
     }
   ],
   "banner": {

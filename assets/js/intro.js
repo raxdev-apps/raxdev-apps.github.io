@@ -274,6 +274,7 @@ async function play(mode) {
     disReady = true;
   }
   let disAsked = !!gate;
+  let gateSpin = null;
 
   // Predstran: vstop (gumb, Enter, preslednica, Esc) → kartice in kockice odletijo v vrtiljak.
   async function enter() {
@@ -282,10 +283,34 @@ async function play(mode) {
     for (const c of cubes) { if (c.gT >= 0) { c.gx = c.nx; c.gy = c.ny; c.gs = c.ns; c.gT = -1; } c.tx = c.gx; c.ty = c.gy; }
     for (const c of cubes) { c.kx = c.ky = c.kz = c.kr = c.kvx = c.kvy = c.kvz = c.kvr = c.kf = 0; c.flipT = -1; c.swT = -1; c.exT = -1; }
     try { sessionStorage.setItem('rx_gate', '1'); } catch { /* prezri */ }
+    // Hiter in čist vstop (privzeto): predstran in znak RX v delčku sekunde zbledita, glavna stran je takoj tu.
+    // Ostali prehodi ostanejo dosegljivi samo za test z ?prehod=kocke|vrtinec|skok.
+    if (gate.transMode() === 'hitro') {
+      const FADE = 260;
+      gate.el.classList.add('leaving');
+      gate.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-out', fill: 'forwards' });
+      canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-out', fill: 'forwards' });
+      const nowF = performance.now() - t0;
+      tDis = nowF; tEnd = nowF + FADE; gateSpin = { turns: 0 };
+      return;
+    }
     await prepareDisperse();
     const now = performance.now() - t0;
     tDis = Math.max(now, tHold); tEnd = tDis + P.dis;
-    gate.leave(disReady ? rects : [], P.disFly + 260);
+    // Prehod uporablja ISTE kocke kot znak RX (velikost, barve, senčenje).
+    gate.cubeLook = { cell: cell * ((canvas.getBoundingClientRect().width || W) / W),
+      pal: cubes.filter((_, i) => i % 3 === 0).map((c) => ({ col: c.col, side: c.side, low: c.low, top: c.top, hi: c.hi })) };
+    const land = gate.leave(disReady ? rects : [], P.disFly + 260);
+    if (land && land.spin) gateSpin = land.spin;
+    // Pravo škatlo v vrtiljaku pokaži točno ob pristanku leteče škatle; kockice priletijo hkrati z njo.
+    if (disReady && land && land.size) {
+      let mx = 0;
+      rects.forEach((R, j) => { const L = land.get(R.i); if (L != null) { revealAt[j] = L; mx = Math.max(mx, L); } });
+      for (const c of cubes) { const L = land.get(rects[c.box] && rects[c.box].i); if (L != null) c.dd = Math.max(0, L - P.disFly * 0.95 + Math.random() * 60); }
+      tEnd = tDis + Math.max(P.dis, mx + 260);
+    }
+    if (gateSpin) tEnd = tDis + 720;   // vrtinec: vrtiljak takoj prevzame zagon
+    if (land && land.total) { tEnd = tDis + land.total + 300; gateSpin = { turns: 0 }; }   // kocke: konec, ko so vse škatle sestavljene
   }
   function gateKey(e) {
     if (!gate || entered) return;
@@ -701,7 +726,7 @@ async function play(mode) {
     canvas.remove();
     if (gate) { gate.remove(); root.classList.remove('rx-gate'); }
     if (goOrder) setTimeout(() => document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' }), 120);
-    if (car) { car.revealAll(); car.hold(false); if (mode !== 'fade') car.spin(); }
+    if (car) { car.revealAll(); car.hold(false); if (mode !== 'fade') { if (gateSpin) { if (gateSpin.turns) car.spin(gateSpin.turns, gateSpin.dur, 'out'); } else car.spin(); } }
     if (root.classList.contains('rx-intro')) {
       root.classList.remove('rx-intro');
       root.classList.add('rx-intro-out');
