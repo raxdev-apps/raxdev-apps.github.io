@@ -2,7 +2,7 @@
   "schema": 1,
   "site": {
     "version": "4.10.0",
-    "newDays": 30
+    "newDays": 0
   },
   "types": {
     "game": {
@@ -1164,8 +1164,8 @@
       "id": "rxhq",
       "name": "RXHQ",
       "initials": "HQ",
-      "category": "programi",
-      "type": "app",
+      "category": "igre",
+      "type": "game",
       "status": "live",
       "version": "1.0.0",
       "path": "/bothq/",
@@ -2069,6 +2069,164 @@
         ]
       },
       "icon": "assets/icons/apps/life-path.png"
+    },
+    {
+      "id": "rakagame",
+      "name": "RAKAGAME",
+      "initials": "RG",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "path": "https://raxdev-apps.github.io/rakagame/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Štiri 3D igre v enem toplem salonu: pikado na ruleti, šah, biljard in golf. Sami, proti računalniku ali s prijatelji.",
+        "en": "Four 3D games in one warm lounge: roulette darts, chess, pool and golf. Solo, against the computer or with friends."
+      },
+      "screens": {
+        "desktop": "assets/screens/rakagame.webp",
+        "mobile": "assets/screens/rakagame-m.webp"
+      },
+      "version": "1.0.0",
+      "accent": "#E6A73C",
+      "tint": "#241A10",
+      "cover": {
+        "sl": "assets/products/rakagame/keyart-sl.webp",
+        "en": "assets/products/rakagame/keyart-en.webp"
+      },
+      "icon": "assets/icons/apps/rakagame.png",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/rakagame/keyart-sl.webp",
+          "en": "assets/products/rakagame/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Štiri 3D svetovi, en topel salon.",
+          "en": "Four 3D worlds, one warm lounge."
+        },
+        "about": {
+          "sl": [
+            "RAKAGAME je 3D salon s štirimi klubskimi igrami: pikado na ruleti, klesani šah, biljard na mahagoniju in sončni golf. Vse igraš kar v brskalniku, na računalniku ali telefonu.",
+            "Igraš sam, proti računalniku ali s prijatelji. Napredek (stopnja, XP in zmage) se z RAXDEV Google prijavo shrani v oblak in te čaka na vseh napravah."
+          ],
+          "en": [
+            "RAKAGAME is a 3D lounge with four club games: roulette darts, carved chess, mahogany pool and sunny golf. Play right in your browser, on a computer or phone.",
+            "Play solo, against the computer or with friends. Your progress (level, XP and wins) is saved to the cloud with your RAXDEV Google sign-in and waits for you on every device."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Pikado na ruleti",
+              "en": "Roulette darts"
+            },
+            "d": {
+              "sl": "Klasičen pikado na vrteči se tarči v slogu rulete.",
+              "en": "Classic darts on a spinning roulette-style board."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Klesani 3D šah",
+              "en": "Carved 3D chess"
+            },
+            "d": {
+              "sl": "Šah z ročno oblikovanimi figurami v toplem 3D svetu.",
+              "en": "Chess with hand-shaped pieces in a warm 3D world."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Biljard in nožni biljard",
+              "en": "Pool and foot pool"
+            },
+            "d": {
+              "sl": "Biljard s palico ali z nogo na mahagonijevi mizi.",
+              "en": "Pool with a cue or with your foot on a mahogany table."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Golf in nožni golf",
+              "en": "Golf and foot golf"
+            },
+            "d": {
+              "sl": "Sončna igrišča za golf s palico ali z žogo za nogomet.",
+              "en": "Sunny courses for golf with a club or with a football."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "3D zbirka iger",
+              "en": "3D game collection"
+            }
+          },
+          {
+            "k": {
+              "sl": "Igre",
+              "en": "Games"
+            },
+            "v": {
+              "sl": "Pikado · Šah · Biljard · Golf",
+              "en": "Darts · Chess · Pool · Golf"
+            }
+          },
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Računalnik · telefon",
+              "en": "Desktop · phone"
+            }
+          },
+          {
+            "k": {
+              "sl": "Račun",
+              "en": "Account"
+            },
+            "v": {
+              "sl": "RAXDEV Google prijava",
+              "en": "RAXDEV Google sign-in"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/rakagame/d01-sl.webp",
+              "en": "assets/products/rakagame/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "3D salon RAKAGAME s štirimi igrami",
+              "en": "The RAKAGAME 3D lounge with four games"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/screens/rakagame-m.webp",
+              "en": "assets/screens/rakagame-m.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "RAKAGAME na telefonu",
+              "en": "RAKAGAME on a phone"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "goalcompound",
@@ -3219,24 +3377,6 @@
         ]
       },
       "icon": "assets/icons/apps/chefdice.png"
-    },
-    {
-      "id": "rakagame",
-      "name": "RAKAGAME",
-      "initials": "RG",
-      "category": "igre",
-      "type": "game",
-      "status": "soon",
-      "path": "/rakagame/",
-      "added": "2026-11-01",
-      "desc": {
-        "sl": "Štiri igre v enem: biljard, golf, pikado in šah. Sami, proti računalniku ali do štirje igralci.",
-        "en": "Four games in one: pool, golf, darts and chess. Solo, against the computer or up to four players."
-      },
-      "screens": {
-        "desktop": "assets/screens/rakagame.webp",
-        "mobile": "assets/screens/rakagame-m.webp"
-      }
     },
     {
       "id": "recovr",
