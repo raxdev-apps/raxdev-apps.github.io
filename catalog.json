@@ -893,14 +893,14 @@
       "accent": "#14875B",
       "tint": "#12241B",
       "cover": {
-        "sl": "assets/products/ratescape-academy/keyart-sl.webp",
-        "en": "assets/products/ratescape-academy/keyart-en.webp"
+        "sl": "assets/products/ratescape-academy/keyart-sl.webp?v=2",
+        "en": "assets/products/ratescape-academy/keyart-en.webp?v=2"
       },
       "icon": "assets/icons/apps/ratescape-academy.png",
       "page": {
         "keyart": {
-          "sl": "assets/products/ratescape-academy/keyart-sl.webp",
-          "en": "assets/products/ratescape-academy/keyart-en.webp"
+          "sl": "assets/products/ratescape-academy/keyart-sl.webp?v=2",
+          "en": "assets/products/ratescape-academy/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Paket RATESCAPE + Academy: od prve plače do finančne svobode.",
@@ -1199,14 +1199,14 @@
       "accent": "#46C98B",
       "tint": "#12221A",
       "cover": {
-        "sl": "assets/products/rxhq/keyart-sl.webp",
-        "en": "assets/products/rxhq/keyart-en.webp"
+        "sl": "assets/products/rxhq/keyart-sl.webp?v=2",
+        "en": "assets/products/rxhq/keyart-en.webp?v=2"
       },
       "icon": "assets/icons/apps/rxhq.png",
       "page": {
         "keyart": {
-          "sl": "assets/products/rxhq/keyart-sl.webp",
-          "en": "assets/products/rxhq/keyart-en.webp"
+          "sl": "assets/products/rxhq/keyart-sl.webp?v=2",
+          "en": "assets/products/rxhq/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Tvoja AI pisarna. Agenti delajo, ti odločaš.",
@@ -2144,14 +2144,14 @@
       "accent": "#E6A73C",
       "tint": "#241A10",
       "cover": {
-        "sl": "assets/products/rakagame/keyart-sl.webp",
-        "en": "assets/products/rakagame/keyart-en.webp"
+        "sl": "assets/products/rakagame/keyart-sl.webp?v=2",
+        "en": "assets/products/rakagame/keyart-en.webp?v=2"
       },
       "icon": "assets/icons/apps/rakagame.png",
       "page": {
         "keyart": {
-          "sl": "assets/products/rakagame/keyart-sl.webp",
-          "en": "assets/products/rakagame/keyart-en.webp"
+          "sl": "assets/products/rakagame/keyart-sl.webp?v=2",
+          "en": "assets/products/rakagame/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Štiri 3D svetovi, en topel salon.",
@@ -3133,8 +3133,8 @@
           }
         ],
         "keyart": {
-          "sl": "assets/products/dailyfold/keyart-sl.webp",
-          "en": "assets/products/dailyfold/keyart-en.webp"
+          "sl": "assets/products/dailyfold/keyart-sl.webp?v=2",
+          "en": "assets/products/dailyfold/keyart-en.webp?v=2"
         },
         "gallery": [
           {
@@ -3162,8 +3162,8 @@
         ]
       },
       "cover": {
-        "sl": "assets/products/dailyfold/keyart-sl.webp",
-        "en": "assets/products/dailyfold/keyart-en.webp"
+        "sl": "assets/products/dailyfold/keyart-sl.webp?v=2",
+        "en": "assets/products/dailyfold/keyart-en.webp?v=2"
       },
       "box": {
         "back": {
