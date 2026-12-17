@@ -13,7 +13,7 @@ import { local, KEYS } from './store.js';
 
 const finePtr = matchMedia('(hover: hover) and (pointer: fine)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const AUTO = 0.12;         // projektov / s samodejno vrtenje (~1 projekt na 8 s, da se napisi lepo preberejo)
+const AUTO = 0.07;         // projektov / s samodejno vrtenje (~1 projekt na 14 s, mirno branje napisov)
 const IDLE = 3500;         // ms premora po zadnjem dotiku
 const VISIBLE_ARC = 7;     // vedno vidnih največ 7 kartic -> stalna velikost in ostrina ne glede na N
 

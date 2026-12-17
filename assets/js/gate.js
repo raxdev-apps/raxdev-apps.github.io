@@ -212,7 +212,7 @@ export function buildGate({ onEnter, onOrder }) {
   function tick(t) {
     const n = cards.length;
     if (!n) return;
-    const base = (t / 30000) * Math.PI * 2 * -1;
+    const base = (t / 75000) * Math.PI * 2 * -1;   // počasna orbita (75 s za cel krog)
     for (let i = 0; i < n; i++) {
       const a = base + (i / n) * Math.PI * 2;
       const d = Math.sin(a);                 // -1 zadaj .. +1 spredaj
