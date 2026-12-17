@@ -7,7 +7,7 @@
 import { t, pick } from './i18n.js';
 import { catalog, typeOf, badges, desc } from './catalog.js';
 import { h, pageUrl } from './render.js';
-import { faceHTML, ensureBoxCss } from './boxfaces.js';
+import { faceHTML, ensureBoxCss, preloadBoxes } from './boxfaces.js';
 // 3D pregled škatle se naloži šele ob prvem kliku (stran ostane hitra).
 const openBox = (p, o) => import('./boxview.js').then((m) => m.openBox(p, o));
 import { local, KEYS } from './store.js';
@@ -330,6 +330,7 @@ export function initCarousel(root, hero) {
     const keepId = list[front] && list[front].id;
     list = catalog().projects.slice();
     N = list.length;
+    preloadBoxes(list);
     cards = list.map((p, i) => makeCard(p, i));
     deck.replaceChildren(...cards.map((c) => c.el));
 
@@ -494,7 +495,7 @@ export function initCarousel(root, hero) {
 
     if (spin && !held) {
       const k = Math.min(1, (now - spin.t0) / spin.dur);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const e = spin.ease === 'out' ? 1 - Math.pow(1 - k, 4) : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       pos = spin.from + (spin.to - spin.from) * e;
       if (k >= 1) { pos = spin.to; spin = null; lastTouch = now; }
     } else if (!dragging && !held && N) {
@@ -696,11 +697,11 @@ export function initCarousel(root, hero) {
       if (on) { dragging = false; vel = 0; targetPos = null; pos = snap(pos); paint(true); }
       else touch();
     },
-    spin(turns = 1, dur = 1550) {
+    spin(turns = 1, dur = 1550, ease = 'inout') {
       if (flat() || !N) return;
       const from = snap(pos);
-      const stepCount = N * turns;
-      spin = { from, to: from + stepCount, t0: performance.now(), dur };
+      const stepCount = Math.round(N * turns);
+      spin = { from, to: from + stepCount, t0: performance.now(), dur, ease };
       start();
     },
     hideAll() {

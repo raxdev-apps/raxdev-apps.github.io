@@ -13,7 +13,7 @@ const TXT = {
 };
 
 const GCSS = `
-.gate-title{font-size:clamp(30px,min(5vw,7.2vh),64px)!important}.gate-sub{font-size:clamp(14px,min(1.6vw,2.3vh),18px)!important;margin-top:min(16px,1.6vh)!important}.gate-cta{margin-top:min(26px,2.6vh)!important}@media (max-height:820px){.gate-hint{display:none}}@media (max-width:759px){.gate-cta{gap:10px!important}.gate-cta .btn{min-height:48px}}@media (max-width:759px) and (max-height:760px){.gate-chips{display:none}}.gate-orbit{perspective:1500px!important;perspective-origin:50% 38%}
+.gate-title{font-size:clamp(30px,min(5vw,7.2vh),64px)!important}.gate-sub{font-size:clamp(14px,min(1.6vw,2.3vh),18px)!important;margin-top:min(16px,1.6vh)!important}.gate-cta{margin-top:min(26px,2.6vh)!important}@media (max-height:820px){.gate-hint{display:none}}@media (max-width:759px){.gate-cta{gap:10px!important}.gate-cta .btn{min-height:48px}}@media (max-width:759px) and (max-height:760px){.gate-chips{display:none}}.gate-shock{position:fixed;z-index:4;border-radius:50%;pointer-events:none;border:2px solid rgba(74,222,128,.9);box-shadow:0 0 30px rgba(74,222,128,.6),inset 0 0 30px rgba(74,222,128,.35)}.gate-flash{position:fixed;z-index:3;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(74,222,128,.55),rgba(74,222,128,.12) 45%,transparent 70%)}.gate-land{position:fixed;z-index:6;border-radius:50%;pointer-events:none;border:2px solid #4ade80;box-shadow:0 0 18px rgba(74,222,128,.7)}.gate-orbit{perspective:1500px!important;perspective-origin:50% 38%}
 .gate-card.gbox{will-change:transform!important;overflow:visible;background:none;border:0;box-shadow:none;border-radius:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;display:block;--gd:calc(var(--cw) * .2);--gh:calc(var(--cw) * .625)}
 .gbox > i{opacity:var(--go,1);position:absolute;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .gbox .gf{inset:0;transform:translateZ(calc(var(--gd) / 2));border-radius:6px;overflow:hidden;display:grid;place-items:center;
@@ -209,10 +209,15 @@ export function buildGate({ onEnter, onOrder }) {
     py = e.clientY / Math.max(1, innerHeight) - 0.5;
   }, { passive: true });
 
+  let orbA = 0, lastT = 0, boost = 1, boostTo = 1, boostK = 4;
   function tick(t) {
     const n = cards.length;
     if (!n) return;
-    const base = (t / 75000) * Math.PI * 2 * -1;   // počasna orbita (75 s za cel krog)
+    // počasna orbita (75 s za cel krog); ob vstopu se lahko pospeši (prehod »Vrtinec«)
+    const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
+    if (boostTo !== boost) boost += (boostTo - boost) * Math.min(1, dt * boostK);
+    orbA -= dt * (Math.PI * 2 / 75) * boost;
+    const base = orbA;
     for (let i = 0; i < n; i++) {
       const a = base + (i / n) * Math.PI * 2;
       const d = Math.sin(a);                 // -1 zadaj .. +1 spredaj
@@ -228,30 +233,204 @@ export function buildGate({ onEnter, onOrder }) {
     }
   }
 
+  // v6 · »Skok v portal«: val svetlobe iz RX, škatle v loku poletijo proti gledalcu, se zavrtijo in pristanejo
+  // na svojem mestu v vrtiljaku (zelen obroč ob pristanku). Samo transform/opacity → gladko tudi na telefonu.
+  // Prehod: 'vrtinec' (privzeto), 'kocke' ali 'skok'. Na testni strani ga izbereš z gumbi, sicer velja privzeti.
+  const MODES = ['hitro', 'vrtinec', 'kocke', 'skok'];
+  function transMode() {
+    try { const q = new URLSearchParams(location.search).get('prehod'); if (MODES.includes(q)) return q; } catch { /* */ }
+    return 'hitro';
+  }
   function leave(rects, dur) {
-    el.classList.add('leaving');
-    const by = new Map((rects || []).map((r) => [r.i, r.r]));
-    cards.forEach((c, k) => {
-      const r = by.get(c.i);
-      const from = c.el.style.transform;
-      const op = c.el.style.getPropertyValue('--go') || '1';
-      c.el.style.setProperty('--go', '1');
-      const to = r
-        ? `translate3d(${(r.left + r.width / 2 - cw / 2).toFixed(1)}px, ${(r.top + r.height / 2 - cw * 0.3125).toFixed(1)}px, 0) scale(${(r.width / cw).toFixed(3)})`
-        : `${from} scale(.25)`;
-      c.el.animate(
-        [
-          { transform: from, opacity: op },
-          { transform: to, opacity: 1, offset: 0.78 },
-          { transform: to, opacity: 0 },
-        ],
-        { duration: dur || 680, delay: k * 28, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }
-      );
-    });
+    const mode = transMode();
+    if (mode === 'vrtinec') return leaveVortex(rects);
+    if (mode === 'kocke') return leaveCubes(rects);
+    return leaveJump(rects, dur);
   }
 
-  return {
-    el, fill, layout, tick, leave, place,
+  // A · VRTINEC: krog škatel se v pol sekunde močno pospeši, škatle se ob blisku razpršijo,
+  //     vrtiljak na glavni strani pa nadaljuje z istim zagonom in se počasi ustavi.
+  function leaveVortex(rects) {
+    el.classList.add('leaving');
+    boostTo = 26; boostK = 3.2;
+    const R0 = Math.max(innerWidth, innerHeight) * 0.12;
+    const fx = (cls, css, kf, opt) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; el.append(d); const an = d.animate(kf, opt); an.onfinish = () => d.remove(); };
+    setTimeout(() => {
+      fx('gate-shock', `left:${cx - R0}px;top:${cy - R0}px;width:${R0 * 2}px;height:${R0 * 2}px`, [{ transform: 'scale(.3)', opacity: 0.95 }, { transform: 'scale(8)', opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      fx('gate-flash', `left:${cx}px;top:${cy}px`, [{ opacity: 0 }, { opacity: 0.5, offset: 0.3 }, { opacity: 0 }], { duration: 560, easing: 'ease-out' });
+      cards.forEach((c) => {
+        c.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'forwards' });
+      });
+    }, 520);
+    const land = new Map();
+    for (const r of rects || []) land.set(r.i, 600);
+    land.spin = { turns: 2, dur: 3200 };            // vrtiljak: 2 kroga, počasi se ustavi na istem izdelku
+    return land;
+  }
+
+  // B v2 · KOCKE (kot pri znaku RX in robotku): škatle se zavrtijo in razpadejo v kocke, kocke se razpršijo,
+  // odletijo na glavno stran, se tam umirijo in vrsto za vrsto sestavijo škatlo; nato se pokaže prava škatla.
+  // Vse se riše na enem platnu (brez senc z zamegljevanjem), zato teče gladko tudi na telefonu.
+  function leaveCubes(rects) {
+    el.classList.add('leaving');
+    const W = innerWidth, H = innerHeight, small = W < 760, dpr = Math.min(1.5, devicePixelRatio || 1);
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none';
+    el.append(cv);
+    const g = cv.getContext('2d');
+    boostTo = 7; boostK = 2.5;                                       // krog se še malo pospeši
+    const by = new Map((rects || []).map((r) => [r.i, r.r]));
+    const land = new Map(), parts = [];
+    const look = api.cubeLook || null;
+    const cellPx = look && look.cell ? look.cell : (small ? 9 : 12);
+    const PAL = [[240, 238, 232], [240, 238, 232], [240, 238, 232], [74, 222, 128], [46, 204, 113], [28, 32, 30]];
+    const shadeOf = (c, k) => `rgb(${(c[0] * k) | 0},${(c[1] * k) | 0},${(c[2] * k) | 0})`;
+    const order = cards.slice().sort((a, b2) => (b2.el.style.zIndex | 0) - (a.el.style.zIndex | 0));
+    order.forEach((c, k) => {
+      const box = c.el.getBoundingClientRect();
+      const r = by.get(c.i);
+      const tSpin = k * (small ? 22 : 28);                         // val: škatle se zavrtijo druga za drugo
+      const tBreak = 430 + tSpin;                                   // trenutek razpada v kocke
+      c.el.animate([{ transform: c.el.style.transform, opacity: 1 }, { transform: c.el.style.transform + ' rotateY(300deg) scale(1.08)', opacity: 1, offset: 0.92 }, { transform: c.el.style.transform + ' rotateY(330deg) scale(1.1)', opacity: 0 }],
+        { duration: tBreak - tSpin + 60, delay: tSpin, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' });
+      let last = 0;
+      // mreža kock: velikost kocke kot pri znaku RX (na velikih škatlah malo večja, da jih ni preveč)
+      const tw = r ? r.width : box.width, th = r ? r.height : box.height;
+      const COLS = Math.max(5, Math.min(small ? 8 : 12, Math.round(tw / (cellPx * 1.6))));
+      const ROWS = Math.max(3, Math.round(COLS * th / tw));
+      for (let q = 0; q < COLS * ROWS; q++) {
+        const col = q % COLS, row = (q / COLS) | 0;
+        const sx = box.left + (col + 0.5) / COLS * box.width, sy = box.top + (row + 0.5) / ROWS * box.height;
+        const cs = r ? (r.width / COLS) * 0.94 : (box.width / COLS) * 0.9;
+        const tx = r ? r.left + (col + 0.5) / COLS * r.width : sx + (Math.random() - 0.5) * W * 0.6;
+        const ty = r ? r.top + (row + 0.5) / ROWS * r.height : -80 - Math.random() * 120;
+        const ang = Math.random() * Math.PI * 2, burst = (small ? 50 : 90) * (0.5 + Math.random());
+        const T0 = tBreak + Math.random() * 90;
+        const T1 = T0 + 380 + Math.random() * 160;                    // razpršitev
+        const T2 = T1 + 700 + (row * COLS + col) / (COLS * ROWS) * 360 + Math.random() * 120;   // let + sestavljanje (vrsta za vrsto)
+        last = Math.max(last, T2);
+        const lp = look && look.pal && look.pal.length ? look.pal[(Math.random() * look.pal.length) | 0] : null;
+        const p = PAL[(Math.random() * PAL.length) | 0];
+        parts.push({
+          sx, sy, s0: (box.width / COLS) * 0.9, s1: cs,
+          bx: sx + Math.cos(ang) * burst, by: sy + Math.sin(ang) * burst * 0.7 - (small ? 30 : 50), bz: 0.35 + Math.random() * 0.45,
+          tx, ty, T0, T1, T2, fade: !r,
+          ax: (Math.random() - 0.5) * 7, ay: (Math.random() - 0.5) * 7, az: (Math.random() - 0.5) * 3,
+          col: lp ? lp.col : shadeOf(p, 1), side: lp ? lp.side : shadeOf(p, 0.58), low: lp ? lp.low : shadeOf(p, 0.8), top: lp ? lp.top : shadeOf([255, 255, 255], 1), hi: lp ? lp.hi : '#ffffff',
+          swirl: (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6),
+        });
+      }
+      if (r) land.set(c.i, last + 30);
+    });
+    const rr = (x, y, w, h, rad) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, rad); else g.rect(x, y, w, h); };
+    const easeOut = (u) => 1 - Math.pow(1 - u, 3), eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+    // Ista kocka kot v znaku RX: zaobljena ploskev, globina ob zasuku, svetel zgornji rob, mehka senca.
+    function cube(x, y, s, ax, ay, az, p, alpha, flash) {
+      if (s < 0.6 || alpha <= 0.01) return;
+      const ca = Math.cos(ax), cb = Math.cos(ay);
+      const w = s * Math.max(0.1, Math.abs(cb)), hh = s * Math.max(0.1, Math.abs(ca));
+      const dx = Math.sin(ay) * s * 0.55, dy = -Math.sin(ax) * s * 0.55, R = Math.min(w, hh) * 0.2;
+      const cz = Math.cos(az) * dpr, sz = Math.sin(az) * dpr;
+      g.setTransform(cz, sz, -sz, cz, x * dpr, y * dpr);
+      g.globalAlpha = alpha * 0.35; g.fillStyle = '#000'; rr(-w / 2 + s * 0.06, -hh / 2 + s * 0.09, w, hh, R); g.fill();
+      g.globalAlpha = alpha;
+      if (Math.abs(dx) + Math.abs(dy) > 0.5) { g.fillStyle = p.side; rr(-w / 2 + Math.min(0, dx), -hh / 2 + Math.min(0, dy), w + Math.abs(dx), hh + Math.abs(dy), R); g.fill(); }
+      g.fillStyle = p.low; rr(-w / 2, -hh / 2, w, hh, R); g.fill();
+      g.fillStyle = p.col; rr(-w / 2, -hh / 2, w, hh * 0.9, R); g.fill();
+      g.globalAlpha = alpha * 0.55; g.fillStyle = p.top; rr(-w / 2 + w * 0.08, -hh / 2 + hh * 0.06, w * 0.84, hh * 0.18, R * 0.6); g.fill();
+      const sh = 1 - Math.abs(ca * cb);
+      if (sh > 0.05) { g.globalAlpha = alpha * sh * 0.3; g.fillStyle = '#000'; rr(-w / 2, -hh / 2, w, hh, R); g.fill(); }
+      if (flash > 0.02) { g.globalAlpha = alpha * flash; g.fillStyle = p.hi; rr(-w / 2, -hh / 2, w, hh, R); g.fill(); }
+    }
+    const t00 = performance.now(), MX = W / 2, MY = H * 0.45;
+    const draw = () => {
+      const t = performance.now() - t00;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+      let alive = 0;
+      for (const p of parts) {
+        if (t < p.T0 || t > p.T2 + 260) continue;
+        alive++;
+        let x, y, s, rot, alpha = 1, flash = 0;
+        if (t < p.T1) {                                            // 1 · razpad in razpršitev
+          const u = easeOut((t - p.T0) / (p.T1 - p.T0));
+          x = p.sx + (p.bx - p.sx) * u; y = p.sy + (p.by - p.sy) * u;
+          s = p.s0 * (1 + p.bz * u); rot = u * 1.6; flash = (1 - u) * 0.8;
+        } else if (t < p.T2) {                                     // 2 · let na glavno stran (lok z vrtincem), umiritev
+          const u = Math.min(1, (t - p.T1) / (p.T2 - p.T1)), e = eio(u);
+          const mx = (p.bx + p.tx) / 2 + (p.by - MY) * 0.25 * p.swirl, my = Math.min(p.by, p.ty) - H * 0.14 + (p.bx - MX) * 0.12 * p.swirl;
+          x = (1 - e) * (1 - e) * p.bx + 2 * (1 - e) * e * mx + e * e * p.tx;
+          y = (1 - e) * (1 - e) * p.by + 2 * (1 - e) * e * my + e * e * p.ty;
+          const sz = p.s0 * (1 + p.bz);
+          s = sz + (p.s1 - sz) * e + Math.sin(u * Math.PI) * p.s1 * 0.35;
+          rot = 1.6 + u * 2.4; if (p.fade && u > 0.6) alpha = 1 - (u - 0.6) / 0.4;
+          if (u > 0.92) flash = (u - 0.92) / 0.08 * 0.5;
+        } else {                                                   // 3 · sestavljena: zasveti in preide v pravo škatlo
+          const u = (t - p.T2) / 260; x = p.tx; y = p.ty; s = p.s1; rot = 4; flash = 0.5 * (1 - u); alpha = 1 - u;
+        }
+        const spin = Math.max(0, 4 - rot) / 4;                      // vrtenje se ob pristanku umiri na 0
+        cube(x, y, s, p.ax * spin, p.ay * spin, p.az * spin, p, alpha, flash);
+      }
+      if (alive || t < 600) requestAnimationFrame(draw); else cv.remove();
+    };
+    requestAnimationFrame(draw);
+    let mx = 0; land.forEach((v) => { mx = Math.max(mx, v); });
+    land.total = mx;
+    return land;
+  }
+
+  // C · SKOK (prejšnja različica)
+  function leaveJump(rects, dur) {
+    el.classList.add('leaving');
+    dur = Math.max(820, dur || 900);
+    const W = innerWidth, H = innerHeight, small = W < 760;
+    const fx = (cls, css, kf, opt) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; el.append(d); const an = d.animate(kf, opt); an.onfinish = () => d.remove(); return d; };
+    // val svetlobe iz središča RX
+    const R0 = Math.max(W, H) * 0.12;
+    fx('gate-shock', `left:${cx - R0}px;top:${cy - R0}px;width:${R0 * 2}px;height:${R0 * 2}px`,
+      [{ transform: 'scale(.2)', opacity: 0.95 }, { transform: 'scale(9)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    fx('gate-flash', `left:${cx}px;top:${cy}px`,
+      [{ opacity: 0 }, { opacity: 0.55, offset: 0.25 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' });
+    const by = new Map((rects || []).map((r) => [r.i, r.r]));
+    const land = new Map();
+    const order = cards.slice().sort((a, b) => (a.el.style.zIndex | 0) - (b.el.style.zIndex | 0)).reverse();
+    order.forEach((c, k) => {
+      const r = by.get(c.i);
+      const m = /translate3d\(([-\d.]+)px, ([-\d.]+)px[^)]*\) scale\(([\d.]+)\) rotateX\(([-\d.]+)deg\) rotateY\(([-\d.]+)deg\)/.exec(c.el.style.transform || '');
+      const x0 = m ? +m[1] : W / 2 - cw / 2, y0 = m ? +m[2] : cy, s0 = m ? +m[3] : 0.6, ry0 = m ? +m[5] : -30;
+      const T = (x, y, z, s, rx, ry) => `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(0)}px) scale(${s.toFixed(3)}) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      const delay = k * (small ? 34 : 40);
+      c.el.style.setProperty('--go', '1');
+      if (!r) {
+        c.el.animate([{ transform: T(x0, y0, 0, s0, -12, ry0), opacity: 1 }, { transform: T(x0, y0 - 40, 300, s0 * 0.2, -12, ry0 + 180), opacity: 0 }],
+          { duration: dur * 0.7, delay, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+        return;
+      }
+      land.set(c.i, delay + dur * 0.9);
+      const x1 = r.left + r.width / 2 - cw / 2, y1 = r.top + r.height / 2 - cw * 0.3125, s1 = r.width / cw;
+      const mx = (x0 + x1) / 2 + (x0 + cw / 2 - cx) * 0.35, my = Math.min(y0, y1) - H * (small ? 0.1 : 0.16);
+      const spin = 360 * (c.i % 2 ? 1 : -1);
+      c.el.animate([
+        { transform: T(x0, y0, 0, s0, -12, ry0) },
+        { transform: T(x0 + (cx - cw / 2 - x0) * 0.08, y0 + 14, -40, s0 * 0.92, -6, ry0 - 18), offset: 0.14 },
+        { transform: T(mx, my, small ? 120 : 220, Math.max(s0, s1) * 1.28, -22, ry0 + spin * 0.55), offset: 0.55 },
+        { transform: T(x1, y1 - 10, 20, s1 * 1.07, -4, spin * 0.98), offset: 0.84 },
+        { transform: T(x1, y1, 0, s1 * 0.985, 0, spin), offset: 0.93 },
+        { transform: T(x1, y1, 0, s1, 0, spin) },
+      ], { duration: dur, delay, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' });
+      c.el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], { duration: dur + 160, delay, fill: 'forwards' });
+      // pristanek: zelen obroč na mestu škatle v vrtiljaku
+      setTimeout(() => {
+        const rw = r.width * 1.05;
+        fx('gate-land', `left:${r.left + r.width / 2 - rw / 2}px;top:${r.top + r.height * 0.86 - rw * 0.11}px;width:${rw}px;height:${rw * 0.22}px`,
+          [{ transform: 'scale(.4)', opacity: 0.9 }, { transform: 'scale(1.35)', opacity: 0 }], { duration: 520, easing: 'ease-out' });
+      }, delay + dur * 0.84);
+    });
+    return land;   // kdaj (ms) posamezna škatla pristane → takrat vrtiljak pokaže pravo škatlo
+  }
+
+  const api = {
+    el, fill, layout, tick, leave, place, transMode, MODES, cubeLook: null,
     get px() { return px; },
     get py() { return py; },
     remove() {
@@ -260,4 +439,5 @@ export function buildGate({ onEnter, onOrder }) {
       el.remove();
     },
   };
+  return api;
 }

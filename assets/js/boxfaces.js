@@ -94,14 +94,14 @@ export function faceHTML(p, o = {}) {
   const feats = (pg.features || []).slice(0, 4);
   const shade = '<span class="rb-shade"></span>';
   const front = (cover
-    ? `<img class="rb-img" src="${esc(cover)}" alt="" decoding="async"${o.lazy ? ' loading="lazy"' : ''} draggable="false">`
+    ? `<img class="rb-img" src="${esc(cover)}" alt="" decoding="async" draggable="false">`
     : `<span class="rb-ini">${esc(p.initials || p.name.slice(0, 2))}</span>`) +
     `<span class="rb-rx ew">RX</span><span class="rb-gl"></span><span class="rb-ft"><span class="rb-nm ew">${esc(p.name)}</span><span class="rb-vr eg">${esc(ver)}</span></span>` + shade;
   const backImg = p.box && p.box.back ? pick(p.box.back) : '';
   const back = backImg
-    ? `<img class="rb-back" src="${esc(backImg)}" alt="" decoding="async" loading="lazy" draggable="false">` + shade
+    ? `<img class="rb-back" src="${esc(backImg)}" alt="" decoding="async" draggable="false">` + shade
     : `<span class="rb-in">
-        <span class="rb-hd">${p.icon ? `<img class="rb-ic" src="${esc(p.icon)}" alt="" loading="lazy">` : ''}<span><span class="rb-bn ew">${esc(p.name)}</span><span class="rb-tg eg">${esc(pick(pg.tagline) || pick(typeOf(p).label))}</span></span></span>
+        <span class="rb-hd">${p.icon ? `<img class="rb-ic" src="${esc(p.icon)}" alt="">` : ''}<span><span class="rb-bn ew">${esc(p.name)}</span><span class="rb-tg eg">${esc(pick(pg.tagline) || pick(typeOf(p).label))}</span></span></span>
         <span class="rb-tg em">${esc(pick(p.desc))}</span>
         <ul class="rb-ul">${feats.map((f) => `<li class="em"><b class="ew">${esc(pick(f.t))}</b>${esc(pick(f.d))}</li>`).join('')}</ul>
         <span class="rb-bt"><span class="rb-mt em">RAXDEV · raxdev-apps.github.io<br>${esc(tx.devices)} · ${esc(ver)}<br>© ${new Date().getFullYear()} RAXDEV</span><span class="rb-bc">${barcode(p.id)}</span></span>
@@ -126,4 +126,20 @@ export function shadeFaces(faces, yawDeg, pitchDeg) {
     const d = x1 * LIGHT[0] + y2 * LIGHT[1] + z2 * LIGHT[2];
     f.style.setProperty('--rbsh', Math.max(0, Math.min(0.62, 0.42 - d * 0.5)).toFixed(3));
   }
+}
+
+// Vse slike škatel (spredaj in zadaj) se naložijo in dekodirajo vnaprej, da je škatla ob prikazu takoj cela.
+const pre = new Map();
+export function preloadBoxes(projects) {
+  const jobs = [];
+  for (const p of projects || []) {
+    if (p.status !== 'live') continue;
+    for (const src of [coverOfP(p), p.box && p.box.back ? pick(p.box.back) : '']) {
+      if (!src || pre.has(src)) continue;
+      const im = new Image(); im.decoding = 'async'; im.src = src;
+      const pr = (im.decode ? im.decode() : Promise.resolve()).catch(() => {});
+      pre.set(src, im); jobs.push(pr);
+    }
+  }
+  return Promise.all(jobs);
 }
