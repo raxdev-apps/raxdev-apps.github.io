@@ -40,7 +40,7 @@
       conflictT: 'Kateri napredek obdržim?', conflictP: 'Na tej napravi in v oblaku je shranjen različen napredek.',
       device: 'Ta naprava', cloud: 'Oblak', keep: 'Obdrži', cancel: 'Odloči kasneje',
       hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.',
-      apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
+      bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
       priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
     en: { login: 'Sign in with Google', account: 'Account', logout: 'Sign out', syncNow: 'Sync now',
       saved: 'Saved to cloud', saving: 'Saving …', offline: 'Offline – saved on this device',
@@ -49,7 +49,7 @@
       conflictT: 'Which progress should I keep?', conflictP: 'This device and the cloud have different progress saved.',
       device: 'This device', cloud: 'Cloud', keep: 'Keep', cancel: 'Decide later',
       hint: 'Sign in and your progress is saved to the cloud – available on all devices.',
-      apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
+      bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
       priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
   };
 
@@ -253,6 +253,12 @@
     '.rxc[data-compact] .rxc-a{position:relative;width:var(--rxc-s,40px);height:var(--rxc-s,40px);min-height:0;padding:0;justify-content:center;gap:0}' +
     '.rxc[data-compact] .rxc-a .rxc-av{width:calc(var(--rxc-s,40px) - 8px);height:calc(var(--rxc-s,40px) - 8px)}' +
     '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
+    '.rxc-bot{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:14px 0 2px;padding:12px 10px 10px;border-radius:16px;border:1px solid color-mix(in srgb,#4ade80 35%,var(--p-line));background:radial-gradient(120% 90% at 50% 100%,rgba(74,222,128,.16),transparent 70%);color:var(--p-tx);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}' +
+    '.rxc-bot:hover{border-color:#4ade80;transform:translateY(-2px);box-shadow:0 10px 26px rgba(74,222,128,.18)}' +
+    '.rxc-bot svg{width:58px;height:64px;filter:drop-shadow(0 4px 10px rgba(74,222,128,.35));animation:rxcBob 2.8s ease-in-out infinite}' +
+    '.rxc-bot b{font-size:13px;font-weight:600}.rxc-bot small{font-size:11.5px;color:var(--p-tx2);margin:0}' +
+    '@keyframes rxcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+    '@media (prefers-reduced-motion:reduce){.rxc-bot svg{animation:none}}' +
     '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 84px);overflow:auto}' +
     '.rxc-hh{margin:16px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-tx2);font-weight:600}' +
     '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
@@ -357,6 +363,29 @@
     return '<div class="rxc-hh">' + esc(L.apps) + '</div>' + (mine ? '<div class="rxc-list">' + mine + '</div>' : '<div class="rxc-hl">' + esc(L.noApps) + '</div>') +
       (more ? '<div class="rxc-hh">' + esc(L.more) + '</div><div class="rxc-grid sm">' + more + '</div>' : '');
   }
+  // Mali zeleni RXDEV1 (kockice) – vedno v Google oknu, klik ga pokliče na pomoč v katerikoli aplikaciji.
+  var BOT_SVG = (function () {
+    var px = [
+      '...WGW...', '.WWWWWWW.', 'WWDDDDDWW', 'WDGDDDGDW', 'WDDDDDDDW', 'WWDDDDDWW', '.WWWWWWW.',
+      '..WGGGW..', 'W.WGWGW.W', '..WWGWW..', '..WW.WW..'
+    ];
+    var col = { G: '#4ade80', W: '#f3f1ea', D: '#0d1a13' }, out = '';
+    px.forEach(function (row, y) { row.split('').forEach(function (c, x) { if (col[c]) out += '<rect x="' + (x * 6 + 1) + '" y="' + (y * 6 + 1) + '" width="5.2" height="5.2" rx="1.2" fill="' + col[c] + '"/>'; }); });
+    return '<svg viewBox="0 0 56 86" aria-hidden="true">' + out + '<ellipse cx="28" cy="80" rx="20" ry="4" fill="none" stroke="#4ade80" stroke-width="2" opacity=".8"/><ellipse cx="28" cy="80" rx="12" ry="2.2" fill="#4ade80" opacity=".35"/></svg>';
+  })();
+  function callBot() {
+    var open = function () { try { window.RAXDEV_POCKET_OS && window.RAXDEV_POCKET_OS.open('chat'); } catch (e) { /* prezri */ } };
+    if (window.RAXDEV_POCKET_OS) return open();
+    var s = document.querySelector('script[data-rx-pocket]');
+    if (!s) {
+      s = document.createElement('script');
+      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=4'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      document.head.appendChild(s);
+    }
+    var t0 = Date.now();
+    (function wait() { if (window.RAXDEV_POCKET_OS) { setTimeout(open, 150); } else if (Date.now() - t0 < 15000) { setTimeout(wait, 120); } })();
+  }
+  function botHtml() { return '<button type="button" class="rxc-bot" data-a="bot">' + BOT_SVG + '<b>' + esc(L.bot) + '</b><small>' + esc(L.botS) + '</small></button>'; }
   function paintHub() { mounts.forEach(function (b) { var h = b.querySelector('.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
   function loadHub() {
     if (!user || (hubAt && Date.now() - hubAt < 60000)) return;
@@ -406,7 +435,7 @@
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
-        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div><div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
+        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml() + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
       box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) loadHub(); };
       pop.onclick = function (e) {
@@ -414,6 +443,7 @@
         var a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'sync') { hubAt = 0; flush().then(reconcile).then(loadHub); }
         if (a.dataset.a === 'out') signOut();
+        if (a.dataset.a === 'bot') { pop.hidden = true; callBot(); }
         if (a.dataset.a === 'del') askDelete();
       };
     });
