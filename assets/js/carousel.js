@@ -7,12 +7,13 @@
 import { t, pick } from './i18n.js';
 import { catalog, typeOf, badges, desc } from './catalog.js';
 import { h, pageUrl } from './render.js';
-import { zoomImage } from './zoom.js';
+// 3D pregled škatle se naloži šele ob prvem kliku (stran ostane hitra).
+const openBox = (p, o) => import('./boxview.js').then((m) => m.openBox(p, o));
 import { local, KEYS } from './store.js';
 
 const finePtr = matchMedia('(hover: hover) and (pointer: fine)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const AUTO = 0.22;         // projektov / s samodejno vrtenje (~1 projekt na 4.5 s)
+const AUTO = 0.12;         // projektov / s samodejno vrtenje (~1 projekt na 8 s, da se napisi lepo preberejo)
 const IDLE = 3500;         // ms premora po zadnjem dotiku
 const VISIBLE_ARC = 7;     // vedno vidnih največ 7 kartic -> stalna velikost in ostrina ne glede na N
 
@@ -302,11 +303,8 @@ export function initCarousel(root, hero) {
       if (moved || held) return;
       if (i !== front_() || targetPos !== null) {
         goTo(i);
-      } else if (!finePtr.matches) {
-        location.href = pageUrl(p);
       } else {
-        const s2 = imgOf(p);
-        if (s2) zoomImage({ src: s2, name: p.name, href: pageUrl(p), accent: acc, origin: front });
+        openBox(p, { accent: acc, cover: coverOf(p) });
       }
     });
 
@@ -575,8 +573,7 @@ export function initCarousel(root, hero) {
     const feats = (pg.features || []).slice(0, 3).map((f) => h('li', { text: pick(f.t) }));
     const zoomBtn = h('button', { type: 'button', class: 'btn btn-outline car-pz' }, h('span', { text: t('carousel.zoomBtn') }));
     zoomBtn.addEventListener('click', () => {
-      const src = imgOf(p);
-      if (src) zoomImage({ src, name: p.name, href: pageUrl(p), accent: accentOf(p), origin: box });
+      openBox(p, { accent: accentOf(p), cover: coverOf(p) });
     });
     pop.style.setProperty('--ca', accentOf(p));
     pop.replaceChildren(
@@ -585,7 +582,7 @@ export function initCarousel(root, hero) {
       pg.tagline ? h('p', { class: 'car-pop-tag', text: pick(pg.tagline) }) : null,
       h('p', { class: 'car-pop-desc', text: pick(p.long || p.desc) }),
       feats.length ? h('ul', { class: 'car-pop-feat' }, feats) : null,
-      h('div', { class: 'car-pop-act' }, h('a', { class: 'btn car-open', href: pageUrl(p) }, h('span', { text: t('carousel.open') }), arrow()), imgOf(p) ? zoomBtn : null)
+      h('div', { class: 'car-pop-act' }, h('a', { class: 'btn car-open', href: pageUrl(p) }, h('span', { text: t('carousel.open') }), arrow()), zoomBtn)
     );
     pop.hidden = false;
     root.classList.add('pop-on');
