@@ -40,7 +40,7 @@
       conflictT: 'Kateri napredek obdržim?', conflictP: 'Na tej napravi in v oblaku je shranjen različen napredek.',
       device: 'Ta naprava', cloud: 'Oblak', keep: 'Obdrži', cancel: 'Odloči kasneje',
       hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.',
-      bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
+      bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', hi: 'Živjo', hi2: 'Kako ti lahko pomagam?', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
       priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
     en: { login: 'Sign in with Google', account: 'Account', logout: 'Sign out', syncNow: 'Sync now',
       saved: 'Saved to cloud', saving: 'Saving …', offline: 'Offline – saved on this device',
@@ -49,7 +49,7 @@
       conflictT: 'Which progress should I keep?', conflictP: 'This device and the cloud have different progress saved.',
       device: 'This device', cloud: 'Cloud', keep: 'Keep', cancel: 'Decide later',
       hint: 'Sign in and your progress is saved to the cloud – available on all devices.',
-      bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
+      bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', hi: 'Hi', hi2: 'How can I help?', apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
       priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
   };
 
@@ -255,7 +255,10 @@
     '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
     '.rxc-bot{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:14px 0 2px;padding:12px 10px 10px;border-radius:16px;border:1px solid color-mix(in srgb,#4ade80 35%,var(--p-line));background:radial-gradient(120% 90% at 50% 100%,rgba(74,222,128,.16),transparent 70%);color:var(--p-tx);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}' +
     '.rxc-bot:hover{border-color:#4ade80;transform:translateY(-2px);box-shadow:0 10px 26px rgba(74,222,128,.18)}' +
-    '.rxc-bot svg{width:58px;height:64px;filter:drop-shadow(0 4px 10px rgba(74,222,128,.35));animation:rxcBob 2.8s ease-in-out infinite}' +
+    '.rxc-bot{position:relative}.rxc-botv{display:block;width:96px;height:112px;margin:-6px 0 -8px}' +
+    '.rxc-botv svg{width:58px;height:64px;margin:24px 19px;filter:drop-shadow(0 4px 10px rgba(74,222,128,.35));animation:rxcBob 2.8s ease-in-out infinite}' +
+    '.rxc-hi{position:absolute;left:50%;top:6px;transform:translate(14px,6px) scale(.9);opacity:0;pointer-events:none;padding:6px 10px;border-radius:12px 12px 12px 3px;background:#4ade80;color:#06210f;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(74,222,128,.3);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}' +
+    '.rxc-bot:hover .rxc-hi,.rxc-bot:focus-visible .rxc-hi,.rxc-bot.hi .rxc-hi{opacity:1;transform:translate(14px,0) scale(1)}' +
     '.rxc-bot b{font-size:13px;font-weight:600}.rxc-bot small{font-size:11.5px;color:var(--p-tx2);margin:0}' +
     '@keyframes rxcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
     '@media (prefers-reduced-motion:reduce){.rxc-bot svg{animation:none}}' +
@@ -374,18 +377,32 @@
     return '<svg viewBox="0 0 56 86" aria-hidden="true">' + out + '<ellipse cx="28" cy="80" rx="20" ry="4" fill="none" stroke="#4ade80" stroke-width="2" opacity=".8"/><ellipse cx="28" cy="80" rx="12" ry="2.2" fill="#4ade80" opacity=".35"/></svg>';
   })();
   function callBot() {
-    var open = function () { try { window.RAXDEV_POCKET_OS && window.RAXDEV_POCKET_OS.open('chat'); } catch (e) { /* prezri */ } };
-    if (window.RAXDEV_POCKET_OS) return open();
-    var s = document.querySelector('script[data-rx-pocket]');
+    loadPocket(function () { setTimeout(function () { try { window.RAXDEV_POCKET_OS.open('chat'); } catch (e) { /* prezri */ } }, 150); });
+  }
+  function botHtml(p) {
+    var hi = L.hi + (p && p.first ? ', ' + p.first : '') + '! \uD83D\uDC4B';
+    return '<button type="button" class="rxc-bot" data-a="bot"><span class="rxc-hi">' + esc(hi) + '</span><span class="rxc-botv">' + BOT_SVG + '</span><b>' + esc(L.bot) + '</b><small>' + esc(L.botS) + '</small></button>';
+  }
+  // Isti 3D RXDEV1 iz rxdev-pocket-os.js, samo pomanjšan; brez 3D ostane mala slika.
+  function loadPocket(cb) {
+    if (window.RAXDEV_POCKET_OS) return cb();
+    var s = document.querySelector('script[data-rx-pocket]') || document.querySelector('script[src*="rxdev-pocket-os.js"]');
     if (!s) {
       s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=4'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=5'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
       document.head.appendChild(s);
     }
     var t0 = Date.now();
-    (function wait() { if (window.RAXDEV_POCKET_OS) { setTimeout(open, 150); } else if (Date.now() - t0 < 15000) { setTimeout(wait, 120); } })();
+    (function wait() { if (window.RAXDEV_POCKET_OS) cb(); else if (Date.now() - t0 < 15000) setTimeout(wait, 120); })();
   }
-  function botHtml() { return '<button type="button" class="rxc-bot" data-a="bot">' + BOT_SVG + '<b>' + esc(L.bot) + '</b><small>' + esc(L.botS) + '</small></button>'; }
+  function mountMini(box) {
+    var v = box.querySelector('.rxc-botv'); if (!v) return;
+    loadPocket(function () {
+      try { if (window.RAXDEV_POCKET_OS.mountMini) window.RAXDEV_POCKET_OS.mountMini(v); } catch (e) { /* ostane slika */ }
+    });
+    var b = box.querySelector('.rxc-bot');
+    if (b) b.addEventListener('touchstart', function () { b.classList.add('hi'); try { window.RAXDEV_POCKET_OS && window.RAXDEV_POCKET_OS.waveMini(); } catch (e) { /* prezri */ } setTimeout(function () { b.classList.remove('hi'); }, 2200); }, { passive: true });
+  }
   function paintHub() { mounts.forEach(function (b) { var h = b.querySelector('.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
   function loadHub() {
     if (!user || (hubAt && Date.now() - hubAt < 60000)) return;
@@ -435,9 +452,10 @@
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
-        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml() + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
+        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
-      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) loadHub(); };
+      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { loadHub(); mountMini(box); } };
+      if (!pop.hidden) mountMini(box);
       pop.onclick = function (e) {
         e.stopPropagation();
         var a = e.target.closest('[data-a]'); if (!a) return;
