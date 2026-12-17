@@ -304,7 +304,7 @@ export function initCarousel(root, hero) {
       if (i !== front_() || targetPos !== null) {
         goTo(i);
       } else {
-        openBox(p, { accent: acc, cover: coverOf(p) });
+        openBox(p, { accent: acc, cover: coverOf(p), list, accentOf, coverOf });
       }
     });
 
@@ -573,7 +573,7 @@ export function initCarousel(root, hero) {
     const feats = (pg.features || []).slice(0, 3).map((f) => h('li', { text: pick(f.t) }));
     const zoomBtn = h('button', { type: 'button', class: 'btn btn-outline car-pz' }, h('span', { text: t('carousel.zoomBtn') }));
     zoomBtn.addEventListener('click', () => {
-      openBox(p, { accent: accentOf(p), cover: coverOf(p) });
+      openBox(p, { accent: accentOf(p), cover: coverOf(p), list, accentOf, coverOf });
     });
     pop.style.setProperty('--ca', accentOf(p));
     pop.replaceChildren(
