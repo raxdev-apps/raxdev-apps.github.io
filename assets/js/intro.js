@@ -142,6 +142,22 @@ async function play(mode) {
     cx = g.x; cy = g.y; rxW = g.w;
     gate.layout({ x: cx, y: cy, gw: rxW, gh: (rxW / T.cols) * T.rows });
     whenCarousel(10000).then(() => gate.fill());
+    // Sprememba velikosti okna / povečave: znak RX se premakne in poveča/pomanjša enakomerno (brez raztezanja),
+    // orbita škatel pa se znova zaklene na njegovo središče.
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; canvas.style.transformOrigin = '0 0';
+    const baseX = cx, baseY = cy, baseW = rxW;
+    let rzT = 0;
+    const onGateResize = () => {
+      cancelAnimationFrame(rzT);
+      rzT = requestAnimationFrame(() => {
+        if (!gate.el.isConnected) { removeEventListener('resize', onGateResize); return; }
+        const W2 = innerWidth, H2 = innerHeight, g2 = gate.place(W2, H2, W2 < 760);
+        const k = g2.w / baseW;
+        canvas.style.transform = `translate(${(g2.x - baseX * k).toFixed(1)}px, ${(g2.y - baseY * k).toFixed(1)}px) scale(${k.toFixed(4)})`;
+        gate.layout({ x: g2.x, y: g2.y, gw: g2.w, gh: (g2.w / T.cols) * T.rows });
+      });
+    };
+    addEventListener('resize', onGateResize);
   }
   const api = isIntro ? null : await whenCarousel(0);
   if (api && !isIntro) {
