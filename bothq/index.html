@@ -38175,8 +38175,8 @@ function shouldShowDeprecationWarning() {
 }
 if (shouldShowDeprecationWarning()) console.warn("⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715");
 // src/services/supabase.ts
-var SUPABASE_PUBLIC_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
-var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jmmwtQ9YNgSALxs2ZfNMug_vLIYUbLO";
+var SUPABASE_PUBLIC_URL = "https://aruqrtbptaypfivhpoxe.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp";
 var clientInstance = null;
 function getSupabaseClient() {
 	if (!clientInstance) clientInstance = createClient(SUPABASE_PUBLIC_URL, SUPABASE_PUBLISHABLE_KEY, { auth: {
@@ -73948,14 +73948,14 @@ function createModernCoffeeMugProp(accentColor, shared) {
 	};
 }
 // src/three/rxVoxelRobot.ts
-var INNER_CORE_STORAGE_KEY = "raxdev_inner_core_mode";
+var INNER_CORE_STORAGE_KEY = "raxdev_inner_core_mode_v2";
 function getSavedInnerCoreMode() {
-	if (typeof window === "undefined") return "ivory";
+	if (typeof window === "undefined") return "roleMain";
 	try {
 		const raw = window.localStorage.getItem(INNER_CORE_STORAGE_KEY);
 		if (raw === "roleMain" || raw === "black" || raw === "ivory") return raw;
 	} catch {}
-	return "ivory";
+	return "roleMain";
 }
 function saveInnerCoreMode(mode) {
 	if (typeof window === "undefined") return;
@@ -75276,6 +75276,7 @@ function createDefaultState() {
 		visitedAppsAllTime: [],
 		redeemedCodes: [],
 		innerCoreMode: getSavedInnerCoreMode(),
+		coreV: 2,
 		pendingExternalRx: 0,
 		pendingExternalDiamonds: 0,
 		ownedShopItems: ["theme_obsidian", "skin_classic"],
@@ -75328,7 +75329,8 @@ function normalizeState(raw) {
 		visitedAppsDay: today,
 		visitedAppsAllTime: Array.isArray(raw.visitedAppsAllTime) ? raw.visitedAppsAllTime.filter((s) => typeof s === "string") : [],
 		redeemedCodes: Array.isArray(raw.redeemedCodes) ? raw.redeemedCodes.filter((s) => typeof s === "string") : [],
-		innerCoreMode: normalizeInnerCoreMode(raw.innerCoreMode) ?? base.innerCoreMode,
+		innerCoreMode: raw.coreV === 2 ? normalizeInnerCoreMode(raw.innerCoreMode) ?? base.innerCoreMode : base.innerCoreMode,
+		coreV: 2,
 		pendingExternalRx: Math.max(0, Number(raw.pendingExternalRx ?? 0)),
 		pendingExternalDiamonds: Math.max(0, Number(raw.pendingExternalDiamonds ?? 0)),
 		ownedShopItems,
@@ -75406,7 +75408,7 @@ var RaxdevBridgeController = class {
 			});
 			try {
 				getSupabaseClient().auth.updateUser({ data: {
-					rx_inner_core_mode: this.state.innerCoreMode,
+					rx_inner_core_mode_v2: this.state.innerCoreMode,
 					rx_bridge_v1: {
 						energy: Math.floor(this.state.energy),
 						seasonalRxp: Math.floor(this.state.seasonalRxp),
@@ -75444,7 +75446,7 @@ var RaxdevBridgeController = class {
 			const meta = session?.user?.user_metadata;
 			if (!meta || typeof meta !== "object") return;
 			let changed = false;
-			const cloudCore = normalizeInnerCoreMode(meta.rx_inner_core_mode);
+			const cloudCore = normalizeInnerCoreMode(meta.rx_inner_core_mode_v2);
 			if (cloudCore && cloudCore !== this.state.innerCoreMode) {
 				this.state.innerCoreMode = cloudCore;
 				saveInnerCoreMode(cloudCore);
@@ -75626,14 +75628,14 @@ var RaxdevBridgeController = class {
 		return true;
 	}
 	setInnerCoreMode(mode) {
-		const normalized = normalizeInnerCoreMode(mode) ?? "ivory";
+		const normalized = normalizeInnerCoreMode(mode) ?? "roleMain";
 		saveInnerCoreMode(normalized);
 		if (this.state.innerCoreMode !== normalized) {
 			this.state.innerCoreMode = normalized;
 			this.persist();
 		} else this.emit();
 		if (this.user) try {
-			getSupabaseClient().auth.updateUser({ data: { rx_inner_core_mode: normalized } });
+			getSupabaseClient().auth.updateUser({ data: { rx_inner_core_mode_v2: normalized } });
 		} catch {}
 		return this.state;
 	}
