@@ -288,6 +288,8 @@ async function play(mode) {
     if (gate.transMode() === 'hitro') {
       // Mehak vstop: predstran se rahlo približa in zbledi, glavna stran se nežno pojavi in dvigne na svoje mesto.
       const FADE = 720, EASE = 'cubic-bezier(.22,.61,.36,1)';
+      // Škatle v vrtiljaku so takoj vidne, da se pojavijo skupaj s stranjo (brez zamika).
+      if (car) car.revealAll();
       gate.el.classList.add('leaving');
       gate.el.style.pointerEvents = 'none';
       gate.el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: FADE, easing: EASE, fill: 'forwards' });
