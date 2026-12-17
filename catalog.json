@@ -861,279 +861,463 @@
       "version": "2.0.0",
       "icon": "assets/icons/apps/ratescape.png"
     },
-
-   {
-  "id": "ratescape-academy",
-  "name": "Ratescape Academy",
-  "initials": "RA",
-  "category": "programi",
-  "type": "app",
-  "status": "live",
-  "version": "2.0.0",
-  "path": "/ratescapeacademy/",
-  "desc": {
-    "sl": "Finančna akademija in interaktivni spremljevalec družabne igre RATESCAPE — sledilnik denarnega toka, šola vlaganja, Laboratorij ROI, 27 kartic znanja in simulator svobode.",
-    "en": "Financial literacy academy and interactive companion to the RATESCAPE board game — cash-flow dashboard, money school, Deal ROI lab, 27 synced knowledge cards, and Freedom Date simulator."
-  },
-  "screens": {
-    "desktop": "assets/products/ratescape-academy/d01-sl.webp",
-    "mobile": "assets/screens/ratescape-academy-m.webp"
-  },
-  "accent": "#14875B",
-  "tint": "#12241B",
-  "cover": {
-    "sl": "assets/products/ratescape-academy/keyart-sl.webp",
-    "en": "assets/products/ratescape-academy/keyart-en.webp"
-  },
-  "icon": "assets/icons/apps/ratescape-academy.png",
-  "page": {
-    "keyart": {
-      "sl": "assets/products/ratescape-academy/keyart-sl.webp",
-      "en": "assets/products/ratescape-academy/keyart-en.webp"
-    },
-    "tagline": {
-      "sl": "Paket RATESCAPE + Academy: od prve plače do finančne svobode.",
-      "en": "The RATESCAPE + Academy Bundle: from paycheck to financial freedom."
-    },
-    "about": {
-      "sl": [
-        "Ratescape Academy je celovita izobraževalna spletna aplikacija, zasnovana kot neposreden dodatek in učni pospeševalnik za družabno igro RATESCAPE (10+). Povezuje zabavno mehaniko Podganje dirke in Kroga svobode z resničnimi osebnimi financami.",
-        "Uporabniki v enem okolju vodijo svoj osebni mesečni denarni tok, rešujejo 5 interaktivnih modulov z izračuni Cash-on-Cash ROI, zbirajo vseh 27 kartic Albuma znanja (dvosmerno povezanih z igro), merijo svoj datum finančne svobode ter igrajo igro RATESCAPE neposredno v celozaslonskem načinu ob mirni meditativni glasbi."
-      ],
-      "en": [
-        "Ratescape Academy is an interactive financial education web app designed as the official learning companion and accelerator to the RATESCAPE board game (10+). It translates Rat Race and Freedom Ring mechanics directly into real-life money clarity.",
-        "Learners track real monthly cash flow, master 5 practical modules with a live Deal ROI Lab, collect all 27 Knowledge Album cards (synced two-way with the board game), project their Freedom Date, and launch full-screen RATESCAPE sessions backed by calm meditative focus music and unified RAXDEV Google sync."
-      ]
-    },
-    "features": [
-      {
-        "icon": "flow",
-        "t": {
-          "sl": "Osebna plošča bega & Tok denarja",
-          "en": "Escape Dashboard & Cash-Flow Map"
-        },
-        "d": {
-          "sl": "Dvojni merilnik bega (100 %) in Ocene svobode (3× stroški), 6-mesečni grafikon ter ločevanje sredstev od razvad.",
-          "en": "Dual-ring Rat Race Escape (100%) and Freedom Score (3× expenses) gauge, 6-month chart, and asset-vs-liability tracking."
-        }
+    {
+      "id": "ratescape-academy",
+      "name": "Ratescape Academy",
+      "initials": "RA",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "2.0.0",
+      "path": "/ratescapeacademy/",
+      "desc": {
+        "sl": "Finančna akademija in interaktivni spremljevalec družabne igre RATESCAPE — sledilnik denarnega toka, šola vlaganja, Laboratorij ROI, 27 kartic znanja in simulator svobode.",
+        "en": "Financial literacy academy and interactive companion to the RATESCAPE board game — cash-flow dashboard, money school, Deal ROI lab, 27 synced knowledge cards, and Freedom Date simulator."
       },
-      {
-        "icon": "deal",
-        "t": {
-          "sl": "5 modulov & Laboratorij priložnosti",
-          "en": "5 Modules & Live Deal ROI Lab"
-        },
-        "d": {
-          "sl": "Praktični kvizi in interaktivni kalkulator Cash-on-Cash donosa za nepremičnine, podjetja, dividende in projekte.",
-          "en": "Scenario quizzes plus an interactive Cash-on-Cash return lab across real estate, businesses, dividends, and projects."
-        }
+      "screens": {
+        "desktop": "assets/products/ratescape-academy/d01-sl.webp",
+        "mobile": "assets/screens/ratescape-academy-m.webp"
       },
-      {
-        "icon": "star",
-        "t": {
-          "sl": "Sinhroniziran Album 27 kartic",
-          "en": "27-Card Synced Knowledge Album"
-        },
-        "d": {
-          "sl": "Kartice, odklenjene v šoli ali med igro RATESCAPE, se takoj prikažejo v obeh aplikacijah.",
-          "en": "Cards unlocked in Academy lessons or during a RATESCAPE board match stay synced across both."
-        }
+      "accent": "#14875B",
+      "tint": "#12241B",
+      "cover": {
+        "sl": "assets/products/ratescape-academy/keyart-sl.webp",
+        "en": "assets/products/ratescape-academy/keyart-en.webp"
       },
-      {
-        "icon": "globe",
-        "t": {
-          "sl": "Celozaslonska igra + Gospodarska ura",
-          "en": "Full-Screen Game & Economy Clock"
+      "icon": "assets/icons/apps/ratescape-academy.png",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/ratescape-academy/keyart-sl.webp",
+          "en": "assets/products/ratescape-academy/keyart-en.webp"
         },
-        "d": {
-          "sl": "Zaženi RATESCAPE v2 neposredno čez cel zaslon in preuči vseh 5 faz gospodarskega cikla.",
-          "en": "Launch live RATESCAPE v2 full-screen inside the Academy and explore all 5 Economy Clock phases."
-        }
-      },
-      {
-        "icon": "monitor",
-        "t": {
-          "sl": "Mirna meditativna glasba & Fokus",
-          "en": "Calm Meditative Audio & Focus Timer"
+        "tagline": {
+          "sl": "Paket RATESCAPE + Academy: od prve plače do finančne svobode.",
+          "en": "The RATESCAPE + Academy Bundle: from paycheck to financial freedom."
         },
-        "d": {
-          "sl": "Tri zvočne kulise (Miren fokus, Jutranji zen, Večerni tok) z vgrajenim 25-minutnim časovnikom učenja.",
-          "en": "Three procedural ambient soundscapes paired with a built-in 25-minute study focus timer."
-        }
-      },
-      {
-        "icon": "users",
-        "t": {
-          "sl": "Enotni RAXDEV račun & Učiteljski vodič",
-          "en": "Unified RAXDEV Cloud & Teacher Guide"
+        "about": {
+          "sl": [
+            "Ratescape Academy je celovita izobraževalna spletna aplikacija, zasnovana kot neposreden dodatek in učni pospeševalnik za družabno igro RATESCAPE (10+). Povezuje zabavno mehaniko Podganje dirke in Kroga svobode z resničnimi osebnimi financami.",
+            "Uporabniki v enem okolju vodijo svoj osebni mesečni denarni tok, rešujejo 5 interaktivnih modulov z izračuni Cash-on-Cash ROI, zbirajo vseh 27 kartic Albuma znanja (dvosmerno povezanih z igro), merijo svoj datum finančne svobode ter igrajo igro RATESCAPE neposredno v celozaslonskem načinu ob mirni meditativni glasbi."
+          ],
+          "en": [
+            "Ratescape Academy is an interactive financial education web app designed as the official learning companion and accelerator to the RATESCAPE board game (10+). It translates Rat Race and Freedom Ring mechanics directly into real-life money clarity.",
+            "Learners track real monthly cash flow, master 5 practical modules with a live Deal ROI Lab, collect all 27 Knowledge Album cards (synced two-way with the board game), project their Freedom Date, and launch full-screen RATESCAPE sessions backed by calm meditative focus music and unified RAXDEV Google sync."
+          ]
         },
-        "d": {
-          "sl": "Enotna prijava z Google računom prek RAXDEV oblaka ter pripravljen načrt za 45-minutno šolsko uro.",
-          "en": "One-click unified RAXDEV Google sync plus a structured 45-minute classroom lesson plan."
-        }
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Osebna plošča bega & Tok denarja",
+              "en": "Escape Dashboard & Cash-Flow Map"
+            },
+            "d": {
+              "sl": "Dvojni merilnik bega (100 %) in Ocene svobode (3× stroški), 6-mesečni grafikon ter ločevanje sredstev od razvad.",
+              "en": "Dual-ring Rat Race Escape (100%) and Freedom Score (3× expenses) gauge, 6-month chart, and asset-vs-liability tracking."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "5 modulov & Laboratorij priložnosti",
+              "en": "5 Modules & Live Deal ROI Lab"
+            },
+            "d": {
+              "sl": "Praktični kvizi in interaktivni kalkulator Cash-on-Cash donosa za nepremičnine, podjetja, dividende in projekte.",
+              "en": "Scenario quizzes plus an interactive Cash-on-Cash return lab across real estate, businesses, dividends, and projects."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Sinhroniziran Album 27 kartic",
+              "en": "27-Card Synced Knowledge Album"
+            },
+            "d": {
+              "sl": "Kartice, odklenjene v šoli ali med igro RATESCAPE, se takoj prikažejo v obeh aplikacijah.",
+              "en": "Cards unlocked in Academy lessons or during a RATESCAPE board match stay synced across both."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Celozaslonska igra + Gospodarska ura",
+              "en": "Full-Screen Game & Economy Clock"
+            },
+            "d": {
+              "sl": "Zaženi RATESCAPE v2 neposredno čez cel zaslon in preuči vseh 5 faz gospodarskega cikla.",
+              "en": "Launch live RATESCAPE v2 full-screen inside the Academy and explore all 5 Economy Clock phases."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Mirna meditativna glasba & Fokus",
+              "en": "Calm Meditative Audio & Focus Timer"
+            },
+            "d": {
+              "sl": "Tri zvočne kulise (Miren fokus, Jutranji zen, Večerni tok) z vgrajenim 25-minutnim časovnikom učenja.",
+              "en": "Three procedural ambient soundscapes paired with a built-in 25-minute study focus timer."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Enotni RAXDEV račun & Učiteljski vodič",
+              "en": "Unified RAXDEV Cloud & Teacher Guide"
+            },
+            "d": {
+              "sl": "Enotna prijava z Google računom prek RAXDEV oblaka ter pripravljen načrt za 45-minutno šolsko uro.",
+              "en": "One-click unified RAXDEV Google sync plus a structured 45-minute classroom lesson plan."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "Finančna akademija & Paket",
+              "en": "Finance Academy & Bundle"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "10+ · Družine in šole",
+              "en": "10+ · Families & Schools"
+            }
+          },
+          {
+            "k": {
+              "sl": "Vsebina",
+              "en": "Contents"
+            },
+            "v": {
+              "sl": "5 modulov · ROI Lab · 27 kartic · Igra",
+              "en": "5 Modules · ROI Lab · 27 Cards · Game"
+            }
+          },
+          {
+            "k": {
+              "sl": "Račun",
+              "en": "Account"
+            },
+            "v": {
+              "sl": "RAXDEV Google Oblak",
+              "en": "RAXDEV Google Cloud"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "SL · EN",
+              "en": "SL · EN"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d01-sl.webp",
+              "en": "assets/products/ratescape-academy/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon akademije s paketom RATESCAPE + Academy in hitrim zagonom igre",
+              "en": "Academy home screen with RATESCAPE + Academy bundle and quick game launch"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d02-sl.webp",
+              "en": "assets/products/ratescape-academy/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Osebna plošča bega: dvojni merilnik svobode, denarni tok in dnevni izziv",
+              "en": "Personal Escape Dashboard: dual freedom gauge, cash flow, and daily challenge"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d03-sl.webp",
+              "en": "assets/products/ratescape-academy/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Laboratorij priložnosti (ROI): interaktivni izračun Cash-on-Cash donosa",
+              "en": "Deal ROI Lab: interactive Cash-on-Cash return calculator"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d04-sl.webp",
+              "en": "assets/products/ratescape-academy/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Album znanja z vsemi 27 karticami, dvosmerno sinhroniziran z igro RATESCAPE",
+              "en": "Knowledge Album with all 27 cards synced two-way with RATESCAPE"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d05-sl.webp",
+              "en": "assets/products/ratescape-academy/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Simulator finančne svobode, obrestno obrestovanje in CashCoin trgovina",
+              "en": "Freedom Date simulator, compounding chart, and CashCoin Store"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/d06-sl.webp",
+              "en": "assets/products/ratescape-academy/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Interaktivna Gospodarska ura in celozaslonski zagon igre v temni temi",
+              "en": "Interactive Economy Clock and full-screen game launch in dark mode"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m01-sl.webp",
+              "en": "assets/products/ratescape-academy/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon na telefonu z enotno RAXDEV Google prijavo",
+              "en": "Home screen on a phone with unified RAXDEV Google sign-in"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m02-sl.webp",
+              "en": "assets/products/ratescape-academy/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Osebna plošča bega in dvojni merilnik svobode na telefonu",
+              "en": "Personal Escape Dashboard and dual freedom gauge on mobile"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m03-sl.webp",
+              "en": "assets/products/ratescape-academy/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Finančna šola s 5 praktičnimi moduli in interaktivnimi kvizi",
+              "en": "Money School with 5 practical modules and scenario quizzes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m04-sl.webp",
+              "en": "assets/products/ratescape-academy/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Laboratorij priložnosti (Cash-on-Cash ROI) na dlani",
+              "en": "Deal ROI Lab right in your pocket"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m05-sl.webp",
+              "en": "assets/products/ratescape-academy/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sinhroniziran Album znanja (27 kartic) na telefonu",
+              "en": "Synced 27-card Knowledge Album on mobile"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape-academy/m06-sl.webp",
+              "en": "assets/products/ratescape-academy/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Simulator svobode in trgovina v temni temi",
+              "en": "Freedom Simulator and store in dark theme"
+            }
+          }
+        ]
       }
-    ],
-    "facts": [
-      {
-        "k": { "sl": "Vrsta", "en": "Type" },
-        "v": { "sl": "Finančna akademija & Paket", "en": "Finance Academy & Bundle" }
+    },
+    {
+      "id": "rxhq",
+      "name": "RXHQ",
+      "initials": "HQ",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "1.0.0",
+      "path": "/bothq/",
+      "added": "2026-12-17",
+      "desc": {
+        "sl": "RXHQ je 3D pisarna RAXDEV: tvoji AI agenti delajo, ti odločaš. Zeleni robotek RXDEV1 te iz katerekoli igre z enim klikom pripelje v pisarne.",
+        "en": "RXHQ is the RAXDEV 3D office: your AI agents work, you decide. The green RXDEV1 robot takes you into the offices from any game with one click."
       },
-      {
-        "k": { "sl": "Starost", "en": "Age" },
-        "v": { "sl": "10+ · Družine in šole", "en": "10+ · Families & Schools" }
+      "screens": {
+        "desktop": "assets/screens/rxhq.webp",
+        "mobile": "assets/screens/rxhq-m.webp"
       },
-      {
-        "k": { "sl": "Vsebina", "en": "Contents" },
-        "v": { "sl": "5 modulov · ROI Lab · 27 kartic · Igra", "en": "5 Modules · ROI Lab · 27 Cards · Game" }
+      "accent": "#46C98B",
+      "tint": "#12221A",
+      "cover": {
+        "sl": "assets/products/rxhq/keyart-sl.webp",
+        "en": "assets/products/rxhq/keyart-en.webp"
       },
-      {
-        "k": { "sl": "Račun", "en": "Account" },
-        "v": { "sl": "RAXDEV Google Oblak", "en": "RAXDEV Google Cloud" }
-      },
-      {
-        "k": { "sl": "Jezika", "en": "Languages" },
-        "v": { "sl": "SL · EN", "en": "SL · EN" }
+      "icon": "assets/icons/apps/rxhq.png",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/rxhq/keyart-sl.webp",
+          "en": "assets/products/rxhq/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Tvoja AI pisarna. Agenti delajo, ti odločaš.",
+          "en": "Your AI office. Agents work, you decide."
+        },
+        "about": {
+          "sl": [
+            "RXHQ (RAXDEV Headquarters) je 3D pisarna, v kateri za tebe delajo AI agenti. Vsak agent ima svojo sobo, odkleneš jih z RX kovanci, pisarna pa ves čas ustvarja RX in LP, tudi ko si pri drugih igrah.",
+            "V vsaki igri in aplikaciji RAXDEV te čaka zeleni robotek RXDEV1. Pokličeš ga, ko potrebuješ pomoč, v njegovem oknu pa je bližnjica RXHQ, ki te takoj pelje v pisarne, z isto prijavo in istim stanjem."
+          ],
+          "en": [
+            "RXHQ (RAXDEV Headquarters) is a 3D office where AI agents work for you. Every agent has its own room, you unlock them with RX coins, and the office keeps earning RX and LP even while you play other games.",
+            "The green RXDEV1 robot waits in every RAXDEV game and app. Call him when you need help; his window has an RXHQ shortcut that takes you straight into the offices, with the same login and progress."
+          ]
+        },
+        "features": [
+          {
+            "icon": "users",
+            "t": {
+              "sl": "AI agenti v sobah",
+              "en": "AI agents in rooms"
+            },
+            "d": {
+              "sl": "Scout, Creator, Closer, Manager, Sparky in Oracle: vsak ima svojo sobo, nivo in nagrado.",
+              "en": "Scout, Creator, Closer, Manager, Sparky and Oracle: each has its own room, level and reward."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Pisarna dela zate",
+              "en": "The office works for you"
+            },
+            "d": {
+              "sl": "RX in LP se zbirata sproti, 2× Overdrive pa pospeši delo agentov.",
+              "en": "RX and LP build up live, and 2× Overdrive speeds the agents up."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Ena prijava, vse skupaj",
+              "en": "One login, one wallet"
+            },
+            "d": {
+              "sl": "Ista Google prijava in isto stanje (RX, ⚡ Energija, 💎 Diamanti) v portalu, igrah in RXHQ.",
+              "en": "The same Google login and balance (RX, ⚡ Energy, 💎 Diamonds) across the portal, games and RXHQ."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "RXDEV1 pomočnik povsod",
+              "en": "RXDEV1 helper everywhere"
+            },
+            "d": {
+              "sl": "Zeleni robotek pride na pomoč v vsaki aplikaciji, bližnjica RXHQ v njegovem oknu pa te takoj pelje v pisarno.",
+              "en": "The green robot comes to help in every app, and the RXHQ shortcut in his window takes you straight to the office."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "3D pisarna & AI agenti",
+              "en": "3D office & AI agents"
+            }
+          },
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Računalnik · telefon",
+              "en": "Desktop · phone"
+            }
+          },
+          {
+            "k": {
+              "sl": "Račun",
+              "en": "Account"
+            },
+            "v": {
+              "sl": "RAXDEV Google prijava",
+              "en": "RAXDEV Google login"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "SL · EN",
+              "en": "SL · EN"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/rxhq/d01-sl.webp",
+              "en": "assets/products/rxhq/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "3D pisarna RXHQ s sobami AI agentov",
+              "en": "RXHQ 3D office with the AI agent rooms"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/screens/rxhq-m.webp",
+              "en": "assets/screens/rxhq-m.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "RXHQ na telefonu",
+              "en": "RXHQ on a phone"
+            }
+          }
+        ]
       }
-    ],
-    "gallery": [
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d01-sl.webp",
-          "en": "assets/products/ratescape-academy/d01-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Začetni zaslon akademije s paketom RATESCAPE + Academy in hitrim zagonom igre",
-          "en": "Academy home screen with RATESCAPE + Academy bundle and quick game launch"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d02-sl.webp",
-          "en": "assets/products/ratescape-academy/d02-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Osebna plošča bega: dvojni merilnik svobode, denarni tok in dnevni izziv",
-          "en": "Personal Escape Dashboard: dual freedom gauge, cash flow, and daily challenge"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d03-sl.webp",
-          "en": "assets/products/ratescape-academy/d03-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Laboratorij priložnosti (ROI): interaktivni izračun Cash-on-Cash donosa",
-          "en": "Deal ROI Lab: interactive Cash-on-Cash return calculator"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d04-sl.webp",
-          "en": "assets/products/ratescape-academy/d04-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Album znanja z vsemi 27 karticami, dvosmerno sinhroniziran z igro RATESCAPE",
-          "en": "Knowledge Album with all 27 cards synced two-way with RATESCAPE"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d05-sl.webp",
-          "en": "assets/products/ratescape-academy/d05-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Simulator finančne svobode, obrestno obrestovanje in CashCoin trgovina",
-          "en": "Freedom Date simulator, compounding chart, and CashCoin Store"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/d06-sl.webp",
-          "en": "assets/products/ratescape-academy/d06-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Interaktivna Gospodarska ura in celozaslonski zagon igre v temni temi",
-          "en": "Interactive Economy Clock and full-screen game launch in dark mode"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m01-sl.webp",
-          "en": "assets/products/ratescape-academy/m01-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Začetni zaslon na telefonu z enotno RAXDEV Google prijavo",
-          "en": "Home screen on a phone with unified RAXDEV Google sign-in"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m02-sl.webp",
-          "en": "assets/products/ratescape-academy/m02-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Osebna plošča bega in dvojni merilnik svobode na telefonu",
-          "en": "Personal Escape Dashboard and dual freedom gauge on mobile"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m03-sl.webp",
-          "en": "assets/products/ratescape-academy/m03-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Finančna šola s 5 praktičnimi moduli in interaktivnimi kvizi",
-          "en": "Money School with 5 practical modules and scenario quizzes"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m04-sl.webp",
-          "en": "assets/products/ratescape-academy/m04-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Laboratorij priložnosti (Cash-on-Cash ROI) na dlani",
-          "en": "Deal ROI Lab right in your pocket"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m05-sl.webp",
-          "en": "assets/products/ratescape-academy/m05-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Sinhroniziran Album znanja (27 kartic) na telefonu",
-          "en": "Synced 27-card Knowledge Album on mobile"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/ratescape-academy/m06-sl.webp",
-          "en": "assets/products/ratescape-academy/m06-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Simulator svobode in trgovina v temni temi",
-          "en": "Freedom Simulator and store in dark theme"
-        }
-      }
-    ]
-  }
-}
-
-
-    ,
+    },
     {
       "id": "cutreceipt",
       "name": "CutReceipt",
@@ -2197,331 +2381,328 @@
       },
       "icon": "assets/icons/apps/goalcompound.png"
     },
-    
     {
-  "id": "edge1x2",
-  "name": "Edge 1X2",
-  "initials": "E1",
-  "category": "programi",
-  "type": "app",
-  "status": "live",
-  "version": "2.9.0",
-  "path": "https://raxdev-apps.github.io/edge1x2/",
-  "added": "2026-12-15",
-  "desc": {
-    "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, podrobno statistiko tekem, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
-    "en": "Daily 1X2 & Double Chance (1, 2, 1X, X2) scanner with Edge Score, deep match stats, Top 10 bookmaker comparison, 1R monthly rebalance and model calibration. Free."
-  },
-  "screens": {
-    "desktop": "assets/screens/edge1x2.webp",
-    "mobile": "assets/screens/edge1x2-m.webp"
-  },
-  "accent": "#FF7A1A",
-  "tint": "#1B1109",
-  "page": {
-    "keyart": {
-      "sl": "assets/products/edge1x2/keyart-sl.webp",
-      "en": "assets/products/edge1x2/keyart-en.webp"
+      "id": "edge1x2",
+      "name": "Edge 1X2",
+      "initials": "E1",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "2.9.0",
+      "path": "https://raxdev-apps.github.io/edge1x2/",
+      "added": "2026-12-15",
+      "desc": {
+        "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, podrobno statistiko tekem, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
+        "en": "Daily 1X2 & Double Chance (1, 2, 1X, X2) scanner with Edge Score, deep match stats, Top 10 bookmaker comparison, 1R monthly rebalance and model calibration. Free."
+      },
+      "screens": {
+        "desktop": "assets/screens/edge1x2.webp",
+        "mobile": "assets/screens/edge1x2-m.webp"
+      },
+      "accent": "#FF7A1A",
+      "tint": "#1B1109",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/edge1x2/keyart-sl.webp",
+          "en": "assets/products/edge1x2/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Disciplina, ki najde vrednost.",
+          "en": "Discipline that finds value."
+        },
+        "about": {
+          "sl": [
+            "Edge 1X2 je statistični skener vrednostnih stav za trge 1, 2, 1X in X2. Vsak dan ob 08:08 in 14:14 pregleda tekme glavnih evropskih lig, primerja kvote Top 10 stavnic in izloči samo stave z merljivo prednostjo, stabilno formo (PPG ≥ 1.83, največ 1 poraz v zadnjih 5), minimalno kvoto 2.00 ter Edge Scorom ≥ 68. Pri vsakem kandidatu si lahko odprete tudi podrobno statistiko z lestvico lige, povprečjem golov, čistimi mrežami, zadnjimi 5 rezultati, medsebojnimi tekmami (H2H) in napredno statistiko strelov ter posesti.",
+            "Vložek se dinamično prilagaja od 0.75 R do 1.50 R glede na Edge Score, 1R pa ostane 1 % bankrolla do mesečnega rebalansa. V oknu Novosti spremljate zadnje skene, zakaj je bila posamezna tekma izbrana in obračunane rezultate, s klikom pa skočite naravnost v interaktivni analizator. Vključuje še dnevnik s CLV in kalibracijo modela po pasovih kvot ter namestitev na začetni zaslon z obvestili. Samo za polnoletne (18+): stavite odgovorno."
+          ],
+          "en": [
+            "Edge 1X2 is a statistical value-bet scanner for 1, 2, 1X and X2 markets. Twice daily at 08:08 and 14:14 UTC it scans upcoming European league fixtures, compares Top 10 bookmaker odds and surfaces bets with measurable edge, solid form (PPG ≥ 1.83, max 1 loss in last 5), minimum odds 2.00 and Edge Score ≥ 68. Each candidate includes an expandable deep-stats drawer covering league standings, goal averages, clean sheets, last 5 scores, H2H history and shots/possession metrics.",
+            "Stakes scale dynamically from 0.75 R to 1.50 R by Edge Score while 1R stays anchored to 1% of bankroll until the monthly rebalance. The Updates modal lets you review every scan run, settled picks and jump directly into the live 4-market form analyzer. Also includes a CLV bet journal, odds-band calibration and home-screen install with push notifications. Adults only (18+): bet responsibly."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "0–5 izbranih stav na dan",
+              "en": "0–5 picks a day"
+            },
+            "d": {
+              "sl": "Skener ob 08:08 in 14:14 preveri tekme z Edge Scorom 0–100, pošteno kvoto, robom ≥ +3 % in prilagojenim EV ≥ +2 %.",
+              "en": "Daily scans at 08:08 & 14:14 filter fixtures by Edge Score 0–100, fair odds, edge ≥ +3% and adjusted EV ≥ +2%."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Top 10 stavnic in podrobna statistika",
+              "en": "Top 10 books & deep stats"
+            },
+            "d": {
+              "sl": "Primerjava do 10 stavnic z maržo trga, lestvica lige, povprečje golov, zadnjih 5 tekem, H2H ter streli in posest.",
+              "en": "Compare up to 10 bookmakers with market vig, league table, goal metrics, last 5 scores, H2H, shots and possession."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Dinamični 1R in rebalans",
+              "en": "Dynamic 1R & rebalance"
+            },
+            "d": {
+              "sl": "Vložek 0.75–1.50 R glede na kakovost signala in odštevanje do mesečnega rebalansa bankrolla.",
+              "en": "0.75–1.50 R sizing by signal strength and countdown to the monthly bankroll rebalance."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Igrano, spremljano in kalibracija",
+              "en": "Played, tracked & calibration"
+            },
+            "d": {
+              "sl": "Ločena evidenca odigranih in spremljanih stav, zapis verjetnosti modela/trga, CLV in analiza po pasovih kvot.",
+              "en": "Separate tracking for played vs paper bets, logged model/market probabilities, CLV and odds-band calibration."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Novosti in analizator v živo",
+              "en": "Updates & live analyzer"
+            },
+            "d": {
+              "sl": "Vrstica zadnje posodobitve odpre pregled skenov in rezultatov, klik na kandidata pa odpre ročni analizator vseh 4 trgov.",
+              "en": "Clickable update banner opens recent scans and results; tap any candidate to test W/D/L form across all 4 markets."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Namestitev, RAXDEV račun in SL/EN",
+              "en": "Install, RAXDEV cloud & SL/EN"
+            },
+            "d": {
+              "sl": "Namestljiva PWA aplikacija z obvestili, sinhronizacija denarnice v oblaku, temna/svetla tema ter SL in EN jezik.",
+              "en": "Installable PWA with notifications, cloud wallet sync across devices, dark/light mode and Slovenian/English UI."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), namestljivo",
+              "en": "Phone and computer (browser), installable"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "18+",
+              "en": "18+"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.9.0",
+              "en": "2.9.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/d01-sl.webp",
+              "en": "assets/products/edge1x2/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/d02-sl.webp",
+              "en": "assets/products/edge1x2/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Domov: rezultat dnevnika, krivulja R in zadnja posodobitev",
+              "en": "Home: journal performance, R curve and latest update"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/d03-sl.webp",
+              "en": "assets/products/edge1x2/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kandidati: 1X2/dvojna priložnost, Top 10 stavnic in podrobna statistika",
+              "en": "Candidates: 1X2/double chance, Top 10 books and deep stats"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/d04-sl.webp",
+              "en": "assets/products/edge1x2/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Svetli način: kandidati, podrobna statistika in Top 10 evropskih stavnic",
+              "en": "Light mode: candidates, deep match stats and Top 10 European books"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m01-sl.webp",
+              "en": "assets/products/edge1x2/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m02-sl.webp",
+              "en": "assets/products/edge1x2/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon v aplikaciji",
+              "en": "App home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m03-sl.webp",
+              "en": "assets/products/edge1x2/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Okno Novosti z zadnjimi posodobitvami in rezultati",
+              "en": "Updates modal with latest scans and settled matches"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m04-sl.webp",
+              "en": "assets/products/edge1x2/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kandidati dneva in ocena Edge Score",
+              "en": "Today's candidates and Edge Score"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m05-sl.webp",
+              "en": "assets/products/edge1x2/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Podrobna statistika tekme in primerjava 10 stavnic",
+              "en": "Deep match stats and 10-bookmaker comparison"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m06-sl.webp",
+              "en": "assets/products/edge1x2/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Analizator forme in testiranje vseh 4 trgov (1, 2, 1X, X2)",
+              "en": "Form analyzer across all 4 markets (1, 2, 1X, X2)"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m07-sl.webp",
+              "en": "assets/products/edge1x2/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dnevnik stav, bankroll 1R in CLV zaključnih kvot",
+              "en": "Bet journal, 1R bankroll and closing odds CLV"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m08-sl.webp",
+              "en": "assets/products/edge1x2/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Rezultati in kalibracija modela",
+              "en": "Model results and calibration"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m09-sl.webp",
+              "en": "assets/products/edge1x2/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kalkulator rasti (mesečni rebalans 1R)",
+              "en": "Growth calculator (monthly 1R rebalance)"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/edge1x2/m10-sl.webp",
+              "en": "assets/products/edge1x2/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetli način: podrobna statistika in primerjava evropskih stavnic",
+              "en": "Light mode: deep match stats and European bookmaker comparison"
+            }
+          }
+        ]
+      },
+      "cover": {
+        "sl": "assets/products/edge1x2/keyart-sl.webp",
+        "en": "assets/products/edge1x2/keyart-en.webp"
+      },
+      "icon": "assets/icons/apps/edge1x2.png"
     },
-    "tagline": {
-      "sl": "Disciplina, ki najde vrednost.",
-      "en": "Discipline that finds value."
-    },
-    "about": {
-      "sl": [
-        "Edge 1X2 je statistični skener vrednostnih stav za trge 1, 2, 1X in X2. Vsak dan ob 08:08 in 14:14 pregleda tekme glavnih evropskih lig, primerja kvote Top 10 stavnic in izloči samo stave z merljivo prednostjo, stabilno formo (PPG ≥ 1.83, največ 1 poraz v zadnjih 5), minimalno kvoto 2.00 ter Edge Scorom ≥ 68. Pri vsakem kandidatu si lahko odprete tudi podrobno statistiko z lestvico lige, povprečjem golov, čistimi mrežami, zadnjimi 5 rezultati, medsebojnimi tekmami (H2H) in napredno statistiko strelov ter posesti.",
-        "Vložek se dinamično prilagaja od 0.75 R do 1.50 R glede na Edge Score, 1R pa ostane 1 % bankrolla do mesečnega rebalansa. V oknu Novosti spremljate zadnje skene, zakaj je bila posamezna tekma izbrana in obračunane rezultate, s klikom pa skočite naravnost v interaktivni analizator. Vključuje še dnevnik s CLV in kalibracijo modela po pasovih kvot ter namestitev na začetni zaslon z obvestili. Samo za polnoletne (18+): stavite odgovorno."
-      ],
-      "en": [
-        "Edge 1X2 is a statistical value-bet scanner for 1, 2, 1X and X2 markets. Twice daily at 08:08 and 14:14 UTC it scans upcoming European league fixtures, compares Top 10 bookmaker odds and surfaces bets with measurable edge, solid form (PPG ≥ 1.83, max 1 loss in last 5), minimum odds 2.00 and Edge Score ≥ 68. Each candidate includes an expandable deep-stats drawer covering league standings, goal averages, clean sheets, last 5 scores, H2H history and shots/possession metrics.",
-        "Stakes scale dynamically from 0.75 R to 1.50 R by Edge Score while 1R stays anchored to 1% of bankroll until the monthly rebalance. The Updates modal lets you review every scan run, settled picks and jump directly into the live 4-market form analyzer. Also includes a CLV bet journal, odds-band calibration and home-screen install with push notifications. Adults only (18+): bet responsibly."
-      ]
-    },
-    "features": [
-      {
-        "icon": "eye",
-        "t": {
-          "sl": "0–5 izbranih stav na dan",
-          "en": "0–5 picks a day"
-        },
-        "d": {
-          "sl": "Skener ob 08:08 in 14:14 preveri tekme z Edge Scorom 0–100, pošteno kvoto, robom ≥ +3 % in prilagojenim EV ≥ +2 %.",
-          "en": "Daily scans at 08:08 & 14:14 filter fixtures by Edge Score 0–100, fair odds, edge ≥ +3% and adjusted EV ≥ +2%."
-        }
-      },
-      {
-        "icon": "deal",
-        "t": {
-          "sl": "Top 10 stavnic in podrobna statistika",
-          "en": "Top 10 books & deep stats"
-        },
-        "d": {
-          "sl": "Primerjava do 10 stavnic z maržo trga, lestvica lige, povprečje golov, zadnjih 5 tekem, H2H ter streli in posest.",
-          "en": "Compare up to 10 bookmakers with market vig, league table, goal metrics, last 5 scores, H2H, shots and possession."
-        }
-      },
-      {
-        "icon": "flow",
-        "t": {
-          "sl": "Dinamični 1R in rebalans",
-          "en": "Dynamic 1R & rebalance"
-        },
-        "d": {
-          "sl": "Vložek 0.75–1.50 R glede na kakovost signala in odštevanje do mesečnega rebalansa bankrolla.",
-          "en": "0.75–1.50 R sizing by signal strength and countdown to the monthly bankroll rebalance."
-        }
-      },
-      {
-        "icon": "star",
-        "t": {
-          "sl": "Igrano, spremljano in kalibracija",
-          "en": "Played, tracked & calibration"
-        },
-        "d": {
-          "sl": "Ločena evidenca odigranih in spremljanih stav, zapis verjetnosti modela/trga, CLV in analiza po pasovih kvot.",
-          "en": "Separate tracking for played vs paper bets, logged model/market probabilities, CLV and odds-band calibration."
-        }
-      },
-      {
-        "icon": "job",
-        "t": {
-          "sl": "Novosti in analizator v živo",
-          "en": "Updates & live analyzer"
-        },
-        "d": {
-          "sl": "Vrstica zadnje posodobitve odpre pregled skenov in rezultatov, klik na kandidata pa odpre ročni analizator vseh 4 trgov.",
-          "en": "Clickable update banner opens recent scans and results; tap any candidate to test W/D/L form across all 4 markets."
-        }
-      },
-      {
-        "icon": "globe",
-        "t": {
-          "sl": "Namestitev, RAXDEV račun in SL/EN",
-          "en": "Install, RAXDEV cloud & SL/EN"
-        },
-        "d": {
-          "sl": "Namestljiva PWA aplikacija z obvestili, sinhronizacija denarnice v oblaku, temna/svetla tema ter SL in EN jezik.",
-          "en": "Installable PWA with notifications, cloud wallet sync across devices, dark/light mode and Slovenian/English UI."
-        }
-      }
-    ],
-    "facts": [
-      {
-        "k": {
-          "sl": "Naprave",
-          "en": "Devices"
-        },
-        "v": {
-          "sl": "Telefon in računalnik (brskalnik), namestljivo",
-          "en": "Phone and computer (browser), installable"
-        }
-      },
-      {
-        "k": {
-          "sl": "Jezika",
-          "en": "Languages"
-        },
-        "v": {
-          "sl": "Slovenščina, angleščina",
-          "en": "Slovenian, English"
-        }
-      },
-      {
-        "k": {
-          "sl": "Starost",
-          "en": "Age"
-        },
-        "v": {
-          "sl": "18+",
-          "en": "18+"
-        }
-      },
-      {
-        "k": {
-          "sl": "Cena",
-          "en": "Price"
-        },
-        "v": {
-          "sl": "Brezplačno",
-          "en": "Free"
-        }
-      },
-      {
-        "k": {
-          "sl": "Različica",
-          "en": "Version"
-        },
-        "v": {
-          "sl": "2.9.0",
-          "en": "2.9.0"
-        }
-      }
-    ],
-    "gallery": [
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/d01-sl.webp",
-          "en": "assets/products/edge1x2/d01-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Predstavitvena stran",
-          "en": "Landing page"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/d02-sl.webp",
-          "en": "assets/products/edge1x2/d02-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Domov: rezultat dnevnika, krivulja R in zadnja posodobitev",
-          "en": "Home: journal performance, R curve and latest update"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/d03-sl.webp",
-          "en": "assets/products/edge1x2/d03-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Kandidati: 1X2/dvojna priložnost, Top 10 stavnic in podrobna statistika",
-          "en": "Candidates: 1X2/double chance, Top 10 books and deep stats"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/d04-sl.webp",
-          "en": "assets/products/edge1x2/d04-en.webp"
-        },
-        "device": "desktop",
-        "cap": {
-          "sl": "Svetli način: kandidati, podrobna statistika in Top 10 evropskih stavnic",
-          "en": "Light mode: candidates, deep match stats and Top 10 European books"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m01-sl.webp",
-          "en": "assets/products/edge1x2/m01-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Predstavitvena stran",
-          "en": "Landing page"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m02-sl.webp",
-          "en": "assets/products/edge1x2/m02-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Začetni zaslon v aplikaciji",
-          "en": "App home screen"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m03-sl.webp",
-          "en": "assets/products/edge1x2/m03-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Okno Novosti z zadnjimi posodobitvami in rezultati",
-          "en": "Updates modal with latest scans and settled matches"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m04-sl.webp",
-          "en": "assets/products/edge1x2/m04-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Kandidati dneva in ocena Edge Score",
-          "en": "Today's candidates and Edge Score"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m05-sl.webp",
-          "en": "assets/products/edge1x2/m05-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Podrobna statistika tekme in primerjava 10 stavnic",
-          "en": "Deep match stats and 10-bookmaker comparison"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m06-sl.webp",
-          "en": "assets/products/edge1x2/m06-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Analizator forme in testiranje vseh 4 trgov (1, 2, 1X, X2)",
-          "en": "Form analyzer across all 4 markets (1, 2, 1X, X2)"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m07-sl.webp",
-          "en": "assets/products/edge1x2/m07-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Dnevnik stav, bankroll 1R in CLV zaključnih kvot",
-          "en": "Bet journal, 1R bankroll and closing odds CLV"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m08-sl.webp",
-          "en": "assets/products/edge1x2/m08-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Rezultati in kalibracija modela",
-          "en": "Model results and calibration"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m09-sl.webp",
-          "en": "assets/products/edge1x2/m09-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Kalkulator rasti (mesečni rebalans 1R)",
-          "en": "Growth calculator (monthly 1R rebalance)"
-        }
-      },
-      {
-        "src": {
-          "sl": "assets/products/edge1x2/m10-sl.webp",
-          "en": "assets/products/edge1x2/m10-en.webp"
-        },
-        "device": "mobile",
-        "cap": {
-          "sl": "Svetli način: podrobna statistika in primerjava evropskih stavnic",
-          "en": "Light mode: deep match stats and European bookmaker comparison"
-        }
-      }
-    ]
-  },
-  "cover": {
-    "sl": "assets/products/edge1x2/keyart-sl.webp",
-    "en": "assets/products/edge1x2/keyart-en.webp"
-  },
-  "icon": "assets/icons/apps/edge1x2.png"
-}
-
-,
     {
       "id": "welcomi360",
       "name": "Welcomi360",

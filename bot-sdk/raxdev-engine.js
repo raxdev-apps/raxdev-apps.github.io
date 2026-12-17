@@ -1,4 +1,9 @@
 /**
+ * RAXDEV Smart Offline Engine v4.0
+ * v4: prepoznava izdelkov po imenu (tudi z zatipki) iz vnosov z `entity`/`names`, izbira vidika vprašanja
+ *     (kaj je, funkcije, cena, povezava, verzija, navodila), spomin na zadnji izdelek za nadaljnja vprašanja
+ *     in nevsiljiv prodajni poziv (brain[lang].salesCta). Stari vnosi delujejo kot prej.
+ *
  * RAXDEV Smart Offline Engine v3.0
  * Kontekstni spomin pogovora, prepoznavanje več namenov (multi-intent),
  * toleranca na zatipke (fuzzy matching) in anti-repeat spomin (SL/EN).
@@ -182,7 +187,90 @@
     return score;
   }
 
+  // ---------- v4: izdelki (entitete) ----------
+  const FACETS = [
+    ['link', /\b(kje|povezav|link|url|odpr|igraj|zazen|najdem|stran izdelka|naslov|open|play|where|launch)/],
+    ['price', /\b(cen|stane|stal|kosta|brezplac|placljiv|placa|zastonj|free|price|cost|paid)/],
+    ['status', /\b(verzij|razlicic|version|beta|kdaj|izid|kmalu|soon|status|izdan|release|novost|posodob)/],
+    ['features', /\b(funkcij|zmore|zna|moznost|lastnost|features|what can|kaj ima|kaj vse|podrobn)/],
+    ['facts', /\b(naprav|telefon|racunalnik|jezik|starost|let|igralc|offline|brez interneta|device|language|age|players|privacy|zasebnost)/],
+    ['howto', /\b(kako|navodil|zacet|uporab|igram|igrat|postopek|how|start|tutorial|use)/],
+    ['tips', /\b(nasvet|strategij|trik|tips|tip|strategy|hint)/],
+    ['trouble', /\b(napak|ne dela|ne deluje|bug|tezav|zastek|error|crash|problem)/],
+  ];
+
+  let entityCache = { n: -1, list: [] };
+  function getEntities(entries) {
+    if (entityCache.n === entries.length) return entityCache.list;
+    const map = new Map();
+    for (const e of entries) {
+      if (!e.entity) continue;
+      let ent = map.get(e.entity);
+      if (!ent) { ent = { id: e.entity, names: new Set(), legacyTags: new Set(), entries: [] }; map.set(e.entity, ent); }
+      (e.names || []).forEach((n) => { const nn = normalizeText(n); if (nn.length >= 3) ent.names.add(nn); });
+      (e.legacyTags || []).forEach((t) => ent.legacyTags.add(t));
+      ent.entries.push(e);
+    }
+    entityCache = { n: entries.length, list: [...map.values()] };
+    return entityCache.list;
+  }
+
+  function detectEntity(entities, queryNorm, queryTokens) {
+    const compact = queryNorm.replace(/\s+/g, '');
+    let best = null, bestLen = 0;
+    for (const ent of entities) {
+      for (const name of ent.names) {
+        let hit = false;
+        if ((' ' + queryNorm + ' ').includes(' ' + name + ' ')) hit = true;
+        else if (name.includes(' ') && compact.includes(name.replace(/\s+/g, ''))) hit = true;
+        else if (!name.includes(' ') && name.length >= 5) {
+          hit = queryTokens.some((t) => t.length >= 4 && (t === name || (t.length >= 5 && editDistance(t, name) === 1) || (t.startsWith(name) && t.length - name.length <= 3)));
+        }
+        if (hit && name.length > bestLen) { best = ent; bestLen = name.length; }
+      }
+    }
+    return best;
+  }
+
+  function detectFacet(queryNorm, intents) {
+    for (const [f, re] of FACETS) if (re.test(queryNorm)) return f;
+    if (intents.includes('sales')) return 'price';
+    return 'about';
+  }
+
+  function pickCta(langPack, ctx) {
+    const pool = langPack.salesCta;
+    if (!Array.isArray(pool) || !pool.length) return '';
+    if ((ctx.turns || 0) % 3 !== 1) return ''; // nevsiljivo: približno vsak tretji odgovor o izdelku
+    return pickNonRepeating(pool.map((t, i) => ({ id: 'cta_' + i, text: t })), '');
+  }
+
+  function resolveEntity(ent, facet, langPack, entries, queryNorm, queryTokens, queryStems, intents, ctx) {
+    // Nasveti, težave, navodila: najprej ročno napisani vnosi o tem izdelku (če obstajajo), sicer vnos iz kataloga.
+    if ((facet === 'tips' || facet === 'trouble' || facet === 'howto') && ent.legacyTags.size) {
+      const legacy = entries
+        .filter((e) => !e.entity && (e.tags || []).some((t) => ent.legacyTags.has(t)))
+        .map((e) => ({ e, s: scoreEntry(e, queryNorm, queryTokens, queryStems, intents, ctx) + (facet === 'trouble' && (e.tags || []).includes('bug') ? 10 : 0) }))
+        .sort((a, b) => b.s - a.s);
+      if (legacy.length && legacy[0].s >= 6) {
+        const r = pickNonRepeating(extractPoolFromEntries([legacy[0].e]), '');
+        if (r) return r;
+      }
+    }
+    const byFacet = (f) => ent.entries.filter((e) => (e.facet || 'about') === f);
+    const order = { link: ['link', 'about'], price: ['price', 'about'], status: ['status', 'about'], features: ['features', 'about'], facts: ['facts', 'features', 'about'], howto: ['howto', 'features', 'about'], tips: ['howto', 'features', 'about'], trouble: ['trouble', 'link', 'about'], about: ['about'] }[facet] || ['about'];
+    for (const f of order) {
+      const list = byFacet(f);
+      if (list.length) {
+        const r = pickNonRepeating(extractPoolFromEntries(list), '');
+        if (r) return r;
+      }
+    }
+    return '';
+  }
+
   window.RAXDEV_ENGINE = {
+    version: '4.0.0',
     resolveReply(userText, lang, brain) {
       const currentLang = lang === 'en' ? 'en' : 'sl';
       const langPack = brain?.[currentLang] || {};
@@ -207,6 +295,26 @@
         }
       }
 
+      // 1b. Izdelek po imenu (ali nadaljnje vprašanje o zadnjem izdelku)
+      const entities = getEntities(entries);
+      if (entities.length) {
+        let ent = detectEntity(entities, queryNorm, queryTokens);
+        // Nadaljnje vprašanje velja le, če ne govori o drugi temi (storitve, naročilo, druga vrsta izdelka).
+        const otherTopic = /\b(spletn|stran|aplikacij|igr|program|projekt|storitv|narocil|narocim|podjetj|salon|website|app|game|service|order|business|raxdev|vi |vas )/.test(queryNorm + ' ');
+        const followUp = !ent && !otherTopic && ctx.lastEntity && queryTokens.length <= 5 &&
+          /\b(cen|stane|kolik|kje|povezav|link|odpr|igraj|verzij|kdaj|kako|funkcij|zmore|naprav|jezik|vec|podrobn|price|cost|where|open|play|version|how|features|more|it|ga|jo|to)\b/.test(queryNorm);
+        if (!ent && followUp) ent = entities.find((x) => x.id === ctx.lastEntity) || null;
+        if (ent) {
+          const facet = detectFacet(queryNorm, intents);
+          let reply = resolveEntity(ent, facet, langPack, entries, queryNorm, queryTokens, queryStems, intents, ctx);
+          if (reply) {
+            saveContext({ lastTopicTags: [...ent.legacyTags], lastEntryId: null, lastEntity: ent.id, turns: ctx.turns + 1 });
+            const cta = facet === 'about' || facet === 'features' ? pickCta(langPack, ctx) : '';
+            return cta ? `${reply}\n\n${cta}` : reply;
+          }
+        }
+      }
+
       // 2. Oceni vse vnose
       const scored = entries
         .map((entry) => ({
@@ -227,6 +335,7 @@
         saveContext({
           lastTopicTags: topTags.filter((t) => !['joke', 'humor', 'bug'].includes(t)),
           lastEntryId: scored[0].entry.id || null,
+          lastEntity: ctx.lastEntity || null,
           turns: ctx.turns + 1,
         });
 
