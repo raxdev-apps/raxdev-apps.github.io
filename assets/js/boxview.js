@@ -64,10 +64,14 @@ const CSS = `
 .bxv-k .bc{height:calc(var(--bw) * .06);display:flex;gap:1px;align-items:stretch;padding:4px 6px;background:#efece4;border-radius:3px}
 .bxv-k .bc span{background:#111;display:block}
 /* Robovi */
-.bxv-l .sp,.bxv-r .sp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--bd) * .25);padding:calc(var(--bd) * .22) 0;border-left:3px solid var(--bxa)}
-.bxv-r .sp{border-left:0;border-right:3px solid var(--bxa)}
-.bxv .sx{writing-mode:vertical-rl;transform:rotate(180deg);font:700 calc(var(--bd) * .2)/1 var(--f-head,sans-serif);letter-spacing:.12em}
-.bxv .sn{writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--sfs,calc(var(--bd) * .42))/1 var(--f-head,sans-serif);letter-spacing:.02em;white-space:nowrap}
+.bxv-l .sp,.bxv-r .sp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--bd) * .2) 0}
+.bxv-l .sp::before,.bxv-l .sp::after,.bxv-r .sp::before,.bxv-r .sp::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(var(--bxa),color-mix(in srgb,var(--bxa) 40%,transparent))}
+.bxv-l .sp::before,.bxv-r .sp::before{left:calc(var(--bd) * .08)}
+.bxv-l .sp::after,.bxv-r .sp::after{right:calc(var(--bd) * .08);opacity:.35}
+.bxv .sx{font:800 calc(var(--bd) * .2)/1 var(--f-head,sans-serif);letter-spacing:.06em;padding:.32em .28em;border-radius:5px;border:1px solid color-mix(in srgb,var(--bxa) 55%,transparent);background:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.6);flex:none}
+.bxv .sm{writing-mode:vertical-rl;transform:rotate(180deg);font:600 calc(var(--bd) * .15)/1 var(--f-mono,monospace);letter-spacing:.3em;flex:none}
+.bxv .sn{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bxv .sn b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--sfs,calc(var(--bd) * .42))/1 var(--f-head,sans-serif);letter-spacing:.01em;white-space:nowrap}
 .bxv .sv{writing-mode:vertical-rl;transform:rotate(180deg);font:600 calc(var(--bd) * .18)/1 var(--f-mono,monospace);letter-spacing:.14em}
 .bxv-t .tp,.bxv-u .tp{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--bw) * .04);border-top:3px solid var(--bxa)}
 .bxv-t .lg{font:700 calc(var(--bd) * .34)/1 var(--f-mono,monospace);letter-spacing:.42em}
@@ -99,8 +103,16 @@ const CSS = `
   .bxv-hint{font-size:11px}
 }
 html.bxv-on{overflow:hidden}
+.bxv-nav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.bxv-nav:hover{background:color-mix(in srgb,var(--bxa) 30%,rgba(0,0,0,.4));border-color:var(--bxa);transform:scale(1.06)}
+.bxv-nav.pv{left:4px}.bxv-nav.nx{right:4px}
+.bxv-nav[hidden]{display:none}
+.bxv-cnt{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:600 12px var(--f-mono,monospace);letter-spacing:.12em;color:rgba(243,241,234,.55)}
+.bxv-box.sw{transition:opacity .16s ease}.bxv-box.sw.out{opacity:0}
+@media (max-width:860px){.bxv-nav{width:44px;height:44px;margin-top:-22px}}
 `;
 
+let list = [], idx = 0, opts = {};
 let root, stage, box, faces = {}, info, raf = 0, last = 0, lastFocus = null;
 let yaw = -28, pitch = -12, vyaw = 0, vpitch = 0, auto = true, dragging = false, idleAt = 0, target = null;
 
@@ -112,7 +124,9 @@ function build() {
   root = el('div', 'bxv'); root.hidden = true;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true');
   root.innerHTML = '<button type="button" class="bxv-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-    '<div class="bxv-stage"><div class="bxv-views"></div><div class="bxv-floor"></div><div class="bxv-box"></div><div class="bxv-hint"></div></div><div class="bxv-info"></div>';
+    '<div class="bxv-stage"><div class="bxv-views"></div>' +
+    '<button type="button" class="bxv-nav pv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="bxv-nav nx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="bxv-cnt"></div><div class="bxv-floor"></div><div class="bxv-box"></div><div class="bxv-hint"></div></div><div class="bxv-info"></div>';
   document.body.append(root);
   stage = root.querySelector('.bxv-stage'); box = root.querySelector('.bxv-box'); info = root.querySelector('.bxv-info');
   for (const k of ['f', 'k', 'l', 'r', 't', 'u']) { faces[k] = el('i', 'bxv-' + k); box.append(faces[k]); }
@@ -122,14 +136,16 @@ function build() {
   document.addEventListener('keydown', (e) => {
     if (root.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); }
-    if (e.key === 'ArrowLeft') { auto = false; vyaw -= 5; }
-    if (e.key === 'ArrowRight') { auto = false; vyaw += 5; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });
 
   // Vrtenje z miško/prstom (z vztrajnostjo), dvoklik vklopi samodejno vrtenje.
   let px = 0, py = 0, lt = 0;
+  root.querySelector('.bxv-nav.pv').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+  root.querySelector('.bxv-nav.nx').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
   stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.bxv-views')) return;
+    if (e.target.closest('.bxv-views,.bxv-nav')) return;
     dragging = true; auto = false; target = null; px = e.clientX; py = e.clientY; lt = performance.now(); vyaw = vpitch = 0;
     stage.setPointerCapture(e.pointerId);
   });
@@ -183,6 +199,17 @@ function frame(now) {
   raf = requestAnimationFrame(frame);
 }
 
+// Ime na robu: največja velikost, ki še gre v prostor med RX in RAXDEV (nič se ne odreže, vedno na sredini).
+function fitSpines() {
+  for (const k of ['l', 'r']) {
+    const box = faces[k].querySelector('.sn'), b = box && box.firstElementChild;
+    if (!b) continue;
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 30;
+    const room = box.clientHeight * 0.92, wide = faces[k].clientWidth * 0.5;
+    for (let i = 0; i < 14 && (b.offsetHeight > room || b.offsetWidth > wide); i++) { fs *= 0.92; b.style.fontSize = fs.toFixed(1) + 'px'; }
+  }
+}
+
 function barcode(id) {
   let h = 2166136261; for (const c of id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
   let out = '';
@@ -206,18 +233,21 @@ function fill(p, o) {
   const bw = Math.round(Math.min(sr.width * 0.72, sr.height * 1.05, 620));
   const bh = Math.round(bw * 0.625), bd = Math.round(bw * 0.17);
   root.style.setProperty('--bw', bw + 'px'); root.style.setProperty('--bh', bh + 'px'); root.style.setProperty('--bd', bd + 'px');
-  root.style.setProperty('--sfs', Math.min(bd * 0.42, (bh * 0.56) / Math.max(4, spine.length) * 1.6).toFixed(1) + 'px');
+  root.style.setProperty('--sfs', (bd * 0.42).toFixed(1) + 'px');
 
   faces.f.innerHTML = (cover ? `<img src="${esc(cover)}" alt="" decoding="async">` : '') +
     `<span class="rx ew">RX</span><span class="gl"></span><span class="ft"><span class="nm ew">${esc(p.name)}</span><span class="vr eg">${esc(ver)}</span></span>`;
-  faces.k.innerHTML = `<span class="in">
+  const backImg = p.box && p.box.back ? pick(p.box.back) : '';
+  if (backImg) faces.k.innerHTML = `<img src="${esc(backImg)}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+  else faces.k.innerHTML = `<span class="in">
     <span class="hd">${p.icon ? `<img class="ic" src="${esc(p.icon)}" alt="">` : ''}<span><span class="nm ew" style="display:block">${esc(p.name)}</span><span class="tg eg">${esc(pick(pg.tagline) || pick(typeOf(p).label))}</span></span></span>
     <span class="tg em">${esc(pick(p.desc))}</span>
     <ul>${feats.map((f) => `<li class="em"><b class="ew">${esc(pick(f.t))}</b>${esc(pick(f.d))}</li>`).join('')}</ul>
     <span class="bt"><span class="mt em">RAXDEV · raxdev-apps.github.io<br>${esc(T.devices)} · ${esc(ver)}<br>© ${new Date().getFullYear()} RAXDEV</span><span class="bc">${barcode(p.id)}</span></span>
   </span>`;
-  const side = `<span class="sp"><span class="sx eg">RX</span><span class="sn ew">${esc(spine)}</span><span class="sx em">RAXDEV</span></span>`;
+  const side = `<span class="sp"><span class="sx eg">RX</span><span class="sn"><b class="ew">${esc(spine)}</b></span><span class="sm em">RAXDEV</span></span>`;
   faces.l.innerHTML = side; faces.r.innerHTML = side;
+  requestAnimationFrame(fitSpines);
   faces.t.innerHTML = `<span class="tp"><span class="lg ew">RAXDEV</span><span class="tn eg">${esc(p.name)}</span></span>`;
   faces.u.innerHTML = `<span class="tp"><span class="tn em">${esc(T.made)}</span><span class="tn em">${esc(p.id.toUpperCase())} · ${esc(ver)}</span></span>`;
 
@@ -244,14 +274,33 @@ function fill(p, o) {
   });
 }
 
-/** Odpri 3D pregled škatle. p = projekt iz kataloga; o = { accent, cover }. */
+// Prejšnji / naslednji izdelek (škatla se na kratko zatemni, nato se pokaže nova v istem kotu).
+function step(d) {
+  if (list.length < 2) return;
+  idx = (idx + d + list.length) % list.length;
+  box.classList.add('sw', 'out');
+  setTimeout(() => {
+    fill(list[idx], opts.accentOf ? { accent: opts.accentOf(list[idx]), cover: opts.coverOf && opts.coverOf(list[idx]) } : {});
+    syncNav(); box.classList.remove('out');
+  }, 160);
+}
+function syncNav() {
+  const many = list.length > 1;
+  root.querySelectorAll('.bxv-nav').forEach((b) => { b.hidden = !many; });
+  root.querySelector('.bxv-cnt').textContent = many ? `${idx + 1} / ${list.length}` : '';
+}
+
+/** Odpri 3D pregled škatle. p = projekt iz kataloga; o = { accent, cover, list, accentOf, coverOf }. */
 export function openBox(p, o = {}) {
   if (!p) return;
   if (!root) build();
+  opts = o; list = Array.isArray(o.list) && o.list.length ? o.list : [p];
+  idx = Math.max(0, list.indexOf(p)); if (list[idx] !== p) { list = [p]; idx = 0; }
   lastFocus = document.activeElement;
   root.hidden = false;
   document.documentElement.classList.add('bxv-on');
   fill(p, o);
+  syncNav();
   yaw = -34; pitch = -12; vyaw = 0; vpitch = 0; auto = true; target = null; idleAt = performance.now();
   requestAnimationFrame(() => root.classList.add('on'));
   root.querySelector('.bxv-x').focus({ preventScroll: true });

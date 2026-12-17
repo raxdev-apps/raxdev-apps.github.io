@@ -1295,6 +1295,17 @@
         "gallery": [
           {
             "src": {
+              "sl": "assets/products/rxhq/back-sl.webp",
+              "en": "assets/products/rxhq/back-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Šest AI agentov v svojih barvah in RXDEV1 v vseh dizajnih",
+              "en": "Six AI agents in their colours and RXDEV1 in every design"
+            }
+          },
+          {
+            "src": {
               "sl": "assets/products/rxhq/d01-sl.webp",
               "en": "assets/products/rxhq/d01-en.webp"
             },
@@ -1316,6 +1327,12 @@
             }
           }
         ]
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/rxhq/back-sl.webp",
+          "en": "assets/products/rxhq/back-en.webp"
+        }
       }
     },
     {
@@ -2205,13 +2222,57 @@
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/rakagame/d01-sl.webp",
-              "en": "assets/products/rakagame/d01-en.webp"
+              "sl": "assets/products/rakagame/back-sl.webp",
+              "en": "assets/products/rakagame/back-en.webp"
             },
             "device": "desktop",
             "cap": {
-              "sl": "3D salon RAKAGAME s štirimi igrami",
-              "en": "The RAKAGAME 3D lounge with four games"
+              "sl": "Vse štiri igre na računalniku in telefonu",
+              "en": "All four games on computer and phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rakagame/g-darts.webp",
+              "en": "assets/products/rakagame/g-darts.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Darts Wheel 3D: pikado na kolesu rulete",
+              "en": "Darts Wheel 3D: darts on a roulette wheel"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rakagame/g-chess.webp",
+              "en": "assets/products/rakagame/g-chess.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Magic Chess 3D",
+              "en": "Magic Chess 3D"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rakagame/g-pool.webp",
+              "en": "assets/products/rakagame/g-pool.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Biljard s palico na mahagonijevi mizi",
+              "en": "Cue pool on a mahogany table"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rakagame/g-footgolf.webp",
+              "en": "assets/products/rakagame/g-footgolf.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Foot Golf na sončnem igrišču",
+              "en": "Foot Golf on a sunny course"
             }
           },
           {
@@ -2226,6 +2287,12 @@
             }
           }
         ]
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/rakagame/back-sl.webp",
+          "en": "assets/products/rakagame/back-en.webp"
+        }
       }
     },
     {
