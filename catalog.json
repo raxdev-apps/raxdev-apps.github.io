@@ -3131,7 +3131,45 @@
               "en": "1.1.0"
             }
           }
+        ],
+        "keyart": {
+          "sl": "assets/products/dailyfold/keyart-sl.webp",
+          "en": "assets/products/dailyfold/keyart-en.webp"
+        },
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/screens/dailyfold.webp",
+              "en": "assets/screens/dailyfold.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "DailyFold na računalniku: dnevni tiket in tržni model",
+              "en": "DailyFold on a computer: the daily ticket and market model"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/screens/dailyfold-m.webp",
+              "en": "assets/screens/dailyfold-m.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Današnji tiket, dnevnik izločenih kandidatov in navigacija",
+              "en": "Today’s ticket, the filter log and navigation"
+            }
+          }
         ]
+      },
+      "cover": {
+        "sl": "assets/products/dailyfold/keyart-sl.webp",
+        "en": "assets/products/dailyfold/keyart-en.webp"
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/dailyfold/back-sl.webp",
+          "en": "assets/products/dailyfold/back-en.webp"
+        }
       }
     },
     {

@@ -160,7 +160,7 @@ function frame(now) {
 function fill(p, o) {
   const T = TX[getLang()] || TX.sl;
   const pg = p.page || {};
-  const acc = o.accent || p.accent || typeOf(p).accent || '#46C98B';
+  const acc = o.accent || p.ownAccent || p.accent || typeOf(p).accent || '#46C98B';
   const cover = o.cover || (p.cover ? pick(p.cover) : pg.keyart ? pick(pg.keyart) : '');
   const ver = verOf(p);
   const spine = p.spine || (p.id === 'ratescape-academy' ? 'Academy' : p.name);
@@ -247,7 +247,7 @@ export function close() {
 export function mountInline(host, p, o = {}) {
   injectCss();
   const T = TX[getLang()] || TX.sl;
-  const acc = o.accent || p.accent || typeOf(p).accent || '#46C98B';
+  const acc = o.accent || p.ownAccent || p.accent || typeOf(p).accent || '#46C98B';
   const wrap = el('div', 'bxi');
   wrap.style.setProperty('--bxa', acc); wrap.style.setProperty('--accent', acc);
   const floor = el('div', 'bxv-floor');
