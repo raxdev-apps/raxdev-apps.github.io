@@ -7,6 +7,7 @@
 import { t, pick } from './i18n.js';
 import { catalog, typeOf, badges, desc } from './catalog.js';
 import { h, pageUrl } from './render.js';
+import { faceHTML, ensureBoxCss } from './boxfaces.js';
 // 3D pregled škatle se naloži šele ob prvem kliku (stran ostane hitra).
 const openBox = (p, o) => import('./boxview.js').then((m) => m.openBox(p, o));
 import { local, KEYS } from './store.js';
@@ -245,11 +246,12 @@ export function initCarousel(root, hero) {
     const ground = face('bx-g');
 
     // Napis na hrbtu: lahko ga nastaviš v catalog.json kot "spine"; Ratescape Academy ima samo »Academy«.
-    const spineText = p.spine || (p.id === 'ratescape-academy' ? 'Academy' : p.name);
-    const spineFs = `calc(var(--bd) * ${Math.min(0.3, 3.0 / Math.max(1, spineText.length)).toFixed(3)})`;
-    const spine = (box) => { const nb = h('b', { text: spineText }); nb.style.fontSize = spineFs; box.append(h('i', { text: 'RX' }), nb); };
-    spine(right); spine(left);
-    top.textContent = 'RAXDEV';
+    // Enaka škatla kot na predstavitveni strani in v 3D pregledu (skupne ploskve iz boxfaces.js).
+    ensureBoxCss();
+    el.classList.add('rxbox');
+    el.style.setProperty('--bxa', acc);
+    const fh = faceHTML(p, { cover: src || '', lazy: !(i < 3 || i === N - 1) });
+    for (const [fc, k] of [[back, 'k'], [left, 'l'], [right, 'r'], [top, 't'], [bottom, 'u']]) { fc.classList.add('rb-face'); fc.innerHTML = fh[k]; }
 
     const pic = () => {
       if (!src) return h('span', { class: 'ini', text: p.initials });
@@ -292,8 +294,12 @@ export function initCarousel(root, hero) {
         zoom.style.zIndex = '6';
         zoom.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6"/></svg>';
       }
-      front.append(pic(), bar, shade);
+      front.classList.add('rb-face');
+      front.innerHTML = fh.f;
+      front.querySelector('.rb-shade')?.remove();
+      front.append(shade);
       if (zoom) front.append(zoom);
+      bar = null;
     }
 
     el.append(ground, back, bottom, left, right, top, front);
@@ -558,7 +564,8 @@ export function initCarousel(root, hero) {
   }
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
-  stage.addEventListener('lostpointercapture', release);
+  // Ko vlečenje začne na škatli, ta izgubi zajem (preda ga odru) — tega ne štejemo kot konec poteza.
+  stage.addEventListener('lostpointercapture', (e) => { if (e.target === stage) release(e); });
 
   pop.addEventListener('pointerenter', () => clearTimeout(popT));
   pop.addEventListener('pointerleave', () => hidePop());

@@ -3,6 +3,7 @@
 import { detectLang, setLang, t, pick, getLang } from './i18n.js';
 import { loadCatalog, catalog, byId, typeOf, badges, desc, appUrl } from './catalog.js';
 import { h, bannerCard } from './render.js';
+import { mountInline } from './boxview.js';
 import { initMenu, initActions } from './ui.js';
 import { initView } from './view.js';
 import { initTheme } from './theme.js';
@@ -54,7 +55,14 @@ function galleryOf(p) {
 function heroArt(p) {
   const page = p.page || {};
   const art = h('div', { class: 'p-art' });
-  if (page.keyart) {
+  if (p.status === 'live' && (p.cover || page.keyart)) {
+    // Ista 3D škatla kot v vrtiljaku na glavni strani (vrti se sama, klik odpre velik 3D pregled).
+    art.classList.add('has-box');
+    const live = catalog().projects.filter((x) => x.status === 'live');
+    const accentOf = (x) => x.ownAccent || x.accent || typeOf(x).accent;
+    const coverOf = (x) => (x.cover ? pick(x.cover) : x.page && x.page.keyart ? pick(x.page.keyart) : null);
+    requestAnimationFrame(() => mountInline(art, p, { accent: accentOf(p), cover: coverOf(p), list: live, accentOf, coverOf }));
+  } else if (page.keyart) {
     art.classList.add('has-key');
     art.append(h('img', { src: pick(page.keyart), alt: `${p.name}: ${t('card.screen')}`, width: 1600, height: 1000, decoding: 'async', fetchpriority: 'high' }));
   } else if (p.screens && p.screens.desktop) {
