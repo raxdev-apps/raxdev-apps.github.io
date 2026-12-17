@@ -761,6 +761,16 @@ export async function runIntro() {
   return play(root.classList.contains('rx-gate') ? 'gate' : 'intro');
 }
 
+/** v4.8 · Klik na logotip: predstran se odpre takoj na isti strani (brez ponovnega nalaganja – vse je že naloženo). */
+export function reopenGate() {
+  if (current) return false;
+  const root = document.documentElement;
+  try { window.scrollTo(0, 0); } catch { /* prezri */ }
+  root.classList.add('rx-intro', 'rx-gate');
+  play('gate');
+  return true;
+}
+
 /** Klik na logotip RX: škatle → kockice → RX → blisk → škatle. Pri »zmanjšaj gibanje« samo fade-in znaka. */
 export function replayIntro() {
   if (current) return true;

@@ -4,7 +4,7 @@ import { loadCatalog, catalog } from './catalog.js';
 import { renderFeatured, renderCategories } from './render.js';
 import { initForm } from './form.js';
 import { initMenu, initActions } from './ui.js';
-import { runIntro, connectCarousel } from './intro.js';
+import { runIntro, connectCarousel, reopenGate } from './intro.js';
 import { initCarousel } from './carousel.js';
 import { initZoom } from './zoom.js';
 import { initFx } from './fx.js';
@@ -27,7 +27,12 @@ function reloadWithIntro() {
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('rx-leave');
   try { sessionStorage.removeItem('rx_gate'); } catch { /* prezri */ }   // v2.5: po dvokliku se pokaže predstran
-  setTimeout(() => { window.scrollTo(0, 0); location.reload(); }, quick ? 60 : 560);
+  // v4.8 · brez ponovnega nalaganja: predstran se odpre takoj, ko stran izgine (koda, katalog in slike so že naloženi)
+  setTimeout(() => {
+    window.scrollTo(0, 0);
+    if (!quick && reopenGate()) { requestAnimationFrame(() => root.classList.remove('rx-leave')); return; }
+    location.reload();
+  }, quick ? 60 : 420);
 }
 
 async function boot() {
