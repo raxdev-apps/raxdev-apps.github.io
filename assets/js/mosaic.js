@@ -40,8 +40,10 @@ export function initMosaic(hero) {
   let px = -9999, py = -9999, hoverA = 0, hoverOn = false;
   const bursts = [];
   let raf = 0, visible = true, cols = [];
+  const shades = new Map();
 
   function readColors() {
+    shades.clear();
     const p = cubePalette();
     cols = [p.a, p.b, p.c, p.acc];
   }
@@ -74,15 +76,43 @@ export function initMosaic(hero) {
     start();
   }, { passive: true });
 
+  // v2.0 · Kocke v slogu RAXDEV (kot znak RX in robotek): zaobljene, z globino, svetlim zgornjim robom in senco.
+  function shadeSet(color) {
+    let s = shades.get(color);
+    if (s) return s;
+    let r = 200, g = 200, b = 200;
+    const h = String(color).trim();
+    if (h[0] === '#') {
+      const x = h.length === 4 ? h.slice(1).split('').map((q) => q + q).join('') : h.slice(1, 7);
+      r = parseInt(x.slice(0, 2), 16); g = parseInt(x.slice(2, 4), 16); b = parseInt(x.slice(4, 6), 16);
+    } else {
+      const m = h.match(/\d+(\.\d+)?/g); if (m) [r, g, b] = m.slice(0, 3).map(Number);
+    }
+    const mix = (k, t) => `rgb(${Math.round(r + (t - r) * k)},${Math.round(g + (t - g) * k)},${Math.round(b + (t - b) * k)})`;
+    s = { col: `rgb(${r},${g},${b})`, side: mix(0.42, 0), low: mix(0.22, 0), top: mix(0.35, 255) };
+    shades.set(color, s);
+    return s;
+  }
+  function rr(x, y, w, h, rad) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, rad); else ctx.rect(x, y, w, h); }
   function drawCell(cx, cy, size, color, alpha, rot) {
     if (alpha <= 0.01 || size <= 0.5) return;
+    const c = shadeSet(color);
+    const s = size, R = s * 0.2;
+    const tilt = rot ? Math.sin(rot) : 0;
+    const dx = tilt * s * 0.45, dy = s * 0.12 + Math.abs(tilt) * s * 0.2;   // globina kocke
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (rot) ctx.rotate(rot * 0.6);
+    ctx.globalAlpha = alpha * 0.35; ctx.fillStyle = '#000';
+    rr(-s / 2 + s * 0.06, -s / 2 + s * 0.1, s, s, R); ctx.fill();          // mehka senca
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    if (rot) {
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.fillRect(-size / 2, -size / 2, size, size); ctx.restore();
-    } else {
-      ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
-    }
+    ctx.fillStyle = c.side;
+    rr(-s / 2 + Math.min(0, dx), -s / 2, s + Math.abs(dx), s + dy, R); ctx.fill();   // stranica (globina)
+    ctx.fillStyle = c.low; rr(-s / 2, -s / 2, s, s, R); ctx.fill();                  // spodnji rob
+    ctx.fillStyle = c.col; rr(-s / 2, -s / 2, s, s * 0.9, R); ctx.fill();            // lice kocke
+    ctx.globalAlpha = alpha * 0.55; ctx.fillStyle = c.top;
+    rr(-s / 2 + s * 0.08, -s / 2 + s * 0.06, s * 0.84, s * 0.18, R * 0.6); ctx.fill();   // svetel zgornji rob
+    ctx.restore();
   }
 
   const ease = (t) => 1 - Math.pow(1 - t, 3);

@@ -286,10 +286,16 @@ async function play(mode) {
     // Hiter in čist vstop (privzeto): predstran in znak RX v delčku sekunde zbledita, glavna stran je takoj tu.
     // Ostali prehodi ostanejo dosegljivi samo za test z ?prehod=kocke|vrtinec|skok.
     if (gate.transMode() === 'hitro') {
-      const FADE = 260;
+      // Mehak vstop: predstran se rahlo približa in zbledi, glavna stran se nežno pojavi in dvigne na svoje mesto.
+      const FADE = 720, EASE = 'cubic-bezier(.22,.61,.36,1)';
       gate.el.classList.add('leaving');
-      gate.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-out', fill: 'forwards' });
-      canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-out', fill: 'forwards' });
+      gate.el.style.pointerEvents = 'none';
+      gate.el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: FADE, easing: EASE, fill: 'forwards' });
+      canvas.animate([{ opacity: 1, transform: canvas.style.transform || 'none' }, { opacity: 0, transform: (canvas.style.transform || '') + ' scale(1.12)' }], { duration: FADE * 0.8, easing: EASE, fill: 'forwards' });
+      for (const [sel, dy, d] of [['.site-header, header', -8, 120], ['main', 14, 160]]) {
+        const n = document.querySelector(sel);
+        if (n) n.animate([{ opacity: 0, transform: `translateY(${dy}px) scale(.99)` }, { opacity: 1, transform: 'none' }], { duration: FADE, delay: d, easing: EASE, fill: 'backwards' });
+      }
       const nowF = performance.now() - t0;
       tDis = nowF; tEnd = nowF + FADE; gateSpin = { turns: 0 };
       return;
