@@ -2977,6 +2977,164 @@
       }
     },
     {
+      "id": "dailyfold",
+      "name": "DailyFold",
+      "initials": "DF",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "1.1.0",
+      "path": "https://raxdev-apps.github.io/dailyfold/",
+      "added": "2026-12-17",
+      "desc": {
+        "sl": "Dnevni nogometni tiket z 2–3 nizkimi kvotami, tržnim modelom in analizo forme. Ravni vložek 1R, forward-test, igra ali spremljanje po najvišji kvoti, statistika s kalibracijo. Brezplačno.",
+        "en": "A daily football accumulator of 2–3 low-odds picks built from a market model and form analysis. Flat 1R stake, forward test, play or track by best odds, stats with calibration. Free."
+      },
+      "screens": {
+        "desktop": "assets/screens/dailyfold.webp",
+        "mobile": "assets/screens/dailyfold-m.webp"
+      },
+      "accent": "#C04747",
+      "tint": "#160909",
+      "icon": "assets/icons/apps/dailyfold.png",
+      "page": {
+        "tagline": {
+          "sl": "Dnevni tiket brez ugibanja.",
+          "en": "A daily ticket without guessing."
+        },
+        "about": {
+          "sl": [
+            "DailyFold vsak dan iz kvot stavnic odstrani maržo, obdrži pare s kvoto 1.20–1.55 in verjetnostjo vsaj 70 %, nato jih oceni s formo, goli in počitkom (Score 0–100). V tiket pridejo 2–3 pari s Score ≥ 76. Če jih ni dovolj, je odgovor NO PLAY.",
+            "Vsak tip se shrani in obračuna po rezultatih. Igra šteje samo, kadar najvišja kvota doseže zahtevano (pošteno) kvoto, sicer se tip spremlja po pošteni kvoti. Račun igralca, ROI, Hit Rate, Max Drawdown in kalibracija so vidni v aplikaciji. Stave so na papirju, samo za analizo. 18+."
+          ],
+          "en": [
+            "Every day DailyFold strips the margin from bookmaker odds, keeps picks priced 1.20–1.55 with a probability of at least 70%, then scores them on form, goals and rest (Score 0–100). A ticket needs 2–3 picks with Score ≥ 76. If there are not enough, the answer is NO PLAY.",
+            "Every pick is logged and settled against results. A pick counts as played only when the best odds reach the required (fair) odds; otherwise it is tracked at fair odds. A player account, ROI, hit rate, max drawdown and calibration are all in the app. Paper bets, for analysis only. 18+."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Dva koraka analize",
+              "en": "Two-stage analysis"
+            },
+            "d": {
+              "sl": "Tržna verjetnost brez marže, nato forma, goli in kontekst s Score 0–100.",
+              "en": "Margin-free market probability, then form, goals and context scored 0–100."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Igra ali spremljanje",
+              "en": "Play or track"
+            },
+            "d": {
+              "sl": "Igra le pri doseženi zahtevani kvoti; vsak drug tip se spremlja po pošteni kvoti.",
+              "en": "Play only when the required odds are reached; every other pick is tracked at fair odds."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Ravni vložek 1R",
+              "en": "Flat 1R stake"
+            },
+            "d": {
+              "sl": "Brez progresij. Objavljen tiket se ne spreminja (forward-test).",
+              "en": "No progressions. A published ticket is never edited (forward test)."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Statistika in kalibracija",
+              "en": "Stats and calibration"
+            },
+            "d": {
+              "sl": "ROI, zadetnost, drawdown, pasovi Score in kvot ter dnevnik vseh tipov.",
+              "en": "ROI, hit rate, drawdown, Score and odds bands and a log of every pick."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Novosti in račun igralca",
+              "en": "Updates and player account"
+            },
+            "d": {
+              "sl": "Okno zadnjih posodobitev in ločen račun za igro in spremljanje.",
+              "en": "Latest-updates window and a separate account for play and tracking."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "RAXDEV račun in SL/EN",
+              "en": "RAXDEV account and SL/EN"
+            },
+            "d": {
+              "sl": "Prijava z Google, sinhronizacija računa v oblak, slovenščina in angleščina.",
+              "en": "Google sign-in, cloud sync of your account, Slovenian and English."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), namestljivo",
+              "en": "Phone and computer (browser), installable"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "18+",
+              "en": "18+"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.1.0",
+              "en": "1.1.0"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "welcomi360",
       "name": "Welcomi360",
       "initials": "W3",
