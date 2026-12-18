@@ -254,7 +254,7 @@
     '.rxc[data-compact] .rxc-a .rxc-av{width:calc(var(--rxc-s,40px) - 8px);height:calc(var(--rxc-s,40px) - 8px)}' +
     '.rxc[data-compact] .rxc-a .rxc-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--g-bg)}' +
     '.rxc-bot{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:14px 0 2px;padding:12px 10px 10px;border-radius:16px;border:1px solid color-mix(in srgb,#4ade80 35%,var(--p-line));background:radial-gradient(120% 90% at 50% 100%,rgba(74,222,128,.16),transparent 70%);color:var(--p-tx);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}' +
-    '.rxc-bot:hover{border-color:#4ade80;transform:translateY(-2px);box-shadow:0 10px 26px rgba(74,222,128,.18)}' +
+    '.rxc-bot:hover{border-color:#4ade80;box-shadow:0 10px 26px rgba(74,222,128,.18)}' +
     '.rxc-bot{position:relative}.rxc-botv{display:block;width:96px;height:112px;margin:-6px 0 -8px}' +
     '.rxc-botv svg{width:58px;height:64px;margin:24px 19px;filter:drop-shadow(0 4px 10px rgba(74,222,128,.35));animation:rxcBob 2.8s ease-in-out infinite}' +
     '.rxc-hi{position:absolute;left:50%;top:6px;transform:translate(14px,6px) scale(.9);opacity:0;pointer-events:none;padding:6px 10px;border-radius:12px 12px 12px 3px;background:#4ade80;color:#06210f;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(74,222,128,.3);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}' +
@@ -267,7 +267,7 @@
     '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
     '.rxc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
     '.rxc-pop .rxc-app{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:14px;border:1px solid var(--p-line);color:var(--p-tx);text-decoration:none;text-align:center;min-width:0;transition:border-color .2s,transform .2s,background .2s}' +
-    '.rxc-pop a.rxc-app:hover{border-color:var(--acc);transform:translateY(-2px)}' +
+    '.rxc-pop a.rxc-app:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 6px 18px color-mix(in srgb,var(--acc) 18%,transparent)}' +
     '.rxc-pop .rxc-app.here{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent)}' +
     '.rxc-pop .rxc-app b{font-size:12.5px;margin:2px 0 0;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.rxc-pop .rxc-app small{font-size:11px;line-height:1.25;word-break:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
@@ -278,7 +278,7 @@
     '.rxc-tx{display:flex;flex-direction:column;align-items:inherit;min-width:0;max-width:100%;gap:2px}' +
     '.rxc-list{display:grid;gap:8px}.rxc-pop .rxc-list .rxc-app{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px 26px 10px 10px}' +
     '.rxc-list .rxc-tx{align-items:flex-start}.rxc-pop .rxc-list .rxc-app b{font-size:14px;margin:0}.rxc-pop .rxc-list .rxc-app small{font-size:12px}' +
-    '.rxc-pop .rxc-list a.rxc-app:hover{transform:translateX(2px)}' +
+    '.rxc-pop .rxc-list a.rxc-app:hover{transform:none}' +
     '.rxc-here{top:50%!important;right:12px!important;margin-top:-4px}' +
     '.rxc-grid.sm .rxc-ic2{width:40px;height:40px;border-radius:11px}' +
     '.rxc-here{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}' +
@@ -389,7 +389,7 @@
     var s = document.querySelector('script[data-rx-pocket]') || document.querySelector('script[src*="rxdev-pocket-os.js"]');
     if (!s) {
       s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=11'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=12'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
       document.head.appendChild(s);
     }
     var t0 = Date.now();
@@ -467,6 +467,8 @@
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
         '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
+      // med drsenjem mini robotek ne riše (gladko drsenje tudi na šibkih telefonih)
+      pop.addEventListener('scroll', function () { window.__rxcScrollAt = performance.now(); }, { passive: true });
       box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
       if (!pop.hidden) { fitPop(pop); pop.scrollTop = keepY; mountMini(box); }
       pop.onclick = function (e) {
