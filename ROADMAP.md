@@ -102,6 +102,13 @@ Stanje: **v2.0.0** (11. 12. 2026) · stran: https://raxdev-apps.github.io/
 - Opis, 6 funkcij (svetleče kvote, igrano/spremljano, namestitev in obvestila, 4 dizajni) in različica 1.2.0 v `catalog.json`.
 - Stari posnetki brez jezika (`d01.webp`, `m01.webp` …) in `tools/goalcompound-slike.json` odstranjeni.
 
+## ✅ v4.11.0 · Mavrični prijatelji 1.3.9 (18. 12. 2026)
+- **Mavrični prijatelji** (v1.3.9) so LIVE: https://raxdev-apps.github.io/rainbowfriends/, skupina Zabavne aplikacije.
+  Digitalna knjigica z 10 zgodbicami za otroke do 5 let, barvanje, družabna igra, tisk, deluje brez povezave.
+- Predstavitvena slika in hrbet 3D škatle SL/EN (predlogi `tools/keyart-mavricni-prijatelji.html`, `tools/back-mavricni-prijatelji.html`),
+  galerija 6 + 6 posnetkov (računalnik, telefon) v `assets/products/mavricni-prijatelji/`, ikona v Google oknu, podstran z opisom.
+- RXDEV1 pomočnik pozna imena »Mavrični prijatelji«, »Rainbow Friends«, »zgodbice«, »pobarvanke«.
+
 ## ⏭ v1.10 · Dodelava po testu
 - Ostane izbrani slog vizitke (ali vsi trije kot izbira za obiskovalca).
 - Natisljiva vizitka in nalepka (PDF 85 × 55 mm, s kodo QR) za tisk.

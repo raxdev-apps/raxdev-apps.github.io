@@ -38,6 +38,7 @@
     'recovr': { names: ['recovr', 'recover'], tags: ['recovr', 'recovery'] },
     'breath': { names: ['breath', 'dihalne vaje'], tags: ['habits'] },
     'looloot': { names: ['looloot', 'loo loot', 'pooppay'], tags: [] },
+    'mavricni-prijatelji': { names: ['mavricni prijatelji', 'mavricni', 'rainbow friends', 'rainbowfriends', 'zgodbice', 'pobarvanke', 'otroske zgodbice', 'pravljice'], tags: [] },
   };
 
   const pick = (v, l) => (v == null ? '' : typeof v === 'string' ? v : v[l] || v.sl || v.en || '');

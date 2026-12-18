@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "4.10.0",
+    "version": "4.11.0",
     "newDays": 0
   },
   "types": {
@@ -4061,7 +4061,7 @@
       "category": "zabava",
       "type": "fun",
       "status": "live",
-      "version": "1.3.8",
+      "version": "1.3.9",
       "path": "https://raxdev-apps.github.io/rainbowfriends/",
       "added": "2026-12-18",
       "desc": {
@@ -4074,7 +4074,301 @@
       },
       "accent": "#F59E0B",
       "tint": "#2A200E",
-      "icon": "assets/icons/apps/mavricni-prijatelji.png"
+      "icon": "assets/icons/apps/mavricni-prijatelji.png",
+      "cover": {
+        "sl": "assets/products/mavricni-prijatelji/keyart-sl.webp",
+        "en": "assets/products/mavricni-prijatelji/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/mavricni-prijatelji/keyart-sl.webp",
+          "en": "assets/products/mavricni-prijatelji/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Zgodbice, ki oživijo.",
+          "en": "Stories that come alive."
+        },
+        "about": {
+          "sl": [
+            "Mavrični prijatelji so digitalna knjigica z desetimi toplimi zgodbicami o šestih živalskih prijateljih: Rubi, Oli, Lulu, Pino, Milo in Bruno. Vsaka zgodbica ima ilustracijo, besedilo za skupno branje, glasovno pripoved, vprašanje za pogovor in nauk.",
+            "Otrok liki pobarva kar v aplikaciji ali pa starši pobarvanke natisnejo na A4 za prave barvice. Zraven sta družabna igra Pot skozi Mavrični travnik z barvno kocko in diploma »Mali prijatelj barv«. Ko vse prenesete, vklopite letalski način in uživajte brez povezave."
+          ],
+          "en": [
+            "Rainbow Friends is a digital storybook with ten warm stories about six animal friends: Rubi, Oli, Lulu, Pino, Milo and Bruno. Every story has an illustration, text to read together, voice narration, a question to talk about and a lesson.",
+            "Children colour the friends right in the app, or parents print the colouring pages on A4 for real crayons. There is also the board game A Path through the Rainbow Meadow with a colour die, and a 'Little Friend of Colours' diploma. Download everything, switch on airplane mode and enjoy it offline."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "10 zgodbic z glasom",
+              "en": "10 narrated stories"
+            },
+            "d": {
+              "sl": "Ilustracija, besedilo za skupno branje in topla glasovna pripoved, 1–2 minuti.",
+              "en": "Illustration, text to read together and a warm voice, 1–2 minutes each."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Digitalno barvanje",
+              "en": "Digital colouring"
+            },
+            "d": {
+              "sl": "Kantica barva samo znotraj črt, barvica za drobne dele. Sliko shraniš ali natisneš.",
+              "en": "The bucket stays inside the lines, the crayon does the details. Save or print the picture."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Družabna igra",
+              "en": "Board game"
+            },
+            "d": {
+              "sl": "Pot skozi Mavrični travnik: 24 polj, barvna kocka, 1–4 igralci na eni napravi.",
+              "en": "A path through the Rainbow Meadow: 24 squares, a colour die, 1–4 players on one device."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Natisni na A4",
+              "en": "Print on A4"
+            },
+            "d": {
+              "sl": "Zgodbice, pobarvanke, barvni ključ in diploma z otrokovim imenom.",
+              "en": "Stories, colouring pages, a colour key and a diploma with the child's name."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Brez povezave",
+              "en": "Works offline"
+            },
+            "d": {
+              "sl": "Prenesi, vklopi letalski način in uživaj. Deluje na telefonu, tablici in računalniku.",
+              "en": "Download, switch on airplane mode and enjoy. Runs on phone, tablet and computer."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Ena koda, vse zgodbice",
+              "en": "One code, every story"
+            },
+            "d": {
+              "sl": "Prva zgodbica je brezplačna. Koda odklene celotno zbirko za vedno na eni napravi.",
+              "en": "The first story is free. A code unlocks the whole collection for life on one device."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "Digitalna knjigica in igra",
+              "en": "Digital storybook and game"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "Do 5 let",
+              "en": "Up to 5"
+            }
+          },
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica, računalnik; deluje tudi brez povezave",
+              "en": "Phone, tablet, computer; also works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezik",
+              "en": "Language"
+            },
+            "v": {
+              "sl": "Slovenščina",
+              "en": "Slovenian"
+            }
+          },
+          {
+            "k": {
+              "sl": "Dostop",
+              "en": "Access"
+            },
+            "v": {
+              "sl": "Prva zgodbica brezplačno, celotna zbirka s kodo",
+              "en": "First story free, full collection with a code"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.3.9",
+              "en": "1.3.9"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d01-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d02-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Knjižnica desetih zgodbic",
+              "en": "Library of ten stories"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d03-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Zgodbica kot digitalna knjigica",
+              "en": "A story as a digital book"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d04-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Barvanje s kantico in barvico",
+              "en": "Colouring with bucket and crayon"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d05-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Družabna igra Pot skozi Mavrični travnik",
+              "en": "Board game: Path through the Rainbow Meadow"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d06-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tapni in risba oživi",
+              "en": "Tap and the drawing comes alive"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m01-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon na telefonu",
+              "en": "Start screen on a phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m02-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prenesi za letalski način",
+              "en": "Download for airplane mode"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m03-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zgodbica Pino in velik skok čez potok",
+              "en": "The story of Pino's big jump"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m04-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Barvanje na telefonu",
+              "en": "Colouring on a phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m05-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Barvna kocka in igralci",
+              "en": "Colour die and players"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m06-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pobarvanka pred in po",
+              "en": "Colouring page before and after"
+            }
+          }
+        ]
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/mavricni-prijatelji/back-sl.webp",
+          "en": "assets/products/mavricni-prijatelji/back-en.webp"
+        }
+      }
     }
   ],
   "banner": {
