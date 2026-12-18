@@ -10,6 +10,8 @@ import { h, pageUrl } from './render.js';
 import { faceHTML, ensureBoxCss, preloadBoxes } from './boxfaces.js';
 // 3D pregled škatle se naloži šele ob prvem kliku (stran ostane hitra).
 const openBox = (p, o) => import('./boxview.js').then((m) => m.openBox(p, o));
+// 3D pregled se pripravi vnaprej (v mirovanju), da se ob kliku odpre takoj.
+(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => { import('./boxview.js').catch(() => {}); }, { timeout: 4000 });
 import { local, KEYS } from './store.js';
 
 const finePtr = matchMedia('(hover: hover) and (pointer: fine)');
