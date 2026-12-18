@@ -403,7 +403,7 @@
     var b = q(box, '.rxc-bot');
     if (b) b.addEventListener('touchstart', function () { b.classList.add('hi'); try { window.RAXDEV_POCKET_OS && window.RAXDEV_POCKET_OS.waveMini(); } catch (e) { /* prezri */ } setTimeout(function () { b.classList.remove('hi'); }, 2200); }, { passive: true });
   }
-  function paintHub() { mounts.forEach(function (b) { var h = q(b, '.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
+  function paintHub() { mounts.forEach(function (b) { var h = q(b, '.rxc-hub'); if (h && h.__html !== hubHtml) { h.__html = hubHtml; h.innerHTML = hubHtml; } }); }
   function loadHub() {
     if (!user || (hubAt && Date.now() - hubAt < 60000)) return;
     hubAt = Date.now();
@@ -479,6 +479,7 @@
       var open = oldPop && !oldPop.hidden;
       var keepY = oldPop ? oldPop.scrollTop : 0;
       if (!user) {
+        box.__key = '';
         if (box.__wrap) box.__wrap.replaceChildren();
         box.innerHTML = opt.compact
           ? '<button type="button" class="rxc-g rxc-ic" aria-label="' + esc(L.login) + '" title="' + esc(L.login + ' – ' + L.hint) + '">' + G + '</button>'
@@ -486,6 +487,14 @@
         box.firstChild.onclick = signIn;
         return;
       }
+      var key = [user.id, p.name, p.email, p.avatar, L.login, box.dataset.theme, opt.compact ? 1 : 0, opt.hubOnly ? 1 : 0].join('|');
+      if (box.__key === key && oldPop && box.querySelector('.rxc-a')) {
+        [].forEach.call(box.querySelectorAll('.rxc-dot'), function (d) { d.dataset.s = status.state; });
+        [].forEach.call(oldPop.querySelectorAll('.rxc-dot'), function (d) { d.dataset.s = status.state; });
+        var stx = oldPop.querySelector('.rxc-st'); if (stx && stx.lastChild && stx.lastChild.nodeType === 3) stx.lastChild.nodeValue = statusText();
+        return;
+      }
+      box.__key = key;
       box.innerHTML = '<button type="button" class="rxc-a" aria-haspopup="true" aria-label="' + esc(L.account + ': ' + p.email) + '">' + avatar(p) +
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
