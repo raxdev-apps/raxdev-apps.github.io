@@ -3,7 +3,8 @@
  * Samodejno pridobi user_id iz baze in se prilagodi obstoječim stolpcem v `agent_logs` in `approvals`.
  */
 
-const SUPABASE_BASE_URL = "https://nokzwxurhvsjpsuhzglb.supabase.co";
+// Skupni RX Portal projekt (raxdev). Naslov je namenoma vpisan tu, da stara skrivnost SUPABASE_URL ne preusmeri bota nazaj.
+const SUPABASE_BASE_URL = (process.env.SUPABASE_URL || "https://aruqrtbptaypfivhpoxe.supabase.co").trim().replace(/\/+$/, "");
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
