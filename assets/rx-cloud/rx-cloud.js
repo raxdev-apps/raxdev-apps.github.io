@@ -389,11 +389,11 @@
     var s = document.querySelector('script[data-rx-pocket]') || document.querySelector('script[src*="rxdev-pocket-os.js"]');
     if (!s) {
       s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=8'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=9'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
       document.head.appendChild(s);
     }
     var t0 = Date.now();
-    (function wait() { if (window.RAXDEV_POCKET_OS) cb(); else if (Date.now() - t0 < 15000) setTimeout(wait, 120); })();
+    (function wait() { if (window.RAXDEV_POCKET_OS) cb(); else if (Date.now() - t0 < 30000) setTimeout(wait, 150); })();
   }
   function mountMini(box) {
     var v = box.querySelector('.rxc-botv'); if (!v) return;
