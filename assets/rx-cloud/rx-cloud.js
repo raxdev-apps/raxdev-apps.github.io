@@ -396,14 +396,14 @@
     (function wait() { if (window.RAXDEV_POCKET_OS) cb(); else if (Date.now() - t0 < 30000) setTimeout(wait, 150); })();
   }
   function mountMini(box) {
-    var v = box.querySelector('.rxc-botv'); if (!v) return;
+    var v = q(box, '.rxc-botv'); if (!v) return;
     loadPocket(function () {
       try { if (window.RAXDEV_POCKET_OS.mountMini) window.RAXDEV_POCKET_OS.mountMini(v); } catch (e) { /* ostane slika */ }
     });
-    var b = box.querySelector('.rxc-bot');
+    var b = q(box, '.rxc-bot');
     if (b) b.addEventListener('touchstart', function () { b.classList.add('hi'); try { window.RAXDEV_POCKET_OS && window.RAXDEV_POCKET_OS.waveMini(); } catch (e) { /* prezri */ } setTimeout(function () { b.classList.remove('hi'); }, 2200); }, { passive: true });
   }
-  function paintHub() { mounts.forEach(function (b) { var h = b.querySelector('.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
+  function paintHub() { mounts.forEach(function (b) { var h = q(b, '.rxc-hub'); if (h) h.innerHTML = hubHtml; }); }
   function loadHub() {
     if (!user || (hubAt && Date.now() - hubAt < 60000)) return;
     hubAt = Date.now();
@@ -435,6 +435,30 @@
     render();
   }
   // Okno se konča vsaj 88 px nad dnom zaslona (spodnje ikone aplikacij ostanejo vidne) in drsi samo znotraj sebe.
+  function q(box, sel) { return box.querySelector(sel) || (box.__wrap ? box.__wrap.querySelector(sel) : null); }
+  // Okno »plava« nad celo stranjo (v <body>), zato ga glava ali vsebina aplikacije ne more prekriti.
+  function floatPop(box) {
+    if (box.classList.contains('rxc-modal')) return;
+    var pop = box.querySelector('.rxc-pop'); if (!pop) return;
+    var w = box.__wrap;
+    if (!w || !w.isConnected) {
+      w = document.createElement('div'); w.className = 'rxc rxc-wrap';
+      w.style.cssText = 'position:fixed;z-index:2147483000;pointer-events:none;margin:0;padding:0;border:0;background:none;display:block';
+      document.body.appendChild(w); box.__wrap = w;
+    }
+    w.dataset.theme = box.dataset.theme || '';
+    if (box.dataset.compact) w.dataset.compact = '1'; else delete w.dataset.compact;
+    w.replaceChildren(pop); pop.style.pointerEvents = 'auto';
+    placeWrap(box);
+  }
+  function placeWrap(box) {
+    var w = box.__wrap; if (!w) return;
+    var r = box.getBoundingClientRect();
+    w.style.left = r.left + 'px'; w.style.top = r.top + 'px'; w.style.width = r.width + 'px'; w.style.height = r.height + 'px';
+    w.style.visibility = r.width || r.height ? '' : 'hidden';
+  }
+  function reflow() { mounts.forEach(function (b) { var p = q(b, '.rxc-pop'); if (p && !p.hidden) { placeWrap(b); fitPop(p); } }); }
+  window.addEventListener('scroll', reflow, { passive: true, capture: true });
   function fitPop(pop) {
     try {
       pop.style.maxHeight = '';
@@ -444,17 +468,18 @@
       pop.style.maxHeight = Math.max(240, room) + 'px';
     } catch (e) { /* prezri */ }
   }
-  window.addEventListener('resize', function () { mounts.forEach(function (b) { var p = b.querySelector('.rxc-pop'); if (p && !p.hidden) fitPop(p); }); });
+  window.addEventListener('resize', reflow);
   function render() {
     var p = user ? profile() : null;
     mounts.forEach(function (box) {
       box.dataset.theme = theme();
       if (opt.compact) box.dataset.compact = '1';
       if (opt.size) box.style.setProperty('--rxc-s', opt.size + 'px');
-      var oldPop = box.querySelector('.rxc-pop');
+      var oldPop = q(box, '.rxc-pop');
       var open = oldPop && !oldPop.hidden;
       var keepY = oldPop ? oldPop.scrollTop : 0;
       if (!user) {
+        if (box.__wrap) box.__wrap.replaceChildren();
         box.innerHTML = opt.compact
           ? '<button type="button" class="rxc-g rxc-ic" aria-label="' + esc(L.login) + '" title="' + esc(L.login + ' – ' + L.hint) + '">' + G + '</button>'
           : '<button type="button" class="rxc-g" title="' + esc(L.hint) + '">' + G + '<span>' + esc(L.login) + '</span></button>';
@@ -466,11 +491,12 @@
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
         '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
-      var pop = box.querySelector('.rxc-pop');
+      floatPop(box);
+      var pop = q(box, '.rxc-pop');
       // med drsenjem mini robotek ne riše (gladko drsenje tudi na šibkih telefonih)
       pop.addEventListener('scroll', function () { window.__rxcScrollAt = performance.now(); }, { passive: true });
-      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
-      if (!pop.hidden) { fitPop(pop); pop.scrollTop = keepY; mountMini(box); }
+      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { placeWrap(box); fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
+      if (!pop.hidden) { placeWrap(box); fitPop(pop); pop.scrollTop = keepY; mountMini(box); }
       pop.onclick = function (e) {
         e.stopPropagation();
         var a = e.target.closest('[data-a]'); if (!a) return;
@@ -481,7 +507,7 @@
       };
     });
   }
-  document.addEventListener('click', function () { mounts.forEach(function (b) { var p = b.querySelector('.rxc-pop'); if (p) p.hidden = true; }); });
+  document.addEventListener('click', function () { mounts.forEach(function (b) { var p = q(b, '.rxc-pop'); if (p) p.hidden = true; }); });
 
   function askConflict(local, cloud, cloudAt) {
     conflictOpen = true;
@@ -504,7 +530,7 @@
   }
   /* ---------- izbris računa (funkcija public.delete_my_account v bazi) ---------- */
   function askDelete() {
-    mounts.forEach(function (b) { var p = b.querySelector('.rxc-pop'); if (p) p.hidden = true; });
+    mounts.forEach(function (b) { var p = q(b, '.rxc-pop'); if (p) p.hidden = true; });
     var wrap = document.createElement('div'); wrap.className = 'rxc rxc-modal'; wrap.dataset.theme = theme();
     wrap.innerHTML = '<div class="rxc-pop" role="dialog" aria-modal="true"><b>' + esc(L.delT) + '</b><small style="word-break:normal">' + esc(L.delP) + '</small>' +
       '<div class="rxc-row" style="margin-top:16px"><button type="button" class="rxc-btn" data-k="no">' + esc(L.no) + '</button><button type="button" class="rxc-btn dng" data-k="yes">' + esc(L.delYes) + '</button></div></div>';
@@ -553,8 +579,8 @@
       }
       if (!to && shown.indexOf(holder.parentNode) < 0) to = shown[0] || null;
       if (to && holder.parentNode !== to) {
-        var pop = holder.querySelector('.rxc-pop'), y = pop ? popY : 0;
-        to.appendChild(holder); if (pop) pop.scrollTop = y;
+        var pop = holder.firstChild ? q(holder.firstChild, '.rxc-pop') : null, y = pop ? pop.scrollTop : 0;
+        to.appendChild(holder); if (pop) { pop.scrollTop = y; if (holder.firstChild) placeWrap(holder.firstChild); }
       }
       if (holder.firstChild && holder.firstChild.dataset.theme !== theme()) render();
     }
