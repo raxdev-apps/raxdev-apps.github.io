@@ -4357,6 +4357,13 @@
         "back": {
           "sl": "assets/products/mavricni-prijatelji/back-sl.webp",
           "en": "assets/products/mavricni-prijatelji/back-en.webp"
+        },
+        "theme": {
+          "side": "linear-gradient(90deg,#E53935 0 7%,#F57C00 0 14%,#FBC02D 0 21%,#43A047 0 28%,#1E88E5 0 35%,#795548 0 42%,transparent 42%),linear-gradient(180deg,#8fd3ff 0%,#cfeeff 30%,#fff3d6 65%,#a7e08a 88%,#6fc25a 100%)",
+          "top": "linear-gradient(180deg,#E53935 0 6%,#F57C00 0 12%,#FBC02D 0 18%,#43A047 0 24%,#1E88E5 0 30%,#795548 0 36%,transparent 36%),linear-gradient(90deg,#bfe6ff,#fff3d6 55%,#ffe2a8)",
+          "fg": "#2b2016",
+          "ac": "#E8590C",
+          "mu": "#6b5440"
         }
       }
     }

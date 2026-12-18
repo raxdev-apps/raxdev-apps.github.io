@@ -56,6 +56,15 @@ export const BOX_CSS = `
 .rxbox .rb-lg{font:700 calc(var(--bd) * .3)/1 var(--f-mono,monospace);letter-spacing:.42em}
 .rxbox .rb-tn{font:600 calc(var(--bd) * .24)/1 var(--f-head,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rxbox .rb-tm{font:500 calc(var(--bd) * .18)/1 var(--f-mono,monospace);letter-spacing:.08em;white-space:nowrap}
+
+/* svetla tema škatle (p.box.theme): lastno ozadje robov, zgoraj in spodaj ter temno besedilo */
+.rxbox .rb-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.rxbox .lt .ew{color:var(--lt-fg,#2b2016);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.rxbox .lt .eg{color:var(--lt-ac,#F57C00);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.rxbox .lt .em{color:var(--lt-mu,#7a644c);text-shadow:none}
+.rxbox .lt.rb-sp::before,.rxbox .lt.rb-sp::after{display:none}
+.rxbox .lt .rb-sx{background:rgba(255,255,255,.75);border-color:var(--lt-ac,#F57C00);box-shadow:0 2px 6px rgba(120,70,10,.18)}
+.rxbox .lt.rb-tp{border-color:transparent}
 `;
 
 let cssDone = false;
@@ -106,9 +115,14 @@ export function faceHTML(p, o = {}) {
         <ul class="rb-ul">${feats.map((f) => `<li class="em"><b class="ew">${esc(pick(f.t))}</b>${esc(pick(f.d))}</li>`).join('')}</ul>
         <span class="rb-bt"><span class="rb-mt em">RAXDEV · raxdev-apps.github.io<br>${esc(tx.devices)} · ${esc(ver)}<br>© ${new Date().getFullYear()} RAXDEV</span><span class="rb-bc">${barcode(p.id)}</span></span>
       </span>` + shade;
-  const side = `<span class="rb-sp"><span class="rb-sx eg">RX</span><span class="rb-sn"><b class="ew" style="--sl:${Math.max(4, spine.length)}">${esc(spine)}</b></span></span>` + shade;
-  const top = `<span class="rb-tp"><span class="rb-lg ew">RAXDEV</span><span class="rb-tn eg">${esc(p.name)}</span></span>` + shade;
-  const bottom = `<span class="rb-tp dn"><span class="rb-tm em">${esc(tx.made)}</span><span class="rb-tm em">${esc(ver)}</span></span>` + shade;
+  const th = (p.box && p.box.theme) || null;
+  const lt = th ? ' lt' : '';
+  const ltv = th ? ` style="--lt-fg:${esc(th.fg || '')};--lt-ac:${esc(th.ac || '')};--lt-mu:${esc(th.mu || '')}"` : '';
+  const bgS = th && th.side ? `<span class="rb-bg" style="background:${esc(th.side)}"></span>` : '';
+  const bgT = th && th.top ? `<span class="rb-bg" style="background:${esc(th.top)}"></span>` : '';
+  const side = bgS + `<span class="rb-sp${lt}"${ltv}><span class="rb-sx eg">RX</span><span class="rb-sn"><b class="ew" style="--sl:${Math.max(4, spine.length)}">${esc(spine)}</b></span></span>` + shade;
+  const top = bgT + `<span class="rb-tp${lt}"${ltv}><span class="rb-lg ew">RAXDEV</span><span class="rb-tn eg">${esc(p.name)}</span></span>` + shade;
+  const bottom = bgT + `<span class="rb-tp dn${lt}"${ltv}><span class="rb-tm em">${esc(tx.made)}</span><span class="rb-tm em">${esc(ver)}</span></span>` + shade;
   return { f: front, k: back, l: side, r: side, t: top, u: bottom };
 }
 
