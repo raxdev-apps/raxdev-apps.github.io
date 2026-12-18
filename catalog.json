@@ -4061,12 +4061,12 @@
       "category": "zabava",
       "type": "fun",
       "status": "live",
-      "version": "1.3.9",
+      "version": "1.5.1",
       "path": "https://raxdev-apps.github.io/rainbowfriends/",
       "added": "2026-12-18",
       "desc": {
-        "sl": "10 toplih zgodbic za otroke do 5 let: poslušaš, bereš, pobarvaš in zaigraš. Deluje tudi brez povezave.",
-        "en": "10 warm stories for children up to 5: listen, read, colour and play. Works offline too."
+        "sl": "10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, zaigraj Spomin in zbiraj nalepke. Deluje tudi brez povezave.",
+        "en": "10 warm stories for children up to 5: listen, colour, play Memory and collect stickers. Works offline too."
       },
       "screens": {
         "desktop": "assets/screens/mavricni-prijatelji.webp",
@@ -4091,11 +4091,11 @@
         "about": {
           "sl": [
             "Mavrični prijatelji so digitalna knjigica z desetimi toplimi zgodbicami o šestih živalskih prijateljih: Rubi, Oli, Lulu, Pino, Milo in Bruno. Vsaka zgodbica ima ilustracijo, besedilo za skupno branje, glasovno pripoved, vprašanje za pogovor in nauk.",
-            "Otrok liki pobarva kar v aplikaciji ali pa starši pobarvanke natisnejo na A4 za prave barvice. Zraven sta družabna igra Pot skozi Mavrični travnik z barvno kocko in diploma »Mali prijatelj barv«. Ko vse prenesete, vklopite letalski način in uživajte brez povezave."
+            "Otrok liki pobarva kar v aplikaciji ali pa starši pobarvanke natisnejo na A4 za prave barvice. Zraven sta družabna igra Pot skozi Mavrični travnik in igra Spomin, za vsak uspeh otrok dobi nalepko v albumu, svojo pobarvanko pa lahko na kartici pošlje babici. Na koncu ga čaka diploma z njegovim imenom. Ko vse prenesete, vklopite letalski način in uživajte brez povezave."
           ],
           "en": [
             "Rainbow Friends is a digital storybook with ten warm stories about six animal friends: Rubi, Oli, Lulu, Pino, Milo and Bruno. Every story has an illustration, text to read together, voice narration, a question to talk about and a lesson.",
-            "Children colour the friends right in the app, or parents print the colouring pages on A4 for real crayons. There is also the board game A Path through the Rainbow Meadow with a colour die, and a 'Little Friend of Colours' diploma. Download everything, switch on airplane mode and enjoy it offline."
+            "Children colour the friends right in the app, or parents print the colouring pages on A4 for real crayons. There is the board game A Path through the Rainbow Meadow and a Memory game, every success earns a sticker in the album, and a colouring page can be sent to grandma on a card. At the end there is a diploma with the child's name. Download everything, switch on airplane mode and enjoy it offline."
           ]
         },
         "features": [
@@ -4117,30 +4117,41 @@
               "en": "Digital colouring"
             },
             "d": {
-              "sl": "Kantica barva samo znotraj črt, barvica za drobne dele. Sliko shraniš ali natisneš.",
-              "en": "The bucket stays inside the lines, the crayon does the details. Save or print the picture."
+              "sl": "Kantica barva samo znotraj črt, z zoomom za drobne dele. 10 pobarvank za barvanje ali tisk.",
+              "en": "The bucket stays inside the lines, with zoom for small details. 10 pages to colour or print."
             }
           },
           {
             "icon": "users",
             "t": {
-              "sl": "Družabna igra",
-              "en": "Board game"
+              "sl": "Dve igri",
+              "en": "Two games"
             },
             "d": {
-              "sl": "Pot skozi Mavrični travnik: 24 polj, barvna kocka, 1–4 igralci na eni napravi.",
-              "en": "A path through the Rainbow Meadow: 24 squares, a colour die, 1–4 players on one device."
+              "sl": "Pot skozi Mavrični travnik z barvno kocko in Spomin s tremi stopnjami, sam ali v dvoje.",
+              "en": "The Rainbow Meadow board game with a colour die and Memory with three levels, solo or for two."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Album nalepk",
+              "en": "Sticker album"
+            },
+            "d": {
+              "sl": "16 nalepk za poslušane zgodbice, pobarvanke in igre. Vsaka nova pride s konfeti.",
+              "en": "16 stickers for stories, colouring and games. Each new one arrives with confetti."
             }
           },
           {
             "icon": "job",
             "t": {
-              "sl": "Natisni na A4",
-              "en": "Print on A4"
+              "sl": "Diploma in kartica",
+              "en": "Diploma and card"
             },
             "d": {
-              "sl": "Zgodbice, pobarvanke, barvni ključ in diploma z otrokovim imenom.",
-              "en": "Stories, colouring pages, a colour key and a diploma with the child's name."
+              "sl": "Diploma z imenom v štirih različicah in kartica za babico, ki jo pošlješ po Viberju ali natisneš.",
+              "en": "A named diploma in four versions and a card for grandma to send via Viber or print."
             }
           },
           {
@@ -4150,19 +4161,8 @@
               "en": "Works offline"
             },
             "d": {
-              "sl": "Prenesi, vklopi letalski način in uživaj. Deluje na telefonu, tablici in računalniku.",
-              "en": "Download, switch on airplane mode and enjoy. Runs on phone, tablet and computer."
-            }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "Ena koda, vse zgodbice",
-              "en": "One code, every story"
-            },
-            "d": {
-              "sl": "Prva zgodbica je brezplačna. Koda odklene celotno zbirko za vedno na eni napravi.",
-              "en": "The first story is free. A code unlocks the whole collection for life on one device."
+              "sl": "Prenesi, vklopi letalski način in uživaj. Prva zgodbica je brezplačna, koda odklene vse.",
+              "en": "Download, switch on airplane mode and enjoy. The first story is free, a code unlocks it all."
             }
           }
         ],
@@ -4213,8 +4213,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "1.3.9",
-              "en": "1.3.9"
+              "sl": "1.5.1",
+              "en": "1.5.1"
             }
           }
         ],
@@ -4276,13 +4276,46 @@
           },
           {
             "src": {
-              "sl": "assets/products/mavricni-prijatelji/d06-sl.webp",
-              "en": "assets/products/mavricni-prijatelji/d06-en.webp"
+              "sl": "assets/products/mavricni-prijatelji/d07-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d07-en.webp"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Tapni in risba oživi",
-              "en": "Tap and the drawing comes alive"
+              "sl": "Igra Spomin",
+              "en": "Memory game"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d08-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nova nalepka v albumu",
+              "en": "A new sticker in the album"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d09-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d09-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kartica za babico",
+              "en": "A card for grandma"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/d10-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/d10-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Diploma z imenom",
+              "en": "Diploma with the child's name"
             }
           },
           {
@@ -4342,13 +4375,46 @@
           },
           {
             "src": {
-              "sl": "assets/products/mavricni-prijatelji/m06-sl.webp",
-              "en": "assets/products/mavricni-prijatelji/m06-en.webp"
+              "sl": "assets/products/mavricni-prijatelji/m07-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m07-en.webp"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Pobarvanka pred in po",
-              "en": "Colouring page before and after"
+              "sl": "Spomin na telefonu",
+              "en": "Memory on a phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m08-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nalepka za kartico",
+              "en": "Sticker for the card"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m09-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kartica za babico",
+              "en": "A card for grandma"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/mavricni-prijatelji/m10-sl.webp",
+              "en": "assets/products/mavricni-prijatelji/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Diploma na telefonu",
+              "en": "Diploma on a phone"
             }
           }
         ]

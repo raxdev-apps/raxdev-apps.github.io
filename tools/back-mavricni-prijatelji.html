@@ -45,11 +45,11 @@ body{position:relative;font-family:Nu;color:#3a2a1c;background:radial-gradient(7
 <script>
 const L=new URLSearchParams(location.search).get('lang')||'sl';
 const T={sl:{tg:'Zgodbice, ki oživijo.',lead:'Digitalna knjigica z 10 toplimi zgodbicami za otroke do 5 let. Deluje tudi brez povezave.',h3:'KAJ PONUJA',
- f:[['#E53935','10 zgodbic z glasom','Ilustracija, besedilo za skupno branje in topla pripoved.'],['#F57C00','Digitalno barvanje','Kantica barva samo znotraj črt, barvica za drobne dele.'],['#43A047','Družabna igra','Pot skozi Mavrični travnik z barvno kocko za 1–4 igralce.'],['#1E88E5','Natisni na A4','Zgodbice, pobarvanke, barvni ključ in diploma.']],
- meta:'Telefon · tablica · računalnik  ·  LIVE v1.3  ·  © 2026 RAXDEV'},
+ f:[['#E53935','10 zgodbic z glasom','Ilustracija, besedilo za skupno branje in topla pripoved.'],['#F57C00','Digitalno barvanje','Kantica barva samo znotraj črt, barvica za drobne dele.'],['#43A047','Dve igri','Mavrični travnik z barvno kocko in Spomin s prijatelji in barvami.'],['#1E88E5','Nalepke, diploma, kartica','Album 16 nalepk, diploma z imenom in kartica za babico.']],
+ meta:'Telefon · tablica · računalnik  ·  LIVE v1.5  ·  © 2026 RAXDEV'},
  en:{tg:'Stories that come alive.',lead:'A digital storybook with 10 warm stories for children up to 5. Works offline too.',h3:'WHAT’S INSIDE',
- f:[['#E53935','10 narrated stories','Illustration, text to read together and a warm voice.'],['#F57C00','Digital colouring','The bucket stays inside the lines, the crayon does the details.'],['#43A047','Board game','A path through the Rainbow Meadow with a colour die for 1–4 players.'],['#1E88E5','Print on A4','Stories, colouring pages, colour key and a diploma.']],
- meta:'Phone · tablet · computer  ·  LIVE v1.3  ·  © 2026 RAXDEV'}}[L];
+ f:[['#E53935','10 narrated stories','Illustration, text to read together and a warm voice.'],['#F57C00','Digital colouring','The bucket stays inside the lines, the crayon does the details.'],['#43A047','Two games','The Rainbow Meadow board game and a Memory game with friends and colours.'],['#1E88E5','Stickers, diploma, card','A 16-sticker album, a named diploma and a card for grandma.']],
+ meta:'Phone · tablet · computer  ·  LIVE v1.5  ·  © 2026 RAXDEV'}}[L];
 tg.textContent=T.tg; lead.textContent=T.lead; h3.textContent=T.h3; meta.textContent=T.meta;
 ul.innerHTML=T.f.map(f=>`<li style="--c:${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></li>`).join('');
 let w=[2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,2,3,1,1,2,1,3,1,2,1,1,2,3,1];
