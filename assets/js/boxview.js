@@ -1,4 +1,4 @@
-// v1.0 · 3D pregled škatle izdelka (klik na + v vrtiljaku).
+// v1.1 · 3D pregled škatle izdelka (klik na + v vrtiljaku).
 // Velika škatla z vgraviranimi napisi na vseh šestih stranicah: sama se počasi vrti, z miško ali prstom jo obračaš.
 // Zraven sta opis izdelka in gumb na predstavitveno podstran. Vse je CSS 3D (en element, samo transform),
 // animacija teče samo, ko je okno odprto, zato stran ostane hitra.
@@ -28,12 +28,12 @@ const CSS = `
 .bxv-box{position:absolute;left:50%;top:50%;width:var(--bw);height:var(--bh);margin:calc(var(--bh) / -2) 0 0 calc(var(--bw) / -2);transform-style:preserve-3d;will-change:transform}
 .bxv-box>i{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bxv-f,.bxv-k{inset:0}
-.bxv-f{transform:translateZ(calc(var(--bd) / 2));border-radius:8px}
-.bxv-k{transform:rotateY(180deg) translateZ(calc(var(--bd) / 2));border-radius:8px}
-.bxv-l,.bxv-r{top:0;left:50%;width:var(--bd);height:100%;margin-left:calc(var(--bd) / -2)}
+.bxv-f{transform:translateZ(calc(var(--bd) / 2))}
+.bxv-k{transform:rotateY(180deg) translateZ(calc(var(--bd) / 2))}
+.bxv-l,.bxv-r{top:-1px;left:50%;width:calc(var(--bd) + 2px);height:calc(100% + 2px);margin-left:calc((var(--bd) + 2px) / -2)}
 .bxv-l{transform:rotateY(-90deg) translateZ(calc(var(--bw) / 2))}
 .bxv-r{transform:rotateY(90deg) translateZ(calc(var(--bw) / 2))}
-.bxv-t,.bxv-u{left:0;top:50%;width:100%;height:var(--bd);margin-top:calc(var(--bd) / -2)}
+.bxv-t,.bxv-u{left:-1px;top:50%;width:calc(100% + 2px);height:calc(var(--bd) + 2px);margin-top:calc((var(--bd) + 2px) / -2)}
 .bxv-t{transform:rotateX(90deg) translateZ(calc(var(--bh) / 2))}
 .bxv-u{transform:rotateX(-90deg) translateZ(calc(var(--bh) / 2))}
 /* Plošča z opisom */
@@ -67,6 +67,7 @@ html.bxv-on{overflow:hidden}
 .bxv-nav[hidden]{display:none}
 .bxv-cnt{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:600 12px var(--f-mono,monospace);letter-spacing:.12em;color:rgba(243,241,234,.55)}
 .bxv-box.sw{transition:opacity .16s ease}.bxv-box.sw.out{opacity:0}
+.bxv-box.wait{opacity:0}
 @media (max-width:860px){.bxv-nav{width:44px;height:44px;margin-top:-22px}}
 `;
 
@@ -88,6 +89,13 @@ const INLINE_CSS = `
 let root, stage, box, faces = {}, info, raf = 0, last = 0, lastFocus = null;
 let yaw = -28, pitch = -12, vyaw = 0, vpitch = 0, auto = true, dragging = false, idleAt = 0, target = null;
 
+const clampV = (v, m) => Math.max(-m, Math.min(m, v));
+// Počaka, da so slike na ploskvah dekodirane (največ ms), da se škatla pokaže cela naenkrat.
+function ready(node, ms = 450) {
+  const ims = [...node.querySelectorAll('img')];
+  const all = Promise.all(ims.map((im) => (im.decode ? im.decode() : Promise.resolve()).catch(() => {})));
+  return Promise.race([all, new Promise((r) => setTimeout(r, ms))]);
+}
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
 function build() {
@@ -126,10 +134,16 @@ function build() {
     const now = performance.now(), dt = Math.max(1, now - lt);
     const dx = e.clientX - px, dy = e.clientY - py;
     yaw += dx * 0.4; pitch = Math.max(-70, Math.min(70, pitch - dy * 0.3));
-    vyaw = (dx * 0.4) / dt * 16; vpitch = (-dy * 0.3) / dt * 16;
+    // glajena hitrost (stopinj na 16 ms), omejena, da hiter zamah ne vrže škatle naokoli
+    const k = Math.min(1, dt / 40);
+    vyaw = clampV(vyaw * (1 - k) + ((dx * 0.4) / Math.max(dt, 8)) * 16 * k, 6);
+    vpitch = clampV(vpitch * (1 - k) + ((-dy * 0.3) / Math.max(dt, 8)) * 16 * k, 4);
     px = e.clientX; py = e.clientY; lt = now;
   });
-  const up = () => { if (!dragging) return; dragging = false; idleAt = performance.now(); };
+  const up = () => {
+    if (!dragging) return; dragging = false; idleAt = performance.now();
+    if (performance.now() - lt > 90) { vyaw = vpitch = 0; } // spust po mirovanju: brez sunka
+  };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('dblclick', () => { auto = true; target = null; });
 }
@@ -146,7 +160,7 @@ function frame(now) {
       yaw += d * Math.min(1, dt * 7); pitch += (target[1] - pitch) * Math.min(1, dt * 7);
       if (Math.abs(d) < 0.2 && Math.abs(target[1] - pitch) < 0.2) target = null;
     } else {
-      yaw += vyaw; pitch = Math.max(-70, Math.min(70, pitch + vpitch));
+      const f = dt * 60; yaw += vyaw * f; pitch = Math.max(-70, Math.min(70, pitch + vpitch * f));
       vyaw *= Math.pow(0.04, dt); vpitch *= Math.pow(0.04, dt);
       if (!auto && now - idleAt > 4000 && Math.abs(vyaw) < 0.05) auto = true;   // po 4 s miru se spet vrti sama
       if (auto && !reduce.matches) { yaw += dt * 22; pitch += (-12 + Math.sin(now / 2600) * 6 - pitch) * Math.min(1, dt * 1.5); }
@@ -175,7 +189,9 @@ function fill(p, o) {
   root.style.setProperty('--bw', bw + 'px'); root.style.setProperty('--bh', bh + 'px'); root.style.setProperty('--bd', bd + 'px');
 
   const fh = faceHTML(p, { cover });
+  box.classList.add('wait');
   for (const k in fh) faces[k].innerHTML = fh[k];
+  ready(box).then(() => box.classList.remove('wait'));
 
   const kind = pick(typeOf(p).label);
   const live = p.status === 'live' && p.path;
@@ -208,7 +224,16 @@ function step(d) {
   setTimeout(() => {
     fill(list[idx], opts.accentOf ? { accent: opts.accentOf(list[idx]), cover: opts.coverOf && opts.coverOf(list[idx]) } : {});
     syncNav(); box.classList.remove('out');
+    warm(idx + d);
   }, 160);
+}
+// Vnaprej pripravi slike sosednjega izdelka, da je naslednja škatla takoj cela.
+function warm(i) {
+  if (list.length < 2) return;
+  const q = list[(i + list.length) % list.length]; if (!q) return;
+  const c = opts.coverOf ? opts.coverOf(q) : '';
+  const b = q.box && q.box.back ? pick(q.box.back) : '';
+  for (const src of [c, b]) if (src) { const im = new Image(); im.decoding = 'async'; im.src = src; }
 }
 function syncNav() {
   const many = list.length > 1;
@@ -227,6 +252,7 @@ export function openBox(p, o = {}) {
   document.documentElement.classList.add('bxv-on');
   fill(p, o);
   syncNav();
+  warm(idx + 1); warm(idx - 1);
   yaw = -34; pitch = -12; vyaw = 0; vpitch = 0; auto = true; target = null; idleAt = performance.now();
   requestAnimationFrame(() => root.classList.add('on'));
   root.querySelector('.bxv-x').focus({ preventScroll: true });
@@ -255,6 +281,7 @@ export function mountInline(host, p, o = {}) {
   const fc = {};
   const fh = faceHTML(p, { cover: o.cover });
   for (const k of ['f', 'k', 'l', 'r', 't', 'u']) { fc[k] = el('i', 'bxv-' + k + ' rb-face'); fc[k].innerHTML = fh[k]; bx.append(fc[k]); }
+  bx.classList.add('wait'); ready(bx).then(() => bx.classList.remove('wait'));
   const hint = el('button', 'bxi-hint'); hint.type = 'button';
   hint.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>' + esc(getLang() === 'sl' ? 'Poglej škatlo 3D' : 'View 3D box');
   wrap.append(floor, bx, hint);
@@ -270,7 +297,7 @@ export function mountInline(host, p, o = {}) {
     raf2 = 0;
     const dt = Math.min(0.05, Math.max(0.001, (now - last2) / 1000)); last2 = now;
     if (!drag) {
-      y += vy; vy *= Math.pow(0.05, dt);
+      y += vy * dt * 60; vy *= Math.pow(0.05, dt);
       if (now - idle > 3000 && !reduce.matches) { y += dt * 16; pt += (-12 + Math.sin(now / 2800) * 5 - pt) * Math.min(1, dt * 1.5); }
     }
     bx.style.transform = `rotateX(${pt.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
@@ -287,7 +314,7 @@ export function mountInline(host, p, o = {}) {
     if (!drag) return;
     const dx = e.clientX - px, dy = e.clientY - ppy;
     if (!moved) { if (Math.abs(e.clientX - sx) < 5 && Math.abs(e.clientY - sy) < 5) return; if (e.pointerType !== 'mouse' && Math.abs(e.clientY - sy) > Math.abs(e.clientX - sx)) { drag = false; return; } moved = true; try { wrap.setPointerCapture(e.pointerId); } catch { /* */ } }
-    y += dx * 0.45; pt = Math.max(-60, Math.min(60, pt - dy * 0.3)); vy = dx * 0.45 * 0.5; px = e.clientX; ppy = e.clientY;
+    y += dx * 0.45; pt = Math.max(-60, Math.min(60, pt - dy * 0.3)); vy = clampV(vy * 0.6 + dx * 0.45 * 0.2, 8); px = e.clientX; ppy = e.clientY;
   });
   const up = (e) => { if (e && e.type === 'lostpointercapture' && e.target !== wrap) return; if (!drag) return; drag = false; idle = performance.now(); if (!moved) open(); };
   wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', () => { drag = false; idle = performance.now(); });
