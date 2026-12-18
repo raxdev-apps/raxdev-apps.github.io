@@ -262,7 +262,7 @@
     '.rxc-bot b{font-size:13px;font-weight:600}.rxc-bot small{font-size:11.5px;color:var(--p-tx2);margin:0}' +
     '@keyframes rxcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
     '@media (prefers-reduced-motion:reduce){.rxc-bot svg{animation:none}}' +
-    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 84px);overflow:auto}' +
+    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
     '.rxc-hh{margin:16px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-tx2);font-weight:600}' +
     '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
     '.rxc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
@@ -282,7 +282,7 @@
     '.rxc-here{top:50%!important;right:12px!important;margin-top:-4px}' +
     '.rxc-grid.sm .rxc-ic2{width:40px;height:40px;border-radius:11px}' +
     '.rxc-here{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}' +
-    '@media (max-width:520px){.rxc:not(.rxc-modal)>.rxc-pop{position:fixed!important;top:64px!important;left:10px!important;right:10px!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:calc(100vh - 84px);overflow:auto}}' +
+    '@media (max-width:520px){.rxc:not(.rxc-modal)>.rxc-pop{position:fixed!important;top:64px!important;left:10px!important;right:10px!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}}' +
     '.rxc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.rxc-foot a{color:var(--p-tx2);font-size:12px;text-decoration:underline;text-underline-offset:3px}' +
     '.rxc-del{padding:4px 0;background:none;border:0;color:var(--p-tx2);font-size:12px!important;text-decoration:underline;text-underline-offset:3px}.rxc-del:hover{color:#EA4335}' +
     '.rxc-btn.dng{background:#D93025;border-color:#D93025;color:#fff;font-weight:600}.rxc-btn:disabled{opacity:.6;cursor:wait}' +
@@ -434,13 +434,26 @@
     });
     render();
   }
+  // Okno se konča vsaj 88 px nad dnom zaslona (spodnje ikone aplikacij ostanejo vidne) in drsi samo znotraj sebe.
+  function fitPop(pop) {
+    try {
+      pop.style.maxHeight = '';
+      var r = pop.getBoundingClientRect();
+      var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      var room = Math.round(vh - Math.max(0, r.top) - 88);
+      pop.style.maxHeight = Math.max(240, room) + 'px';
+    } catch (e) { /* prezri */ }
+  }
+  window.addEventListener('resize', function () { mounts.forEach(function (b) { var p = b.querySelector('.rxc-pop'); if (p && !p.hidden) fitPop(p); }); });
   function render() {
     var p = user ? profile() : null;
     mounts.forEach(function (box) {
       box.dataset.theme = theme();
       if (opt.compact) box.dataset.compact = '1';
       if (opt.size) box.style.setProperty('--rxc-s', opt.size + 'px');
-      var open = box.querySelector('.rxc-pop') && !box.querySelector('.rxc-pop').hidden;
+      var oldPop = box.querySelector('.rxc-pop');
+      var open = oldPop && !oldPop.hidden;
+      var keepY = oldPop ? oldPop.scrollTop : 0;
       if (!user) {
         box.innerHTML = opt.compact
           ? '<button type="button" class="rxc-g rxc-ic" aria-label="' + esc(L.login) + '" title="' + esc(L.login + ' – ' + L.hint) + '">' + G + '</button>'
@@ -454,8 +467,8 @@
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
         '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       var pop = box.querySelector('.rxc-pop');
-      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { loadHub(); mountMini(box); } };
-      if (!pop.hidden) mountMini(box);
+      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
+      if (!pop.hidden) { fitPop(pop); pop.scrollTop = keepY; mountMini(box); }
       pop.onclick = function (e) {
         e.stopPropagation();
         var a = e.target.closest('[data-a]'); if (!a) return;
@@ -556,7 +569,8 @@
     setLang();
     if (!opt.hubOnly) { var p0 = usage(); p0.s = (p0.s || 0) + 1; usage(p0); }
     // Jezik in tema sledita strani (html lang / data-*), če ju aplikacija spremeni.
-    try { new MutationObserver(function () { setLang(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
+    var lastLT = '';
+    try { new MutationObserver(function () { setLang(); var k = (document.documentElement.lang || '') + '|' + theme(); if (k !== lastLT) { lastLT = k; render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var ready = function () { mount(opt.mount); if (opt.slot) slots(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
