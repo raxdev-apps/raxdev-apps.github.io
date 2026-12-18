@@ -62,7 +62,7 @@
         },
         {
           id: 'cmp_3',
-          text: 'Če iščeš upravljanje in rast imperija, izberi Casino Tycoon; če te zanima finančna logika izhoda iz podganje dirke, izberi Ratescape; za vodenje AI agentov pa BotHQ.',
+          text: 'Če iščeš upravljanje in rast imperija, izberi Casino Tycoon; če te zanima finančna logika izhoda iz podganje dirke, izberi Ratescape; za vodenje AI agentov pa RXHQ.',
         },
       ],
     },
@@ -105,7 +105,7 @@
         },
         {
           id: 'jk_pro_2',
-          text: 'Kaj reče AI agent ob 3:00 zjutraj v BotHQ? "Šef spi, jaz pa sem pravkar našel tri nove ideje in nobenega hrošča — vsaj dokler ne odpre brskalnika."',
+          text: 'Kaj reče AI agent ob 3:00 zjutraj v RXHQ? "Šef spi, jaz pa sem pravkar našel tri nove ideje in nobenega hrošča — vsaj dokler ne odpre brskalnika."',
         },
         {
           id: 'jk_pro_3',

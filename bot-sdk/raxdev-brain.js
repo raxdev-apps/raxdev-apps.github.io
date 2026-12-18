@@ -9,13 +9,13 @@ window.RAXDEV_BRAIN = {
       'Kaj je RAXDEV?',
       'GoalCompound & Edge 1X2',
       'CleanScan & Cut Receipt',
-      'Casino Tycoon & BotHQ',
+      'Casino Tycoon & RXHQ',
       'Povej šalo',
     ],
     fallback: [
-      'Za to natančno vprašanje še nimam posebnega zapisa — lahko pa ti razložim RAXDEV portal, aplikacije (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi) ali igre (Casino Tycoon, Ratescape, BotHQ).',
+      'Za to natančno vprašanje še nimam posebnega zapisa — lahko pa ti razložim RAXDEV portal, aplikacije (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi) ali igre (Casino Tycoon, Ratescape, RXHQ).',
       'Tega še ne vem z gotovostjo. Vprašaj me o katerem koli RAXDEV projektu, kako delujejo orodja ali pa reci "povej šalo" za hiter odklop.',
-      'Nisem čisto prepričan, kaj misliš — poskusi vprašati z imenom aplikacije ali igre (npr. CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, BotHQ) ali pa pojasni, kaj želiš doseči.',
+      'Nisem čisto prepričan, kaj misliš — poskusi vprašati z imenom aplikacije ali igre (npr. CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, RXHQ) ali pa pojasni, kaj želiš doseči.',
     ],
     entries: [
       {
@@ -30,7 +30,7 @@ window.RAXDEV_BRAIN = {
           },
           {
             id: 'rd_a_2',
-            text: 'V RAXDEV ekosistemu se združujejo analitična orodja, vsakdanje uporabne aplikacije (kot sta CleanScan in Cut Receipt) ter tycoon in simulacijske igre (npr. Casino Tycoon, Ratescape in BotHQ).',
+            text: 'V RAXDEV ekosistemu se združujejo analitična orodja, vsakdanje uporabne aplikacije (kot sta CleanScan in Cut Receipt) ter tycoon in simulacijske igre (npr. Casino Tycoon, Ratescape in RXHQ).',
           },
           {
             id: 'rd_a_3',
@@ -221,7 +221,7 @@ window.RAXDEV_BRAIN = {
       {
         id: 'ratescape_bothq',
         intent: 'about',
-        keywords: ['ratescape', 'bothq', 'bot hq', 'podganja dirka', 'financna igra', 'agenti', 'simulator'],
+        keywords: ['ratescape', 'bothq', 'rxhq', 'rx hq', 'bot hq', 'podganja dirka', 'financna igra', 'agenti', 'simulator'],
         tags: ['ratescape', 'bothq', 'games'],
         items: [
           {
@@ -230,7 +230,7 @@ window.RAXDEV_BRAIN = {
           },
           {
             id: 'rb_a_2',
-            text: 'BotHQ pa je poveljniški center v slogu tople 2.5D/3D delavnice, kjer spremljaš AI agente, dnevne predloge (npr. Scout Bot) in napredek.',
+            text: 'RXHQ pa je poveljniški center v slogu tople 2.5D/3D delavnice, kjer spremljaš AI agente, dnevne predloge (npr. Scout Bot) in napredek.',
           },
           {
             id: 'rb_a_3',
@@ -294,13 +294,13 @@ window.RAXDEV_BRAIN = {
       'What is RAXDEV?',
       'GoalCompound & Edge 1X2',
       'CleanScan & Cut Receipt',
-      'Casino Tycoon & BotHQ',
+      'Casino Tycoon & RXHQ',
       'Tell me a joke',
     ],
     fallback: [
-      "I don't have a specific entry for that exact question yet—ask me about RAXDEV, our apps (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi), or games (Casino Tycoon, Ratescape, BotHQ).",
+      "I don't have a specific entry for that exact question yet—ask me about RAXDEV, our apps (GoalCompound, Edge 1X2, CleanScan, Cut Receipt, Lojalna Slovenija, Recovr, AI Mojster, Dokazi), or games (Casino Tycoon, Ratescape, RXHQ).",
       "Not sure about that one yet. Ask me how any RAXDEV app or game works, or say 'tell me a joke' for a quick break.",
-      'Try asking with the name of a specific app or game (like CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, or BotHQ).',
+      'Try asking with the name of a specific app or game (like CleanScan, Cut Receipt, GoalCompound, Casino Tycoon, or RXHQ).',
     ],
     entries: [
       {
@@ -315,7 +315,7 @@ window.RAXDEV_BRAIN = {
           },
           {
             id: 'en_rd_2',
-            text: 'Inside RAXDEV you will find analytics tools, everyday utilities (such as CleanScan and Cut Receipt), and tycoon or simulation games (such as Casino Tycoon, Ratescape, and BotHQ).',
+            text: 'Inside RAXDEV you will find analytics tools, everyday utilities (such as CleanScan and Cut Receipt), and tycoon or simulation games (such as Casino Tycoon, Ratescape, and RXHQ).',
           },
         ],
       },
@@ -335,7 +335,7 @@ window.RAXDEV_BRAIN = {
           },
           {
             id: 'en_ag_3',
-            text: 'Casino Tycoon, Ratescape, and BotHQ bring management, financial simulation, and AI agent command center mechanics into interactive browser play.',
+            text: 'Casino Tycoon, Ratescape, and RXHQ bring management, financial simulation, and AI agent command center mechanics into interactive browser play.',
           },
         ],
       },

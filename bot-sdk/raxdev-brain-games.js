@@ -68,16 +68,16 @@
       ],
     },
 
-    // BotHQ - poveljniški center
+    // RXHQ - poveljniški center
     {
       id: 'bhq_howto',
       intent: 'howto',
-      keywords: ['bothq uporaba', 'bot hq kako deluje', 'scout bot', 'odobritve', 'agenti bothq'],
-      tags: ['bothq', 'agents', 'scout'],
+      keywords: ['rxhq uporaba', 'bothq uporaba', 'bot hq kako deluje', 'scout bot', 'odobritve', 'agenti bothq', 'rxhq'],
+      tags: ['bothq', 'rxhq', 'agents', 'scout'],
       items: [
         {
           id: 'bhq_h_1',
-          text: 'BotHQ povezuje vizualno izkušnjo delavnice z resničnim delom agentov — tukaj spremljaš dnevne ugotovitve, poročila in čakalne predloge za odobritev.',
+          text: 'RXHQ povezuje vizualno izkušnjo delavnice z resničnim delom agentov — tukaj spremljaš dnevne ugotovitve, poročila in čakalne predloge za odobritev.',
         },
         {
           id: 'bhq_h_2',
@@ -85,7 +85,7 @@
         },
         {
           id: 'bhq_h_3',
-          text: 'Najboljša uporaba BotHQ je kratek, fokusiran pregled: hitra odločitev, kaj gre v izvedbo in kaj ostane na čakanju.',
+          text: 'Najboljša uporaba RXHQ je kratek, fokusiran pregled: hitra odločitev, kaj gre v izvedbo in kaj ostane na čakanju.',
         },
       ],
     },
@@ -156,7 +156,7 @@
         },
         {
           id: 'en_gt_2',
-          text: 'In BotHQ, the goal is turning agent suggestions and activity logs into clear decisions—approve what adds real value and skip noise.',
+          text: 'In RXHQ, the goal is turning agent suggestions and activity logs into clear decisions—approve what adds real value and skip noise.',
         },
       ],
     },
