@@ -1,5 +1,6 @@
 /**
- * RAXDEV Brain CORE v1.0 — natančni odgovori za najpogostejša vprašanja (SL/EN).
+ * RAXDEV Brain CORE v1.1 (funkcije iz kataloga, tema pogovora, slovar, pametni »ne vem«)
+ * v1.0 — natančni odgovori za najpogostejša vprašanja (SL/EN).
  * Ima prednost pred splošno pametjo: vsako pravilo zahteva jasen namen (regex), ne posamezne besede,
  * zato ne zadene napačne teme. Če nobeno pravilo ne ustreza, vrne null in odgovarja ostala pamet.
  * Brez zunanjih storitev, brez stroškov, vse deluje v brskalniku.
@@ -29,6 +30,80 @@
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'rakagame', casino: 'casino-tycoon', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', rainbow: 'mavricni-prijatelji' };
+  var CAT = {};
+  try {
+    fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
+      (c.projects || []).forEach(function (p) { CAT[p.id] = p; });
+    }).catch(function () {});
+  } catch (e) { /* brez kataloga ostanejo kratki opisi */ }
+  function tx(v, lang) { return !v ? '' : typeof v === 'string' ? v : (v[lang] || v.sl || v.en || ''); }
+  function features(k, lang) {
+    var c = CAT[CAT_ID[k]]; var pg = c && c.page; if (!pg || !pg.features) return '';
+    return pg.features.slice(0, 5).map(function (f) { return '• ' + tx(f.t, lang) + ' — ' + tx(f.d, lang); }).join('\n');
+  }
+  function tagline(k, lang) { var c = CAT[CAT_ID[k]]; return c && c.page ? tx(c.page.tagline, lang) : ''; }
+
+  // Sledenje temi: zadnja omenjena aplikacija (za vprašanja »koliko stane?«, »kako deluje?«).
+  var lastK = null;
+  try { lastK = sessionStorage.getItem('rx_core_last') || null; } catch (e) {}
+  function remember(k) { lastK = k; try { sessionStorage.setItem('rx_core_last', k); } catch (e) {} }
+
+  function aboutApp(k, t, lang) {
+    var p = P[k]; var sl = lang === 'sl';
+    remember(k);
+    var free = /(brezplac|zastonj|free|cost|stane|cena|placljiv|price)/.test(t);
+    var how = /(kako deluje|kaj zna|kaj ponuja|kaj omogoca|funkcij|zmore|lastnost|features|how does|what does|what can|how to use|kako (ga|jo|se) uporablja)/.test(t);
+    var open = /(kje|odpri|povezav|link|naslov|where|open|url)/.test(t);
+    var head = p.n + ' — ' + (tagline(k, lang) || p[lang]);
+    if (free) return head + '\n' + (sl ? 'Uporaba je brezplačna, v brskalniku, brez naročnine.' : 'It is free to use in your browser, no subscription.') + '\n' + (sl ? 'Odpri: ' : 'Open: ') + SITE + p.u;
+    if (open && !how) return (sl ? 'Odpri ' : 'Open ') + p.n + ': ' + SITE + p.u;
+    var f = features(k, lang);
+    if (how && f) return head + '\n' + f + '\n' + (sl ? 'Odpri: ' : 'Open: ') + SITE + p.u;
+    return head + (f && how ? '\n' + f : '') + '\n' + p[lang].charAt(0).toUpperCase() + p[lang].slice(1) + '\n' + (sl ? 'Odpri: ' : 'Open: ') + SITE + p.u + (f ? '\n' + (sl ? 'Vprašaj me »kako deluje?« za vse funkcije.' : 'Ask me “how does it work?” for all features.') : '');
+  }
+
+  // Slovar stavnih in finančnih izrazov (DailyFold, GoalCompound, Edge 1X2).
+  var GLOSS = [
+    [/\b1 ?r\b|\benota\b|\bunit\b/, 'R (enota vložka): 1R je 1 % tvojega bankrolla. Vsi vložki in rezultati so v R, zato se lahko primerjajo ne glede na velikost bankrolla.', 'R (stake unit): 1R is 1% of your bankroll. All stakes and results are in R, so they compare regardless of bankroll size.'],
+    [/rebalans\w*|rebalanc\w*/, 'Mesečni rebalans: 1. v mesecu se 1R preračuna kot 1 % trenutnega bankrolla. Po dobrem mesecu se vložki povečajo (obrestno obrestovanje), po slabem zmanjšajo in s tem tveganje.', 'Monthly rebalance: on the 1st of each month 1R is recalculated as 1% of the current bankroll. After a good month stakes grow (compounding), after a bad one they shrink, cutting risk.'],
+    [/forward ?test\w*|forwardtest/, 'Forward-test: predlogi se objavijo pred začetkom tekme in se ne spreminjajo za nazaj, zato statistika pokaže pošten rezultat modela.', 'Forward test: picks are published before kick-off and never changed afterwards, so the stats show the model’s honest result.'],
+    [/edge ?score/, 'Edge Score (0–100) v Edge 1X2 oceni kakovost priložnosti iz forme, kvot in roba. V izbor pridejo samo stave z dovolj visokim Score in pozitivnim robom.', 'Edge Score (0–100) in Edge 1X2 rates an opportunity from form, odds and edge. Only bets with a high enough Score and a positive edge make the cut.'],
+    [/\bclv\b|closing line|zakljucn\w* kvot\w*/, 'CLV (closing line value): primerjava tvoje kvote z zaključno kvoto pred tekmo. Če redno dobiš višjo kvoto od zaključne, model dolgoročno najde vrednost.', 'CLV (closing line value): comparing your odds with the closing odds before kick-off. Regularly beating the closing line is a sign the model finds real value.'],
+    [/\bev\b|pricakovan\w* vrednost|expected value|vrednostn\w* stav\w*|value bet\w*|\brob\b|\bedge\b(?! ?(1x2|score))/, 'Vrednostna stava (pozitiven EV): kvota je višja, kot bi morala biti glede na resnično verjetnost. Npr. EV +10 % pomeni, da je stava v povprečju vredna 10 % več, kot staneš. Posamezne stave lahko kljub temu izgubijo.', 'Value bet (positive EV): the odds are higher than the true probability justifies. EV +10% means the bet is worth 10% more than its cost on average. Single bets can still lose.'],
+    [/dvojn\w* priloznost\w*|double chance|\b1x\b|\bx2\b/, 'Dvojna priložnost: 1X pomeni zmaga domačih ali remi, X2 zmaga gostov ali remi. Kvota je nižja, a stava zmaga pogosteje.', 'Double chance: 1X means home win or draw, X2 means away win or draw. Lower odds, but it wins more often.'],
+    [/\bppg\b|tock\w* na tekmo|points per game/, 'PPG (točke na tekmo): povprečno število točk ekipe na tekmo v zadnjem obdobju. Edge 1X2 zahteva PPG vsaj 1,83 za izbrano stran.', 'PPG (points per game): a team’s average points per match recently. Edge 1X2 requires a PPG of at least 1.83 for the picked side.'],
+    [/bankroll\w*|bankrol\w*|banka za stave/, 'Bankroll je denar, ki ga nameniš samo stavam in si ga lahko privoščiš izgubiti. Nikoli ne stavi z denarjem za račune ali vsakdanje stroške.', 'Your bankroll is money set aside only for betting that you can afford to lose. Never bet with money meant for bills or everyday costs.']
+  ];
+
+  // Ko vprašanja ne razume: predlaga najbližje ime aplikacije in konkretne možnosti.
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var d = []; for (var i = 0; i <= a.length; i++) d[i] = [i];
+    for (var j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function guess(t) {
+    var best = null, bd = 3;
+    t.split(' ').forEach(function (w) {
+      if (w.length < 4) return;
+      Object.keys(P).forEach(function (k) {
+        P[k].n.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').forEach(function (nm) {
+          if (nm.length < 4) return; var d = dist(w, nm); if (d < bd && d > 0) { bd = d; best = k; }
+        });
+      });
+    });
+    return best;
+  }
+  function fallback(text, lang) {
+    var sl = (lang === 'sl'); var t = norm(text); var g = guess(t);
+    if (g) return (sl ? 'Morda misliš ' : 'Did you mean ') + P[g].n + '? ' + P[g][lang] + ' ' + SITE + P[g].u;
+    return sl
+      ? 'Tega še ne znam dobro odgovoriti. Lahko ti pomagam z:\n• priporočilom igre ali aplikacije (»priporoči mi igro«),\n• razlago RX kovancev, energije in RXHQ,\n• opisom katere koli aplikacije (npr. »kako deluje CutReceipt«),\n• naročilom tvoje spletne strani ali aplikacije (»naroči projekt«).'
+      : 'I can’t answer that well yet. I can help with:\n• recommending a game or app (“recommend a game”),\n• explaining RX coins, energy and RXHQ,\n• describing any app (e.g. “how does CutReceipt work”),\n• ordering your own website or app (“order a project”).';
+  }
+
   function link(k, lang) { var p = P[k]; return p.n + ' (' + SITE + p.u + ')'; }
   function line(k, lang) { var p = P[k]; return '• ' + p.n + ' — ' + p[lang] + ' ' + SITE + p.u; }
   function list(keys, lang) { return keys.map(function (k) { return line(k, lang); }).join('\n'); }
@@ -167,10 +242,17 @@
         if (NAMES[i][0].test(t)) {
           var k = NAMES[i][1], p = P[k];
           if (k === 'soon') return lang === 'sl' ? 'Recovr (regeneracija po treningu) in Breath (dihalne vaje in štetje časa brez cigaret) sta v pripravi in prideta kmalu na RX Portal.' : 'Recovr (post-workout recovery) and Breath (breathing exercises and a smoke-free timer) are in the works and coming soon to the RX Portal.';
-          var free = /(brezplac|zastonj|free|cost|stane|cena|placljiv)/.test(t);
-          return p.n + (lang === 'sl' ? ' — ' : ' — ') + p[lang] + (free ? (lang === 'sl' ? ' Uporaba je brezplačna, v brskalniku.' : ' It is free to use in your browser.') : '') + '\n' + (lang === 'sl' ? 'Odpri: ' : 'Open: ') + SITE + p.u;
+          return aboutApp(k, t, lang);
         }
       }
+    }
+    // 1b) slovar izrazov (1R, rebalans, EV …)
+    for (var g = 0; g < GLOSS.length; g++) {
+      if (GLOSS[g][0].test(t) && /(kaj|pomen|razlozi|pomeni|what|mean|explain|\?)/.test(t + (text.indexOf('?') > -1 ? ' ?' : ''))) return lang === 'sl' ? GLOSS[g][1] : GLOSS[g][2];
+    }
+    // 1c) nadaljnje vprašanje o zadnji aplikaciji (»koliko stane?«, »kako deluje?«, »kje ga najdem?«)
+    if (lastK && P[lastK] && t.split(' ').length <= 6 && /^(in |pa |a |and |so )?(koliko stane|kaksna je cena|je (to )?brezplac\w*|je zastonj|kako deluje|kaj (se )?zna|kaj ponuja|kje (ga|jo|to) najdem|kje je|odpri (ga|jo)?|povezava|link|how much|is it free|how does it work|what can it do|where is it|open it)/.test(t)) {
+      return aboutApp(lastK, t, lang);
     }
     // 2) pravila po namenu
     for (var j = 0; j < R.length; j++) {
@@ -179,5 +261,5 @@
     return null;
   }
 
-  window.RAXDEV_CORE = { version: '1.0.0', reply: reply };
+  window.RAXDEV_CORE = { version: '1.1.0', reply: reply, fallback: fallback };
 })();
