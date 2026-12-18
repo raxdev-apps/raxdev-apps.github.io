@@ -262,7 +262,7 @@
     '.rxc-bot b{font-size:13px;font-weight:600}.rxc-bot small{font-size:11.5px;color:var(--p-tx2);margin:0}' +
     '@keyframes rxcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
     '@media (prefers-reduced-motion:reduce){.rxc-bot svg{animation:none}}' +
-    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
+    '.rxc-pop{width:340px}.rxc-hub:empty{display:none}.rxc-pop{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}' +
     '.rxc-hh{margin:16px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-tx2);font-weight:600}' +
     '.rxc-hl{margin-top:14px;font-size:13px;color:var(--p-tx2);font-weight:400}' +
     '.rxc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
@@ -443,18 +443,19 @@
     var w = box.__wrap;
     if (!w || !w.isConnected) {
       w = document.createElement('div'); w.className = 'rxc rxc-wrap';
-      w.style.cssText = 'position:fixed;z-index:2147483000;pointer-events:none;margin:0;padding:0;border:0;background:none;display:block';
+      // ovoj je velik 0×0 px v spodnjem desnem kotu gumba (brez pointer-events:none, ker iPhone potem ne drsi okna)
+      w.style.cssText = 'position:fixed;z-index:2147483000;margin:0;padding:0;border:0;background:none;display:block;width:0;height:0;overflow:visible';
       document.body.appendChild(w); box.__wrap = w;
     }
     w.dataset.theme = box.dataset.theme || '';
     if (box.dataset.compact) w.dataset.compact = '1'; else delete w.dataset.compact;
-    w.replaceChildren(pop); pop.style.pointerEvents = 'auto';
+    w.replaceChildren(pop);
     placeWrap(box);
   }
   function placeWrap(box) {
     var w = box.__wrap; if (!w) return;
     var r = box.getBoundingClientRect();
-    w.style.left = r.left + 'px'; w.style.top = r.top + 'px'; w.style.width = r.width + 'px'; w.style.height = r.height + 'px';
+    w.style.left = r.right + 'px'; w.style.top = r.bottom + 'px';
     w.style.visibility = r.width || r.height ? '' : 'hidden';
   }
   function reflow() { mounts.forEach(function (b) { var p = q(b, '.rxc-pop'); if (p && !p.hidden) { placeWrap(b); fitPop(p); } }); }
