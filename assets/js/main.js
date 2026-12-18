@@ -106,6 +106,13 @@ async function boot() {
   initCircuit({ hero, colors: cats });
   initTilt();
   initTransition();
+
+  // Povezava z zunaj na razdelek (npr. #kontakt iz aplikacije): po izrisu kartic se vsebina podaljša, zato ponovno skočimo na cilj.
+  const tgt = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (tgt) {
+    const go = () => tgt.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(go); setTimeout(go, 600); window.addEventListener('load', () => setTimeout(go, 100), { once: true });
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
