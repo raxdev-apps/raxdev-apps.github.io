@@ -377,7 +377,7 @@
 </svg>
 <style>body:has(>.gate) #raxdev-pocket-os-loader,body:has(>.gate) #raxdev-pocket-os-host{display:none!important}</style>
 <script>/* RXDEV1: na predstranki ga ni; na glavni strani pride po 5 sekundah in pomaha. */
-(function(){var WAIT=3000,since=0;
+(function(){var WAIT=2000,since=0;
 function onMain(){return !document.querySelector(".gate")&&!document.documentElement.classList.contains("rx-intro")}
 function go(){if(window.RAXDEV_POCKET_OS||document.querySelector("script[data-rx-pocket]"))return;window.RAXDEV_BOT_TOUR=true;try{localStorage.removeItem("rx_bot_away")}catch(e){}var s=document.createElement("script");s.src="/rxdev-pocket-os.js?v=18";s.async=true;s.setAttribute("data-rx-pocket","1");document.head.appendChild(s)}
 function watch(){if(!onMain())since=0;else if(!since)since=Date.now();else if(Date.now()-since>=WAIT)return go();setTimeout(watch,250)}
