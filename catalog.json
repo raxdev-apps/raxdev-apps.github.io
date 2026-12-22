@@ -568,6 +568,339 @@
       }
     },
     {
+      "id": "avtoplac",
+      "name": "Avtoplac",
+      "initials": "AP",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "1.2.0",
+      "path": "https://raxdev-apps.github.io/avtoplac/",
+      "added": "2026-12-22",
+      "desc": {
+        "sl": "Zgradi avtohišo od blatnega makadama do steklenega salona: kupuj, peri, popravljaj, nabildaj, dirkaj in prodajaj avte.",
+        "en": "Build a dealership from a muddy lot to a glass showroom: buy, wash, fix, tune, race and sell cars."
+      },
+      "long": {
+        "sl": "Topla igra o avtohiši v slovenskih krajih. Začneš z eno umazano Lipo na makadamu in končaš z zlatim avtom na strehi. Igraš v brskalniku, na telefonu ali računalniku, tudi brez interneta.",
+        "en": "A warm car dealership game set in Slovenian towns. You start with one dirty Lipa on a gravel lot and end up with a golden car on the roof. Play in the browser on phone or computer, even offline."
+      },
+      "screens": {
+        "desktop": "assets/screens/avtoplac.webp",
+        "mobile": "assets/screens/avtoplac-m.webp"
+      },
+      "accent": "#FF6B4A",
+      "tint": "#2B1420",
+      "cover": {
+        "sl": "assets/products/avtoplac/keyart-sl.webp",
+        "en": "assets/products/avtoplac/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/avtoplac/keyart-sl.webp",
+          "en": "assets/products/avtoplac/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Od blatnega makadama do steklenega salona.",
+          "en": "From a muddy lot to a glass showroom."
+        },
+        "about": {
+          "sl": [
+            "V Avtoplacu začneš na makadamu s kontejnerjem in enim umazanim avtom. Avto opereš, preveriš, kaj ti je prodajalec zamolčal, ga popraviš in postaviš na prodaj. Potem pridejo kupci: Frenk zbija ceno, gospa Maja išče varen avto za družino, Tian pa pade na platišča in barvo.",
+            "Vsak zaslužek se takoj vidi. Makadam postane asfalt, kontejner pisarna, pisarna stekleni salon. Vmes dodaš ograjo, zastave, avtopralnico, delavnico in balon nad mestom. Čez cesto te ves čas lovi Viktor, na dražbah, v tedenskem dvoboju in na dirkah na letališču Lesce."
+          ],
+          "en": [
+            "In Avtoplac you start on a gravel lot with a container and one dirty car. You wash it, find out what the seller kept quiet, fix it and put it up for sale. Then the buyers come: Frenk pushes the price down, Maja wants a safe family car and Tian falls for wheels and paint.",
+            "Everything you earn shows right away. Gravel becomes asphalt, the container becomes an office and the office a glass showroom. Along the way you add a fence, flags, a car wash, a workshop and a balloon over town. Viktor across the road is always on your heels: at auctions, in the weekly duel and in drag races at Lesce airfield."
+          ]
+        },
+        "features": [
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Pogajanja z značajem",
+              "en": "Haggling with character"
+            },
+            "d": {
+              "sl": "Kupci imajo svoje želje, mejo in spomin. Če jim zamolčiš napako, se to pozna na ugledu.",
+              "en": "Buyers have wishes, limits and a memory. Hide a fault and your reputation pays for it."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Vidne nadgradnje",
+              "en": "Upgrades you can see"
+            },
+            "d": {
+              "sl": "Štiri stopnje avtohiše in osem dodatkov, ki jih vidiš na placu.",
+              "en": "Four dealership levels and eight extras that appear on your lot."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "35 avtov, 6 znamk",
+              "en": "35 cars, 6 brands"
+            },
+            "d": {
+              "sl": "Izmišljene znamke z značajem: od poštene Lipe do električnega Bliska. Vse zbiraš v albumu.",
+              "en": "Made-up brands with character, from the honest Lipa to the electric Blisk. Collect them all in the album."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Tuning in dirke",
+              "en": "Tuning and racing"
+            },
+            "d": {
+              "sl": "Folije, neonke, turbo in nitro. Na 402 metra te čaka lestvica desetih tekmecev.",
+              "en": "Wraps, neon, turbo and nitro. A ladder of ten rivals waits over 402 metres."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Slovenski kraji in letni časi",
+              "en": "Slovenian towns and seasons"
+            },
+            "d": {
+              "sl": "Kranj, Bled, Maribor, Ljubljana in Portorož, z vremenom, ki vpliva na prodajo.",
+              "en": "Kranj, Bled, Maribor, Ljubljana and Portorož, with weather that affects sales."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Ekipa in imperij",
+              "en": "Team and empire"
+            },
+            "d": {
+              "sl": "Zaposli prodajalce in mehanike, odpri salone v štirih mestih in na koncu muzej avtomobilov.",
+              "en": "Hire sellers and mechanics, open showrooms in four towns and finally a car museum."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez interneta",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, hrvaščina, angleščina",
+              "en": "Slovenian, Croatian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.2.0",
+              "en": "1.2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/d01-sl.webp",
+              "en": "assets/products/avtoplac/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "VIP avtohiša z vsemi osmimi dodatki",
+              "en": "VIP dealership with all eight extras"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/d02-sl.webp",
+              "en": "assets/products/avtoplac/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetek na makadamu",
+              "en": "Starting on a gravel lot"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/d03-sl.webp",
+              "en": "assets/products/avtoplac/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadgradnja: primerjaj zdaj in potem",
+              "en": "Upgrade: compare now and next"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/d04-sl.webp",
+              "en": "assets/products/avtoplac/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tuning: folije, neonke in moč",
+              "en": "Tuning: wraps, neon and power"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/d05-sl.webp",
+              "en": "assets/products/avtoplac/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dirka na letališču Lesce",
+              "en": "Drag race at Lesce airfield"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m01-sl.webp",
+              "en": "assets/products/avtoplac/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tvoja avtohiša v polnem sijaju",
+              "en": "Your dealership in full shine"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m02-sl.webp",
+              "en": "assets/products/avtoplac/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prvi dan: umazana Lipa in kontejner",
+              "en": "Day one: a dirty Lipa and a container"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m03-sl.webp",
+              "en": "assets/products/avtoplac/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pranje avta s prstom",
+              "en": "Washing the car with your finger"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m04-sl.webp",
+              "en": "assets/products/avtoplac/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pogajanje s kupcem",
+              "en": "Haggling with a buyer"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m05-sl.webp",
+              "en": "assets/products/avtoplac/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Uredi plac: ograja, zastave, pralnica",
+              "en": "Dress up the lot: fence, flags, car wash"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m06-sl.webp",
+              "en": "assets/products/avtoplac/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tuning s predogledom pred nakupom",
+              "en": "Tuning with a preview before you pay"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m07-sl.webp",
+              "en": "assets/products/avtoplac/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prestavi v pravem trenutku",
+              "en": "Shift at the right moment"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m08-sl.webp",
+              "en": "assets/products/avtoplac/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dražba proti Viktorju",
+              "en": "Auction against Viktor"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m09-sl.webp",
+              "en": "assets/products/avtoplac/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Imperij: saloni po Sloveniji",
+              "en": "Empire: showrooms across Slovenia"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/avtoplac/m10-sl.webp",
+              "en": "assets/products/avtoplac/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Salon ob Blejskem jezeru",
+              "en": "Showroom by Lake Bled"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/avtoplac.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/avtoplac/back-sl.webp",
+          "en": "assets/products/avtoplac/back-en.webp"
+        }
+      }
+    },
+    {
       "id": "ratescape",
       "name": "Ratescape",
       "initials": "RS",

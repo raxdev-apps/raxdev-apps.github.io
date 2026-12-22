@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Avtoplac key art</title>
+<!-- Predstavitvena slika in hrbtna stran Avtoplac (1600x1000). ?lang=sl|en, &v=back za hrbtno stran. Slike: posnetki igre in njeni avti (SVG). -->
+<style>
+@font-face{font-family:B2;font-weight:400 800;src:url(baloo-2-latin-ext.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:B2;font-weight:400 800;src:url(baloo-2-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:NU;font-weight:200 1000;src:url(nunito-latin-ext.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:NU;font-weight:200 1000;src:url(nunito-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{box-sizing:border-box;margin:0}html,body{width:1600px;height:1000px;overflow:hidden}
+body{position:relative;font-family:NU;color:#fff;background:radial-gradient(70% 90% at 72% 42%,#ff9b6e 0%,#d9543f 34%,#7a2a48 68%,#33203a 100%)}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 46%,rgba(255,236,170,.10) 0 7deg,transparent 7deg 16deg);-webkit-mask-image:radial-gradient(62% 74% at 72% 46%,#000,transparent 78%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(#5b4660,#2b1a31);border-top:7px solid #ffc93c}
+.road:after{content:"";position:absolute;left:0;right:0;top:92px;height:8px;background:repeating-linear-gradient(90deg,#ffffffb0 0 80px,transparent 80px 150px)}
+.brand{display:flex;align-items:center;gap:24px}.brand img{width:116px;border-radius:28px;box-shadow:0 14px 0 #00000026}
+h1{font:800 104px/.95 B2;text-shadow:0 7px 0 #40203c}small{display:block;font:800 20px/1 NU;letter-spacing:.32em;opacity:.85;margin-top:6px}
+.copy{position:absolute;left:92px;top:104px;width:640px}.tag{margin-top:42px;font:800 54px/1.06 B2;white-space:nowrap}.tag b{color:#ffd35c}.sub{margin-top:18px;font:700 25px/1.45 NU;max-width:570px;color:#fff5ec}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;max-width:620px}.chips span{padding:11px 20px;border-radius:99px;background:#ffffff22;border:1px solid #ffffff55;font:800 19px/1 NU}
+.ph{position:absolute;padding:11px;border-radius:52px;background:#1d1226;box-shadow:0 44px 80px #0007,inset 0 0 0 2px #ffffff2b}.ph img{display:block;width:100%;border-radius:42px}
+.p1{width:366px;left:960px;top:56px;z-index:3}.p2{width:300px;left:1282px;top:156px;transform:rotate(6deg);z-index:2}.p3{width:300px;left:706px;top:176px;transform:rotate(-6deg);z-index:2}
+.car{position:absolute;z-index:5}.c1{width:560px;left:410px;bottom:34px}.c2{width:500px;left:1120px;bottom:16px}
+.rx{position:absolute;left:92px;bottom:44px;font:800 20px/1 NU;letter-spacing:.42em;opacity:.8;z-index:6}
+.bk{display:none}body.back .copy,body.back .stage,body.back>.rx,body.back .road{display:none}body.back .bk{display:block}
+.bk .brand{position:absolute;left:60px;top:54px}.bk h1{font-size:76px}.bk .t{font:800 27px/1 B2;color:#ffd35c;margin-top:8px}.bk .p1{width:330px;left:86px;top:216px}.bk .p2{width:272px;left:412px;top:282px;transform:rotate(3deg)}
+.bk .tx{position:absolute;left:790px;top:176px;width:740px}.bk .tx>p{font:700 27px/1.4 NU;margin-bottom:26px}.bk h4{font:800 28px/1.1 B2;color:#ffd35c;margin-top:20px}.bk .tx div p{font:600 22px/1.35 NU;opacity:.95}
+.bk .ft{position:absolute;left:790px;right:60px;bottom:56px;border-top:2px solid #ffffff40;padding-top:20px;font:800 22px/1.5 NU}.bk .ft span{display:block;font:600 18px/1.4 NU;opacity:.8}
+</style></head><body><div class="rays"></div><div class="road"></div>
+<div class="copy"><div class="brand"><img src="icon.png"><div><h1>Avtoplac</h1><small>BY RAXDEV</small></div></div><p class="tag" id="tag"></p><p class="sub" id="sub"></p><div class="chips" id="chips"></div></div>
+<div class="stage"><div class="ph p3"><img data-s="makadam"></div><div class="ph p1"><img data-s="vip"></div><div class="ph p2"><img data-s="dirka"></div><img class="car c1" src="oranzen.svg"><img class="car c2" src="zlat.svg"></div><div class="rx">RAXDEV</div>
+<div class="bk"><div class="brand"><img src="icon.png"><div><h1>Avtoplac</h1><div class="t" id="bt"></div></div></div><div class="ph p1"><img data-s="vip"></div><div class="ph p2"><img data-s="tuning"></div><div class="tx" id="tx"></div><div class="ft">RAXDEV · raxdev-apps.github.io<span id="ft"></span></div></div>
+<script>
+const q=new URLSearchParams(location.search),L=q.get('lang')||'sl';if(q.get('v')=='back')document.body.className='back';
+const T={sl:{tag:'Od blatnega makadama<br><b>do steklenega salona.</b>',sub:'Kupi, operi, popravi, nabildaj in prodaj. Pogajaj se s posebneži in prehiti Viktorja čez cesto.',chips:['35 avtov','Dirke in tuning','4 letni časi','Brezplačno'],bt:'Od blatnega makadama do steklenega salona.',i:'Igra o avtohiši v slovenskih krajih. Vsak zaslužek se takoj vidi na placu.',f:[['Pogajanja','Vsak kupec ima svoj značaj, želje in mejo.'],['Vidne nadgradnje','Štiri stopnje avtohiše in osem dodatkov na placu.'],['Tuning in dirke','Folije, turbo, nitro in lestvica desetih tekmecev.'],['Imperij','Kranj, Bled, Maribor, Ljubljana in Portorož.']],ft:'Brskalnik · telefon · računalnik · © 2026 RAXDEV'},
+en:{tag:'From a muddy lot<br><b>to a glass showroom.</b>',sub:'Buy, wash, fix, tune and sell. Haggle with colourful characters and beat Viktor across the road.',chips:['35 cars','Racing and tuning','4 seasons','Free'],bt:'From a muddy lot to a glass showroom.',i:'A car dealership game set in real Slovenian towns. Everything you earn shows up on your lot.',f:[['Haggling','Every buyer has a character, wishes and a limit.'],['Upgrades you can see','Four dealership levels and eight extras for your lot.'],['Tuning and racing','Wraps, turbo, nitro and a ladder of ten rivals.'],['Empire','Kranj, Bled, Maribor, Ljubljana and Portorož.']],ft:'Browser · phone · computer · © 2026 RAXDEV'}}[L];
+tag.innerHTML=T.tag;sub.textContent=T.sub;chips.innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');bt.textContent=T.bt;tx.innerHTML=`<p>${T.i}</p>`+T.f.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('');ft.textContent=T.ft;document.querySelectorAll('[data-s]').forEach(i=>i.src=`m-${i.dataset.s}-${L}.png`)
+</script></body></html>
