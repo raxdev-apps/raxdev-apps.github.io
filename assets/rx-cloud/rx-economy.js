@@ -20,7 +20,7 @@
       ],
       app: 'V tej aplikaciji',
       howT: 'Kako do diamantov?',
-      how: ['Z igranjem: za redke, velike dosežke.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
+      how: ['Prva prijava z Google računom: +1 💎.', 'Z igranjem: za redke, velike dosežke.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
       buyT: 'Moram kupovati?', buy: 'Ne. Osnovna uporaba je brezplačna. Diamanti prihranijo čas ali dodajo nekaj posebnega.',
       saveT: 'Ali se stanje shrani?', save: 'Prijavi se z Google računom in RX ter 💎 te spremljajo na vseh napravah. Brez prijave ostanejo samo na tej napravi.',
       order: 'Kupi diamante', orderS: 'Nakup po naročilu, odgovorimo v 24 urah.'
@@ -34,7 +34,7 @@
       ],
       app: 'In this app',
       howT: 'How do I get diamonds?',
-      how: ['By playing: for rare, big achievements.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
+      how: ['Your first Google sign-in: +1 💎.', 'By playing: for rare, big achievements.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
       buyT: 'Do I have to buy anything?', buy: 'No. The basics are free. Diamonds save time or add something special.',
       saveT: 'Is my balance saved?', save: 'Sign in with Google and your RX and 💎 follow you across devices. Without signing in, they stay on this device only.',
       order: 'Buy diamonds', orderS: 'Purchase by order, we reply within 24 hours.'

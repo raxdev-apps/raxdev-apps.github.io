@@ -521,6 +521,32 @@
     }).catch(function (e) { note('portal ' + ((e && e.message) || e)); if (fallback) fallback(); })
       .finally(function () { portalBusy = false; if (btn) btn.removeAttribute('aria-busy'); });
   }
+  /* ---------- gost: ponudba prijave ob pravem trenutku (rx-offer.js) ----------
+     Ko dobi 💎 ali ima 10 minut igranja in shranjen napredek. Otroška aplikacija je ne pokaže nikoli, Breath samo ob 💎. */
+  var OFFER_JS = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-offer.js', NO_OFFER = { 'mavricni-prijatelji': 1 }, GEM_ONLY = { breath: 1 };
+  function guestGems() { try { var s = JSON.parse(localStorage.getItem('raxdev_ecosystem_v1')); return s && s.raxDiamonds >= 0 ? +s.raxDiamonds : null; } catch (e) { return null; } }
+  function offer(reason, shown) {
+    var go = function () { if (window.RXOffer.show({ lang: L === T.sl ? 'sl' : 'en', reason: reason, signIn: signIn }) && shown) shown(); };
+    if (window.RXOffer) return go();
+    if (document.querySelector('script[data-rx-offer]')) return;
+    var s = document.createElement('script'); s.src = OFFER_JS; s.setAttribute('data-rx-offer', '1'); s.onload = go; s.onerror = function () { s.remove(); }; document.head.appendChild(s);
+  }
+  function watchGuest() {
+    if (opt.hubOnly || NO_OFFER[opt.app]) return;
+    var last = guestGems(), due = false; if (last === null) last = 2;   // nov gost začne z 2 💎, zapis nastane šele ob prvi spremembi
+    setInterval(function () {
+      if (user || ls(TOKEN_KEY)) { if (window.RXOffer) window.RXOffer.hide(); last = null; due = false; return; }
+      var g = guestGems(); if (last !== null && g > last) due = true; if (g !== null) last = g;
+      if (document.visibilityState !== 'visible') return;
+      if (due) offer('gem', function () { due = false; });
+      else if (!GEM_ONLY[opt.app] && (usage().d || 0) >= 600 && !isEmpty(snapshot())) offer('time');
+    }, 5000);
+  }
+  /* Vrnitev s prve prijave: denarnica preveri, ali računu pripada 1 💎 dobrodošlice. */
+  function welcomeGem() {
+    if (window.RAXDEV_BRIDGE || document.querySelector('script[src*="rx-wallet.js"]')) return;
+    var s = document.createElement('script'); s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-wallet.js'; s.async = true; document.head.appendChild(s);
+  }
   function warmPortal() {
     setTimeout(function () { if (window.RXPortal || portalP) return; var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = PORTAL_JS; document.head.appendChild(l); }, 5000);
   }
@@ -669,7 +695,7 @@
     var lastLT = '';
     try { new MutationObserver(function () { setLang(); var k = (document.documentElement.lang || '') + '|' + theme(); if (k !== lastLT) { lastLT = k; render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var ready = function () { mount(opt.mount); if (opt.slot) slots(); warmPortal(); };
+    var ready = function () { mount(opt.mount); if (opt.slot) slots(); warmPortal(); watchGuest(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
     if (!opt.hubOnly) watch();
 
@@ -705,7 +731,8 @@
       note('start returning=' + returning + ' user=' + (user ? 'yes' : 'no'));
       if (returning) { history.replaceState(null, '', returnUrl() + location.hash); toast(user ? L.welcome + ', ' + profile().first + '!' : L.failed); }
       emit();
-      if (user) return reconcile().then(function () { return user; });
+      if (user && returning) ls('rx_welcome_due', '1');
+      if (user) return reconcile().then(function () { if (ls('rx_welcome_due')) { ls('rx_welcome_due', null); setTimeout(welcomeGem, 3000); } return user; });
       return null;
     }).catch(function (e) { started = false; fail('init')(e); return null; });
   }
