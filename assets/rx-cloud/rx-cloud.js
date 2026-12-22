@@ -41,7 +41,7 @@
       device: 'Ta naprava', cloud: 'Oblak', keep: 'Obdrži', cancel: 'Odloči kasneje',
       hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.',
       bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', hi: 'Živjo', hi2: 'Kako ti lahko pomagam?', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
-      priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
+      eco: 'Kako deluje ekonomija?', priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
     en: { login: 'Sign in with Google', account: 'Account', logout: 'Sign out', syncNow: 'Sync now',
       saved: 'Saved to cloud', saving: 'Saving …', offline: 'Offline – saved on this device',
       never: 'Not saved to cloud yet', ago: '', justNow: 'just now', min: 'min ago', h: 'h ago',
@@ -50,7 +50,7 @@
       device: 'This device', cloud: 'Cloud', keep: 'Keep', cancel: 'Decide later',
       hint: 'Sign in and your progress is saved to the cloud – available on all devices.',
       bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', hi: 'Hi', hi2: 'How can I help?', apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
-      priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
+      eco: 'How does the economy work?', priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
   };
 
   /* Prenos iz oblaka še enkrat zapišemo ob naslednjem nalaganju, PREDEN se igra zažene
@@ -239,6 +239,7 @@
     '.rxc-a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-tx);white-space:nowrap}' +
     '.rxc-av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 60%,transparent);display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#04120a;font-weight:700}' +
     '.rxc-rx{position:relative;width:32px;height:32px;flex:none;display:block}.rxc-rx img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .18s}.rxc-rx .on,.rxc-a[aria-expanded=true] .rxc-rx img{opacity:0}.rxc-a[aria-expanded=true] .rxc-rx .on{opacity:1}.rxc[data-compact] .rxc-a .rxc-rx{width:100%;height:100%}' +
+    '.rxc-eco{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:42px;margin-top:10px}.rxc-eco i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#4ade80;color:#06210f;font:700 12px/1 system-ui,sans-serif}' +
     '.rxc-dot{width:8px;height:8px;border-radius:50%;background:#8E918F;flex:none}.rxc-dot[data-s=saved]{background:#34A853}.rxc-dot[data-s=saving]{background:#FBBC05}.rxc-dot[data-s=offline]{background:#EA4335}' +
     '[data-rx-slot]{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:var(--rxc-s,40px);min-height:var(--rxc-s,40px)}.rxc-holder{display:inline-flex}' +
     '.rxc-pop{position:absolute;z-index:2147483000;top:calc(100% + 8px);right:0;min-width:290px;max-width:92vw;padding:16px;border-radius:16px;background:var(--p-bg);color:var(--p-tx);border:1px solid var(--p-line);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:left}' +
@@ -392,7 +393,7 @@
     var s = document.querySelector('script[data-rx-pocket]') || document.querySelector('script[src*="rxdev-pocket-os.js"]');
     if (!s) {
       s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=23'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=24'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
       document.head.appendChild(s);
     }
     var t0 = Date.now();
@@ -505,7 +506,7 @@
         (opt.compact ? '' : '<span>' + esc(p.first) + '</span>') + '<i class="rxc-dot" data-s="' + status.state + '"></i></button>' +
         '<div class="rxc-pop"' + (open ? '' : ' hidden') + '><b>' + esc(p.name) + '</b><small>' + esc(p.email) + '</small>' +
         (opt.hubOnly ? '' : '<div class="rxc-st"><i class="rxc-dot" data-s="' + status.state + '"></i>' + esc(statusText()) + '</div>') +
-        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
+        '<div class="rxc-row">' + (opt.hubOnly ? '' : '<button type="button" class="rxc-btn" data-a="sync">' + esc(L.syncNow) + '</button>') + '<button type="button" class="rxc-btn" data-a="out">' + esc(L.logout) + '</button></div>' + botHtml(p) + '<button type="button" class="rxc-btn rxc-eco" data-rx-economy><i aria-hidden="true">?</i>' + esc(L.eco) + '</button><div class="rxc-hub">' + hubHtml + '</div><div class="rxc-foot"><a href="/zasebnost.html">' + esc(L.priv) + '</a><button type="button" class="rxc-del" data-a="del">' + esc(L.del) + '</button></div></div>';
       floatPop(box);
       var pop = q(box, '.rxc-pop'), rxBtn = box.querySelector('.rxc-a');
       var markOpen = function () { rxBtn.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true'); };
@@ -659,7 +660,24 @@
     }).catch(function (e) { started = false; fail('init')(e); return null; });
   }
 
+  // Skupna razlaga ekonomije: naloži se šele ob prvem odprtju. Deluje na vsakem gumbu z data-rx-economy.
+  var ecoLoading = null;
+  function economy(o) {
+    if (window.RXEconomy) return window.RXEconomy.open(o);
+    if (!ecoLoading) ecoLoading = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-economy.js?v=1'; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+    ecoLoading.then(function () { window.RXEconomy.open(o); }, function () { ecoLoading = null; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-rx-economy]') : null;
+    if (b) { e.preventDefault(); e.stopPropagation(); economy({ lang: L === T.sl ? 'sl' : 'en' }); }
+  }, true);
+
   window.RXCloud = {
+    economy: economy,
     init: init,
     signIn: signIn,
     signOut: signOut,
