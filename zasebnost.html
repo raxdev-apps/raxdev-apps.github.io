@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/main.css?v=20261213c">
 <script src="assets/js/page-lang.js" defer></script>
+<style>@media(max-width:800px){main.page{padding-left:20px;padding-right:20px}}</style>
 </head>
 <body>
 <header class="topbar">
@@ -35,7 +36,7 @@
 <article data-lang-block="sl" data-title="Politika zasebnosti — RAXDEV">
   <p class="eyebrow">ZASEBNOST</p>
   <h1>Politika zasebnosti</h1>
-  <p class="faint small">Zadnja posodobitev: 13. 12. 2026</p>
+  <p class="faint small">Zadnja posodobitev: 22. 12. 2026</p>
 
   <h2>Kdo smo</h2>
   <p>Upravljavec podatkov je studio RAXDEV. Za vprašanja o zasebnosti nam pišite na <span class="mono">janez.rakovec28@gmail.com</span>.</p>
@@ -71,14 +72,47 @@
   <ul>
     <li><strong>GitHub Pages</strong> gosti to stran. Ob obisku strežnik prejme tehnične podatke, kot je naslov IP.</li>
     <li><strong>Google Fonts</strong> zagotavlja pisave. Ob nalaganju pisav Google prejme vaš naslov IP.</li>
-    <li><strong>Supabase</strong> (strežnik v EU, regija Irska) hrani račun in shranjeni napredek iger.</li>
+    <li><strong>Supabase</strong> (strežnik v EU, regija Irska) hrani račun, shranjeni napredek iger in podatke aplikacij, ki jih shranite v račun.</li>
     <li><strong>Google</strong> izvede prijavo z vašim Google računom. Od Googla prejmemo ime, e-poštni naslov, profilno sliko in ID računa.</li>
     <li><strong>jsDelivr</strong> dostavi knjižnico za prijavo. Ob nalaganju prejme vaš naslov IP.</li>
   </ul>
 
   <h2>Prijava in shranjeni napredek</h2>
-  <p>Ob prijavi z Google shranimo ime, e-poštni naslov in ID računa ter napredek aplikacij, ki jih uporabljate (na primer Denarnico v GoalCompound ali stanje igre). Za vsako aplikacijo shranimo tudi skupni čas uporabe (šteje se samo, ko je aplikacija odprta na zaslonu), število obiskov, datum zadnje uporabe in kratek opis napredka. Te podatke vidite samo vi, v okencu »Moje aplikacije« ob svojem računu. Ne uporabljamo jih za oglaševanje in jih ne delimo z drugimi.</p>
+  <p>Ob prijavi z Google shranimo ime, e-poštni naslov in ID računa ter napredek aplikacij, ki jih uporabljate (na primer Denarnico v GoalCompound ali stanje igre). Za vsako aplikacijo shranimo tudi skupni čas uporabe (šteje se samo, ko je aplikacija odprta na zaslonu), število obiskov, datum zadnje uporabe in kratek opis napredka. Prikažejo se samo vam, v okencu »Moje aplikacije« ob vašem računu. Tehnični dostop do baze ima skrbnik RAXDEV in ga uporabi samo za vzdrževanje, varnost ali na vašo zahtevo. Podatkov ne uporabljamo za oglaševanje in jih ne delimo z drugimi, razen s ponudniki, naštetimi zgoraj.</p>
   <p>Račun in vse shranjene podatke lahko kadarkoli izbrišete sami: v kateri koli RAXDEV aplikaciji kliknite svojo sliko in izberite »Izbriši račun«. Izbris je takojšen in ga ni mogoče razveljaviti. Za izbris nam lahko tudi pišete na zgornji naslov.</p>
+
+  <h2 id="predracun">Predračun v minuti: podatki mojstrov in njihovih strank</h2>
+  <p>Ta del velja za aplikacijo Predračun v minuti. V njej obrtnik ali podjetje (v nadaljevanju mojster) pripravlja predračune za svoje stranke.</p>
+  <p><strong>Kateri podatki so v aplikaciji</strong></p>
+  <ul>
+    <li>o mojstru: naziv, naslov, telefon, e-pošta, davčna številka, TRR, spletna stran, logotip, cenik in normativi,</li>
+    <li>o stranki: ime ali podjetje, naslov, telefon, e-pošta, davčna številka in podpis, če se stranka podpiše na zaslon,</li>
+    <li>o delu: mere, postavke, cene, opombe in fotografije prostora.</li>
+  </ul>
+  <p><strong>Kje so shranjeni</strong></p>
+  <ul>
+    <li>Brez prijave so vsi podatki samo v mojstrovi napravi (baza brskalnika <code>predracun-v-minuti</code>). RAXDEV jih ne prejme.</li>
+    <li>Po prijavi z Google se v mojstrov RAXDEV račun prenesejo tudi podatki podjetja, logotip, cenik, stranke, predračuni in podpisi. V brskalniku je zanje ključ <code>pvm_state</code>. Fotografije prostorov ostanejo v napravi in se v račun ne prenašajo.</li>
+    <li>Na napravi, ki jo uporablja več ljudi, podatki po odjavi ostanejo shranjeni. Po uporabi tuje naprave jih izbrišite v nastavitvah brskalnika.</li>
+  </ul>
+  <p><strong>Govor.</strong> Če uporabite mikrofon, govor v besedilo pretvori vaš brskalnik ali telefon. Pri tem lahko posnetek pošlje svojemu ponudniku (na primer Google ali Apple). RAXDEV zvoka ne prejme in ne shranjuje.</p>
+  <p><strong>Pošiljanje.</strong> Predračun pošlje mojster sam prek storitve, ki jo izbere (na primer e-pošta, WhatsApp ali SMS). Za to pošiljanje veljajo pravila izbrane storitve.</p>
+  <p><strong>Kako dolgo.</strong> Podatki ostanejo, dokler mojster ne izbriše predračuna, računa ali podatkov brskalnika. Izbrisan predračun se ob naslednji uskladitvi odstrani tudi iz računa. Do 180 dni ostane samo njegova interna oznaka brez vsebine, da se predračun ne vrne z druge naprave. »Izbriši račun« izbriše podatke vseh RAXDEV aplikacij v oblaku, kopijo v napravi pa izbrišete posebej.</p>
+  <p><strong>Če ste stranka mojstra,</strong> se za dostop, popravek ali izbris najprej obrnite nanj, saj on odloča o vaših podatkih. Če pišete nam, bomo vašo zahtevo posredovali njemu, kadar bo to mogoče.</p>
+
+  <h2 id="obdelava">Pogoji obdelave podatkov strank (28. člen Splošne uredbe)</h2>
+  <p>Za podatke svojih strank je upravljavec mojster. Ko jih shrani v RAXDEV račun, jih RAXDEV hrani kot obdelovalec v njegovem imenu. S prijavo v aplikacijo mojster in RAXDEV sprejmeta te pogoje:</p>
+  <ul>
+    <li><strong>Predmet, namen in trajanje:</strong> hramba in usklajevanje predračunov med mojstrovimi napravami, dokler ima račun.</li>
+    <li><strong>Vrste podatkov in oseb:</strong> zgoraj našteti podatki o strankah, njihovih kontaktnih osebah in delu.</li>
+    <li><strong>Navodila:</strong> RAXDEV podatke obdeluje samo po mojstrovih navodilih, ki jih daje z uporabo aplikacije ali pisno. Ne uporablja jih za svoje namene, oglaševanje ali učenje umetne inteligence.</li>
+    <li><strong>Zaupnost in varnost:</strong> dostop je omejen na skrbnika, ki je zavezan zaupnosti. Prenos je šifriran, vsak račun pa ima ločen dostop do svojih podatkov.</li>
+    <li><strong>Podobdelovalec:</strong> mojster dovoljuje uporabo ponudnika Supabase (hramba v EU, regija Irska). Zamenjavo ali dodatnega ponudnika objavimo na tej strani vnaprej. Mojster lahko ugovarja ali izbriše račun. RAXDEV odgovarja tudi za podobdelovalca.</li>
+    <li><strong>Pomoč:</strong> RAXDEV mojstru pomaga pri zahtevah posameznikov in pri obveznostih glede varnosti. O kršitvi varnosti njegovih podatkov ga obvesti brez nepotrebnega odlašanja.</li>
+    <li><strong>Konec in preverjanje:</strong> ob izbrisu računa RAXDEV podatke izbriše. Pred tem jih mojster lahko shrani kot varnostno kopijo. Na zahtevo RAXDEV predloži informacije, potrebne za dokazovanje skladnosti, in omogoči razumno preverjanje.</li>
+    <li><strong>Mojster</strong> poskrbi, da ima pravno podlago za podatke svojih strank, da jih o obdelavi obvesti in da na fotografije ali v opombe ne vnaša nepotrebnih osebnih podatkov.</li>
+  </ul>
+  <p>Če kot podjetje potrebujete ločeno podpisano pogodbo, nam pišite na naslov z vrha te strani.</p>
 
   <h2>Spomin pomočnika RXDEV1</h2>
   <p>Zeleni pomočnik RXDEV1 si zapomni, katere RAXDEV aplikacije ste obiskali in katere teme vas zanimajo (na primer igre, finance ali spletne strani). Besedil vaših sporočil ne shranjuje, razen tistega, kar mu po prijavi z Google izrecno naročite z besedami »zapomni si …« (na primer »zapomni si, da imam gostinski lokal«). Spomin je v vašem brskalniku, po prijavi z Google pa tudi v vašem računu, da vas pomočnik prepozna v vseh aplikacijah. Vidi ga samo vi. Izbrišete ga lahko kadarkoli: pomočniku napišite »pozabi me« (ali »pozabi: …« za posamezen zapisek) ali v njegovem oknu kliknite »Pozabi me«.</p>
@@ -95,7 +129,7 @@
 <article data-lang-block="en" data-title="Privacy policy — RAXDEV" hidden>
   <p class="eyebrow">PRIVACY</p>
   <h1>Privacy policy</h1>
-  <p class="faint small">Last updated: 13 December 2026</p>
+  <p class="faint small">Last updated: 22 December 2026</p>
 
   <h2>Who we are</h2>
   <p>The data controller is studio RAXDEV. For privacy questions, write to <span class="mono">janez.rakovec28@gmail.com</span>.</p>
@@ -131,14 +165,47 @@
   <ul>
     <li><strong>GitHub Pages</strong> hosts this site. When you visit, the server receives technical data such as your IP address.</li>
     <li><strong>Google Fonts</strong> provides the fonts. When fonts load, Google receives your IP address.</li>
-    <li><strong>Supabase</strong> (EU server, Ireland region) stores your account and saved game progress.</li>
+    <li><strong>Supabase</strong> (EU server, Ireland region) stores your account, saved game progress and app data you save to your account.</li>
     <li><strong>Google</strong> performs the sign-in with your Google account. We receive your name, email address, profile picture and account ID from Google.</li>
     <li><strong>jsDelivr</strong> delivers the sign-in library. When it loads, it receives your IP address.</li>
   </ul>
 
   <h2>Sign-in and saved progress</h2>
-  <p>When you sign in with Google, we store your name, email address and account ID, and the progress of the apps you use (for example your Wallet in GoalCompound or a game's state). For each app we also store the total usage time (counted only while the app is open on screen), the number of visits, the date of last use and a short progress summary. Only you can see this, in the “My apps” panel of your account. We do not use it for advertising and do not share it with anyone.</p>
+  <p>When you sign in with Google, we store your name, email address and account ID, and the progress of the apps you use (for example your Wallet in GoalCompound or a game's state). For each app we also store the total usage time (counted only while the app is open on screen), the number of visits, the date of last use and a short progress summary. It is shown only to you, in the “My apps” panel of your account. The RAXDEV administrator has technical access to the database and uses it only for maintenance, security or at your request. We do not use the data for advertising and do not share it with anyone except the providers listed above.</p>
   <p>You can delete your account and all stored data yourself at any time: in any RAXDEV app, click your picture and choose “Delete account”. Deletion is immediate and cannot be undone. You can also ask us to delete it by writing to the address above.</p>
+
+  <h2>Predračun v minuti: data of tradespeople and their customers</h2>
+  <p>This part covers the Predračun v minuti app, in which a tradesperson or company (the “tradesperson”) prepares quotes for their customers.</p>
+  <p><strong>What data the app holds</strong></p>
+  <ul>
+    <li>about the tradesperson: name, address, phone, email, tax number, bank account number, website, logo, prices and rates,</li>
+    <li>about the customer: name or company, address, phone, email, tax number, and a signature if the customer signs on the screen,</li>
+    <li>about the job: measurements, items, prices, notes and photos of the site.</li>
+  </ul>
+  <p><strong>Where it is stored</strong></p>
+  <ul>
+    <li>Without signing in, all data stays on the tradesperson's device (browser database <code>predracun-v-minuti</code>). RAXDEV does not receive it.</li>
+    <li>After signing in with Google, company details, logo, prices, customers, quotes and signatures are also copied to the tradesperson's RAXDEV account. The browser key for them is <code>pvm_state</code>. Site photos stay on the device and are not copied to the account.</li>
+    <li>On a shared device, data remains stored after signing out. After using someone else's device, delete it in the browser settings.</li>
+  </ul>
+  <p><strong>Speech.</strong> If you use the microphone, your browser or phone turns speech into text and may send the recording to its provider (for example Google or Apple). RAXDEV does not receive or store audio.</p>
+  <p><strong>Sending.</strong> The tradesperson sends the quote through a service of their choice (for example email, WhatsApp or SMS), under that service's own rules.</p>
+  <p><strong>How long.</strong> Data stays until the tradesperson deletes the quote, the account or the browser data. A deleted quote is also removed from the account at the next sync. Only its internal ID, without content, is kept for up to 180 days so that the quote does not return from another device. “Delete account” deletes the cloud data of all RAXDEV apps; the copy on the device is deleted separately.</p>
+  <p><strong>If you are the tradesperson's customer,</strong> contact them first for access, correction or deletion, because they decide about your data. If you write to us, we will pass your request on to them where possible.</p>
+
+  <h2>Terms for processing customer data (Article 28 GDPR)</h2>
+  <p>The tradesperson is the controller of their customers' data. When it is saved to a RAXDEV account, RAXDEV stores it as a processor on their behalf. By signing in to the app, the tradesperson and RAXDEV accept these terms:</p>
+  <ul>
+    <li><strong>Subject, purpose and duration:</strong> storing quotes and syncing them between the tradesperson's devices for as long as the account exists.</li>
+    <li><strong>Types of data and people:</strong> the data listed above about customers, their contact persons and the job.</li>
+    <li><strong>Instructions:</strong> RAXDEV processes the data only on the tradesperson's instructions, given by using the app or in writing. It does not use the data for its own purposes, advertising or AI training.</li>
+    <li><strong>Confidentiality and security:</strong> access is limited to the administrator, who is bound by confidentiality. Transfer is encrypted and each account can only reach its own data.</li>
+    <li><strong>Sub-processor:</strong> the tradesperson authorises Supabase (storage in the EU, Ireland region). A replacement or additional provider is announced on this page in advance; the tradesperson may object or delete the account. RAXDEV is also responsible for the sub-processor.</li>
+    <li><strong>Assistance:</strong> RAXDEV helps the tradesperson with requests from individuals and with security obligations, and notifies them of a breach of their data without undue delay.</li>
+    <li><strong>End and checks:</strong> when the account is deleted, RAXDEV deletes the data. The tradesperson can save a backup beforehand. On request, RAXDEV provides the information needed to demonstrate compliance and allows reasonable checks.</li>
+    <li><strong>The tradesperson</strong> makes sure they have a legal basis for their customers' data, informs them about the processing, and does not put unnecessary personal data in photos or notes.</li>
+  </ul>
+  <p>If your company needs a separately signed agreement, write to the address at the top of this page.</p>
 
   <h2>RXDEV1 helper memory</h2>
   <p>The green RXDEV1 helper remembers which RAXDEV apps you have visited and which topics interest you (for example games, finance or websites). It does not store the text of your messages, except what you explicitly ask it to after signing in with Google, using “remember …” (for example “remember that I run a restaurant”). The memory lives in your browser and, once you sign in with Google, in your account so the helper recognises you across all apps. Only you can see it. You can delete it at any time: tell the helper “forget me” (or “forget: …” for a single note) or click “Forget me” in its window.</p>
