@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Predračun v minuti – hrbet škatle</title>
-<!-- Hrbet 3D škatle (1600x1000). ?lang=sl ali ?lang=en. Ob datoteki: icon.svg, pisave, b1.png b2.png b3.png -->
+<!-- Hrbet 3D škatle (1600x1000). ?lang=sl ali ?lang=en. Ob datoteki: icon.svg, pisave, <jezik>_b1.png, _b2.png, _b3.png -->
 <style>
 @font-face{font-family:FG;font-weight:400;src:url(f400.woff2);unicode-range:U+0-FF,U+2000-206F,U+20AC}
 @font-face{font-family:FG;font-weight:400;src:url(f400x.woff2);unicode-range:U+100-2BA}
@@ -22,14 +22,14 @@ li b{display:block;font:800 26px/1.2 FG}li span{display:block;margin-top:4px;fon
 .bc{position:absolute;right:0;top:14px;width:241px;height:77px;background:#f1ece2;padding:8px 10px}
 </style></head><body><div class="grid"></div>
 <div class="hd"><img src="icon.svg" alt=""><div><h1>Predračun v minuti</h1><p id="tg"></p></div></div>
-<div class="ph b1"><img src="b1.png"></div><div class="ph b2"><img src="b2.png"></div><div class="ph b3"><img src="b3.png"></div>
+<div class="ph b1"><img data-s="b1"></div><div class="ph b2"><img data-s="b2"></div><div class="ph b3"><img data-s="b3"></div>
 <div class="rt"><p class="lead" id="lead"></p><h3 id="h3"></h3><ul id="ul"></ul></div>
 <div class="ft"><b>RAXDEV · raxdev-apps.github.io</b><small id="meta"></small><div class="bc" id="bc"></div></div>
 <script>
 const L=new URLSearchParams(location.search).get('lang')||'sl';
-const T={sl:{tg:'Predračun, še preden zapustite objekt.',lead:'Za mojstre, ki nočejo zvečer pisati predračunov. Od mer do urejenega PDF-ja z vašim logotipom.',h3:'KAJ PONUJA',f:[['Povejte, napišite ali poklikajte','Trije načini vnosa, isti predračun. Vsaka mera se takoj pozna v znesku.'],['21 poklicev, 93 pripravljenih del','Delo, material, ure in DDV. Vzorčne cene enkrat prilagodite svojim.'],['PDF s slikami materiala','Logotip brez ozadja, količine, cene in podpis stranke na telefonu.'],['Pripravite doma, preverite na objektu','Predloge in kopiranje z enim dotikom. Izračun in PDF tudi brez interneta.']],meta:'Brskalnik · telefon · računalnik  ·  LIVE v2.6  ·  © 2026 RAXDEV'},
-en:{tg:'The quote is done before you leave the site.',lead:'For tradespeople who are done writing quotes at night. From measurements to a clean PDF with your logo.',h3:'WHAT’S INSIDE',f:[['Speak, type or tap','Three ways to enter a job, one quote. Every measurement updates the total.'],['21 trades, 93 ready-made jobs','Labour, material, hours and VAT. Adjust the sample prices to your own once.'],['PDF with material pictures','Your logo without a background, quantities, prices and the customer’s signature.'],['Prepare at home, check on site','Templates and one-tap copies. Calculation and PDF work offline too.']],meta:'Browser · phone · computer  ·  App in Slovenian  ·  LIVE v2.6  ·  © 2026 RAXDEV'}}[L];
-tg.textContent=T.tg;lead.textContent=T.lead;h3.textContent=T.h3;meta.textContent=T.meta;ul.innerHTML=T.f.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+const T={sl:{tg:'Predračun, še preden zapustite objekt.',lead:'Za mojstre, ki nočejo zvečer pisati predračunov. Od mer do urejenega PDF-ja z vašim logotipom.',h3:'KAJ PONUJA',f:[['Povejte, napišite ali poklikajte','Trije načini vnosa, isti predračun. Vsaka mera se takoj pozna v znesku.'],['21 poklicev, 93 pripravljenih del','Delo, material, ure in DDV. Vzorčne cene enkrat prilagodite svojim.'],['PDF s slikami materiala','Logotip brez ozadja, količine, cene in podpis stranke na telefonu.'],['Pripravite doma, preverite na objektu','Predloge in kopiranje z enim dotikom. Izračun in PDF tudi brez interneta.']],meta:'Brskalnik · telefon · računalnik  ·  SL + EN  ·  LIVE v2.7  ·  © 2026 RAXDEV'},
+en:{tg:'The quote is done before you leave the site.',lead:'For tradespeople who are done writing quotes at night. From measurements to a clean PDF with your logo.',h3:'WHAT’S INSIDE',f:[['Speak, type or tap','Three ways to enter a job, one quote. Every measurement updates the total.'],['21 trades, 93 ready-made jobs','Labour, material, hours and VAT. Adjust the sample prices to your own once.'],['PDF with material pictures','Your logo without a background, quantities, prices and the customer’s signature.'],['Prepare at home, check on site','Templates and one-tap copies. Calculation and PDF work offline too.']],meta:'Browser · phone · computer  ·  SL + EN  ·  LIVE v2.7  ·  © 2026 RAXDEV'}}[L];
+document.querySelectorAll('[data-s]').forEach(i=>i.src=L+'_'+i.dataset.s+'.png');tg.textContent=T.tg;lead.textContent=T.lead;h3.textContent=T.h3;meta.textContent=T.meta;ul.innerHTML=T.f.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
 let x=0,s=7,h='';while(x<218){s=(s*31+17)%97;const w=1+s%4,g=1+(s>>2)%4;if(x+w>219)break;h+=`<rect x="${x}" width="${w}" height="61"/>`;x+=w+g}bc.innerHTML=`<svg width="221" height="61" fill="#111">${h}</svg>`;
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.done=true);
 </script></body></html>

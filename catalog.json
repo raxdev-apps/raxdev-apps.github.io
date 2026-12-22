@@ -1693,7 +1693,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "path": "/predracun/",
       "added": "2026-12-22",
       "desc": {
@@ -1724,12 +1724,12 @@
           "sl": [
             "Predračun v minuti je za mojstre, ki predračune pišejo zvečer doma. Delo poveste, napišete ali poklikate, aplikacija pa izračuna delo, material, ure in DDV ter pripravi urejen PDF z vašim logotipom in slikami materiala.",
             "Predračun lahko pripravite že doma, na objektu pa ga samo preverite, popravite in zaključite. Podobne predračune kopirate z enim dotikom, pogosta dela shranite kot predlogo.",
-            "Pripravljenih je 21 poklicev in 93 pogostih del. Cene in normativi so vzorčni, zato jih enkrat prilagodite svojim. Za poslušanje potrebujete internet, vse drugo do PDF-ja deluje tudi brez njega."
+            "Pripravljenih je 21 poklicev in 93 pogostih del. Cene in normativi so vzorčni, zato jih enkrat prilagodite svojim. Za poslušanje potrebujete internet, vse drugo do PDF-ja deluje tudi brez njega. Aplikacija in PDF sta na voljo v slovenščini in angleščini."
           ],
           "en": [
             "Predračun v minuti is for tradespeople who write quotes at home in the evening. Speak, type or tap in the job, and the app works out labour, material, hours and VAT, then prepares a clean PDF with your logo and pictures of the material.",
             "You can prepare a quote at home and only check, adjust and finish it on site. Similar quotes are copied with one tap, and frequent jobs can be saved as templates.",
-            "It comes with 21 trades and 93 common jobs. Prices and rates are samples, so you adjust them once to your own. Listening needs the internet; everything else up to the PDF works offline. The app is in Slovenian."
+            "It comes with 21 trades and 93 common jobs. Prices and rates are samples, so you adjust them once to your own. Listening needs the internet; everything else up to the PDF works offline. The app and the PDF are available in English and Slovenian; VAT rates are Slovenian."
           ]
         },
         "features": [
@@ -1817,8 +1817,8 @@
               "en": "Language"
             },
             "v": {
-              "sl": "Slovenščina",
-              "en": "Slovenian"
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
             }
           },
           {
@@ -1837,14 +1837,17 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.6.0",
-              "en": "2.6.0"
+              "sl": "2.7.0",
+              "en": "2.7.0"
             }
           }
         ],
         "gallery": [
           {
-            "src": "assets/products/predracun/d01.webp",
+            "src": {
+              "sl": "assets/products/predracun/d01-sl.webp",
+              "en": "assets/products/predracun/d01-en.webp"
+            },
             "device": "desktop",
             "cap": {
               "sl": "Predračun s stranko in postavkami",
@@ -1852,7 +1855,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/d02.webp",
+            "src": {
+              "sl": "assets/products/predracun/d02-sl.webp",
+              "en": "assets/products/predracun/d02-en.webp"
+            },
             "device": "desktop",
             "cap": {
               "sl": "PDF, kot ga vidi stranka",
@@ -1860,7 +1866,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/d03.webp",
+            "src": {
+              "sl": "assets/products/predracun/d03-sl.webp",
+              "en": "assets/products/predracun/d03-en.webp"
+            },
             "device": "desktop",
             "cap": {
               "sl": "Vodeni primer: trije načini vnosa",
@@ -1868,7 +1877,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/d04.webp",
+            "src": {
+              "sl": "assets/products/predracun/d04-sl.webp",
+              "en": "assets/products/predracun/d04-en.webp"
+            },
             "device": "desktop",
             "cap": {
               "sl": "Logotip, predloga in barva",
@@ -1876,7 +1888,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m01.webp",
+            "src": {
+              "sl": "assets/products/predracun/m01-sl.webp",
+              "en": "assets/products/predracun/m01-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Začetni zaslon s pripravljenim predračunom",
@@ -1884,7 +1899,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m02.webp",
+            "src": {
+              "sl": "assets/products/predracun/m02-sl.webp",
+              "en": "assets/products/predracun/m02-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Povejte delo, aplikacija posluša",
@@ -1892,7 +1910,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m03.webp",
+            "src": {
+              "sl": "assets/products/predracun/m03-sl.webp",
+              "en": "assets/products/predracun/m03-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Poklikajte mere, skica se riše sproti",
@@ -1900,7 +1921,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m04.webp",
+            "src": {
+              "sl": "assets/products/predracun/m04-sl.webp",
+              "en": "assets/products/predracun/m04-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Material s slikami, količinami in cenami",
@@ -1908,7 +1932,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m05.webp",
+            "src": {
+              "sl": "assets/products/predracun/m05-sl.webp",
+              "en": "assets/products/predracun/m05-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Preverjanje na objektu",
@@ -1916,7 +1943,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m06.webp",
+            "src": {
+              "sl": "assets/products/predracun/m06-sl.webp",
+              "en": "assets/products/predracun/m06-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "PDF, pripravljen za pošiljanje",
@@ -1924,7 +1954,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m07.webp",
+            "src": {
+              "sl": "assets/products/predracun/m07-sl.webp",
+              "en": "assets/products/predracun/m07-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Vaš cenik",
@@ -1932,7 +1965,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m08.webp",
+            "src": {
+              "sl": "assets/products/predracun/m08-sl.webp",
+              "en": "assets/products/predracun/m08-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Primer za električarja",
@@ -1940,7 +1976,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m09.webp",
+            "src": {
+              "sl": "assets/products/predracun/m09-sl.webp",
+              "en": "assets/products/predracun/m09-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Seznam v podobi Smreka",
@@ -1948,7 +1987,10 @@
             }
           },
           {
-            "src": "assets/products/predracun/m10.webp",
+            "src": {
+              "sl": "assets/products/predracun/m10-sl.webp",
+              "en": "assets/products/predracun/m10-en.webp"
+            },
             "device": "mobile",
             "cap": {
               "sl": "Podoba Jeklo, temni način",

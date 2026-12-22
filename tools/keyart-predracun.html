@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Predračun v minuti key art</title>
-<!-- 1600x1000, ?lang=sl ali ?lang=en. Ob datoteki: icon.svg, pisave Figtree iz predracun/lib, p1.png (Povej), p3.png (Preveri), pdf.png (A4) -->
+<!-- 1600x1000, ?lang=sl ali ?lang=en. Ob datoteki: icon.svg, pisave Figtree iz predracun/lib, <jezik>_p1.png (Povej), <jezik>_p3.png (Preveri), <jezik>_pdf.png (A4) -->
 <style>
 @font-face{font-family:FG;font-weight:400;src:url(f400.woff2);unicode-range:U+0-FF,U+2000-206F,U+20AC}
 @font-face{font-family:FG;font-weight:400;src:url(f400x.woff2);unicode-range:U+100-2BA}
@@ -38,12 +38,12 @@ body{position:relative;font-family:FG;color:#fff;background:radial-gradient(70% 
 <div class="copy"><div class="brand"><img src="icon.svg" alt=""><div><h1>Predračun<br><b>v minuti</b></h1><small>BY RAXDEV</small></div></div>
 <p class="tag" id="tag"></p><p class="sub" id="sub"></p><div class="chips" id="chips"></div></div>
 <div class="raxdev">RAXDEV</div>
-<div class="stage"><div class="a4"><img src="pdf.png"></div><div class="ph p3"><img src="p3.png"></div><div class="ph p1"><img src="p1.png"></div>
+<div class="stage"><div class="a4"><img data-s="pdf"></div><div class="ph p3"><img data-s="p3"></div><div class="ph p1"><img data-s="p1"></div>
 <div class="ok"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><span id="ok"></span></div></div>
 <script>
 const L=new URLSearchParams(location.search).get('lang')||'sl';
-const T={sl:{tag:'Povejte delo.<br><b>PDF je pripravljen.</b>',sub:'Povejte, napišite ali poklikajte mere. Delo, material, ure in DDV se izračunajo sami.',chips:['21 poklicev','Vaš logotip','Slike materiala','Tudi brez interneta'],ok:'Za plačilo 3.191,88 €'},
- en:{tag:'Say the job.<br><b>The PDF is ready.</b>',sub:'Speak, type or tap in the measurements. Labour, material, hours and VAT are worked out for you.',chips:['21 trades','Your logo','Material pictures','Works offline'],ok:'To pay €3,191.88'}}[L];
-tag.innerHTML=T.tag;sub.textContent=T.sub;ok.textContent=T.ok;chips.innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');
+const T={sl:{tag:'Povejte delo.<br><b>PDF je pripravljen.</b>',sub:'Povejte, napišite ali poklikajte mere. Delo, material, ure in DDV se izračunajo sami.',chips:['21 poklicev','Vaš logotip','Slike materiala','Tudi brez interneta','SL + EN'],ok:'Za plačilo 3.191,88 €'},
+ en:{tag:'Say the job.<br><b>The PDF is ready.</b>',sub:'Speak, type or tap in the measurements. Labour, material, hours and VAT are worked out for you.',chips:['21 trades','Your logo','Material pictures','Works offline','SL + EN'],ok:'To pay €3,191.88'}}[L];
+document.querySelectorAll('[data-s]').forEach(i=>i.src=L+'_'+i.dataset.s+'.png');tag.innerHTML=T.tag;sub.textContent=T.sub;ok.textContent=T.ok;chips.innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.done=true);
 </script></body></html>
