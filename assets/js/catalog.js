@@ -26,8 +26,9 @@ export const appUrl = (p) => (p.path ? new URL(p.path.replace(/^\//, ''), CONFIG
 export const byId = (id) => (data.all || data.projects).find((p) => p.id === id);
 export const typeOf = (p) => data.types[p.type] || { label: { sl: p.type, en: p.type }, accent: '#E0A35B', tint: '#221D19' };
 
-/** Projekt je NOV, če je bil dodan pred manj kot `site.newDays` dnevi. */
+/** Projekt je NOV, če ima v katalogu `new: true` ali je bil dodan pred manj kot `site.newDays` dnevi. */
 export function isNew(p, now = Date.now()) {
+  if (p.new === true) return true;
   if (!p.added) return false;
   const added = Date.parse(p.added + 'T00:00:00');
   if (Number.isNaN(added)) return false;

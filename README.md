@@ -72,7 +72,8 @@ V `catalog.json` dodajte vnos v `projects`:
 - `category`: `programi` · `igre` · `zabava` (sekcija na strani)
 - `type`: `game` · `app` · `program` · `fun` (oznaka in barva v pasici; filtri: Igre = game, Aplikacije = app + fun, Programi = program)
 - `status`: `live` (kartica postane povezava, dodajte `version`) ali `soon`
-- `added`: 30 dni po tem datumu ima projekt značko **NOVO** (`site.newDays`)
+- `new`: `true` pokaže značko **NOVO** na portalu in v G meniju vseh aplikacij, dokler vrstice ne izbrišete
+- `added`: datum dodajanja; samodejna značka **NOVO** velja `site.newDays` dni (zdaj 0, torej izklopljena)
 - `screens`: `null`, dokler ni posnetkov; takrat se prikažeta začetnici. Če obstaja samo en posnetek, se pokaže v obeh pogledih.
 - `desc`: `null` prikaže »Opis projekta pripravljamo.«
 - `featured: true` pri enem projektu ga postavi v sekcijo Izpostavljeno (`long` je daljši opis)

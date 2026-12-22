@@ -40,7 +40,7 @@
       conflictT: 'Kateri napredek obdržim?', conflictP: 'Na tej napravi in v oblaku je shranjen različen napredek.',
       device: 'Ta naprava', cloud: 'Oblak', keep: 'Obdrži', cancel: 'Odloči kasneje',
       hint: 'Prijavite se in napredek se shrani v oblak – na voljo na vseh napravah.',
-      bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', hi: 'Živjo', hi2: 'Kako ti lahko pomagam?', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
+      bot: 'RXDEV1 · pokliči pomoč', botS: 'Vedno tukaj, ko ga potrebuješ', hi: 'Živjo', hi2: 'Kako ti lahko pomagam?', apps: 'Moje aplikacije', more: 'Odkrij še', here: 'Tukaj si', isNew: 'Novo', today: 'danes', yest: 'včeraj', loading: 'Nalagam …', noApps: 'Ko boste uporabljali RAXDEV aplikacije, se prikažejo tukaj.',
       eco: 'Kako deluje ekonomija?', priv: 'Zasebnost', del: 'Izbriši račun', delT: 'Izbrišem račun?', delP: 'Izbrisana bosta vaš RAXDEV račun in ves napredek, shranjen v oblaku za vse aplikacije. Tega ni mogoče razveljaviti.', delYes: 'Izbriši za vedno', no: 'Prekliči', deleted: 'Račun in podatki so izbrisani.', delFail: 'Izbris ni uspel. Poskusite znova.' },
     en: { login: 'Sign in with Google', account: 'Account', logout: 'Sign out', syncNow: 'Sync now',
       saved: 'Saved to cloud', saving: 'Saving …', offline: 'Offline – saved on this device',
@@ -49,7 +49,7 @@
       conflictT: 'Which progress should I keep?', conflictP: 'This device and the cloud have different progress saved.',
       device: 'This device', cloud: 'Cloud', keep: 'Keep', cancel: 'Decide later',
       hint: 'Sign in and your progress is saved to the cloud – available on all devices.',
-      bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', hi: 'Hi', hi2: 'How can I help?', apps: 'My apps', more: 'Discover', here: 'You are here', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
+      bot: 'RXDEV1 · call for help', botS: 'Always here when you need him', hi: 'Hi', hi2: 'How can I help?', apps: 'My apps', more: 'Discover', here: 'You are here', isNew: 'New', today: 'today', yest: 'yesterday', loading: 'Loading …', noApps: 'RAXDEV apps you use will appear here.',
       eco: 'How does the economy work?', priv: 'Privacy', del: 'Delete account', delT: 'Delete your account?', delP: 'Your RAXDEV account and all progress saved in the cloud for every app will be deleted. This cannot be undone.', delYes: 'Delete forever', no: 'Cancel', deleted: 'Your account and data have been deleted.', delFail: 'Deletion failed. Please try again.' }
   };
 
@@ -283,6 +283,8 @@
     '.rxc-pop .rxc-list a.rxc-app:hover{transform:none}' +
     '.rxc-here{top:50%!important;right:12px!important;margin-top:-4px}' +
     '.rxc-grid.sm .rxc-ic2{width:40px;height:40px;border-radius:11px}' +
+    '.rxc-new{position:absolute;top:5px;right:5px;padding:3px 6px;border-radius:99px;background:#F2A65A;color:#2a1604;font:800 9px/1 Inter,Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}' +
+    '.rxc-list .rxc-new{top:8px;right:8px}' +
     '.rxc-here{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}' +
     '@media (max-width:520px){.rxc:not(.rxc-modal)>.rxc-pop{position:fixed!important;top:64px!important;left:10px!important;right:10px!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}}' +
     '.rxc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.rxc-foot a{color:var(--p-tx2);font-size:12px;text-decoration:underline;text-underline-offset:3px}' +
@@ -356,7 +358,8 @@
     var url = p.path || ('/' + p.id + '/');
     var info = r ? [dur(st.secs), when(r.updated_at)].filter(Boolean).join(' · ') : '';
     var inner = iconHtml(p) + '<span class="rxc-tx"><b>' + esc(p.name || p.id) + '</b>' + (info ? '<small>' + esc(info) + '</small>' : '') +
-      (r && r.summary ? '<small class="rxc-sum">' + esc(r.summary) + '</small>' : '') + '</span>' + (here ? '<i class="rxc-here" title="' + esc(L.here) + '"></i>' : '');
+      (r && r.summary ? '<small class="rxc-sum">' + esc(r.summary) + '</small>' : '') + '</span>' + (here ? '<i class="rxc-here" title="' + esc(L.here) + '"></i>' : '') +
+      (p.new === true ? '<i class="rxc-new">' + esc(L.isNew) + '</i>' : '');   // catalog.json: "new": true
     return here ? '<div class="rxc-app here" aria-current="page">' + inner + '</div>' : '<a class="rxc-app" href="' + esc(url) + '">' + inner + '</a>';
   }
   function hubView(rows, projects) {
@@ -366,7 +369,8 @@
     rows = rows.filter(function (r) { return !SKRITO[r.app] && (r.app !== 'rx-cloud-test' || r.app === opt.app); });
     rows.forEach(function (r) { has[r.app] = 1; });
     var mine = rows.map(function (r) { return tile(byId[r.app] || { id: r.app, name: r.app }, r); }).join('');
-    var more = projects.filter(function (p) { return p.status === 'live' && !has[p.id]; }).map(function (p) { return tile(p, null); }).join('');
+    var more = projects.filter(function (p) { return p.status === 'live' && !has[p.id]; })
+      .sort(function (a, b) { return (b.new === true) - (a.new === true); }).map(function (p) { return tile(p, null); }).join('');
     return '<div class="rxc-hh">' + esc(L.apps) + '</div>' + (mine ? '<div class="rxc-list">' + mine + '</div>' : '<div class="rxc-hl">' + esc(L.noApps) + '</div>') +
       (more ? '<div class="rxc-hh">' + esc(L.more) + '</div><div class="rxc-grid sm">' + more + '</div>' : '');
   }
