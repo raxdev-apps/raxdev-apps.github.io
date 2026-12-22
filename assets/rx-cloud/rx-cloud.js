@@ -221,10 +221,22 @@
       Storage.prototype.setItem = function (k) { var r = orig.apply(this, arguments); if (this === window.localStorage && matchKey(k)) schedule(); return r; };
       Storage.prototype.removeItem = function (k) { var r = origRm.apply(this, arguments); if (this === window.localStorage && matchKey(k)) schedule(); return r; };
     } catch (e) {}
-    setInterval(check, 30000); setInterval(tick, 15000);
+    setInterval(check, 30000); setInterval(tick, 15000); activity();
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); else if (user) reconcile(); });
     window.addEventListener('pagehide', flush);
     window.addEventListener('online', function () { if (user) reconcile(); });
+  }
+
+  /* Aktivne minute za dnevno nagrado robotkov v RXHQ: ena na minuto, samo če se je igralec strani res dotaknil.
+     Pošlje se le oznaka aplikacije; minute šteje strežnik po svoji uri (rx_activity_ping), za cel račun skupaj. */
+  function activity() {
+    var acted = false, off = 0;
+    ['pointerdown', 'keydown', 'wheel'].forEach(function (k) { window.addEventListener(k, function (e) { if (e.isTrusted) acted = true; }, { capture: true, passive: true }); });
+    setInterval(function () {
+      if (!acted || !user || off > 2 || document.visibilityState !== 'visible') return;
+      acted = false;
+      sb().then(function (c) { return c.rpc('rx_activity_ping', { p_app: opt.app }); }).then(function (r) { off = r && r.error ? off + 1 : 0; }, function () { /* brez povezave: ta minuta ne šteje */ });
+    }, 60000);
   }
 
   /* ---------- UI ---------- */
