@@ -231,6 +231,7 @@
     if (wallet()) watch(); else if (o.preload !== false) setTimeout(load, 4000);   // po zagonu igre, da je ta hiter
     live[o.key] = function (c) { join(st, c); save(); };
     var api = { open: open, close: close, earn: earn, has: has, active: active, big: big, balance: bal, state: function () { return JSON.parse(JSON.stringify(st)); }, _test: function (d) { Object.keys(d).forEach(function (k) { st[k] = d[k]; }); save(); } };
+    window.RX_PORTAL = { mrx: function () { return st.mrx; }, exchange: function () { open('exchange'); }, shop: function () { open('shop'); } };   // okno RX Portal pokaže mRX te igre
     return api;
   }
   window.RXShop = { init: init, cloudSeen: cloudSeen, cloudJoin: cloudJoin, version: '1.1' };

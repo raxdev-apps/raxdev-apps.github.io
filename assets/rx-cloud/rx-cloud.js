@@ -244,7 +244,7 @@
   var CSS = '' +
     '.rxc{--g-bg:#131314;--g-line:#8E918F;--g-tx:#E3E3E3;--g-hover:#1f1f20;--p-bg:#18181a;--p-line:#2e2e31;--p-tx:#ececec;--p-tx2:#a6a6ab;--acc:#2FBF5B;font:500 14px/1.2 Inter,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;display:inline-block}' +
     '.rxc[data-theme=light]{--g-bg:#fff;--g-line:#747775;--g-tx:#1F1F1F;--g-hover:#F8F9FA;--p-bg:#fff;--p-line:#e3e3e3;--p-tx:#1f1f1f;--p-tx2:#5f6368}' +
-    '.rxc button{font:inherit;cursor:pointer}' +
+    '.rxc button{font:inherit;cursor:pointer}.rxc [aria-busy=true]{opacity:.6;cursor:progress}' +
     '.rxc-g{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px 0 14px;background:var(--g-bg);color:var(--g-tx);border:1px solid var(--g-line);border-radius:999px;white-space:nowrap;transition:background .2s,box-shadow .2s}' +
     '.rxc-g:hover{background:var(--g-hover);box-shadow:0 4px 14px rgba(0,0,0,.25)}' +
     '.rxc-g:focus-visible,.rxc-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}' +
@@ -492,6 +492,39 @@
   window.addEventListener('resize', reflow);
   // Enoten okrogel RX gumb (Ekonomija 3.0): mirovanje zelen, ob odprtem oknu bel. Google »G« je samo na gumbu za prijavo.
   var RXB = '<span class="rxc-rx"><img src="https://raxdev-apps.github.io/assets/rx-cloud/rx-button.svg" alt=""><img class="on" src="https://raxdev-apps.github.io/assets/rx-cloud/rx-button-on.svg" alt=""></span>';
+  /* ---------- skupno okno RX Portal (rx-portal.js): isto okno kot v RXHQ, v vseh aplikacijah ----------
+     Naloži se ob prvem kliku (vnaprej se samo shrani v predpomnilnik). Če ga ni mogoče naložiti, velja rezerva. */
+  var PORTAL_JS = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-portal.js', portalP = null, portalBusy = false;
+  function loadPortal() {
+    if (window.RXPortal) return Promise.resolve();
+    if (!portalP) portalP = new Promise(function (ok, no) {
+      var s = document.createElement('script'), t = setTimeout(no, 12000);
+      s.src = PORTAL_JS; s.onload = function () { clearTimeout(t); window.RXPortal ? ok() : no(); };
+      s.onerror = function () { clearTimeout(t); s.remove(); no(); };
+      document.head.appendChild(s);
+    }).catch(function (e) { portalP = null; throw e || new Error('rx-portal'); });
+    return portalP;
+  }
+  function openPortal(btn, fallback) {
+    if (portalBusy) return; portalBusy = true;
+    if (btn) btn.setAttribute('aria-busy', 'true');
+    loadPortal().then(function () {
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      window.RXPortal.open({
+        lang: L === T.sl ? 'sl' : 'en', app: opt.app, signIn: signIn, signOut: signOut,
+        user: function () { if (!user) return null; var p = profile(); return { id: user.id, email: p.email, username: p.name, avatarUrl: p.avatar || undefined }; },
+        statusText: opt.hubOnly ? null : statusText,
+        sync: opt.hubOnly ? null : function () { hubAt = 0; flush().then(reconcile); },
+        deleteAccount: askDelete,
+        onClose: function () { mounts.forEach(function (b) { var x = b.querySelector('.rxc-a'); if (x) x.setAttribute('aria-expanded', 'false'); }); }
+      });
+    }).catch(function (e) { note('portal ' + ((e && e.message) || e)); if (fallback) fallback(); })
+      .finally(function () { portalBusy = false; if (btn) btn.removeAttribute('aria-busy'); });
+  }
+  function warmPortal() {
+    setTimeout(function () { if (window.RXPortal || portalP) return; var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = PORTAL_JS; document.head.appendChild(l); }, 5000);
+  }
+
   function render() {
     var p = user ? profile() : null;
     mounts.forEach(function (box) {
@@ -507,7 +540,7 @@
         box.innerHTML = opt.compact
           ? '<button type="button" class="rxc-g rxc-ic" aria-label="' + esc(L.login) + '" title="' + esc(L.login + ' – ' + L.hint) + '">' + G + '</button>'
           : '<button type="button" class="rxc-g" title="' + esc(L.hint) + '">' + G + '<span>' + esc(L.login) + '</span></button>';
-        box.firstChild.onclick = signIn;
+        box.firstChild.onclick = function (e) { e.stopPropagation(); openPortal(box.firstChild, signIn); };
         return;
       }
       var key = [user.id, p.name, p.email, p.avatar, L.login, box.dataset.theme, opt.compact ? 1 : 0, opt.hubOnly ? 1 : 0].join('|');
@@ -530,7 +563,8 @@
       if (window.MutationObserver) new MutationObserver(markOpen).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
       // med drsenjem mini robotek ne riše (gladko drsenje tudi na šibkih telefonih)
       pop.addEventListener('scroll', function () { window.__rxcScrollAt = performance.now(); }, { passive: true });
-      box.querySelector('.rxc-a').onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { placeWrap(box); fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
+      var oldWindow = function () { pop.hidden = !pop.hidden; if (!pop.hidden) { placeWrap(box); fitPop(pop); pop.scrollTop = 0; loadHub(); mountMini(box); } };
+      rxBtn.onclick = function (e) { e.stopPropagation(); if (!pop.hidden) { pop.hidden = true; return; } openPortal(rxBtn, oldWindow); };
       if (!pop.hidden) { placeWrap(box); fitPop(pop); pop.scrollTop = keepY; mountMini(box); }
       pop.onclick = function (e) {
         e.stopPropagation();
@@ -635,7 +669,7 @@
     var lastLT = '';
     try { new MutationObserver(function () { setLang(); var k = (document.documentElement.lang || '') + '|' + theme(); if (k !== lastLT) { lastLT = k; render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var ready = function () { mount(opt.mount); if (opt.slot) slots(); };
+    var ready = function () { mount(opt.mount); if (opt.slot) slots(); warmPortal(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
     if (!opt.hubOnly) watch();
 
@@ -693,6 +727,7 @@
   }, true);
 
   window.RXCloud = {
+    open: function () { openPortal(null, null); },   // odpre okno RX Portal
     economy: economy,
     init: init,
     signIn: signIn,

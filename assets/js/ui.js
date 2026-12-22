@@ -29,6 +29,22 @@ export function initMenu() {
   window.matchMedia('(min-width: 960px)').addEventListener?.('change', (m) => { if (m.matches) set(false); });
 }
 
+let portalLoad = null;
+async function openPortalWindow(signIn) {
+  try {
+    portalLoad ||= new Promise((ok, no) => {
+      if (window.RXPortal) return ok();
+      const s = document.createElement('script');
+      s.src = '/assets/rx-cloud/rx-portal.js';
+      s.onload = ok; s.onerror = no; setTimeout(no, 12000);
+      document.head.append(s);
+    });
+    await portalLoad;
+    window.RXPortal.open({ app: 'raxdev-home', lang: document.documentElement.lang === 'en' ? 'en' : 'sl', user: () => null, signIn });
+    return true;
+  } catch { portalLoad = null; return false; }
+}
+
 export function initActions() {
   const dialog = document.getElementById('login-dialog');
 
@@ -38,6 +54,8 @@ export function initActions() {
     const action = el.dataset.action;
 
     if (action === 'login') {
+      // Vsi gumbi za Google odprejo isto okno RX Portal; če se ne naloži, gre neposredno v prijavo.
+      if (await openPortalWindow(() => signInWithGoogle().catch((err) => toast(err?.message || t('auth.failed'))))) return;
       try {
         const started = await signInWithGoogle();
         if (!started && dialog?.showModal) dialog.showModal();
