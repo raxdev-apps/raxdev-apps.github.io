@@ -323,6 +323,7 @@
   }
 
   /* ---------- moje aplikacije ---------- */
+  var SKRITO = { seapalace: 1 };   // v izdelavi: dosegljivo samo z neposredno povezavo, v meniju nikoli
   var ICON = { cutreceipt: 'icon.svg', chefdice: 'img/icon-192.png', 'cleanscan-studio': 'icon-192.png', welcomi360: 'icons/logo.svg' };   // drugje: icons/icon-192.png
   function catalog() {
     if (!CAT) CAT = fetch('/catalog.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
@@ -359,7 +360,8 @@
   function hubView(rows, projects) {
     var byId = {}, has = {};
     projects.forEach(function (p) { byId[p.id] = p; });
-    rows = rows.filter(function (r) { return r.app !== 'rx-cloud-test' || r.app === opt.app; });
+    projects = projects.filter(function (p) { return !SKRITO[p.id]; });
+    rows = rows.filter(function (r) { return !SKRITO[r.app] && (r.app !== 'rx-cloud-test' || r.app === opt.app); });
     rows.forEach(function (r) { has[r.app] = 1; });
     var mine = rows.map(function (r) { return tile(byId[r.app] || { id: r.app, name: r.app }, r); }).join('');
     var more = projects.filter(function (p) { return p.status === 'live' && !has[p.id]; }).map(function (p) { return tile(p, null); }).join('');
