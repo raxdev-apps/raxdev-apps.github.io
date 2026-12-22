@@ -743,7 +743,7 @@
     if (window.RXEconomy) return window.RXEconomy.open(o);
     if (!ecoLoading) ecoLoading = new Promise(function (ok, no) {
       var s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-economy.js?v=1'; s.onload = ok; s.onerror = no;
+      s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-economy.js?v=2'; s.onload = ok; s.onerror = no;
       document.head.appendChild(s);
     });
     ecoLoading.then(function () { window.RXEconomy.open(o); }, function () { ecoLoading = null; });

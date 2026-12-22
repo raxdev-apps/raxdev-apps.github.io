@@ -22,7 +22,8 @@
       howT: 'Kako do diamantov?',
       how: ['Prva prijava z Google računom: +1 💎.', 'Z igranjem: za redke, velike dosežke.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
       buyT: 'Moram kupovati?', buy: 'Ne. Osnovna uporaba je brezplačna. Diamanti prihranijo čas ali dodajo nekaj posebnega.',
-      saveT: 'Ali se stanje shrani?', save: 'Prijavi se z Google računom in RX ter 💎 te spremljajo na vseh napravah. Brez prijave ostanejo samo na tej napravi.',
+      actT: 'Več igraš, več zaslužiš', act: 'Prijavljenim štejemo aktivne minute v vseh RAXDEV igrah skupaj. Nagrado vsak dan prevzameš v RXHQ: 10 min 500 mRX, 30 min 1.500, 1 h 3.500, 2 h 8.000. Vsaka dodatna igra z vsaj 5 minutami doda 300 mRX, največ tri na dan.',
+      saveT: 'Ali se stanje shrani?', save: 'Prijavi se z Google računom in RX, 💎 ter vse trajne nakupe imaš na vseh napravah. Brez prijave RX in 💎 ostanejo samo na tej napravi.', rules: 'Vsa pravila',
       order: 'Kupi diamante', orderS: 'Nakup po naročilu, odgovorimo v 24 urah.'
     },
     en: {
@@ -36,7 +37,8 @@
       howT: 'How do I get diamonds?',
       how: ['Your first Google sign-in: +1 💎.', 'By playing: for rare, big achievements.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
       buyT: 'Do I have to buy anything?', buy: 'No. The basics are free. Diamonds save time or add something special.',
-      saveT: 'Is my balance saved?', save: 'Sign in with Google and your RX and 💎 follow you across devices. Without signing in, they stay on this device only.',
+      actT: 'Play more, earn more', act: 'When you’re signed in, we count active minutes across all RAXDEV games together. Claim your reward in RXHQ every day: 10 min 500 mRX, 30 min 1,500, 1 h 3,500, 2 h 8,000. Each extra game with at least 5 minutes adds 300 mRX, up to three a day.',
+      saveT: 'Is my balance saved?', save: 'Sign in with Google and your RX, 💎 and permanent purchases are on every device. Without signing in, RX and 💎 stay on this device only.', rules: 'All the rules',
       order: 'Buy diamonds', orderS: 'Purchase by order, we reply within 24 hours.'
     }
   };
@@ -54,7 +56,7 @@
     'h3{margin:16px 0 4px;font-size:14px;font-weight:700}ol,ul{margin:4px 0 0;padding-left:20px;color:#c9cfca}li{margin:2px 0}' +
     '.r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.r span{padding:8px 4px;border-radius:11px;text-align:center;background:rgba(255,255,255,.05);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}' +
     '.app{padding:2px 14px 12px;border:1px solid rgba(74,222,128,.28);border-radius:14px;background:rgba(74,222,128,.06)}.app h3{margin-top:10px}' +
-    'a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border-radius:12px;background:#4ade80;color:#06210f;font-weight:700;text-decoration:none}a:hover{background:#6ee79a}.n{text-align:center;font-size:12.5px}' +
+    'a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border-radius:12px;background:#4ade80;color:#06210f;font-weight:700;text-decoration:none}a:hover{background:#6ee79a}.n{text-align:center;font-size:12.5px}a.l,a.l:hover{min-height:44px;margin:0;background:none;color:#6ee79a;font-size:14px;text-decoration:underline}' +
     'button:focus-visible,a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}';
   var host = null;
 
@@ -79,9 +81,10 @@
       '<button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></header><main tabindex="-1">' +
       t.cur.map(function (c) { return '<div class="c"><b aria-hidden="true">' + c[0] + '</b><div><strong>' + c[0] + ' · ' + esc(c[1]) + '</strong><p>' + esc(c[2]) + '</p></div></div>'; }).join('') +
       (lines.length ? '<section class="app"><h3>' + esc(t.app) + '</h3><ul>' + li(lines.slice(0, 6)) + '</ul></section>' : '') +
+      '<h3>' + esc(t.actT) + '</h3><p>' + esc(t.act) + '</p>' +
       '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0] + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
       '<h3>' + esc(t.buyT) + '</h3><p>' + esc(t.buy) + '</p><h3>' + esc(t.saveT) + '</h3><p>' + esc(t.save) + '</p>' +
-      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p></main></dialog>';
+      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdev-apps.github.io/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>';
     document.body.appendChild(host);
     var d = root.querySelector('dialog');
     // Igra pod oknom ne sme ujeti klikov in tipk (Esc zapre samo to okno).
