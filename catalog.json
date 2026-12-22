@@ -1354,6 +1354,212 @@
       }
     },
     {
+      "id": "predracun",
+      "name": "Predračun v minuti",
+      "initials": "PM",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "2.2.0",
+      "path": "/predracun/",
+      "added": "2026-12-22",
+      "desc": {
+        "sl": "Predračun za obrtnike in serviserje: izberite delo, vpišite mere, slikajte in pošljite PDF s svojim logotipom. Deluje tudi brez interneta.",
+        "en": "Quotes for tradespeople: pick a job, enter measurements, snap a photo and send a PDF with your logo. Works offline too."
+      },
+      "screens": {
+        "desktop": "assets/screens/predracun.webp",
+        "mobile": "assets/screens/predracun-m.webp"
+      },
+      "accent": "#FFC42E",
+      "tint": "#2A1D0C",
+      "icon": "assets/icons/apps/predracun.png",
+      "cover": {
+        "sl": "assets/products/predracun/keyart-sl.webp",
+        "en": "assets/products/predracun/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/predracun/keyart-sl.webp",
+          "en": "assets/products/predracun/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Predračun, še preden zapustite objekt.",
+          "en": "The quote is done before you leave the site."
+        },
+        "about": {
+          "sl": [
+            "Predračun v minuti je za mojstre, ki predračune pišejo zvečer doma. Izberete delo in vpišete mere, aplikacija pa izračuna delo, material, ure in DDV ter pripravi urejen PDF z vašim logotipom.",
+            "Pripravljenih je 21 poklicev in 93 pogostih del. Cene in normativi so vzorčni, zato jih enkrat prilagodite svojim. Predračun lahko sestavite tudi brez interneta in ga pošljete, ko je povezava spet na voljo."
+          ],
+          "en": [
+            "Predračun v minuti is for tradespeople who write quotes at home in the evening. Pick a job and enter the measurements, and the app works out labour, material, hours and VAT, then prepares a clean PDF with your logo.",
+            "It comes with 21 trades and 93 common jobs. Prices and rates are samples, so you adjust them once to your own. You can build a quote offline and send it when you are back online. The app is in Slovenian."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Trije koraki",
+              "en": "Three steps"
+            },
+            "d": {
+              "sl": "Mere, pregled, pošiljanje. Količine in material se izračunajo sproti.",
+              "en": "Measure, check, send. Quantities and material are worked out as you type."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "21 poklicev",
+              "en": "21 trades"
+            },
+            "d": {
+              "sl": "Od keramičarja in električarja do servisa koles, s pripravljenimi deli.",
+              "en": "From tilers and electricians to bike repair, with ready-made jobs."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Vaš logotip",
+              "en": "Your logo"
+            },
+            "d": {
+              "sl": "Tri predloge, barva dokumenta se uskladi z logotipom.",
+              "en": "Three templates, with the document colour matched to your logo."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Podpis na telefonu",
+              "en": "Sign on the phone"
+            },
+            "d": {
+              "sl": "Stranka potrdi na kraju samem, podpis je v PDF-ju.",
+              "en": "The customer confirms on site and the signature goes into the PDF."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Merjenje na sliki",
+              "en": "Measure on a photo"
+            },
+            "d": {
+              "sl": "Približna površina s fotografije, če je na njej list A4 ali drug znan predmet.",
+              "en": "An approximate area from a photo that includes an A4 sheet or another known object."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Brez interneta",
+              "en": "Works offline"
+            },
+            "d": {
+              "sl": "Sestavite kjerkoli, pošljete pozneje. Google račun poveže vaše naprave.",
+              "en": "Build it anywhere, send it later. A Google account links your devices."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), namestljivo",
+              "en": "Phone and computer (browser), installable"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezik",
+              "en": "Language"
+            },
+            "v": {
+              "sl": "Slovenščina",
+              "en": "Slovenian"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno v času preizkušanja",
+              "en": "Free during testing"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.2.0",
+              "en": "2.2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": "assets/products/predracun/g1.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Izbira dela",
+              "en": "Choosing a job"
+            }
+          },
+          {
+            "src": "assets/products/predracun/g2.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Mere prostora",
+              "en": "Room measurements"
+            }
+          },
+          {
+            "src": "assets/products/predracun/g3.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Pregled postavk",
+              "en": "Checking the items"
+            }
+          },
+          {
+            "src": "assets/products/predracun/g4.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "PDF za stranko",
+              "en": "The customer's PDF"
+            }
+          },
+          {
+            "src": "assets/products/predracun/g5.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Glasovni vnos",
+              "en": "Voice input"
+            }
+          },
+          {
+            "src": "assets/products/predracun/g6.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Temen videz",
+              "en": "Dark theme"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "cutreceipt",
       "name": "CutReceipt",
       "initials": "CR",
