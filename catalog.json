@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": {
-    "version": "4.12.0",
+    "version": "4.13.0",
     "newDays": 0
   },
   "types": {
@@ -4736,16 +4736,354 @@
       "initials": "BR",
       "category": "programi",
       "type": "app",
-      "status": "soon",
-      "path": "/breath/",
+      "status": "live",
+      "version": "2.3.1",
+      "path": "https://raxdev-apps.github.io/breath/",
       "added": "2026-12-08",
+      "new": true,
       "desc": {
-        "sl": "Dihalne vaje in štetje časa brez cigaret, z nivoji za vaša pljuča.",
-        "en": "Breathing exercises and a smoke-free timer, with levels for your lungs."
+        "sl": "Igra, ki ti stoji ob strani, ko opuščaš kajenje: boji z dihanjem, let z galebom in otok, ki oživi.",
+        "en": "A game that’s on your side while you quit smoking: breathing battles, a gull to fly and an island that comes alive."
+      },
+      "long": {
+        "sl": "Ko pride želja, odpreš Breath in v nekaj minutah zaposliš roke, misli in dih. Deluje v brskalniku, na telefonu in računalniku.",
+        "en": "When a craving hits, open Breath and keep your hands, mind and lungs busy for a few minutes. It runs in the browser on phone and computer."
       },
       "screens": {
         "desktop": "assets/screens/breath.webp",
         "mobile": "assets/screens/breath-m.webp"
+      },
+      "accent": "#B9F06A",
+      "tint": "#06343B",
+      "cover": {
+        "sl": "assets/products/breath/keyart-sl.webp",
+        "en": "assets/products/breath/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/breath/keyart-sl.webp",
+          "en": "assets/products/breath/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Ko pride želja, zadihaj in zmagaj.",
+          "en": "When a craving hits, breathe and win."
+        },
+        "about": {
+          "sl": [
+            "Želja po cigareti je val: naraste in mine. Breath ti pomaga čez njega. Oceniš, kako močna je, izbereš orodje in jo na koncu oceniš še enkrat. Pošasti premaguješ z združevanjem ploščic in dvema pravima vdihoma, z galebom pa letiš tako, da vdihuješ in izdihuješ.",
+            "Z vsako igro gradiš svoj otok, pošasti pa postanejo prijatelji. Aplikacija šteje čas brez cigarete in prihranek ter ti pokaže, ob kateri uri te želja najpogosteje zgrabi. Če kdaj prižgeš, to ni konec: otok in skupni dnevi ostanejo. Breath je opora v igri, ne zdravljenje."
+          ],
+          "en": [
+            "A craving is a wave: it rises and it passes. Breath helps you ride it out. You rate how strong it is, pick a tool and rate it again at the end. You beat monsters by matching tiles and taking two real breaths, and you fly with a gull simply by breathing in and out.",
+            "Every game helps you build your island, and monsters turn into friends. The app counts your smoke-free time and savings and shows the hours when cravings hit you most. If you do light one, it isn’t the end: your island and total days stay. Breath is playful support, not a medical treatment."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Boj z dihanjem",
+              "en": "Breathing battles"
+            },
+            "d": {
+              "sl": "Združuj ploščice, napolni DIH in z dvema vdihoma odpihni dim. Vsaka od sedmih pošasti ima svojo zvijačo.",
+              "en": "Match tiles, charge BREATH and blow the smoke away with two breaths. Each of the seven monsters has its own trick."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Let z galebom",
+              "en": "Fly with the gull"
+            },
+            "d": {
+              "sl": "Drži za vdih, spusti za izdih. Zvezde te vodijo v ritmu 4 in 6 sekund.",
+              "en": "Hold to breathe in, release to breathe out. Stars guide you at 4 and 6 seconds."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Otok, ki oživi",
+              "en": "An island that comes alive"
+            },
+            "d": {
+              "sl": "Zgradiš 12 stvari, od borov do mavrice. Ukročene pošasti se preselijo k tebi.",
+              "en": "Build 12 things, from pines to a rainbow. Tamed monsters move in with you."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Tvoj vzorec",
+              "en": "Your pattern"
+            },
+            "d": {
+              "sl": "Po treh zabeleženih željah vidiš nevarne ure in najpogostejši sprožilec.",
+              "en": "After three logged cravings you see your risky hours and most common trigger."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Zdrs ni konec",
+              "en": "A slip isn’t the end"
+            },
+            "d": {
+              "sl": "Začne se nova serija, vse ostalo ostane. Zapišeš si načrt za naslednjič.",
+              "en": "A new streak begins and everything else stays. You make a plan for next time."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Trije videzi in glasba",
+              "en": "Three looks and music"
+            },
+            "d": {
+              "sl": "Laguna, Zahod ali Noč. Vsak del igre ima svojo glasbo in zvoke, ki jih lahko izklopiš.",
+              "en": "Lagoon, Sunset or Night. Each part of the game has its own music and sounds, and you can turn them off."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), tudi brez povezave",
+              "en": "Phone and computer (browser), also offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina, nemščina, francoščina, španščina, hrvaščina",
+              "en": "Slovenian, English, German, French, Spanish, Croatian"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.3.1",
+              "en": "2.3.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/breath/d1-sl.webp",
+              "en": "assets/products/breath/d1-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Otok, ki ga zgradiš sam",
+              "en": "The island you build yourself"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/d2-sl.webp",
+              "en": "assets/products/breath/d2-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Boj s Festom",
+              "en": "Fighting Festo"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/d3-sl.webp",
+              "en": "assets/products/breath/d3-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Let z galebom v ritmu diha",
+              "en": "Flying with the gull to the rhythm of your breath"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/d4-sl.webp",
+              "en": "assets/products/breath/d4-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Videz Zahod",
+              "en": "The Sunset look"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/d5-sl.webp",
+              "en": "assets/products/breath/d5-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Videz Noč s polarnim sijem",
+              "en": "The Night look with northern lights"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/d6-sl.webp",
+              "en": "assets/products/breath/d6-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dva prava vdiha odpihneta dim",
+              "en": "Two real breaths blow the smoke away"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m1-sl.webp",
+              "en": "assets/products/breath/m1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Otok in tvoj čas brez cigarete",
+              "en": "Your island and smoke-free time"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m2-sl.webp",
+              "en": "assets/products/breath/m2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Združuj ploščice in premagaj pošast",
+              "en": "Match tiles and beat the monster"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m3-sl.webp",
+              "en": "assets/products/breath/m3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Drži in vdihni, spusti in izdihni",
+              "en": "Hold to breathe in, release to breathe out"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m4-sl.webp",
+              "en": "assets/products/breath/m4-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zvezde vodijo tvoj dih",
+              "en": "Stars guide your breathing"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m5-sl.webp",
+              "en": "assets/products/breath/m5-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ko pride želja: oceni jo in izberi orodje",
+              "en": "When a craving hits: rate it and pick a tool"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m6-sl.webp",
+              "en": "assets/products/breath/m6-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Z 8 na 3: val je mimo",
+              "en": "From 8 to 3: the wave has passed"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m7-sl.webp",
+              "en": "assets/products/breath/m7-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tvoj vzorec in cilj varčevanja",
+              "en": "Your pattern and savings goal"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m8-sl.webp",
+              "en": "assets/products/breath/m8-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Videz Zahod",
+              "en": "The Sunset look"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m9-sl.webp",
+              "en": "assets/products/breath/m9-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Videz Noč",
+              "en": "The Night look"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m10-sl.webp",
+              "en": "assets/products/breath/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sadni vrt",
+              "en": "The fruit garden"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/breath/m11-sl.webp",
+              "en": "assets/products/breath/m11-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sedem pošasti, ki jih ukrotiš",
+              "en": "Seven monsters to tame"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/breath.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/breath/back-sl.webp",
+          "en": "assets/products/breath/back-en.webp"
+        }
       }
     },
     {

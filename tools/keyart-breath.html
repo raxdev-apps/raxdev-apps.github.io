@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Breath key art</title>
+<!-- Predstavitvena slika in hrbet škatle Breath (1600x1000). ?lang=sl|en, &v=back za hrbtno stran, &v=og za 1200x630.
+     Ob datoteki: art.js (risbe iz aplikacije Breath), icon.svg, fonts/ (@fontsource-variable) in raw/ (posnetki m1-sl.png ...). -->
+<style>
+@font-face{font-family:MR;font-weight:200 800;src:url(fonts/manrope/files/manrope-latin-ext-wght-normal.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:MR;font-weight:200 800;src:url(fonts/manrope/files/manrope-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{width:1600px;height:1000px;overflow:hidden}body{position:relative;font-family:MR;color:#fff;background:#06343b}
+.in{position:absolute;inset:0;width:1600px;height:1000px}canvas{position:absolute;inset:0;width:1600px;height:1000px}
+.sh{position:absolute;inset:0;background:linear-gradient(90deg,#04303afa 0,#05414beb 30%,#07505a80 42%,transparent 54%)}
+.copy{position:absolute;left:92px;top:92px;width:760px}.brand{display:flex;align-items:center;gap:26px}.brand img{width:126px;height:126px;border-radius:29px;box-shadow:0 14px 34px #0006,0 0 0 2px #ffffff30}
+h1{font:800 106px/.95 MR;letter-spacing:-4px}small{display:block;font:800 21px/1 MR;letter-spacing:.32em;color:#b9f06a;margin:12px 0 0 5px}
+.tag{margin-top:50px;font:800 64px/1.06 MR;letter-spacing:-2px}.tag b{color:#b9f06a}.sub{margin-top:22px;font:600 26px/1.45 MR;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;max-width:560px}.chips span{padding:12px 20px;border-radius:99px;background:#05303ab3;border:1px solid #ffffff59;font:700 19px/1 MR}
+.rx{position:absolute;left:92px;bottom:58px;font:700 20px/1 MR;letter-spacing:.42em}
+.ph{position:absolute;padding:11px;border-radius:52px;background:#0a1418;box-shadow:0 44px 80px #0008,inset 0 0 0 2px #ffffff2b}.ph img{display:block;width:100%;border-radius:42px}
+.p1{width:358px;left:1000px;top:66px;z-index:2}.p2{width:300px;left:1290px;top:150px;transform:rotate(6deg)}#cast{z-index:3}
+.bk{display:none}body.back .copy,body.back .stage,body.back .rx,body.back #cast{display:none}body.back .bk{display:block}body.back .sh{background:#042a33e6}
+.bk .brand{position:absolute;left:60px;top:52px}.bk .brand img{width:114px;height:114px}.bk h1{font-size:72px;letter-spacing:-2.5px}.bk .t{font:700 26px/1.1 MR;color:#b9f06a;margin-top:12px}
+.three{position:absolute;left:60px;top:214px;display:flex;align-items:flex-start;gap:18px}.three .ph{position:static;width:218px;padding:7px;border-radius:32px}.three .ph img{border-radius:26px}.three .ph:nth-child(2){margin-top:26px}
+.mons{position:absolute;left:44px;top:742px;width:730px;height:190px}.names{position:absolute;left:60px;top:918px;display:grid;grid-template-columns:repeat(7,1fr);width:700px;text-align:center;font:700 18px/1 MR}
+.tx{position:absolute;left:820px;top:170px;width:715px}.tx>p{font:600 26px/1.42 MR}.tx h4{font:800 28px/1.15 MR;color:#b9f06a;margin-top:23px}.tx div p{font:500 21px/1.42 MR;margin-top:4px;color:#e3f2f3}
+.ft{position:absolute;left:820px;right:60px;top:872px;border-top:2px solid #ffffff3a;padding-top:20px;font:800 23px/1.3 MR}.ft span{display:block;margin-top:8px;font:500 17px/1.3 MR;opacity:.9}
+.bc{position:absolute;right:0;top:16px;background:#f4f7f2;padding:8px 10px;border-radius:4px}
+body.og{width:1200px;height:630px}body.og .in{transform:scale(.75);transform-origin:0 0;top:-52px}
+</style></head><body><div class="in"><canvas id="bg"></canvas><div class="sh"></div>
+<div class="copy"><div class="brand"><img src="icon.svg"><div><h1>Breath</h1><small>BY RAXDEV</small></div></div><p class="tag" id="tag"></p><p class="sub" id="sub"></p><div class="chips" id="chips"></div></div>
+<div class="stage"><div class="ph p1"><img data-s="m1"></div><div class="ph p2"><img data-s="m2"></div></div><canvas id="cast"></canvas><div class="rx">RAXDEV</div>
+<div class="bk"><div class="brand"><img src="icon.svg"><div><h1>Breath</h1><p class="t" id="bt"></p></div></div><div class="three"><div class="ph"><img data-s="m5"></div><div class="ph"><img data-s="m3"></div><div class="ph"><img data-s="m4"></div></div>
+<canvas class="mons" id="mons" style="inset:auto;left:44px;top:742px;width:730px;height:170px"></canvas><div class="names" id="names"></div>
+<div class="tx" id="tx"></div><div class="ft">RAXDEV · raxdev-apps.github.io<span id="ft"></span><div class="bc" id="bc"></div></div></div></div>
+<script src="art.js"></script>
+<script>
+var has=function(){return false};
+const q=new URLSearchParams(location.search),L=q.get('lang')||'sl',$=i=>document.getElementById(i);document.body.className=q.get('v')||'';
+const T={sl:{tag:'Ko pride želja,<br><b>zadihaj in zmagaj.</b>',sub:'Igra, ki ti stoji ob strani, ko opuščaš kajenje. Pošasti premaguješ s pravim dihanjem, otok pa oživi.',chips:['Boj z dihanjem','Let z galebom','3 videzi','6 jezikov','Brezplačno'],bt:'Ko pride želja, zadihaj in zmagaj.',i:'Želja je val: naraste in mine. Breath ti takrat zaposli roke, misli in dih.',f:[['Boj s pošastjo','Združuj ploščice in z dvema pravima vdihoma odpihni dim.'],['Let z galebom','Drži za vdih, spusti za izdih. Zvezde vodijo v miren ritem.'],['Otok, ki oživi','Zgradi 12 stvari in ukroti sedem pošasti.'],['Zdrs ni konec','Začne se nova serija, otok in skupni dnevi ostanejo.']],ft:'Brskalnik · telefon · računalnik · 6 jezikov · © 2026 RAXDEV'},
+en:{tag:'When a craving hits,<br><b>breathe and win.</b>',sub:'A game that’s on your side while you quit smoking. Beat monsters with real breathing and bring an island to life.',chips:['Breathing battles','Fly with the gull','3 looks','6 languages','Free'],bt:'When a craving hits, breathe and win.',i:'A craving is a wave: it rises and it passes. Breath keeps your hands, mind and lungs busy until it does.',f:[['Fight the monster','Match tiles, then blow the smoke away with two real breaths.'],['Fly with the gull','Hold to breathe in, release to breathe out. Stars lead you into a calm rhythm.'],['An island that comes alive','Build 12 things and tame seven monsters.'],['A slip isn’t the end','A new streak begins, your island and total days stay.']],ft:'Browser · phone · computer · 6 languages · © 2026 RAXDEV'}}[L];
+$('tag').innerHTML=T.tag;if(L==='en')$('tag').style.fontSize='61px';$('sub').textContent=T.sub;$('chips').innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');$('bt').textContent=T.bt;$('ft').textContent=T.ft;$('tx').innerHTML=`<p>${T.i}</p>`+T.f.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('');
+document.querySelectorAll('[data-s]').forEach(i=>i.src=`raw/${i.dataset.s}-${L}.png`);
+function ctx(id,w,h){const v=$(id),d=2;v.width=w*d;v.height=h*d;const c=v.getContext('2d');c.scale(d,d);return c}
+{const c=ctx('bg',1600,1000),hz=560;let g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#0f6fae');g.addColorStop(1,'#a3e6f2');c.fillStyle=g;c.fillRect(0,0,1600,hz);
+el(c,930,190,150,150,'rgba(255,243,195,.25)');el(c,930,190,74,74,'#fff0b8');
+c.fillStyle='rgba(255,255,255,.7)';[[700,330,1.7],[880,90,1.2],[1500,90,2]].forEach(([x,y,s])=>{el(c,x,y,62*s,14*s);c.fill();el(c,x-12*s,y-13*s,31*s,20*s);c.fill();el(c,x+22*s,y-8*s,25*s,15*s);c.fill()});
+path(c,'M380 560Q560 450 760 560ZM1150 560Q1400 420 1700 560Z','rgba(20,80,110,.35)');g=c.createLinearGradient(0,hz,0,1000);g.addColorStop(0,'#22a9c2');g.addColorStop(1,'#0a6480');c.fillStyle=g;c.fillRect(0,hz,1600,440);
+c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=4;for(let i=0;i<9;i++){c.setLineDash([60+i*8,170]);c.lineDashOffset=i*73;c.beginPath();c.moveTo(0,590+i*i*4+i*12);c.lineTo(1600,590+i*i*4+i*12);c.stroke()}c.setLineDash([]);
+el(c,1010,985,700,190,'rgba(255,255,255,.35)');el(c,1010,985,670,172,'#f3dca3');el(c,1010,965,590,135,'#5fb85f');
+const put=(i,x,y,s,t)=>{c.save();c.translate(x,y);c.scale(s,s);item(c,i,t||1);c.restore()};put(10,842,520,1.9);put(5,960,850,3.1);put(0,745,880,2.3);put(1,1520,930,2)}
+{const c=ctx('cast',1600,1000);const m=(i,x,y,r,t)=>drawMon(c,i,x,y,r,t,{friend:1});m(6,872,790,132,.4);m(0,1112,862,84,.8);m(2,1300,880,78,1.1);m(3,1450,900,68,.5);gull(c,862,300,2.6,.75,-.2)}
+{const c=ctx('mons',730,170);[0,1,2,3,4,5,6].forEach(i=>drawMon(c,i,66+i*100,112,38,1.2+i*.3,{friend:1}));$('names').innerHTML=MON.map(m=>`<span>${m.n}</span>`).join('')}
+let x=0,s=13,h='';while(x<190){s=(s*31+17)%97;const w=1+s%4,g=1+(s>>2)%4;h+=`<rect x="${x}" width="${w}" height="50"/>`;x+=w+g}$('bc').innerHTML=`<svg width="196" height="50" fill="#111">${h}</svg>`;
+Promise.all([document.fonts.load('800 40px MR'),...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.done=true);
+</script></body></html>
