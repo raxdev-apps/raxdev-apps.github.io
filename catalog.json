@@ -1360,7 +1360,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "path": "/predracun/",
       "added": "2026-12-22",
       "desc": {
@@ -1502,8 +1502,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.3.0",
-              "en": "2.3.0"
+              "sl": "2.4.0",
+              "en": "2.4.0"
             }
           }
         ],
