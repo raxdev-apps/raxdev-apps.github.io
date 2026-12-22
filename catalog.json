@@ -1185,7 +1185,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "10.0",
+      "version": "11.0",
       "path": "/rxhq/",
       "added": "2026-12-17",
       "desc": {
@@ -1214,11 +1214,11 @@
         },
         "about": {
           "sl": [
-            "RXHQ (RAXDEV Headquarters) je 3D pisarna, v kateri za tebe delajo AI agenti. Vsak agent ima svojo sobo, odkleneš jih z RX kovanci, pisarna pa ves čas ustvarja RX in LP, tudi ko si pri drugih igrah.",
+            "RXHQ (RAXDEV Headquarters) je 3D pisarna, v kateri za tebe delajo AI agenti. Vsak agent ima svojo sobo, odkleneš jih z mRX, pisarna pa ves čas ustvarja mRX in RXP, tudi ko si pri drugih igrah. 1.000 mRX pretvoriš v 1 redki RX, ki velja v celotnem RAXDEV.",
             "V vsaki igri in aplikaciji RAXDEV te čaka zeleni robotek RXDEV1. Pokličeš ga, ko potrebuješ pomoč, v njegovem oknu pa je bližnjica RXHQ, ki te takoj pelje v pisarne, z isto prijavo in istim stanjem."
           ],
           "en": [
-            "RXHQ (RAXDEV Headquarters) is a 3D office where AI agents work for you. Every agent has its own room, you unlock them with RX coins, and the office keeps earning RX and LP even while you play other games.",
+            "RXHQ (RAXDEV Headquarters) is a 3D office where AI agents work for you. Every agent has its own room, you unlock them with mRX, and the office keeps earning mRX and RXP even while you play other games. 1,000 mRX converts to 1 scarce RX, valid across all of RAXDEV.",
             "The green RXDEV1 robot waits in every RAXDEV game and app. Call him when you need help; his window has an RXHQ shortcut that takes you straight into the offices, with the same login and progress."
           ]
         },
@@ -1241,8 +1241,8 @@
               "en": "The office works for you"
             },
             "d": {
-              "sl": "RX in LP se zbirata sproti, 2× Overdrive pa pospeši delo agentov.",
-              "en": "RX and LP build up live, and 2× Overdrive speeds the agents up."
+              "sl": "mRX in RXP se zbirata sproti, 2× Overdrive pa pospeši delo agentov.",
+              "en": "mRX and RXP build up live, and 2× Overdrive speeds the agents up."
             }
           },
           {
