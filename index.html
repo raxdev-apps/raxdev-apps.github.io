@@ -380,7 +380,7 @@
 (function(){var WAIT=1000,since=0;
 /* Robotek se naloži že med predstavitvijo (skrit), na glavni strani pa po 1 s samo še zakoraka. */
 function onMain(){return !document.querySelector(".gate")&&!document.documentElement.classList.contains("rx-intro")}
-function load(){if(window.RAXDEV_POCKET_OS||document.querySelector("script[data-rx-pocket]"))return;window.RAXDEV_BOT_TOUR=true;window.RAXDEV_BOT_HOLD=true;try{localStorage.removeItem("rx_bot_away")}catch(e){}var s=document.createElement("script");s.src="/rxdev-pocket-os.js?v=24";s.async=true;s.setAttribute("data-rx-pocket","1");document.head.appendChild(s)}
+function load(){if(window.RAXDEV_POCKET_OS||document.querySelector("script[data-rx-pocket]"))return;window.RAXDEV_BOT_TOUR=true;window.RAXDEV_BOT_HOLD=true;try{localStorage.removeItem("rx_bot_away")}catch(e){}var s=document.createElement("script");s.src="/rxdev-pocket-os.js?v=25";s.async=true;s.setAttribute("data-rx-pocket","1");document.head.appendChild(s)}
 function watch(){if(!onMain())since=0;else if(!since)since=Date.now();else if(Date.now()-since>=WAIT){window.RAXDEV_BOT_HOLD=false;return}setTimeout(watch,100)}
 function start(){load();watch()}
 if(document.readyState==="complete")start();else addEventListener("load",start,{once:true})})();</script>
