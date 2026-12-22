@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Predračun v minuti key art</title>
+<!-- 1600x1000, ?lang=sl ali ?lang=en. Ob datoteki: icon.svg, pisave Figtree iz predracun/lib, p1.png (Povej), p3.png (Preveri), pdf.png (A4) -->
+<style>
+@font-face{font-family:FG;font-weight:400;src:url(f400.woff2);unicode-range:U+0-FF,U+2000-206F,U+20AC}
+@font-face{font-family:FG;font-weight:400;src:url(f400x.woff2);unicode-range:U+100-2BA}
+@font-face{font-family:FG;font-weight:600;src:url(f600.woff2);unicode-range:U+0-FF,U+2000-206F,U+20AC}
+@font-face{font-family:FG;font-weight:600;src:url(f600x.woff2);unicode-range:U+100-2BA}
+@font-face{font-family:FG;font-weight:800;src:url(f800.woff2);unicode-range:U+0-FF,U+2000-206F,U+20AC}
+@font-face{font-family:FG;font-weight:800;src:url(f800x.woff2);unicode-range:U+100-2BA}
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{position:relative;font-family:FG;color:#fff;background:radial-gradient(70% 90% at 72% 40%,#e2a01a 0%,#a8600f 34%,#40240e 66%,#15120f 100%)}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 42%,rgba(255,255,255,.05) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:radial-gradient(60% 70% at 72% 42%,#000,transparent 75%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 45%)}
+.rule{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#ffc42e 0 3px,transparent 3px 100px) 0 100%/100% 34px no-repeat,repeating-linear-gradient(90deg,#ffc42e 0 2px,transparent 2px 20px) 0 100%/100% 17px no-repeat;opacity:.55}
+.copy{position:absolute;left:96px;top:118px;width:600px}
+.brand{display:flex;align-items:center;gap:26px}
+.brand img{width:140px;height:140px;border-radius:32px;box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.25)}
+.brand h1{font:800 78px/.95 FG;letter-spacing:-2px}.brand h1 b{color:#ffc42e}
+.brand small{display:block;margin-top:14px;font:600 20px/1 FG;letter-spacing:.32em;opacity:.75}
+.tag{margin-top:52px;font:800 50px/1.12 FG;letter-spacing:-.8px}.tag b{color:#ffd978}
+.sub{margin-top:24px;font:400 25px/1.5 FG;color:rgba(255,255,255,.86);max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;max-width:600px}
+.chips span{padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font:600 19px/1 FG}
+.raxdev{position:absolute;left:96px;bottom:70px;font:800 20px/1 FG;letter-spacing:.42em;opacity:.7}
+.stage{position:absolute;right:0;top:0;width:900px;height:1000px;perspective:2200px}
+.ph{position:absolute;width:330px;aspect-ratio:390/866;padding:46px 12px 12px;border-radius:54px;background:linear-gradient(150deg,#2f2b26,#0d0b09 55%);box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.12)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px 30px 43px 43px;display:block}
+.ph::after{content:"";position:absolute;top:13px;left:50%;width:31%;height:23px;transform:translateX(-50%);border-radius:999px;background:#050606}
+.p1{left:345px;top:96px;transform:rotateY(-8deg) rotateZ(2deg);z-index:3;width:350px}
+.p3{left:596px;top:196px;transform:rotateY(-24deg) rotateZ(4deg) scale(.9);z-index:2;filter:brightness(.96)}
+.a4{position:absolute;left:-18px;top:196px;width:480px;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;transform:rotateY(14deg) rotateZ(-5deg);z-index:1;box-shadow:0 50px 90px rgba(0,0,0,.5)}
+.a4 img{width:100%;display:block}
+.ok{position:absolute;z-index:6;left:150px;top:742px;display:flex;align-items:center;gap:12px;padding:14px 24px 14px 16px;border-radius:20px;background:#fff;color:#2b1d12;font:800 26px/1 FG;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:rotate(-5deg)}
+.ok i{width:38px;height:38px;border-radius:50%;background:#b93a14;display:grid;place-items:center}
+</style></head><body>
+<div class="rays"></div><div class="grid"></div><div class="rule"></div>
+<div class="copy"><div class="brand"><img src="icon.svg" alt=""><div><h1>Predračun<br><b>v minuti</b></h1><small>BY RAXDEV</small></div></div>
+<p class="tag" id="tag"></p><p class="sub" id="sub"></p><div class="chips" id="chips"></div></div>
+<div class="raxdev">RAXDEV</div>
+<div class="stage"><div class="a4"><img src="pdf.png"></div><div class="ph p3"><img src="p3.png"></div><div class="ph p1"><img src="p1.png"></div>
+<div class="ok"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><span id="ok"></span></div></div>
+<script>
+const L=new URLSearchParams(location.search).get('lang')||'sl';
+const T={sl:{tag:'Povejte delo.<br><b>PDF je pripravljen.</b>',sub:'Povejte, napišite ali poklikajte mere. Delo, material, ure in DDV se izračunajo sami.',chips:['21 poklicev','Vaš logotip','Slike materiala','Tudi brez interneta'],ok:'Za plačilo 3.191,88 €'},
+ en:{tag:'Say the job.<br><b>The PDF is ready.</b>',sub:'Speak, type or tap in the measurements. Labour, material, hours and VAT are worked out for you.',chips:['21 trades','Your logo','Material pictures','Works offline'],ok:'To pay €3,191.88'}}[L];
+tag.innerHTML=T.tag;sub.textContent=T.sub;ok.textContent=T.ok;chips.innerHTML=T.chips.map(c=>`<span>${c}</span>`).join('');
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.done=true);
+</script></body></html>

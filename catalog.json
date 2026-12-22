@@ -1364,8 +1364,8 @@
       "path": "/predracun/",
       "added": "2026-12-22",
       "desc": {
-        "sl": "Predračun za obrtnike in serviserje: izberite delo, vpišite mere, slikajte in pošljite PDF s svojim logotipom. Deluje tudi brez interneta.",
-        "en": "Quotes for tradespeople: pick a job, enter measurements, snap a photo and send a PDF with your logo. Works offline too."
+        "sl": "Predračun za obrtnike in serviserje: povejte, napišite ali poklikajte mere in pošljite PDF s svojim logotipom. Izračun in PDF delujeta tudi brez interneta.",
+        "en": "Quotes for tradespeople: speak, type or tap in the measurements and send a PDF with your logo. The calculation and PDF work offline too."
       },
       "screens": {
         "desktop": "assets/screens/predracun.webp",
@@ -1389,24 +1389,26 @@
         },
         "about": {
           "sl": [
-            "Predračun v minuti je za mojstre, ki predračune pišejo zvečer doma. Izberete delo in vpišete mere, aplikacija pa izračuna delo, material, ure in DDV ter pripravi urejen PDF z vašim logotipom.",
-            "Pripravljenih je 21 poklicev in 93 pogostih del. Cene in normativi so vzorčni, zato jih enkrat prilagodite svojim. Predračun lahko sestavite tudi brez interneta in ga pošljete, ko je povezava spet na voljo."
+            "Predračun v minuti je za mojstre, ki predračune pišejo zvečer doma. Delo poveste, napišete ali poklikate, aplikacija pa izračuna delo, material, ure in DDV ter pripravi urejen PDF z vašim logotipom in slikami materiala.",
+            "Predračun lahko pripravite že doma, na objektu pa ga samo preverite, popravite in zaključite. Podobne predračune kopirate z enim dotikom, pogosta dela shranite kot predlogo.",
+            "Pripravljenih je 21 poklicev in 93 pogostih del. Cene in normativi so vzorčni, zato jih enkrat prilagodite svojim. Za poslušanje potrebujete internet, vse drugo do PDF-ja deluje tudi brez njega."
           ],
           "en": [
-            "Predračun v minuti is for tradespeople who write quotes at home in the evening. Pick a job and enter the measurements, and the app works out labour, material, hours and VAT, then prepares a clean PDF with your logo.",
-            "It comes with 21 trades and 93 common jobs. Prices and rates are samples, so you adjust them once to your own. You can build a quote offline and send it when you are back online. The app is in Slovenian."
+            "Predračun v minuti is for tradespeople who write quotes at home in the evening. Speak, type or tap in the job, and the app works out labour, material, hours and VAT, then prepares a clean PDF with your logo and pictures of the material.",
+            "You can prepare a quote at home and only check, adjust and finish it on site. Similar quotes are copied with one tap, and frequent jobs can be saved as templates.",
+            "It comes with 21 trades and 93 common jobs. Prices and rates are samples, so you adjust them once to your own. Listening needs the internet; everything else up to the PDF works offline. The app is in Slovenian."
           ]
         },
         "features": [
           {
             "icon": "flow",
             "t": {
-              "sl": "Trije koraki",
-              "en": "Three steps"
+              "sl": "Povejte, napišite, poklikajte",
+              "en": "Speak, type or tap"
             },
             "d": {
-              "sl": "Mere, pregled, pošiljanje. Količine in material se izračunajo sproti.",
-              "en": "Measure, check, send. Quantities and material are worked out as you type."
+              "sl": "Trije načini vnosa, isti predračun. Znesek se preračunava sproti.",
+              "en": "Three ways to enter a job, one quote. The total updates as you go."
             }
           },
           {
@@ -1423,12 +1425,23 @@
           {
             "icon": "star",
             "t": {
-              "sl": "Vaš logotip",
-              "en": "Your logo"
+              "sl": "PDF z logotipom in slikami",
+              "en": "PDF with logo and pictures"
             },
             "d": {
-              "sl": "Tri predloge, barva dokumenta se uskladi z logotipom.",
-              "en": "Three templates, with the document colour matched to your logo."
+              "sl": "Enobarvno ozadje logotipa se odstrani samo, ob materialu so slika, količina in cena.",
+              "en": "A plain logo background is removed for you, and each material shows a picture, quantity and price."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Pripravite doma, preverite na objektu",
+              "en": "Prepare at home, check on site"
+            },
+            "d": {
+              "sl": "Kar drži, potrdite. Kar ne, popravite in zaključite PDF.",
+              "en": "Confirm what is right, adjust what is not, and finish the PDF."
             }
           },
           {
@@ -1443,25 +1456,14 @@
             }
           },
           {
-            "icon": "eye",
-            "t": {
-              "sl": "Merjenje na sliki",
-              "en": "Measure on a photo"
-            },
-            "d": {
-              "sl": "Približna površina s fotografije, če je na njej list A4 ali drug znan predmet.",
-              "en": "An approximate area from a photo that includes an A4 sheet or another known object."
-            }
-          },
-          {
             "icon": "globe",
             "t": {
-              "sl": "Brez interneta",
+              "sl": "Tudi brez interneta",
               "en": "Works offline"
             },
             "d": {
-              "sl": "Sestavite kjerkoli, pošljete pozneje. Google račun poveže vaše naprave.",
-              "en": "Build it anywhere, send it later. A Google account links your devices."
+              "sl": "Izračunajte in pripravite PDF kjerkoli, pošljite pozneje. Google račun poveže vaše naprave.",
+              "en": "Calculate and prepare the PDF anywhere, send it later. A Google account links your devices."
             }
           }
         ],
@@ -1509,54 +1511,124 @@
         ],
         "gallery": [
           {
-            "src": "assets/products/predracun/g1.webp",
-            "device": "mobile",
+            "src": "assets/products/predracun/d01.webp",
+            "device": "desktop",
             "cap": {
-              "sl": "Izbira dela",
-              "en": "Choosing a job"
+              "sl": "Predračun s stranko in postavkami",
+              "en": "Quote with customer and items"
             }
           },
           {
-            "src": "assets/products/predracun/g2.webp",
-            "device": "mobile",
+            "src": "assets/products/predracun/d02.webp",
+            "device": "desktop",
             "cap": {
-              "sl": "Mere prostora",
-              "en": "Room measurements"
+              "sl": "PDF, kot ga vidi stranka",
+              "en": "The PDF as the customer sees it"
             }
           },
           {
-            "src": "assets/products/predracun/g3.webp",
-            "device": "mobile",
+            "src": "assets/products/predracun/d03.webp",
+            "device": "desktop",
             "cap": {
-              "sl": "Pregled postavk",
-              "en": "Checking the items"
+              "sl": "Vodeni primer: trije načini vnosa",
+              "en": "Guided example: three ways to enter a job"
             }
           },
           {
-            "src": "assets/products/predracun/g4.webp",
-            "device": "mobile",
+            "src": "assets/products/predracun/d04.webp",
+            "device": "desktop",
             "cap": {
-              "sl": "PDF za stranko",
-              "en": "The customer's PDF"
+              "sl": "Logotip, predloga in barva",
+              "en": "Logo, template and colour"
             }
           },
           {
-            "src": "assets/products/predracun/g5.webp",
+            "src": "assets/products/predracun/m01.webp",
             "device": "mobile",
             "cap": {
-              "sl": "Glasovni vnos",
-              "en": "Voice input"
+              "sl": "Začetni zaslon s pripravljenim predračunom",
+              "en": "Home screen with a prepared quote"
             }
           },
           {
-            "src": "assets/products/predracun/g6.webp",
+            "src": "assets/products/predracun/m02.webp",
             "device": "mobile",
             "cap": {
-              "sl": "Temen videz",
-              "en": "Dark theme"
+              "sl": "Povejte delo, aplikacija posluša",
+              "en": "Say the job, the app listens"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m03.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Poklikajte mere, skica se riše sproti",
+              "en": "Tap in measurements with a live sketch"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m04.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Material s slikami, količinami in cenami",
+              "en": "Material with pictures, quantities and prices"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m05.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Preverjanje na objektu",
+              "en": "Checking on site"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m06.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "PDF, pripravljen za pošiljanje",
+              "en": "PDF ready to send"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m07.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Vaš cenik",
+              "en": "Your price list"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m08.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Primer za električarja",
+              "en": "Example for an electrician"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m09.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Seznam v podobi Smreka",
+              "en": "Quote list in the Smreka look"
+            }
+          },
+          {
+            "src": "assets/products/predracun/m10.webp",
+            "device": "mobile",
+            "cap": {
+              "sl": "Podoba Jeklo, temni način",
+              "en": "Jeklo look, dark mode"
             }
           }
         ]
+      },
+      "box": {
+        "back": {
+          "sl": "assets/products/predracun/back-sl.webp",
+          "en": "assets/products/predracun/back-en.webp"
+        }
       }
     },
     {
