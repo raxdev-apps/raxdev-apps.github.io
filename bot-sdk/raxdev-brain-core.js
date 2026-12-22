@@ -27,10 +27,11 @@
     goalcompound: { n: 'GoalCompound', u: '/goalcompound/', sl: 'vsak dan 0–6 statistično izbranih stav na gole z mesečnim rebalansom.', en: 'every day 0–6 statistically picked goal bets with a monthly rebalance.' },
     edge1x2: { n: 'Edge 1X2', u: '/edge1x2/', sl: 'dnevni skener 1X2 in dvojnih priložnosti z Edge Scorom.', en: 'a daily 1X2 and double-chance scanner with Edge Score.' },
     welcomi: { n: 'Welcomi360', u: '/welcomi360/', sl: 'digitalna recepcija za apartmaje in hotele: 360° pot do vrat, kode in navodila.', en: 'a digital reception for apartments and hotels: 360° way to the door, codes and guides.' },
+    breath: { n: 'Breath', u: '/breath/', sl: 'igra, ki ti stoji ob strani, ko opuščaš kajenje: boji z dihanjem, let z galebom in otok, ki oživi.', en: 'a game that’s on your side while you quit smoking: breathing battles, a gull to fly and an island that comes alive.' },
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
-  var CAT_ID = { rxhq: 'rxhq', rakagame: 'rakagame', casino: 'casino-tycoon', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', rainbow: 'mavricni-prijatelji' };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'rakagame', casino: 'casino-tycoon', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
   var CAT = {};
   try {
     fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -183,8 +184,11 @@
       return (l === 'sl' ? 'Za učenje o denarju:\n' : 'To learn about money:\n') + list(['ratescape', 'academy', 'lifepath'], l);
     }],
     [/(apartma\w*|hotel\w*|gost\w*|airbnb|nastanitev|check ?in|recepcij\w*|guests?|rental)/, function (l) { return (l === 'sl' ? 'Za nastanitve je ' : 'For accommodation there is ') + link('welcomi', l) + ': ' + P.welcomi[l]; }],
-    [/(trening\w*|regeneracij\w*|fitnes\w*|kajenj\w*|cigaret\w*|dihanj\w*|workout|recovery|smok\w*|breath\w*)/, function (l) {
-      return l === 'sl' ? 'Recovr (regeneracija po treningu z obroki po meri) in Breath (dihalne vaje in štetje časa brez cigaret) sta v pripravi in prideta kmalu. Do takrat te morda zanima ' + link('chefdice', l) + ' za hitre recepte.' : 'Recovr (post-workout recovery with custom meals) and Breath (breathing exercises and a smoke-free timer) are in the works and coming soon. Meanwhile you might like ' + link('chefdice', l) + ' for quick recipes.';
+    [/(kajenj\w*|\bkadi\w*|cigaret\w*|dihanj\w*|dihaln\w*|smok\w*|breath\w*)/, function (l) {
+      return (l === 'sl' ? 'Poskusi ' : 'Try ') + link('breath', l) + ': ' + P.breath[l] + (l === 'sl' ? ' Je opora v igri, ne zdravljenje. Brezplačen pogovor v Sloveniji: 080 27 77.' : ' It is playful support, not a medical treatment.');
+    }],
+    [/(trening\w*|regeneracij\w*|fitnes\w*|workout|recovery)/, function (l) {
+      return l === 'sl' ? 'Recovr (regeneracija po treningu z obroki po meri) je v pripravi in pride kmalu. Do takrat te morda zanima ' + link('chefdice', l) + ' za hitre recepte.' : 'Recovr (post-workout recovery with custom meals) is in the works and coming soon. Meanwhile you might like ' + link('chefdice', l) + ' for quick recipes.';
     }],
     [/(smesn\w*|zabav\w*|hec\w*|funny|fun app|stranisc\w*|toilet)/, function (l) { return (l === 'sl' ? 'Za smeh: ' : 'For a laugh: ') + link('looloot', l) + ' — ' + P.looloot[l]; }],
     [/(sah\w*|biljard\w*|pikado|golf\w*|chess|pool|billiard\w*|darts)/, function (l) { return (l === 'sl' ? 'To je v ' : 'That is in ') + link('rakagame', l) + ': ' + P.rakagame[l]; }],
@@ -225,7 +229,7 @@
     [/daily ?fold|red ?ticket/, 'dailyfold'], [/goal ?compound/, 'goalcompound'], [/edge ?1 ?x ?2/, 'edge1x2'],
     [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
     [/ratescape academy|academy/, 'academy'], [/ratescape/, 'ratescape'], [/life ?path|life simulator/, 'lifepath'],
-    [/raka ?game/, 'rakagame'], [/casino ?tycoon/, 'casino'], [/recovr|breath/, 'soon']
+    [/raka ?game/, 'rakagame'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
   ];
 
   function reply(text, lang) {
@@ -241,7 +245,7 @@
       for (var i = 0; i < NAMES.length; i++) {
         if (NAMES[i][0].test(t)) {
           var k = NAMES[i][1], p = P[k];
-          if (k === 'soon') return lang === 'sl' ? 'Recovr (regeneracija po treningu) in Breath (dihalne vaje in štetje časa brez cigaret) sta v pripravi in prideta kmalu na RX Portal.' : 'Recovr (post-workout recovery) and Breath (breathing exercises and a smoke-free timer) are in the works and coming soon to the RX Portal.';
+          if (k === 'soon') return lang === 'sl' ? 'Recovr (regeneracija po treningu) je v pripravi in pride kmalu na RX Portal.' : 'Recovr (post-workout recovery) is in the works and coming soon to the RX Portal.';
           return aboutApp(k, t, lang);
         }
       }

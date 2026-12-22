@@ -4737,7 +4737,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "path": "https://raxdev-apps.github.io/breath/",
       "added": "2026-12-08",
       "new": true,
@@ -4883,8 +4883,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.3.1",
-              "en": "2.3.1"
+              "sl": "2.3.2",
+              "en": "2.3.2"
             }
           }
         ],
