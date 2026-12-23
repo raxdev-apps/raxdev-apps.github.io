@@ -568,6 +568,362 @@
       }
     },
     {
+      "id": "kolaps",
+      "name": "Kolaps SI",
+      "initials": "KS",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "3.5.0",
+      "path": "https://raxdev-apps.github.io/kolapssi/",
+      "added": "2026-12-23",
+      "desc": {
+        "sl": "Vodi nadzorni center avtocest: pošlji kombi, odpri reševalni pas in naroči pluge, preden zapade sneg.",
+        "en": "Run the motorway control centre: send the van, open the emergency lane and order the ploughs before it snows."
+      },
+      "long": {
+        "sl": "Humorna igra o slovenskih avtocestah. Vodiš nadzorni center, rešuješ kolone na pravih cestah in iščeš krivca, ki trosi vzmetnice.",
+        "en": "A humorous game about Slovenian motorways. You run the control centre, clear jams on real roads and hunt for whoever keeps dropping mattresses."
+      },
+      "screens": {
+        "desktop": "assets/screens/kolaps.webp",
+        "mobile": "assets/screens/kolaps-m.webp"
+      },
+      "accent": "#FFCF1F",
+      "tint": "#0B2B22",
+      "cover": {
+        "sl": "assets/products/kolaps/keyart-sl.webp",
+        "en": "assets/products/kolaps/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/kolaps/keyart-sl.webp",
+          "en": "assets/products/kolaps/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Kdo bo rešil slovenski promet?",
+          "en": "Who will save Slovenian traffic?"
+        },
+        "about": {
+          "sl": [
+            "Petek ob 15.00, vsi gredo na morje, na cesti pa leži vzmetnica. Kot vodja nadzornega centra pošiljaš kombije, odpiraš reševalni pas, urejaš obvoz in naročaš pluge, ki pridejo čez 6 ur.",
+            "V karieri te čaka trideset izmen z zgodbo, v načinu AC Boss pa vse avtoceste hkrati. Vsak dan dobijo vsi igralci isti izziv, šteje pa prvi poskus. Napredek se shrani v Google račun, RX in 💎 pa veljajo v vseh igrah RAXDEV. Nakupi na lestvico nikoli ne vplivajo."
+          ],
+          "en": [
+            "Friday, 3 pm. Everyone is heading to the coast and there is a mattress on the road. As head of the control centre you send vans, open the emergency lane, manage the detour and order ploughs that arrive six hours later.",
+            "The career has thirty story shifts, while Motorway Boss puts every motorway in your hands at once. Every day all players get the same challenge and only the first try counts. Progress is saved to your Google account, and RX and 💎 work in every RAXDEV game. Purchases never affect the leaderboard."
+          ]
+        },
+        "features": [
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Kariera z zgodbo",
+              "en": "Story career"
+            },
+            "d": {
+              "sl": "Trideset izmen, pet poglavij in skrivnost, kdo trosi vzmetnice.",
+              "en": "Thirty shifts, five chapters and the mystery of the lost mattresses."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Prave slovenske ceste",
+              "en": "Real Slovenian roads"
+            },
+            "d": {
+              "sl": "Avtoceste, predori in viadukti sledijo zemljevidu OpenStreetMap.",
+              "en": "Motorways, tunnels and viaducts follow the OpenStreetMap map."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "AC Boss",
+              "en": "Motorway Boss"
+            },
+            "d": {
+              "sl": "Vsa Slovenija naenkrat, z zimo in vedno premalo kombiji.",
+              "en": "All of Slovenia at once, with winter and never enough vans."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Center, ki raste",
+              "en": "A centre that grows"
+            },
+            "d": {
+              "sl": "Osem trajnih nadgradenj, od tretjega kombija do helikopterja.",
+              "en": "Eight permanent upgrades, from a third van to a helicopter."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dnevni izziv",
+              "en": "Daily challenge"
+            },
+            "d": {
+              "sl": "Vsi dobijo isti razpored ovir. Rezultat preveri strežnik.",
+              "en": "Everyone gets the same obstacles. The server checks the score."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Dvoboj in regije",
+              "en": "Duels and regions"
+            },
+            "d": {
+              "sl": "Prijatelju pošlji kodo ali zbiraj točke za svojo regijo.",
+              "en": "Send a friend a code or score points for your region."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez interneta",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina, hrvaščina, nemščina, italijanščina",
+              "en": "Slovenian, English, Croatian, German, Italian"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "3.5.0",
+              "en": "3.5.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d01-sl.webp",
+              "en": "assets/products/kolaps/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon s kariero in nalogami",
+              "en": "Home screen with the career and daily tasks"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d02-sl.webp",
+              "en": "assets/products/kolaps/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Razsute mandarine pred Vrhniko",
+              "en": "Spilled mandarins near Vrhnika"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d03-sl.webp",
+              "en": "assets/products/kolaps/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "AC Boss: vsa Slovenija naenkrat",
+              "en": "Motorway Boss: all of Slovenia at once"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d04-sl.webp",
+              "en": "assets/products/kolaps/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sneg je presenetil Ljubljano",
+              "en": "Snow surprises Ljubljana"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d05-sl.webp",
+              "en": "assets/products/kolaps/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadzorni center z nadgradnjami",
+              "en": "The upgraded control centre"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/d06-sl.webp",
+              "en": "assets/products/kolaps/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Trgovina in skupna denarnica RX",
+              "en": "Shop and the shared RX wallet"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m01-sl.webp",
+              "en": "assets/products/kolaps/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m02-sl.webp",
+              "en": "assets/products/kolaps/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Izmena na primorki",
+              "en": "A shift on the coastal motorway"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m03-sl.webp",
+              "en": "assets/products/kolaps/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "AC Boss na telefonu",
+              "en": "Motorway Boss on a phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m04-sl.webp",
+              "en": "assets/products/kolaps/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zimska izmena",
+              "en": "A winter shift"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m05-sl.webp",
+              "en": "assets/products/kolaps/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Moj center",
+              "en": "My control centre"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m06-sl.webp",
+              "en": "assets/products/kolaps/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Marjana ima novo nalogo",
+              "en": "Marjana has a new task"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m07-sl.webp",
+              "en": "assets/products/kolaps/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Lov na pobegli plug",
+              "en": "Chasing the runaway plough"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m08-sl.webp",
+              "en": "assets/products/kolaps/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tri zvezdice za konec izmene",
+              "en": "Three stars at the end of a shift"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m09-sl.webp",
+              "en": "assets/products/kolaps/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Album najdenih stvari",
+              "en": "The lost property album"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m10-sl.webp",
+              "en": "assets/products/kolaps/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pomoč z animacijami",
+              "en": "Animated help"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/kolaps/m11-sl.webp",
+              "en": "assets/products/kolaps/m11-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Trgovina in skupna denarnica RX",
+              "en": "Shop and the shared RX wallet"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/kolaps.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/kolaps/back-sl.webp",
+          "en": "assets/products/kolaps/back-en.webp"
+        }
+      },
+      "new": true
+    },
+    {
       "id": "avtoplac",
       "name": "Avtoplac",
       "initials": "AP",
