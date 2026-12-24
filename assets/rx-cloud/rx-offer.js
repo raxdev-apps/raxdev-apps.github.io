@@ -8,8 +8,8 @@
   if (window.RXOffer) return;
   var KEY = 'rx_save_offer', DAY = 864e5, MAX = 4, el = null, timer = 0;
   var T = {
-    sl: { gem: 'Dobil si 💎! Shrani ga.', time: 'Shrani svoj napredek', text: 'Zdaj je samo na tej napravi. S prijavo je na varnem povsod, za prvo prijavo pa dobiš še 1&nbsp;💎.', yes: 'Prijava z Google', no: 'Pozneje', label: 'Shrani napredek' },
-    en: { gem: 'You got a 💎! Save it.', time: 'Save your progress', text: 'Right now it’s only on this device. Sign in to keep it safe everywhere, and get 1&nbsp;💎 for your first sign-in.', yes: 'Sign in with Google', no: 'Later', label: 'Save progress' }
+    sl: { gem: 'Dobil si 💎! Shrani ga.', time: 'Shrani svoj napredek', text: 'Zdaj je samo na tej napravi. S prijavo je na varnem povsod, za prvo prijavo pa dobiš še 10&nbsp;💎.', yes: 'Prijava z Google', no: 'Pozneje', label: 'Shrani napredek' },
+    en: { gem: 'You got a 💎! Save it.', time: 'Save your progress', text: 'Right now it’s only on this device. Sign in to keep it safe everywhere, and get 10&nbsp;💎 for your first sign-in.', yes: 'Sign in with Google', no: 'Later', label: 'Save progress' }
   };
   var CSS = ':host{all:initial}*{box-sizing:border-box}section{position:fixed;z-index:2147482990;left:50%;top:max(12px,env(safe-area-inset-top));width:min(420px,calc(100vw - 20px));transform:translateX(-50%);padding:14px 16px;border-radius:20px;border:2px solid #15803d;background:#16201b;color:#f3f7f4;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}' +
     '@media(prefers-reduced-motion:no-preference){section{animation:i .3s cubic-bezier(.2,.9,.3,1)}@keyframes i{from{opacity:0;transform:translate(-50%,-24px)}}}' +

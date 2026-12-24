@@ -228,15 +228,32 @@
   }
 
   /* Aktivne minute za dnevno nagrado robotkov v RXHQ: ena na minuto, samo če se je igralec strani res dotaknil.
-     Pošlje se le oznaka aplikacije; minute šteje strežnik po svoji uri (rx_activity_ping), za cel račun skupaj. */
+     Minute šteje strežnik po svoji uri (rx_activity_beat), za cel račun skupaj. Prvi dve uri brez preverjanja, potem šteje samo ob
+     napredku (RXCloud.progress(), pri igrah z RXShop.earn samodejno), na pol ure pa vpraša »Si še tu?«. */
+  var progress = false, here = false, asking = null;
   function activity() {
     var acted = false, off = 0;
     ['pointerdown', 'keydown', 'wheel'].forEach(function (k) { window.addEventListener(k, function (e) { if (e.isTrusted) acted = true; }, { capture: true, passive: true }); });
     setInterval(function () {
-      if (!acted || !user || off > 2 || document.visibilityState !== 'visible') return;
-      acted = false;
-      sb().then(function (c) { return c.rpc('rx_activity_ping', { p_app: opt.app }); }).then(function (r) { off = r && r.error ? off + 1 : 0; }, function () { /* brez povezave: ta minuta ne šteje */ });
+      if (!acted || !user || off > 2 || asking || document.visibilityState !== 'visible') return;
+      acted = false; beat().then(function (bad) { off = bad ? off + 1 : 0; }, function () { /* brez povezave: ta minuta ne šteje */ });
     }, 60000);
+  }
+  function beat() {
+    var p = progress, h = here; progress = here = false;
+    return sb().then(function (c) { return c.rpc('rx_activity_beat', { p_app: opt.app, p_progress: p, p_here: h }); }).then(function (r) {
+      if (r && r.data && r.data.status === 'ask') ask();
+      return !!(r && r.error);
+    }, function (e) { progress = progress || p; here = here || h; throw e; });
+  }
+  function ask() {   // majhna kartica, vsakič drugje; igre ne ustavi in je ne prekrije
+    if (asking) return; var sl = L === T.sl, box = document.createElement('div'), r = box.attachShadow({ mode: 'open' }); asking = box;
+    r.innerHTML = '<style>section{position:fixed;z-index:2147482980;box-sizing:border-box;width:220px;padding:13px 15px 15px;border-radius:16px;background:#111820;color:#f4f8f6;box-shadow:0 0 0 2px #35d07f,0 10px 30px rgba(0,0,0,.5);font:500 14px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif}b{display:block;font-size:17px}p{margin:3px 0 10px;color:#b9c6c4}button{width:100%;min-height:46px;border:0;border-radius:12px;background:#35d07f;color:#06130d;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #fff}</style>' +
+      '<section role="status"><b>' + (sl ? 'Si še tu?' : 'Still there?') + '</b><p>' + (sl ? 'Potrdi, da se ti minute igranja štejejo naprej.' : 'Confirm so your play minutes keep counting.') + '</p><button type="button">' + (sl ? 'Tukaj sem' : 'I’m here') + '</button></section>';
+    var c = r.querySelector('section'); c.style.left = Math.round(10 + Math.random() * Math.max(0, innerWidth - 240)) + 'px'; c.style.top = Math.round(80 + Math.random() * Math.max(0, innerHeight - 300)) + 'px';
+    r.querySelector('button').onclick = function (e) { if (!e.isTrusted) return; box.remove(); asking = null; here = progress = true; beat().catch(function () { /* poskusi ob naslednji minuti */ }); };
+    ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (k) { box.addEventListener(k, function (e) { e.stopPropagation(); }); });
+    document.body.appendChild(box);
   }
 
   /* ---------- UI ---------- */
@@ -756,6 +773,7 @@
   window.RXCloud = {
     open: function () { openPortal(null, null); },   // odpre okno RX Portal
     economy: economy,
+    progress: function () { progress = true; },   // pokliči ob nadgradnji, naročilu, končani stopnji (ne ob navadnem dotiku)
     init: init,
     signIn: signIn,
     signOut: signOut,

@@ -15,14 +15,14 @@
       title: 'Kako deluje RAXDEV ekonomija', intro: 'Tri valute, ena denarnica za vse RAXDEV igre in aplikacije.', close: 'Zapri',
       cur: [
         ['mRX', 'Delovna valuta', 'Zaslužiš jo z igranjem in uporabo. Velja samo v tej aplikaciji, zanjo kupuješ vsakdanje nadgradnje.'],
-        ['RX', 'Redek kovanec', '1.000 mRX = 1 RX. Velja v vseh RAXDEV aplikacijah. Zaslužiš lahko največ 15 RX na dan.'],
-        ['💎', 'Diamant', 'Najredkejša valuta, velja povsod. Z njim preskočiš čakanje ali odkleneš posebne stvari. Zaslužiš lahko največ 2 na dan in 7 na teden.']
+        ['RX', 'Redek kovanec', '1.000 mRX = 1 RX. Velja v vseh RAXDEV aplikacijah. Kdor več igra, več zasluži.'],
+        ['💎', 'Diamant', 'Najredkejša valuta, velja povsod. 100 RX = 1 💎, vedno enako. Z njim odkleneš posebne stvari, ki ostanejo tvoje.']
       ],
       app: 'V tej aplikaciji',
       howT: 'Kako do diamantov?',
-      how: ['Prva prijava z Google računom: +1 💎.', 'Z igranjem: za redke, velike dosežke.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
+      how: ['Prva prijava z Google računom: +10 💎.', 'Z igranjem: za dosežke, ligo in Novo mesto v RXHQ.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
       buyT: 'Moram kupovati?', buy: 'Ne. Osnovna uporaba je brezplačna. Diamanti prihranijo čas ali dodajo nekaj posebnega.',
-      actT: 'Več igraš, več zaslužiš', act: 'Prijavljenim štejemo aktivne minute v vseh RAXDEV igrah skupaj. Nagrado vsak dan prevzameš v RXHQ: 10 min 500 mRX, 30 min 1.500, 1 h 3.500, 2 h 8.000. Vsaka dodatna igra z vsaj 5 minutami doda 300 mRX, največ tri na dan.',
+      actT: 'Več igraš, več zaslužiš', act: 'Prijavljenim štejemo aktivne minute v vseh RAXDEV igrah skupaj. Nagrado vsak dan prevzameš v RXHQ: 10 min 20.000 mRX, 30 min 60.000, 1 h 120.000, 2 h 220.000. Vsaka naslednja ura, v kateri napreduješ, doda 50.000. Vsaka dodatna igra z vsaj 5 minutami doda 10.000 mRX, največ tri na dan.',
       saveT: 'Ali se stanje shrani?', save: 'Prijavi se z Google računom in RX, 💎 ter vse trajne nakupe imaš na vseh napravah. Brez prijave RX in 💎 ostanejo samo na tej napravi.', rules: 'Vsa pravila',
       order: 'Kupi diamante', orderS: 'Nakup po naročilu, odgovorimo v 24 urah.'
     },
@@ -30,19 +30,19 @@
       title: 'How the RAXDEV economy works', intro: 'Three currencies, one wallet for every RAXDEV game and app.', close: 'Close',
       cur: [
         ['mRX', 'Working currency', 'You earn it by playing and using the app. It works only in this app and pays for everyday upgrades.'],
-        ['RX', 'Rare coin', '1,000 mRX = 1 RX. It works in every RAXDEV app. You can earn up to 15 RX a day.'],
-        ['💎', 'Diamond', 'The rarest currency, valid everywhere. Use it to skip waiting or unlock special things. You can earn up to 2 a day and 7 a week.']
+        ['RX', 'Rare coin', '1,000 mRX = 1 RX. It works in every RAXDEV app. The more you play, the more you earn.'],
+        ['💎', 'Diamond', 'The rarest currency, valid everywhere. 100 RX = 1 💎, always the same. Use it to unlock special things that stay yours.']
       ],
       app: 'In this app',
       howT: 'How do I get diamonds?',
-      how: ['Your first Google sign-in: +1 💎.', 'By playing: for rare, big achievements.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
+      how: ['Your first Google sign-in: +10 💎.', 'By playing: for achievements, the league and the New city in RXHQ.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
       buyT: 'Do I have to buy anything?', buy: 'No. The basics are free. Diamonds save time or add something special.',
-      actT: 'Play more, earn more', act: 'When you’re signed in, we count active minutes across all RAXDEV games together. Claim your reward in RXHQ every day: 10 min 500 mRX, 30 min 1,500, 1 h 3,500, 2 h 8,000. Each extra game with at least 5 minutes adds 300 mRX, up to three a day.',
+      actT: 'Play more, earn more', act: 'When you’re signed in, we count active minutes across all RAXDEV games together. Claim your reward in RXHQ every day: 10 min 20,000 mRX, 30 min 60,000, 1 h 120,000, 2 h 220,000. Every further hour in which you make progress adds 50,000. Each extra game with at least 5 minutes adds 10,000 mRX, up to three a day.',
       saveT: 'Is my balance saved?', save: 'Sign in with Google and your RX, 💎 and permanent purchases are on every device. Without signing in, RX and 💎 stay on this device only.', rules: 'All the rules',
       order: 'Buy diamonds', orderS: 'Purchase by order, we reply within 24 hours.'
     }
   };
-  var RATES = [[10, 1], [45, 5], [85, 10]];
+  var RATES = [[100, 1], [500, 5], [1000, 10]];
   var CSS = ':host{all:initial}*{box-sizing:border-box}' +
     'dialog{width:min(440px,calc(100vw - 24px));max-height:min(660px,calc(100dvh - 32px));margin:auto;padding:0;border:1px solid rgba(74,222,128,.32);border-radius:20px;background:#0e1310;color:#f3f1ea;font:400 14px/1.5 Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 28px 70px rgba(0,0,0,.65);overflow:hidden}' +
     'dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.62)}' +
@@ -82,7 +82,7 @@
       t.cur.map(function (c) { return '<div class="c"><b aria-hidden="true">' + c[0] + '</b><div><strong>' + c[0] + ' · ' + esc(c[1]) + '</strong><p>' + esc(c[2]) + '</p></div></div>'; }).join('') +
       (lines.length ? '<section class="app"><h3>' + esc(t.app) + '</h3><ul>' + li(lines.slice(0, 6)) + '</ul></section>' : '') +
       '<h3>' + esc(t.actT) + '</h3><p>' + esc(t.act) + '</p>' +
-      '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0] + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
+      '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0].toLocaleString(l === 'sl' ? 'sl-SI' : 'en-US', { useGrouping: 'always' }) + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
       '<h3>' + esc(t.buyT) + '</h3><p>' + esc(t.buy) + '</p><h3>' + esc(t.saveT) + '</h3><p>' + esc(t.save) + '</p>' +
       '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdev-apps.github.io/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>';
     document.body.appendChild(host);
