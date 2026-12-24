@@ -151,7 +151,7 @@
     var p = usage(), st = statsFor(p);
     var sum = typeof opt.describe === 'function' ? String(safe(opt.describe, snap) || '').slice(0, 140) : '';
     return sb().then(function (c) {
-      var now = new Date().toISOString();
+      var now = new Date().toISOString(), m0 = meta() || {}; m0.sent = now; m0.sentUid = user.id; meta(m0);   // telefon lahko stran zamrzne, preden pride odgovor
       return c.from(TABLE).upsert({ user_id: user.id, app: opt.app, data: { v: 1, keys: snap, stats: st, summary: sum }, updated_at: now }, { onConflict: 'user_id,app' })
         .then(function (r) {
           if (r.error) throw r.error;
@@ -182,7 +182,8 @@
       var cloudH = hash(stable(cloud));
       if (cloudH === localH) { meta({ hash: localH, cloudAt: row.updated_at, uid: user.id }); status = { state: 'saved', at: Date.parse(row.updated_at) }; return emit(); }
       var localUnchanged = sameUser && m.hash === localH;
-      var cloudUnchanged = sameUser && m.cloudAt && Date.parse(m.cloudAt) >= Date.parse(row.updated_at);
+      var cloudUnchanged = (sameUser && m.cloudAt && Date.parse(m.cloudAt) >= Date.parse(row.updated_at)) ||
+        (m.sentUid === user.id && m.sent && Date.parse(m.sent) === Date.parse(row.updated_at));   // zadnje stanje v oblaku je poslala ta naprava
       if (isEmpty(local) || localUnchanged) return restore(cloud, row.updated_at);
       if (cloudUnchanged) return upload(local);
       return askConflict(local, cloud, row.updated_at);
@@ -531,7 +532,8 @@
         lang: L === T.sl ? 'sl' : 'en', app: opt.app, signIn: signIn, signOut: signOut,
         user: function () { if (!user) return null; var p = profile(); return { id: user.id, email: p.email, username: p.name, avatarUrl: p.avatar || undefined }; },
         statusText: opt.hubOnly ? null : statusText,
-        sync: opt.hubOnly ? null : function () { hubAt = 0; flush().then(reconcile); },
+        statusState: function () { return status.state; },
+        sync: opt.hubOnly ? null : function () { hubAt = 0; return flush().then(reconcile); },
         deleteAccount: askDelete,
         onClose: function () { mounts.forEach(function (b) { var x = b.querySelector('.rxc-a'); if (x) x.setAttribute('aria-expanded', 'false'); }); }
       });
