@@ -14,7 +14,7 @@
 
   // Izdelki: ime, povezava, kratek opis (SL/EN), ključne besede za priporočila.
   var P = {
-    rxhq: { n: 'RXHQ', u: '/rxhq/', sl: '3D pisarna robotkov: odklepaš robotke, zbiraš RX kovance in diamante ter nadgrajuješ pisarne.', en: 'the 3D robot office: unlock robots, earn RX coins and diamonds and upgrade offices.' },
+    rxhq: { n: 'RXHQ', u: '/rxhq/', sl: 'mesto robotkov, ki dela tudi, ko te ni: šest materialov, Kovnica in RX za vse igre RAXDEV.', en: 'a robot city that works even while you’re away: six materials, a Mint, and RX for every RAXDEV game.' },
     rakagame: { n: 'RAKAGAME', u: '/rakagame/', sl: 'štiri 3D igre v enem salonu: pikado na ruleti, šah, biljard in golf.', en: 'four 3D games in one lounge: roulette darts, chess, pool and golf.' },
     casino: { n: 'Casino Tycoon', u: '/casino-tycoon/', sl: 'gradiš igralniški imperij od treh avtomatov do resorta v Las Vegasu.', en: 'build a casino empire from three slot machines to a Las Vegas resort.' },
     ratescape: { n: 'Ratescape', u: '/ratescape/', sl: 'družabna igra o denarju za družine in šole.', en: 'the board game about money for families and schools.' },
@@ -127,10 +127,10 @@
 
     // --- RXHQ in igra ---
     [/(kaj je|what is|razlozi|explain|o igri|about) ?(rxhq|rx hq|bothq|bot hq)|^(rxhq|rx hq|bothq)\??$/, function (l) {
-      return l === 'sl' ? 'RXHQ je 3D pisarna RAXDEV robotkov. Robotki v pisarnah sami proizvajajo mRX (1.000 mRX = 1 redki RX), ti pa jih odklepaš in nadgrajuješ, opravljaš misije in širiš kampus. Napredek se shrani v tvoj Google račun. Odpri: ' + SITE + '/rxhq/' : 'RXHQ is the 3D office of the RAXDEV robots. The robots produce mRX on their own (1,000 mRX = 1 scarce RX), while you unlock and upgrade them, complete missions and expand the campus. Progress is saved to your Google account. Open: ' + SITE + '/rxhq/';
+      return l === 'sl' ? 'RXHQ je mesto RAXDEV robotkov. Robotki pridelujejo šest materialov, z njimi gradiš in nadgrajuješ postaje, skladišča in Kovnico. Kovnica dela mRX tudi, ko te ni (1.000 mRX = 1 RX). Napredek se shrani v tvoj Google račun. Odpri: ' + SITE + '/rxhq/' : 'RXHQ is the city of the RAXDEV robots. The robots make six materials, and you use them to build and upgrade stations, warehouses and the Mint. The Mint makes mRX even while you are away (1,000 mRX = 1 RX). Progress is saved to your Google account. Open: ' + SITE + '/rxhq/';
     }],
     [/(odklen\w*|kupi\w*|unlock|buy) .*(robot\w*|agent\w*|pisarn\w*)|(robot\w*|agent\w*) .*(odklen\w*|unlock)/, function (l) {
-      return l === 'sl' ? 'Robotka odkleneš v RXHQ: klikni zaklenjeno pisarno in nato »Odkleni«. Potrebuješ dovolj mRX (npr. Arhitekt stane 220 mRX), nekateri robotki imajo še pogoj, npr. obisk druge RAXDEV aplikacije. Za shranjevanje v oblak bodi prijavljen z Google.' : 'Unlock robots in RXHQ: click a locked office and then “Unlock”. You need enough mRX (e.g. the Architect costs 220 mRX), and some robots have an extra condition, like visiting another RAXDEV app. Sign in with Google to save to the cloud.';
+      return l === 'sl' ? 'Robotka odkleneš v RXHQ: klikni zaklenjeno pisarno in nato »Odkleni«. Potrebuješ dovolj mRX, nekateri robotki imajo še pogoj, npr. obisk druge RAXDEV aplikacije. Za shranjevanje v oblak bodi prijavljen z Google.' : 'Unlock robots in RXHQ: click a locked office and then “Unlock”. You need enough mRX, and some robots have an extra condition, like visiting another RAXDEV app. Sign in with Google to save to the cloud.';
     }],
     [/(rx kovanc\w*|rx coin\w*|kovance|coins?)\b.*(dobim|zasluzim|zberem|get|earn|more|vec)|(kako|how).*(dobim|zasluzim|get|earn).*(rx|kovanc|coin)/, function (l) {
       return l === 'sl' ? 'RX je redek kovanec in velja v celotnem RAXDEV. Dobiš ga tako:\n• Kovnica v RXHQ dela mRX tudi, ko te ni, v Menjalnici pa 1.000 mRX zamenjaš za 1 RX,\n• igranje katere koli RAXDEV igre: minute se seštevajo, nagrado prevzameš v RXHQ,\n• naloge, naročila, dnevni sestanek in dnevni niz.\nVišja raven Kovnice = več mRX na uro.' : 'RX is a scarce coin valid across all of RAXDEV. You earn it like this:\n• the Mint in RXHQ makes mRX even while you are away, and the Exchange turns 1,000 mRX into 1 RX,\n• playing any RAXDEV game: minutes add up and you claim the reward in RXHQ,\n• quests, orders, the daily meeting and the daily streak.\nA higher Mint level = more mRX per hour.';
