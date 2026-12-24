@@ -2231,118 +2231,120 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "11.2",
+      "version": "12.0",
       "path": "/rxhq/",
       "added": "2026-12-17",
       "desc": {
-        "sl": "RXHQ je 3D pisarna RAXDEV: tvoji AI agenti delajo, ti odločaš. Zeleni robotek RXDEV1 te iz katerekoli igre z enim klikom pripelje v pisarne.",
-        "en": "RXHQ is the RAXDEV 3D office: your AI agents work, you decide. The green RXDEV1 robot takes you into the offices from any game with one click."
+        "sl": "Zgradi mesto robotkov, ki dela tudi, ko te ni. Šest materialov, Kovnica in RX za vse igre RAXDEV.",
+        "en": "Build a robot city that works even while you’re away. Six materials, a Mint, and RX for every RAXDEV game."
       },
       "screens": {
         "desktop": "assets/screens/rxhq.webp",
         "mobile": "assets/screens/rxhq-m.webp"
       },
       "accent": "#46C98B",
-      "tint": "#12221A",
+      "tint": "#0F3440",
       "cover": {
-        "sl": "assets/products/rxhq/keyart-sl.webp?v=2",
-        "en": "assets/products/rxhq/keyart-en.webp?v=2"
+        "sl": "assets/products/rxhq/keyart-sl.webp?v=3",
+        "en": "assets/products/rxhq/keyart-en.webp?v=3"
       },
       "icon": "assets/icons/apps/rxhq.png",
       "page": {
         "keyart": {
-          "sl": "assets/products/rxhq/keyart-sl.webp?v=2",
-          "en": "assets/products/rxhq/keyart-en.webp?v=2"
+          "sl": "assets/products/rxhq/keyart-sl.webp?v=3",
+          "en": "assets/products/rxhq/keyart-en.webp?v=3"
         },
         "tagline": {
-          "sl": "Tvoja AI pisarna. Agenti delajo, ti odločaš.",
-          "en": "Your AI office. Agents work, you decide."
+          "sl": "Zgradi mesto, ki dela, ko te ni.",
+          "en": "Build a city that works while you’re away."
         },
         "about": {
           "sl": [
-            "RXHQ (RAXDEV Headquarters) je 3D pisarna, v kateri za tebe delajo AI agenti. Vsak agent ima svojo sobo, odkleneš jih z mRX, pisarna pa ves čas ustvarja mRX in RXP, tudi ko si pri drugih igrah. 1.000 mRX pretvoriš v 1 redki RX, ki velja v celotnem RAXDEV.",
-            "V vsaki igri in aplikaciji RAXDEV te čaka zeleni robotek RXDEV1. Pokličeš ga, ko potrebuješ pomoč, v njegovem oknu pa je bližnjica RXHQ, ki te takoj pelje v pisarne, z isto prijavo in istim stanjem."
+            "Začneš z eno leseno hiško, enim robotkom in prazno parcelo. Mojster žaga les, za njim se zbudijo Arhitekt, Bankir, Kreativc, Analitik in Inženir, vsak s svojim materialom. Zaloge pošlješ v Kovnico, ta pa vsako uro naredi več mRX.",
+            "1.000 mRX je vedno 1 RX, 100 RX pa 1 diamant. Hranita se v tvojem Google računu in veljata v vseh igrah RAXDEV. Na ravni 100 lahko začneš Novo mesto v drugi pokrajini, staro pa ostane ob poti kot maketa."
           ],
           "en": [
-            "RXHQ (RAXDEV Headquarters) is a 3D office where AI agents work for you. Every agent has its own room, you unlock them with mRX, and the office keeps earning mRX and RXP even while you play other games. 1,000 mRX converts to 1 scarce RX, valid across all of RAXDEV.",
-            "The green RXDEV1 robot waits in every RAXDEV game and app. Call him when you need help; his window has an RXHQ shortcut that takes you straight into the offices, with the same login and progress."
+            "You start with one wooden house, one robot and an empty plot. Craftsman cuts wood, then Architect, Banker, Creative, Analyst and Engineer wake up, each with their own material. You send the stock to the Mint, and every hour it makes more mRX.",
+            "1,000 mRX is always 1 RX, and 100 RX is 1 diamond. Both are kept in your Google account and work in every RAXDEV game. At level 100 you can start a New city in another landscape, while the old one stays by the path as a model."
           ]
         },
         "features": [
           {
             "icon": "users",
             "t": {
-              "sl": "AI agenti v sobah",
-              "en": "AI agents in rooms"
+              "sl": "Šest robotkov in materialov",
+              "en": "Six robots, six materials"
             },
             "d": {
-              "sl": "Scout, Creator, Closer, Manager, Sparky in Oracle: vsak ima svojo sobo, nivo in nagrado.",
-              "en": "Scout, Creator, Closer, Manager, Sparky and Oracle: each has its own room, level and reward."
+              "sl": "Les, opeka, zlato, barve, steklo in jeklo. Vsak robotek ima svojo postajo.",
+              "en": "Wood, brick, gold, paint, glass and steel. Each robot runs its own station."
             }
           },
           {
             "icon": "flow",
             "t": {
-              "sl": "Pisarna dela zate",
-              "en": "The office works for you"
+              "sl": "Dela, ko te ni",
+              "en": "Works while you’re away"
             },
             "d": {
-              "sl": "mRX in RXP se zbirata sproti, 2× Overdrive pa pospeši delo agentov.",
-              "en": "mRX and RXP build up live, and 2× Overdrive speeds the agents up."
+              "sl": "Postaje in Kovnica delajo naprej. Ko prideš nazaj, samo pobereš.",
+              "en": "The stations and the Mint keep going. When you return, you simply collect."
             }
           },
           {
-            "icon": "globe",
+            "icon": "monitor",
             "t": {
-              "sl": "Ena prijava, vse skupaj",
-              "en": "One login, one wallet"
+              "sl": "Mesto, ki vidno raste",
+              "en": "A city you can see growing"
             },
             "d": {
-              "sl": "Ista Google prijava in isto stanje (RX, ⚡ Energija, 💎 Diamanti) v portalu, igrah in RXHQ.",
-              "en": "The same Google login and balance (RX, ⚡ Energy, 💎 Diamonds) across the portal, games and RXHQ."
+              "sl": "Hiše, skladišča in Kovnica zrastejo z vsako nadgradnjo, od lesa do stekla.",
+              "en": "Houses, warehouses and the Mint grow with every upgrade, from wood to glass."
             }
           },
           {
             "icon": "star",
             "t": {
-              "sl": "RXDEV1 pomočnik povsod",
-              "en": "RXDEV1 helper everywhere"
+              "sl": "Novo mesto",
+              "en": "New city"
             },
             "d": {
-              "sl": "Zeleni robotek pride na pomoč v vsaki aplikaciji, bližnjica RXHQ v njegovem oknu pa te takoj pelje v pisarno.",
-              "en": "The green robot comes to help in every app, and the RXHQ shortcut in his window takes you straight to the office."
+              "sl": "Na ravni 100 dobiš 300 diamantov, zlatega robotka in novo pokrajino.",
+              "en": "At level 100 you get 300 diamonds, a golden robot and a new landscape."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Isti tečaj za vse",
+              "en": "One rate for everyone"
+            },
+            "d": {
+              "sl": "1.000 mRX je 1 RX, 100 RX je 1 diamant. Vedno in v vseh igrah.",
+              "en": "1,000 mRX is 1 RX, 100 RX is 1 diamond. Always, in every game."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "En račun",
+              "en": "One account"
+            },
+            "d": {
+              "sl": "Google prijava shrani mesto, RX in diamante na vseh napravah.",
+              "en": "Google sign-in saves your city, RX and diamonds on every device."
             }
           }
         ],
         "facts": [
           {
             "k": {
-              "sl": "Vrsta",
-              "en": "Type"
-            },
-            "v": {
-              "sl": "3D pisarna & AI agenti",
-              "en": "3D office & AI agents"
-            }
-          },
-          {
-            "k": {
               "sl": "Naprave",
               "en": "Devices"
             },
             "v": {
-              "sl": "Računalnik · telefon",
-              "en": "Desktop · phone"
-            }
-          },
-          {
-            "k": {
-              "sl": "Račun",
-              "en": "Account"
-            },
-            "v": {
-              "sl": "RAXDEV Google prijava",
-              "en": "RAXDEV Google login"
+              "sl": "Telefon in računalnik (brskalnik)",
+              "en": "Phone and computer (browser)"
             }
           },
           {
@@ -2351,51 +2353,248 @@
               "en": "Languages"
             },
             "v": {
-              "sl": "SL · EN",
-              "en": "SL · EN"
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "12.0",
+              "en": "12.0"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/rxhq/back-sl.webp",
-              "en": "assets/products/rxhq/back-en.webp"
+              "sl": "assets/products/rxhq/d02-sl.webp",
+              "en": "assets/products/rxhq/d02-en.webp"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Šest AI agentov v svojih barvah in RXDEV1 v vseh dizajnih",
-              "en": "Six AI agents in their colours and RXDEV1 in every design"
+              "sl": "Vas po enem tednu igranja",
+              "en": "The village after one week"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d01-sl.webp",
-              "en": "assets/products/rxhq/d01-en.webp"
+              "sl": "assets/products/rxhq/d03-sl.webp",
+              "en": "assets/products/rxhq/d03-en.webp"
             },
             "device": "desktop",
             "cap": {
-              "sl": "3D pisarna RXHQ s sobami AI agentov",
-              "en": "RXHQ 3D office with the AI agent rooms"
+              "sl": "Peč za opeko in mali robotki pri delu",
+              "en": "The brick kiln with mini robots at work"
             }
           },
           {
             "src": {
-              "sl": "assets/screens/rxhq-m.webp",
-              "en": "assets/screens/rxhq-m.webp"
+              "sl": "assets/products/rxhq/d04-sl.webp",
+              "en": "assets/products/rxhq/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kovnica in material za naslednjo raven",
+              "en": "The Mint and the material for its next level"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/d06-sl.webp",
+              "en": "assets/products/rxhq/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Pisarne šestih robotkov",
+              "en": "The offices of the six robots"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/d07-sl.webp",
+              "en": "assets/products/rxhq/d07-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tretje mesto v snegu",
+              "en": "The third city, in the snow"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/d08-sl.webp",
+              "en": "assets/products/rxhq/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Novo mesto na ravni 100",
+              "en": "A New city at level 100"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m01-sl.webp",
+              "en": "assets/products/rxhq/m01-en.webp"
             },
             "device": "mobile",
             "cap": {
-              "sl": "RXHQ na telefonu",
-              "en": "RXHQ on a phone"
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m02-sl.webp",
+              "en": "assets/products/rxhq/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vas po enem tednu igranja",
+              "en": "The village after one week"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m03-sl.webp",
+              "en": "assets/products/rxhq/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Peč za opeko in mali robotki pri delu",
+              "en": "The brick kiln with mini robots at work"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m04-sl.webp",
+              "en": "assets/products/rxhq/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kovnica in material za naslednjo raven",
+              "en": "The Mint and the material for its next level"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m05-sl.webp",
+              "en": "assets/products/rxhq/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Menjalnica: vedno isti tečaj",
+              "en": "The Exchange: always the same rate"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m06-sl.webp",
+              "en": "assets/products/rxhq/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pisarne šestih robotkov",
+              "en": "The offices of the six robots"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m07-sl.webp",
+              "en": "assets/products/rxhq/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tretje mesto v snegu",
+              "en": "The third city, in the snow"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m08-sl.webp",
+              "en": "assets/products/rxhq/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Novo mesto na ravni 100",
+              "en": "A New city at level 100"
             }
           }
-        ]
+        ],
+        "stages": {
+          "title": {
+            "sl": "Poglej, kako zraste",
+            "en": "Watch it grow"
+          },
+          "items": [
+            {
+              "src": "assets/products/rxhq/rast0.webp",
+              "srcm": "assets/products/rxhq/rast0m.webp",
+              "t": {
+                "sl": "Prvi dan",
+                "en": "First day"
+              },
+              "d": {
+                "sl": "Ena lesena hiška, ena žaga in prazne parcele.",
+                "en": "One wooden house, one sawmill and empty plots."
+              }
+            },
+            {
+              "src": "assets/products/rxhq/rast1.webp",
+              "srcm": "assets/products/rxhq/rast1m.webp",
+              "t": {
+                "sl": "Dan pozneje",
+                "en": "A day later"
+              },
+              "d": {
+                "sl": "Prvi robotki so budni, skladišče se polni.",
+                "en": "The first robots are awake and the warehouse is filling up."
+              }
+            },
+            {
+              "src": "assets/products/rxhq/rast2.webp",
+              "srcm": "assets/products/rxhq/rast2m.webp",
+              "t": {
+                "sl": "Po tednu",
+                "en": "After a week"
+              },
+              "d": {
+                "sl": "Vseh šest barv dela, hiše so opečnate.",
+                "en": "All six colours are working and the houses are brick."
+              }
+            },
+            {
+              "src": "assets/products/rxhq/rast3.webp",
+              "srcm": "assets/products/rxhq/rast3m.webp",
+              "t": {
+                "sl": "Raven 100",
+                "en": "Level 100"
+              },
+              "d": {
+                "sl": "Kovnica naredi 40.000 mRX na uro. Mesto je dokončano.",
+                "en": "The Mint makes 40,000 mRX an hour. The city is complete."
+              }
+            }
+          ]
+        }
       },
       "box": {
         "back": {
-          "sl": "assets/products/rxhq/back-sl.webp",
-          "en": "assets/products/rxhq/back-en.webp"
+          "sl": "assets/products/rxhq/back-sl.webp?v=3",
+          "en": "assets/products/rxhq/back-en.webp?v=3"
         }
       }
     },

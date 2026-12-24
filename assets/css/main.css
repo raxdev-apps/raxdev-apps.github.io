@@ -1075,3 +1075,15 @@ html[data-theme="light"] .btn-google:hover{box-shadow:0 1px 2px rgba(60,64,67,.3
 
 /* v4.12 · značka NOVO: polna oranžna, enaka kot v G meniju */
 .badge.new,html[data-theme] .badge.new{background:#F2A65A;color:#2a1604;font-weight:700;box-shadow:none}
+
+/* Podstran izdelka: isti pogled ob različnih časih (page.stages) */
+.p-stages{margin-top:clamp(28px,4vw,56px)}
+.p-st{position:relative;overflow:hidden;border-radius:24px;min-height:clamp(460px,52vw,660px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px);background:#0f4452}
+.p-st-pics,.p-st-pics picture{position:absolute;inset:0}.p-st-pics picture{opacity:0;transition:opacity .7s ease}.p-st-pics picture.on{opacity:1}.p-st-pics img{width:100%;height:100%;object-fit:cover;object-position:62% 100%;display:block}
+.p-st>.h2{position:relative;color:#f4f8f6;margin:0}.p-st-ctl{position:relative;max-width:720px;color:#f4f8f6}
+.p-st-cap{display:inline-block;margin:0 0 8px;padding:8px 14px;border-radius:10px;background:#18212b;font-size:15.5px;line-height:1.4}
+.p-st-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:6px;border-radius:14px;background:#18212b}
+.p-st-btns button{min-height:48px;padding:4px 8px;border:0;border-radius:9px;background:transparent;color:#b7c5c6;font:600 15px/1.15 var(--f-body,Inter),sans-serif;cursor:pointer;box-shadow:inset 0 -4px 0 #33424f}
+.p-st-btns button.on{box-shadow:inset 0 -4px 0 var(--accent)}.p-st-btns button[aria-pressed=true]{background:#2d3b48;color:#fff}.p-st-btns button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.p-st{min-height:640px;border-radius:18px;padding:18px 12px 12px}.p-st>.h2{padding-left:6px}.p-st-pics img{object-position:50% 100%}.p-st-btns button{font-size:13px;padding:4px 2px}}
+@media(prefers-reduced-motion:reduce){.p-st-pics picture{transition:none}}

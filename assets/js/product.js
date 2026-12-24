@@ -75,6 +75,25 @@ function heroArt(p) {
   return art;
 }
 
+/** Isti pogled ob različnih časih (page.stages): gumbi premaknejo čas, ob prihodu se enkrat odvrti sam. */
+function stagesOf(p) {
+  const st = p.page && p.page.stages; if (!st || !st.items || !st.items.length) return null;
+  const pics = st.items.map((x) => h('picture', {}, x.srcm ? h('source', { media: '(max-width:700px)', srcset: x.srcm }) : null, h('img', { src: x.src, alt: '', loading: 'lazy', decoding: 'async' })));
+  const cap = h('p', { class: 'p-st-cap', 'aria-live': 'polite' });
+  let touched = false;
+  const btns = st.items.map((x, i) => h('button', { type: 'button', text: pick(x.t) }));
+  const set = (n) => { pics.forEach((e, i) => e.classList.toggle('on', i <= n)); btns.forEach((e, i) => { e.classList.toggle('on', i <= n); e.setAttribute('aria-pressed', String(i === n)); }); cap.textContent = pick(st.items[n].d); };
+  btns.forEach((b, i) => b.addEventListener('click', () => { touched = true; set(i); }));
+  const box = h('div', { class: 'p-st', style: colors(p) }, h('div', { class: 'p-st-pics', 'aria-hidden': 'true' }, pics), h('h2', { class: 'h2', text: pick(st.title) }), h('div', { class: 'p-st-ctl' }, cap, h('div', { class: 'p-st-btns', role: 'group', 'aria-label': pick(st.title) }, btns)));
+  const last = st.items.length - 1; set(last);
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    set(0);
+    const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting) return; io.disconnect(); for (let i = 1; i <= last; i++) setTimeout(() => { if (!touched) set(i); }, 300 + i * 1000); }, { threshold: 0.45 });
+    io.observe(box);
+  }
+  return h('section', { class: 'wrap p-stages' }, box);
+}
+
 function render(p) {
   const page = p.page || {};
   const live = p.status === 'live' && p.path;
@@ -124,6 +143,8 @@ function render(p) {
     h('section', { class: 'wrap p-facts', 'aria-label': t('product.facts') },
       h('dl', {}, facts.map((f) => h('div', {}, h('dt', { text: f.k }), h('dd', { text: f.v }))))
     ),
+    // 2b. Kako raste (samo izdelki s page.stages)
+    stagesOf(p),
     // 3. O projektu + funkcije
     h('section', { class: 'wrap section-tight p-about', style: colors(p) },
       h('div', { class: 'p-about-copy' },
