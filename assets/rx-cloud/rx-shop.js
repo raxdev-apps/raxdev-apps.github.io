@@ -295,7 +295,8 @@
     live[o.key] = function (c) { join(st, c); save(); };
     again[o.key] = function () { var c = parse(localStorage.getItem(o.key)); if (!c) return; Object.keys(st).forEach(function (k) { if (typeof c[k] === typeof st[k]) st[k] = c[k]; }); changed(); };
     var api = { open: open, close: close, earn: earn, has: has, active: active, big: big, balance: bal, state: function () { return JSON.parse(JSON.stringify(st)); }, _test: function (d) { Object.keys(d).forEach(function (k) { st[k] = d[k]; }); save(); } };
-    window.RX_PORTAL = { mrx: function () { return st.mrx; }, exchange: function () { open('exchange'); }, shop: function () { open('shop'); } };   // okno RX Portal pokaže mRX te igre
+    window.RX_PORTAL = { mrx: function () { return st.mrx; }, exchange: function () { open('exchange'); }, shop: function () { open('shop'); }, rxLeft: function () { return wallet() ? rxLeft() : null; },
+      toRx: function (n) { var a = st.mrx; toRx(n); return st.mrx < a; }, toGems: function (n) { var b = wallet(); if (!b || !b.recordForge || n < 1 || bal().rx < n * FORGE[0][0]) return false; b.recordForge(n * FORGE[0][0], n); changed(); return true; } };   // okno RX Portal pokaže mRX te igre
     return api;
   }
   /* Igra, ki po prenosu iz oblaka ne osveži strani (svoj onRestore), pokliče reread, da stanje v pomnilniku ne povozi prenesenega. */
