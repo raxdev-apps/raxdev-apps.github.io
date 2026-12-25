@@ -43,7 +43,7 @@
     sl: { owed: 'Plačano je. Dobiš takoj, ko bo v igri mogoče.', signU: 'RX in diamanti so shranjeni v tvojem Google računu. Prijavi se, da jih lahko uporabiš.', signT: 'Najprej se prijavi', sign: 'Nakup se shrani v tvoj Google račun in ostane tvoj za vedno, na vseh napravah.', signB: 'Prijava z Google', saving: 'Shranjujem v tvoj račun …', keep: 'Shrani se v tvoj Google račun, za vedno.', later: 'Denarnica se še usklajuje. Poskusi čez trenutek.', unsure: 'Nakup ni potrjen. Preveri povezavo in poskusi znova, dvakrat ne plačaš nikoli.', shop: 'Trgovina', ex: 'Menjalnica', close: 'Zapri', how: 'Kako deluje?', wait: 'Počakaj', use: 'Uporabi {n} 💎', free: 'brezplačno čez {d} igranja', mine: 'Tvoje', on: 'Vklopljeno', off: 'Izklopljeno',
       intro: 'Vse dobiš tudi brez diamantov. Z njimi je samo hitreje.', load: 'Denarnica se nalaga. Igra med tem deluje normalno.',
       askT: 'Uporabim {n} 💎?', left: 'Ostane ti {n} 💎.', yes: 'Da, uporabi {n} 💎', no: 'Ne, počakam', fewR: 'Premalo RX', fewT: 'Premalo diamantov', few: 'Potrebuješ {n} 💎, imaš jih {h}.',
-      buy: 'Kupi diamante', buyS: 'Nakup po naročilu, odgovorimo v 24 urah', toEx: 'Zamenjaj RX za 💎', x1: 'mRX v RX', x1s: '1.000 mRX = 1 RX', x2: 'RX v 💎', x2s: 'Menjava nazaj ni mogoča.',
+      buy: 'Kupi diamante', buyS: 'Nakup po naročilu, odgovorimo v 24 urah', toEx: 'Zamenjaj RX za diamante', x1: 'mRX v RX', x1s: '1.000 mRX = 1 RX', x2: 'RX v diamante', x2s: 'Menjava nazaj ni mogoča.',
       next: 'Do naslednjega RX še {n} mRX', today: 'Danes lahko zamenjaš še {n} RX', all: 'Vse ({n})', got: 'Zamenjano: +{n}', done: 'Tvoje je!', fail: 'Ni uspelo. Nič ti nismo odšteli.', big: 'Velik dosežek: +10 💎!', test: 'Testna denarnica', testS: 'Samo za ta preizkus. Tvoji pravi RX in 💎 se ne spremenijo.' },
     hr: { owed: 'Plaćeno je. Dobivaš čim bude moguće u igri.', signU: 'RX i dijamanti su spremljeni u tvom Google računu. Prijavi se da ih možeš koristiti.', signT: 'Prvo se prijavi', sign: 'Kupnja se sprema u tvoj Google račun i ostaje tvoja zauvijek, na svim uređajima.', signB: 'Prijava s Googleom', saving: 'Spremam u tvoj račun …', keep: 'Sprema se u tvoj Google račun, zauvijek.', later: 'Novčanik se još usklađuje. Pokušaj za trenutak.', unsure: 'Kupnja nije potvrđena. Provjeri vezu i pokušaj ponovno, dvaput ne plaćaš nikad.', shop: 'Trgovina', ex: 'Mjenjačnica', close: 'Zatvori', how: 'Kako radi?', wait: 'Pričekaj', use: 'Iskoristi {n} 💎', free: 'besplatno za {d} igranja', mine: 'Tvoje', on: 'Uključeno', off: 'Isključeno',
       intro: 'Sve dobivaš i bez dijamanata. S njima je samo brže.', load: 'Novčanik se učitava. Igra u međuvremenu radi normalno.',
@@ -53,7 +53,7 @@
     en: { owed: 'It’s paid. You’ll get it as soon as the game allows.', signU: 'RX and diamonds are kept in your Google account. Sign in to use them.', signT: 'Sign in first', sign: 'The purchase is saved to your Google account and stays yours for good, on every device.', signB: 'Sign in with Google', saving: 'Saving to your account …', keep: 'Saved to your Google account, for good.', later: 'The wallet is still syncing. Try again in a moment.', unsure: 'The purchase isn’t confirmed. Check the connection and try again, you never pay twice.', shop: 'Shop', ex: 'Exchange', close: 'Close', how: 'How does it work?', wait: 'Wait', use: 'Use {n} 💎', free: 'free after {d} of play', mine: 'Yours', on: 'On', off: 'Off',
       intro: 'You can get everything without diamonds. They only make it faster.', load: 'The wallet is loading. The game works normally meanwhile.',
       askT: 'Use {n} 💎?', left: 'You’ll have {n} 💎 left.', yes: 'Yes, use {n} 💎', no: 'No, I’ll wait', fewR: 'Not enough RX', fewT: 'Not enough diamonds', few: 'You need {n} 💎 and have {h}.',
-      buy: 'Buy diamonds', buyS: 'Purchase by order, we reply within 24 hours', toEx: 'Exchange RX for 💎', x1: 'mRX to RX', x1s: '1,000 mRX = 1 RX', x2: 'RX to 💎', x2s: 'You can’t exchange back.',
+      buy: 'Buy diamonds', buyS: 'Purchase by order, we reply within 24 hours', toEx: 'Exchange RX for diamonds', x1: 'mRX to RX', x1s: '1,000 mRX = 1 RX', x2: 'RX to diamonds', x2s: 'You can’t exchange back.',
       next: '{n} mRX to your next RX', today: 'You can exchange {n} more RX today', all: 'All ({n})', got: 'Exchanged: +{n}', done: 'It’s yours!', fail: 'That didn’t work. Nothing was taken.', big: 'Big achievement: +10 💎!', test: 'Test wallet', testS: 'Only for this trial. Your real RX and 💎 don’t change.' }
   };
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}' +
@@ -64,7 +64,7 @@
     'button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0}' +
     ':focus-visible{outline:3px solid var(--acc);outline-offset:2px}' +
     'header{padding:14px 14px 12px;background:var(--head);display:grid;gap:10px}.top{display:flex;align-items:center;gap:8px}' +
-    '.w{flex:1;display:flex;gap:6px;font-weight:800;font-variant-numeric:tabular-nums}.w span{padding:7px 10px;border-radius:14px;background:var(--card);white-space:nowrap;font-size:15px}' +
+    '.w{flex:1;display:flex;gap:6px;font-weight:800;font-variant-numeric:tabular-nums}.w>span{padding:7px 10px;border-radius:14px;background:var(--card);white-space:nowrap;font-size:15px}' +
     '.r{flex:none;width:44px;height:44px;border-radius:22px;background:var(--card);font-size:20px;font-weight:800;line-height:1}' +
     '.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{min-height:44px;border-radius:15px;font-weight:800;background:var(--dim)}.tabs .on{background:var(--ink);color:var(--card)}' +
     'main{padding:14px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;display:grid;gap:10px;align-content:start}' +
@@ -81,6 +81,9 @@
     'details{border:2px dashed var(--soft);border-radius:18px;padding:0 12px}summary{min-height:46px;display:flex;align-items:center;font-weight:800;cursor:pointer}details[open]{padding-bottom:12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}';
   var TH = { bg: '#ffe9da', head: '#ffcfae', card: '#fffdfb', dim: '#f7e2d5', ink: '#40263f', soft: '#80647b', acc: '#1fa971', acci: '#fff', accd: '#137a50', ok: '#137a50', font: 'system-ui,sans-serif' };
 
+  /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
+  function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -257,8 +260,8 @@
       if (!dlg || !dlg.open || !view) return;
       var h = bal(), k = view.k, mn = root.querySelector('main'), y = mn ? mn.scrollTop : 0, d = root.querySelector('details'), f = root.activeElement && root.activeElement.dataset.x; if (d) view.dt = d.open;
       dlg.setAttribute('aria-label', t(k === 'exchange' ? 'ex' : 'shop'));
-      dlg.innerHTML = '<header><div class="top"><div class="w"><span>' + num(st.mrx) + ' mRX</span><span>' + (h.ok ? num(h.rx) : '–') + ' RX</span><span>' + (h.ok ? num(h.gem) : '–') + ' 💎</span></div>' + (window.RXEconomy || (window.RXCloud && window.RXCloud.economy) ? '<button class="r" data-x="how" aria-label="' + t('how') + '">?</button>' : '') + '<button class="r" data-x="close" aria-label="' + t('close') + '">×</button></div>' +
-        '<div class="tabs"><button data-x="shop" class="' + (k === 'exchange' ? '' : 'on') + '">' + t('shop') + '</button><button data-x="exchange" class="' + (k === 'exchange' ? 'on' : '') + '">' + t('ex') + '</button></div></header><main tabindex="-1">' + body() + '</main>';
+      dlg.innerHTML = Z('<header><div class="top"><div class="w"><span>' + num(st.mrx) + ' mRX</span><span>' + (h.ok ? num(h.rx) : '–') + ' RX</span><span>' + (h.ok ? num(h.gem) : '–') + ' 💎</span></div>' + (window.RXEconomy || (window.RXCloud && window.RXCloud.economy) ? '<button class="r" data-x="how" aria-label="' + t('how') + '">?</button>' : '') + '<button class="r" data-x="close" aria-label="' + t('close') + '">×</button></div>' +
+        '<div class="tabs"><button data-x="shop" class="' + (k === 'exchange' ? '' : 'on') + '">' + t('shop') + '</button><button data-x="exchange" class="' + (k === 'exchange' ? 'on' : '') + '">' + t('ex') + '</button></div></header><main tabindex="-1">' + body() + '</main>');
       if (view.y) root.querySelector('main').scrollTop = y; view.y = 1;
       if (f) { var e = root.querySelector('[data-x="' + f + '"]:not([disabled])'); if (e) e.focus({ preventScroll: true }); }
     }
@@ -284,7 +287,7 @@
         host = document.createElement('div'); host.id = 'rx-shop-host'; root = host.attachShadow({ mode: 'open' });
         var th = Object.assign({}, TH, o.theme), s = Object.keys(th).map(function (q) { return '--' + q + ':' + th[q]; }).join(';');
         root.innerHTML = '<style>' + CSS + ':host{' + s + '}</style><dialog></dialog>'; dlg = root.querySelector('dialog');
-        dlg.addEventListener('click', act); dlg.addEventListener('close', function () { view = null; msg = ''; if (o.onClose) o.onClose(); });
+        dlg.addEventListener('click', act); window.addEventListener('rx-znaki', paint); dlg.addEventListener('close', function () { view = null; msg = ''; if (o.onClose) o.onClose(); });
         document.body.appendChild(host);
       }
       load(); freshPrices(); if (!dlg.open) dlg.showModal(); dlg.style.outline = 'none';

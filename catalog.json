@@ -2231,7 +2231,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "13.1",
+      "version": "13.2",
       "path": "/rxhq/",
       "added": "2026-12-17",
       "desc": {
@@ -2373,8 +2373,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "13.1",
-              "en": "13.1"
+              "sl": "13.2",
+              "en": "13.2"
             }
           }
         ],

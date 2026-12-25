@@ -58,6 +58,9 @@
     '.app{padding:2px 14px 12px;border:1px solid rgba(74,222,128,.28);border-radius:14px;background:rgba(74,222,128,.06)}.app h3{margin-top:10px}' +
     'a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border-radius:12px;background:#4ade80;color:#06210f;font-weight:700;text-decoration:none}a:hover{background:#6ee79a}.n{text-align:center;font-size:12.5px}a.l,a.l:hover{min-height:44px;margin:0;background:none;color:#6ee79a;font-size:14px;text-decoration:underline}' +
     'button:focus-visible,a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}';
+  /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
+  function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   var host = null;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -77,14 +80,14 @@
     host = document.createElement('div');
     host.id = 'rx-economy-host';
     var root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>' + CSS + '</style><dialog lang="' + l + '" aria-labelledby="t"><header><h2 id="t">' + esc(t.title) + '<small>' + esc(t.intro) + '</small></h2>' +
+    root.innerHTML = Z('<style>' + CSS + '</style><dialog lang="' + l + '" aria-labelledby="t"><header><h2 id="t">' + esc(t.title) + '<small>' + esc(t.intro) + '</small></h2>' +
       '<button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></header><main tabindex="-1">' +
-      t.cur.map(function (c) { return '<div class="c"><b aria-hidden="true">' + c[0] + '</b><div><strong>' + c[0] + ' · ' + esc(c[1]) + '</strong><p>' + esc(c[2]) + '</p></div></div>'; }).join('') +
+      t.cur.map(function (c) { return '<div class="c"><b aria-hidden="true">' + (window.RXZnaki ? window.RXZnaki.slika(c[0] === '💎' ? 'dia' : c[0].toLowerCase(), 38) : c[0]) + '</b><div><strong>' + (c[0] === '💎' ? '' : c[0] + ' · ') + esc(c[1]) + '</strong><p>' + esc(c[2]) + '</p></div></div>'; }).join('') +
       (lines.length ? '<section class="app"><h3>' + esc(t.app) + '</h3><ul>' + li(lines.slice(0, 6)) + '</ul></section>' : '') +
       '<h3>' + esc(t.actT) + '</h3><p>' + esc(t.act) + '</p>' +
       '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0].toLocaleString(l === 'sl' ? 'sl-SI' : 'en-US', { useGrouping: 'always' }) + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
       '<h3>' + esc(t.buyT) + '</h3><p>' + esc(t.buy) + '</p><h3>' + esc(t.saveT) + '</h3><p>' + esc(t.save) + '</p>' +
-      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdev-apps.github.io/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>';
+      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdev-apps.github.io/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>');
     document.body.appendChild(host);
     var d = root.querySelector('dialog');
     // Igra pod oknom ne sme ujeti klikov in tipk (Esc zapre samo to okno).

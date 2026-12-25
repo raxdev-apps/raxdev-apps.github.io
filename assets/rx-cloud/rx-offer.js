@@ -15,6 +15,9 @@
     '@media(prefers-reduced-motion:no-preference){section{animation:i .3s cubic-bezier(.2,.9,.3,1)}@keyframes i{from{opacity:0;transform:translate(-50%,-24px)}}}' +
     'h2{margin:0 0 4px;font-size:17px;line-height:1.25;font-weight:700}p{margin:0;color:#c4cfc8}div{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:12px}' +
     'button{min-height:46px;padding:6px 10px;border:0;border-radius:14px;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}.y{background:#fff;color:#1d2420}.n{background:#2a3831;color:#e6ede8}button:focus-visible{outline:3px solid #4ade80;outline-offset:2px}';
+  /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
+  function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function hide() { clearTimeout(timer); if (el) { el.remove(); el = null; } }
   function busy() {   // odprto je okno: počakamo na naslednjo priložnost
@@ -28,7 +31,7 @@
     var t = T[o.lang === 'sl' ? 'sl' : 'en'];
     el = document.createElement('div'); el.id = 'rx-offer-host';
     var r = el.attachShadow({ mode: 'open' });
-    r.innerHTML = '<style>' + CSS + '</style><section role="region" aria-label="' + t.label + '"><h2>' + (o.reason === 'gem' ? t.gem : t.time) + '</h2><p>' + t.text + '</p><div><button type="button" class="y">' + t.yes + '</button><button type="button" class="n">' + t.no + '</button></div></section>';
+    r.innerHTML = Z('<style>' + CSS + '</style><section role="region" aria-label="' + t.label + '"><h2>' + (o.reason === 'gem' ? t.gem : t.time) + '</h2><p>' + t.text + '</p><div><button type="button" class="y">' + t.yes + '</button><button type="button" class="n">' + t.no + '</button></div></section>');
     r.querySelector('.y').onclick = function () { hide(); o.signIn(); };
     r.querySelector('.n').onclick = hide;
     ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (k) { el.addEventListener(k, function (e) { e.stopPropagation(); }); });
