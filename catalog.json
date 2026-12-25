@@ -2231,7 +2231,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "12.0",
+      "version": "13.0",
       "path": "/rxhq/",
       "added": "2026-12-17",
       "desc": {
@@ -2260,11 +2260,11 @@
         },
         "about": {
           "sl": [
-            "Začneš z eno leseno hiško, enim robotkom in prazno parcelo. Mojster žaga les, za njim se zbudijo Arhitekt, Bankir, Kreativc, Analitik in Inženir, vsak s svojim materialom. Zaloge pošlješ v Kovnico, ta pa vsako uro naredi več mRX.",
+            "Začneš z enim robotkom, prazno parcelo in gradbiščem. Mojster žaga les, za njim se zbudijo Arhitekt, Inženir, Kreativc, Analitik in Bankir, vsak s svojim materialom. Iz zalog zgradiš Kovnico, ki se šestkrat spremeni: od lesene barake do zlate palače.",
             "1.000 mRX je vedno 1 RX, 100 RX pa 1 diamant. Hranita se v tvojem Google računu in veljata v vseh igrah RAXDEV. Na ravni 100 lahko začneš Novo mesto v drugi pokrajini, staro pa ostane ob poti kot maketa."
           ],
           "en": [
-            "You start with one wooden house, one robot and an empty plot. Craftsman cuts wood, then Architect, Banker, Creative, Analyst and Engineer wake up, each with their own material. You send the stock to the Mint, and every hour it makes more mRX.",
+            "You start with one robot, an empty plot and a building site. Craftsman cuts wood, then Architect, Engineer, Creative, Analyst and Banker wake up, each with their own material. Your stock builds the Mint, which changes six times: from a wooden shack to a golden palace.",
             "1,000 mRX is always 1 RX, and 100 RX is 1 diamond. Both are kept in your Google account and work in every RAXDEV game. At level 100 you can start a New city in another landscape, while the old one stays by the path as a model."
           ]
         },
@@ -2276,8 +2276,8 @@
               "en": "Six robots, six materials"
             },
             "d": {
-              "sl": "Les, opeka, zlato, barve, steklo in jeklo. Vsak robotek ima svojo postajo.",
-              "en": "Wood, brick, gold, paint, glass and steel. Each robot runs its own station."
+              "sl": "Les, opeka, jeklo, barve, steklo in zlato. Vsak robotek ima svojo delavnico in pisarno.",
+              "en": "Wood, brick, steel, paint, glass and gold. Each robot has its own workshop and office."
             }
           },
           {
@@ -2287,8 +2287,8 @@
               "en": "Works while you’re away"
             },
             "d": {
-              "sl": "Postaje in Kovnica delajo naprej. Ko prideš nazaj, samo pobereš.",
-              "en": "The stations and the Mint keep going. When you return, you simply collect."
+              "sl": "Delavnice in Kovnica delajo naprej. Ko prideš nazaj, samo pobereš.",
+              "en": "The workshops and the Mint keep going. When you return, you simply collect."
             }
           },
           {
@@ -2298,8 +2298,8 @@
               "en": "A city you can see growing"
             },
             "d": {
-              "sl": "Hiše, skladišča in Kovnica zrastejo z vsako nadgradnjo, od lesa do stekla.",
-              "en": "Houses, warehouses and the Mint grow with every upgrade, from wood to glass."
+              "sl": "Hiše, skladišča in Kovnica rastejo z nadgradnjami, tovornjak pa odpelje izdelke iz pisarn.",
+              "en": "Houses, warehouses and the Mint grow with upgrades, while the truck takes finished products away."
             }
           },
           {
@@ -2373,16 +2373,16 @@
               "en": "Version"
             },
             "v": {
-              "sl": "12.0",
-              "en": "12.0"
+              "sl": "13.0",
+              "en": "13.0"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/rxhq/d02-sl.webp",
-              "en": "assets/products/rxhq/d02-en.webp"
+              "sl": "assets/products/rxhq/d02-sl.webp?v=13",
+              "en": "assets/products/rxhq/d02-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2392,8 +2392,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d03-sl.webp",
-              "en": "assets/products/rxhq/d03-en.webp"
+              "sl": "assets/products/rxhq/d03-sl.webp?v=13",
+              "en": "assets/products/rxhq/d03-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2403,8 +2403,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d04-sl.webp",
-              "en": "assets/products/rxhq/d04-en.webp"
+              "sl": "assets/products/rxhq/d04-sl.webp?v=13",
+              "en": "assets/products/rxhq/d04-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2414,8 +2414,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d06-sl.webp",
-              "en": "assets/products/rxhq/d06-en.webp"
+              "sl": "assets/products/rxhq/d06-sl.webp?v=13",
+              "en": "assets/products/rxhq/d06-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2425,8 +2425,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d07-sl.webp",
-              "en": "assets/products/rxhq/d07-en.webp"
+              "sl": "assets/products/rxhq/d07-sl.webp?v=13",
+              "en": "assets/products/rxhq/d07-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2436,8 +2436,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d08-sl.webp",
-              "en": "assets/products/rxhq/d08-en.webp"
+              "sl": "assets/products/rxhq/d08-sl.webp?v=13",
+              "en": "assets/products/rxhq/d08-en.webp?v=13"
             },
             "device": "desktop",
             "cap": {
@@ -2447,8 +2447,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m01-sl.webp",
-              "en": "assets/products/rxhq/m01-en.webp"
+              "sl": "assets/products/rxhq/m01-sl.webp?v=13",
+              "en": "assets/products/rxhq/m01-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2458,8 +2458,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m02-sl.webp",
-              "en": "assets/products/rxhq/m02-en.webp"
+              "sl": "assets/products/rxhq/m02-sl.webp?v=13",
+              "en": "assets/products/rxhq/m02-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2469,8 +2469,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m03-sl.webp",
-              "en": "assets/products/rxhq/m03-en.webp"
+              "sl": "assets/products/rxhq/m03-sl.webp?v=13",
+              "en": "assets/products/rxhq/m03-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2480,8 +2480,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m04-sl.webp",
-              "en": "assets/products/rxhq/m04-en.webp"
+              "sl": "assets/products/rxhq/m04-sl.webp?v=13",
+              "en": "assets/products/rxhq/m04-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2491,19 +2491,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m05-sl.webp",
-              "en": "assets/products/rxhq/m05-en.webp"
+              "sl": "assets/products/rxhq/m05-sl.webp?v=13",
+              "en": "assets/products/rxhq/m05-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Menjalnica: vedno isti tečaj",
-              "en": "The Exchange: always the same rate"
+              "sl": "Denarnica: vedno isti tečaj",
+              "en": "The Wallet: always the same rate"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m06-sl.webp",
-              "en": "assets/products/rxhq/m06-en.webp"
+              "sl": "assets/products/rxhq/m06-sl.webp?v=13",
+              "en": "assets/products/rxhq/m06-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2513,8 +2513,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m07-sl.webp",
-              "en": "assets/products/rxhq/m07-en.webp"
+              "sl": "assets/products/rxhq/m07-sl.webp?v=13",
+              "en": "assets/products/rxhq/m07-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2524,8 +2524,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m08-sl.webp",
-              "en": "assets/products/rxhq/m08-en.webp"
+              "sl": "assets/products/rxhq/m08-sl.webp?v=13",
+              "en": "assets/products/rxhq/m08-en.webp?v=13"
             },
             "device": "mobile",
             "cap": {
@@ -2541,44 +2541,44 @@
           },
           "items": [
             {
-              "src": "assets/products/rxhq/rast0.webp",
-              "srcm": "assets/products/rxhq/rast0m.webp",
+              "src": "assets/products/rxhq/rast0.webp?v=13",
+              "srcm": "assets/products/rxhq/rast0m.webp?v=13",
               "t": {
                 "sl": "Prvi dan",
                 "en": "First day"
               },
               "d": {
-                "sl": "Ena lesena hiška, ena žaga in prazne parcele.",
-                "en": "One wooden house, one sawmill and empty plots."
+                "sl": "Prazna parcela, prvi robotek in gradbišče za Kovnico.",
+                "en": "An empty plot, the first robot and a building site for the Mint."
               }
             },
             {
-              "src": "assets/products/rxhq/rast1.webp",
-              "srcm": "assets/products/rxhq/rast1m.webp",
+              "src": "assets/products/rxhq/rast1.webp?v=13",
+              "srcm": "assets/products/rxhq/rast1m.webp?v=13",
               "t": {
                 "sl": "Dan pozneje",
                 "en": "A day later"
               },
               "d": {
-                "sl": "Prvi robotki so budni, skladišče se polni.",
-                "en": "The first robots are awake and the warehouse is filling up."
+                "sl": "Les in opeka tečeta po trakovih, Kovnica že dela.",
+                "en": "Wood and brick ride the belts and the Mint is running."
               }
             },
             {
-              "src": "assets/products/rxhq/rast2.webp",
-              "srcm": "assets/products/rxhq/rast2m.webp",
+              "src": "assets/products/rxhq/rast2.webp?v=13",
+              "srcm": "assets/products/rxhq/rast2m.webp?v=13",
               "t": {
                 "sl": "Po tednu",
                 "en": "After a week"
               },
               "d": {
-                "sl": "Vseh šest barv dela, hiše so opečnate.",
-                "en": "All six colours are working and the houses are brick."
+                "sl": "Vseh šest delavnic dela, Kovnica dobi zlato kupolo.",
+                "en": "All six workshops are running and the Mint gets its golden dome."
               }
             },
             {
-              "src": "assets/products/rxhq/rast3.webp",
-              "srcm": "assets/products/rxhq/rast3m.webp",
+              "src": "assets/products/rxhq/rast3.webp?v=13",
+              "srcm": "assets/products/rxhq/rast3m.webp?v=13",
               "t": {
                 "sl": "Raven 100",
                 "en": "Level 100"
