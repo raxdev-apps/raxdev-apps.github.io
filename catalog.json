@@ -2239,20 +2239,20 @@
         "en": "Build a robot city that works even while you’re away. Six materials, a Mint, and RX for every RAXDEV game."
       },
       "screens": {
-        "desktop": "assets/screens/rxhq.webp?v=13",
-        "mobile": "assets/screens/rxhq-m.webp?v=13"
+        "desktop": "assets/screens/rxhq.webp?v=14",
+        "mobile": "assets/screens/rxhq-m.webp?v=14"
       },
       "accent": "#46C98B",
       "tint": "#0F3440",
       "cover": {
-        "sl": "assets/products/rxhq/keyart-sl.webp?v=13",
-        "en": "assets/products/rxhq/keyart-en.webp?v=13"
+        "sl": "assets/products/rxhq/keyart-sl.webp?v=14",
+        "en": "assets/products/rxhq/keyart-en.webp?v=14"
       },
-      "icon": "assets/icons/apps/rxhq.png",
+      "icon": "assets/icons/apps/rxhq.png?v=14",
       "page": {
         "keyart": {
-          "sl": "assets/products/rxhq/keyart-sl.webp?v=13",
-          "en": "assets/products/rxhq/keyart-en.webp?v=13"
+          "sl": "assets/products/rxhq/keyart-sl.webp?v=14",
+          "en": "assets/products/rxhq/keyart-en.webp?v=14"
         },
         "tagline": {
           "sl": "Zgradi mesto, ki dela, ko te ni.",
@@ -2381,8 +2381,8 @@
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/rxhq/d02-sl.webp?v=13",
-              "en": "assets/products/rxhq/d02-en.webp?v=13"
+              "sl": "assets/products/rxhq/d02-sl.webp?v=14",
+              "en": "assets/products/rxhq/d02-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2392,8 +2392,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d09-sl.webp?v=13",
-              "en": "assets/products/rxhq/d09-en.webp?v=13"
+              "sl": "assets/products/rxhq/d09-sl.webp?v=14",
+              "en": "assets/products/rxhq/d09-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2403,8 +2403,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d10-sl.webp?v=13",
-              "en": "assets/products/rxhq/d10-en.webp?v=13"
+              "sl": "assets/products/rxhq/d10-sl.webp?v=14",
+              "en": "assets/products/rxhq/d10-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2414,8 +2414,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d03-sl.webp?v=13",
-              "en": "assets/products/rxhq/d03-en.webp?v=13"
+              "sl": "assets/products/rxhq/d03-sl.webp?v=14",
+              "en": "assets/products/rxhq/d03-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2425,8 +2425,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d04-sl.webp?v=13",
-              "en": "assets/products/rxhq/d04-en.webp?v=13"
+              "sl": "assets/products/rxhq/d04-sl.webp?v=14",
+              "en": "assets/products/rxhq/d04-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2436,8 +2436,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d06-sl.webp?v=13",
-              "en": "assets/products/rxhq/d06-en.webp?v=13"
+              "sl": "assets/products/rxhq/d06-sl.webp?v=14",
+              "en": "assets/products/rxhq/d06-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2447,8 +2447,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d07-sl.webp?v=13",
-              "en": "assets/products/rxhq/d07-en.webp?v=13"
+              "sl": "assets/products/rxhq/d07-sl.webp?v=14",
+              "en": "assets/products/rxhq/d07-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2458,8 +2458,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/d08-sl.webp?v=13",
-              "en": "assets/products/rxhq/d08-en.webp?v=13"
+              "sl": "assets/products/rxhq/d08-sl.webp?v=14",
+              "en": "assets/products/rxhq/d08-en.webp?v=14"
             },
             "device": "desktop",
             "cap": {
@@ -2469,8 +2469,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m01-sl.webp?v=13",
-              "en": "assets/products/rxhq/m01-en.webp?v=13"
+              "sl": "assets/products/rxhq/m01-sl.webp?v=14",
+              "en": "assets/products/rxhq/m01-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2480,8 +2480,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m02-sl.webp?v=13",
-              "en": "assets/products/rxhq/m02-en.webp?v=13"
+              "sl": "assets/products/rxhq/m02-sl.webp?v=14",
+              "en": "assets/products/rxhq/m02-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2491,8 +2491,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m09-sl.webp?v=13",
-              "en": "assets/products/rxhq/m09-en.webp?v=13"
+              "sl": "assets/products/rxhq/m09-sl.webp?v=14",
+              "en": "assets/products/rxhq/m09-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2502,8 +2502,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m10-sl.webp?v=13",
-              "en": "assets/products/rxhq/m10-en.webp?v=13"
+              "sl": "assets/products/rxhq/m10-sl.webp?v=14",
+              "en": "assets/products/rxhq/m10-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2513,8 +2513,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m03-sl.webp?v=13",
-              "en": "assets/products/rxhq/m03-en.webp?v=13"
+              "sl": "assets/products/rxhq/m03-sl.webp?v=14",
+              "en": "assets/products/rxhq/m03-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2524,8 +2524,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m04-sl.webp?v=13",
-              "en": "assets/products/rxhq/m04-en.webp?v=13"
+              "sl": "assets/products/rxhq/m04-sl.webp?v=14",
+              "en": "assets/products/rxhq/m04-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2535,8 +2535,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m05-sl.webp?v=13",
-              "en": "assets/products/rxhq/m05-en.webp?v=13"
+              "sl": "assets/products/rxhq/m05-sl.webp?v=14",
+              "en": "assets/products/rxhq/m05-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2546,8 +2546,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m06-sl.webp?v=13",
-              "en": "assets/products/rxhq/m06-en.webp?v=13"
+              "sl": "assets/products/rxhq/m06-sl.webp?v=14",
+              "en": "assets/products/rxhq/m06-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2557,8 +2557,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m07-sl.webp?v=13",
-              "en": "assets/products/rxhq/m07-en.webp?v=13"
+              "sl": "assets/products/rxhq/m07-sl.webp?v=14",
+              "en": "assets/products/rxhq/m07-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2568,8 +2568,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/rxhq/m08-sl.webp?v=13",
-              "en": "assets/products/rxhq/m08-en.webp?v=13"
+              "sl": "assets/products/rxhq/m08-sl.webp?v=14",
+              "en": "assets/products/rxhq/m08-en.webp?v=14"
             },
             "device": "mobile",
             "cap": {
@@ -2585,8 +2585,8 @@
           },
           "items": [
             {
-              "src": "assets/products/rxhq/rast0.webp?v=13",
-              "srcm": "assets/products/rxhq/rast0m.webp?v=13",
+              "src": "assets/products/rxhq/rast0.webp?v=14",
+              "srcm": "assets/products/rxhq/rast0m.webp?v=14",
               "t": {
                 "sl": "Prvi dan",
                 "en": "First day"
@@ -2597,8 +2597,8 @@
               }
             },
             {
-              "src": "assets/products/rxhq/rast1.webp?v=13",
-              "srcm": "assets/products/rxhq/rast1m.webp?v=13",
+              "src": "assets/products/rxhq/rast1.webp?v=14",
+              "srcm": "assets/products/rxhq/rast1m.webp?v=14",
               "t": {
                 "sl": "Dan pozneje",
                 "en": "A day later"
@@ -2609,8 +2609,8 @@
               }
             },
             {
-              "src": "assets/products/rxhq/rast2.webp?v=13",
-              "srcm": "assets/products/rxhq/rast2m.webp?v=13",
+              "src": "assets/products/rxhq/rast2.webp?v=14",
+              "srcm": "assets/products/rxhq/rast2m.webp?v=14",
               "t": {
                 "sl": "Po tednu",
                 "en": "After a week"
@@ -2621,8 +2621,8 @@
               }
             },
             {
-              "src": "assets/products/rxhq/rast3.webp?v=13",
-              "srcm": "assets/products/rxhq/rast3m.webp?v=13",
+              "src": "assets/products/rxhq/rast3.webp?v=14",
+              "srcm": "assets/products/rxhq/rast3m.webp?v=14",
               "t": {
                 "sl": "Raven 100",
                 "en": "Level 100"
@@ -2637,8 +2637,8 @@
       },
       "box": {
         "back": {
-          "sl": "assets/products/rxhq/back-sl.webp?v=13",
-          "en": "assets/products/rxhq/back-en.webp?v=13"
+          "sl": "assets/products/rxhq/back-sl.webp?v=14",
+          "en": "assets/products/rxhq/back-en.webp?v=14"
         }
       }
     },
