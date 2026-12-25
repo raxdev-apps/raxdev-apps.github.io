@@ -2239,20 +2239,20 @@
         "en": "Build a robot city that works even while you’re away. Six materials, a Mint, and RX for every RAXDEV game."
       },
       "screens": {
-        "desktop": "assets/screens/rxhq.webp",
-        "mobile": "assets/screens/rxhq-m.webp"
+        "desktop": "assets/screens/rxhq.webp?v=13",
+        "mobile": "assets/screens/rxhq-m.webp?v=13"
       },
       "accent": "#46C98B",
       "tint": "#0F3440",
       "cover": {
-        "sl": "assets/products/rxhq/keyart-sl.webp?v=3",
-        "en": "assets/products/rxhq/keyart-en.webp?v=3"
+        "sl": "assets/products/rxhq/keyart-sl.webp?v=13",
+        "en": "assets/products/rxhq/keyart-en.webp?v=13"
       },
       "icon": "assets/icons/apps/rxhq.png",
       "page": {
         "keyart": {
-          "sl": "assets/products/rxhq/keyart-sl.webp?v=3",
-          "en": "assets/products/rxhq/keyart-en.webp?v=3"
+          "sl": "assets/products/rxhq/keyart-sl.webp?v=13",
+          "en": "assets/products/rxhq/keyart-en.webp?v=13"
         },
         "tagline": {
           "sl": "Zgradi mesto, ki dela, ko te ni.",
@@ -2392,6 +2392,28 @@
           },
           {
             "src": {
+              "sl": "assets/products/rxhq/d09-sl.webp?v=13",
+              "en": "assets/products/rxhq/d09-en.webp?v=13"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Vas z okraski: lučke, zastave, vodnjak in zlati Mojster",
+              "en": "A decorated village: lights, flags, a fountain and the golden Craftsman"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/d10-sl.webp?v=13",
+              "en": "assets/products/rxhq/d10-en.webp?v=13"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Šest pisarn in skladišče izdelkov",
+              "en": "Six offices and the product warehouse"
+            }
+          },
+          {
+            "src": {
               "sl": "assets/products/rxhq/d03-sl.webp?v=13",
               "en": "assets/products/rxhq/d03-en.webp?v=13"
             },
@@ -2465,6 +2487,28 @@
             "cap": {
               "sl": "Vas po enem tednu igranja",
               "en": "The village after one week"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m09-sl.webp?v=13",
+              "en": "assets/products/rxhq/m09-en.webp?v=13"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vas z okraski: lučke, zastave, vodnjak in zlati Mojster",
+              "en": "A decorated village: lights, flags, a fountain and the golden Craftsman"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/rxhq/m10-sl.webp?v=13",
+              "en": "assets/products/rxhq/m10-en.webp?v=13"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Šest pisarn in skladišče izdelkov",
+              "en": "Six offices and the product warehouse"
             }
           },
           {
@@ -2593,8 +2637,8 @@
       },
       "box": {
         "back": {
-          "sl": "assets/products/rxhq/back-sl.webp?v=3",
-          "en": "assets/products/rxhq/back-en.webp?v=3"
+          "sl": "assets/products/rxhq/back-sl.webp?v=13",
+          "en": "assets/products/rxhq/back-en.webp?v=13"
         }
       }
     },
