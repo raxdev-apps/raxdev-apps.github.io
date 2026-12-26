@@ -16,7 +16,7 @@
       cur: [
         ['mRX', 'Delovna valuta', 'Zaslužiš jo z igranjem in uporabo. Velja samo v tej aplikaciji, zanjo kupuješ vsakdanje nadgradnje.'],
         ['RX', 'Redek kovanec', '1.000 mRX = 1 RX. Velja v vseh RAXDEV aplikacijah. Kdor več igra, več zasluži.'],
-        ['💎', 'Diamant', 'Najredkejša valuta, velja povsod. 100 RX = 1 💎, vedno enako. Z njim odkleneš posebne stvari, ki ostanejo tvoje.']
+        ['💎', 'Diamant', 'Najredkejša valuta, velja povsod. 100 RX = 1 💎, v obe smeri. Z njim odkleneš posebne stvari, ki ostanejo tvoje.']
       ],
       app: 'V tej aplikaciji',
       howT: 'Kako do diamantov?',
@@ -31,7 +31,7 @@
       cur: [
         ['mRX', 'Working currency', 'You earn it by playing and using the app. It works only in this app and pays for everyday upgrades.'],
         ['RX', 'Rare coin', '1,000 mRX = 1 RX. It works in every RAXDEV app. The more you play, the more you earn.'],
-        ['💎', 'Diamond', 'The rarest currency, valid everywhere. 100 RX = 1 💎, always the same. Use it to unlock special things that stay yours.']
+        ['💎', 'Diamond', 'The rarest currency, valid everywhere. 100 RX = 1 💎, both ways. Use it to unlock special things that stay yours.']
       ],
       app: 'In this app',
       howT: 'How do I get diamonds?',

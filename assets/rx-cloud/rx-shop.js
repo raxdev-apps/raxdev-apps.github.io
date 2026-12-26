@@ -313,7 +313,8 @@
    await RXShop.wallet()  RXShop.balance()  RXShop.earnRx(n)  RXShop.toGems(rx, gems)
    Enkratna poraba (spend = true v rx_shop_items):  if (await A.use('izdelek') === 'spent') { podeli(); shrani(); A.used('izdelek'); }
    use ob 'error' obdrži oznako: naslednji use istega izdelka je zastonj, če je bil prejšnji že plačan. used pokliči šele, ko je stvar podeljena.
-   buy vrne: 'bought' | 'owned' | 'insufficient' | 'unknown' | 'signin' | 'busy' | 'error'.
+   buy vrne: 'bought' | 'owned' | 'insufficient' | 'unknown' | 'signin' | 'busy' | 'error'; use tudi 'limit' (dnevna meja day_max).
+   await RXShop.gemsToRx(n)  diamanti nazaj v RX, 1 💎 = 100 RX, vrne 'spent' ob uspehu.
    Strežnik (rx_buy) v enem koraku preveri ceno iz tabele rx_shop_items, odšteje RX ali 💎 in zapiše lastništvo k Google računu. */
 (function () {
   'use strict';
@@ -386,6 +387,16 @@
     var r = await spend(app, item, k.ref); if (r !== 'spent' && r !== 'error') used(app, item); return r;
   }
   function used(app, item) { var m = marks(app); delete m[item]; write('rx_use_' + app, m); }
+  /* Diamanti nazaj v RX (1 💎 = 100 RX, rx_gems_to_rx). Nepotrjena menjava ostane zapisana in se ponovi z isto oznako, zato se nikoli ne plača dvakrat. */
+  async function gemsToRx(n) {
+    var s = session(); n = Math.floor(n); if (!s) return 'signin'; if (buying) return 'busy'; if (!(n > 0)) return 'error';
+    var m = read('rx_back'); if (!m || m.uid !== s.uid || m.n !== n) { m = { uid: s.uid, n: n, ref: window.RXShop.ref() }; write('rx_back', m); }
+    return back(m);
+  }
+  async function back(m) {
+    var r = await trade(function () { return call('rpc/rx_gems_to_rx', { p_gems: m.n, p_ref: m.ref }); });
+    if (r !== 'error' && r !== 'busy') try { localStorage.removeItem('rx_back'); } catch (e) { /* zasebno okno */ } return r;
+  }
   function owned(app, item) { var c = read('rx_owned_' + app), s = session(); return !!(c && s && c.uid === s.uid && Array.isArray(c.items) && c.items.indexOf(item) > -1); }
   async function refresh(app) {
     var s = session(); if (!s) return false;
@@ -405,7 +416,7 @@
   window.addEventListener('storage', function (e) { if (e.key === TOKEN) changed(); });
 
   Object.assign(window.RXShop, {
-    app: app, wallet: wallet, ready: ready, balance: balance, signedIn: function () { return !!session(); }, uid: function () { return (session() || {}).uid || null; },
+    gemsToRx: gemsToRx, app: app, wallet: wallet, ready: ready, balance: balance, signedIn: function () { return !!session(); }, uid: function () { return (session() || {}).uid || null; },
     ref: function () { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); },
     earnRx: function (n) { if (ready() && n > 0) bridge.addDelta({ rxCoins: Math.floor(n) }); },
     toGems: function (rx, gems) { rx = gems * 100; if (!ready() || bridge.getState().rxCoins < rx) return false; bridge.recordForge(rx, gems); return true; }
