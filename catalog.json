@@ -1264,7 +1264,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "1.0",
+      "version": "1.1",
       "path": "https://raxdevlab.com/puzzlestudio/",
       "added": "2026-12-28",
       "new": true,
@@ -1277,19 +1277,19 @@
         "en": "Open the box, pour the pieces on the table and piece together a lovely day. Play in the browser on phone, tablet or computer."
       },
       "screens": {
-        "desktop": "assets/screens/puzzlestudio.webp",
-        "mobile": "assets/screens/puzzlestudio-m.webp"
+        "desktop": "assets/screens/puzzlestudio.webp?v=2",
+        "mobile": "assets/screens/puzzlestudio-m.webp?v=2"
       },
       "accent": "#FF9A6B",
       "tint": "#3A1522",
       "cover": {
-        "sl": "assets/products/puzzlestudio/keyart-sl.webp",
-        "en": "assets/products/puzzlestudio/keyart-en.webp"
+        "sl": "assets/products/puzzlestudio/keyart-sl.webp?v=2",
+        "en": "assets/products/puzzlestudio/keyart-en.webp?v=2"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/puzzlestudio/keyart-sl.webp",
-          "en": "assets/products/puzzlestudio/keyart-en.webp"
+          "sl": "assets/products/puzzlestudio/keyart-sl.webp?v=2",
+          "en": "assets/products/puzzlestudio/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Sestavi si lep dan.",
@@ -1313,8 +1313,8 @@
               "en": "Large pieces"
             },
             "d": {
-              "sl": "Povečava, lupa in velikost napisov po meri. Prijazno do oči.",
-              "en": "Zoom, a magnifier and adjustable text size. Easy on the eyes."
+              "sl": "Košček je lahko prijeti, podlaga pa se prilagodi sliki, da vse dobro vidiš.",
+              "en": "Pieces are easy to grab, and the table colour adapts to the picture so you see them well."
             }
           },
           {
@@ -1331,12 +1331,12 @@
           {
             "icon": "flow",
             "t": {
-              "sl": "Vedno korak nazaj",
-              "en": "Always a step back"
+              "sl": "Zvonček in korak nazaj",
+              "en": "A bell and a step back"
             },
             "d": {
-              "sl": "Tipka Nazaj razveljavi vsak premik, tudi pomoč.",
-              "en": "Undo takes back every move, even the helper’s."
+              "sl": "Zvonček postavi 1, 3, 5 ali 10 koščkov, Nazaj pa razveljavi vsak premik.",
+              "en": "The bell places 1, 3, 5 or 10 pieces, and Undo takes back any move."
             }
           },
           {
@@ -1410,16 +1410,16 @@
               "en": "Version"
             },
             "v": {
-              "sl": "1.0",
-              "en": "1.0"
+              "sl": "1.1",
+              "en": "1.1"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d1-sl.webp",
-              "en": "assets/products/puzzlestudio/d1-en.webp"
+              "sl": "assets/products/puzzlestudio/d1-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d1-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1429,8 +1429,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d2-sl.webp",
-              "en": "assets/products/puzzlestudio/d2-en.webp"
+              "sl": "assets/products/puzzlestudio/d2-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d2-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1440,8 +1440,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d3-sl.webp",
-              "en": "assets/products/puzzlestudio/d3-en.webp"
+              "sl": "assets/products/puzzlestudio/d3-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d3-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1451,8 +1451,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d4-sl.webp",
-              "en": "assets/products/puzzlestudio/d4-en.webp"
+              "sl": "assets/products/puzzlestudio/d4-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d4-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1462,8 +1462,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d5-sl.webp",
-              "en": "assets/products/puzzlestudio/d5-en.webp"
+              "sl": "assets/products/puzzlestudio/d5-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d5-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1473,8 +1473,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/d6-sl.webp",
-              "en": "assets/products/puzzlestudio/d6-en.webp"
+              "sl": "assets/products/puzzlestudio/d6-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/d6-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -1484,8 +1484,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m1-sl.webp",
-              "en": "assets/products/puzzlestudio/m1-en.webp"
+              "sl": "assets/products/puzzlestudio/m1-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m1-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1495,8 +1495,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m2-sl.webp",
-              "en": "assets/products/puzzlestudio/m2-en.webp"
+              "sl": "assets/products/puzzlestudio/m2-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m2-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1506,8 +1506,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m3-sl.webp",
-              "en": "assets/products/puzzlestudio/m3-en.webp"
+              "sl": "assets/products/puzzlestudio/m3-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m3-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1517,8 +1517,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m4-sl.webp",
-              "en": "assets/products/puzzlestudio/m4-en.webp"
+              "sl": "assets/products/puzzlestudio/m4-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m4-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1528,8 +1528,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m5-sl.webp",
-              "en": "assets/products/puzzlestudio/m5-en.webp"
+              "sl": "assets/products/puzzlestudio/m5-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m5-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1539,8 +1539,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m6-sl.webp",
-              "en": "assets/products/puzzlestudio/m6-en.webp"
+              "sl": "assets/products/puzzlestudio/m6-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m6-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1550,8 +1550,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m7-sl.webp",
-              "en": "assets/products/puzzlestudio/m7-en.webp"
+              "sl": "assets/products/puzzlestudio/m7-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m7-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1561,8 +1561,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m8-sl.webp",
-              "en": "assets/products/puzzlestudio/m8-en.webp"
+              "sl": "assets/products/puzzlestudio/m8-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m8-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1572,8 +1572,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m9-sl.webp",
-              "en": "assets/products/puzzlestudio/m9-en.webp"
+              "sl": "assets/products/puzzlestudio/m9-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m9-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1583,8 +1583,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m10-sl.webp",
-              "en": "assets/products/puzzlestudio/m10-en.webp"
+              "sl": "assets/products/puzzlestudio/m10-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m10-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1594,8 +1594,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/puzzlestudio/m11-sl.webp",
-              "en": "assets/products/puzzlestudio/m11-en.webp"
+              "sl": "assets/products/puzzlestudio/m11-sl.webp?v=2",
+              "en": "assets/products/puzzlestudio/m11-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -1608,8 +1608,8 @@
       "icon": "assets/icons/apps/puzzlestudio.png",
       "box": {
         "back": {
-          "sl": "assets/products/puzzlestudio/back-sl.webp",
-          "en": "assets/products/puzzlestudio/back-en.webp"
+          "sl": "assets/products/puzzlestudio/back-sl.webp?v=2",
+          "en": "assets/products/puzzlestudio/back-en.webp?v=2"
         }
       }
     },
