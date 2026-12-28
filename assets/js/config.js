@@ -2,7 +2,7 @@
 // F4: demo -> false in vpišite podatke Supabase projekta (anon ključ je javen, zaščita je v RLS).
 export const CONFIG = {
   demo: true,
-  contactEmail: 'janez.rakovec28@gmail.com',
+  contactEmail: 'info@raxdevlab.com',
   siteUrl: 'https://raxdevlab.com/',
   supabase: {
     url: 'https://aruqrtbptaypfivhpoxe.supabase.co',

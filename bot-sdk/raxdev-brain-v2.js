@@ -195,7 +195,7 @@
         ] }),
       E({ intent: 'about', tags: ['contact', 'sales'], keywords: ['kontakt', 'e posta', 'email', 'mail', 'telefon', 'poklicite', 'pisite', 'kako vas dosezem', 'odgovor', 'odzivni cas'],
         items: [
-          'Najhitreje: ' + ORDER_SL + '. Odgovorimo v 24 urah po e-pošti ali s klicem — kot izberete v obrazcu, tudi ob vikendih in praznikih. E-pošta: janez.rakovec28@gmail.com',
+          'Najhitreje: ' + ORDER_SL + '. Odgovorimo v 24 urah po e-pošti ali s klicem — kot izberete v obrazcu, tudi ob vikendih in praznikih. E-pošta: info@raxdevlab.com',
         ] }),
       E({ intent: 'about', tags: ['upgrades', 'support'], keywords: ['nadgradnja', 'nadgradnje', 'vzdrzevanje', 'vzdrževanje', 'popravek', 'popravki', 'podpora', 'po zagonu', 'obstojeca stran', 'prenova', 'prenovo'],
         items: [
@@ -258,7 +258,7 @@
       E({ intent: 'about', tags: ['timeline', 'sales'], keywords: ['deadline', 'how long', 'when will it be ready', 'how fast', 'timeline', 'urgent', 'asap'],
         items: ['Timing depends on scope, so we set it in the build plan together with the price. In the form you choose a desired deadline: ASAP, 1 month, 2–3 months or "doesn\'t matter". You get preview versions during the build.'] }),
       E({ intent: 'about', tags: ['contact', 'sales'], keywords: ['contact', 'email', 'phone', 'call me', 'reach you', 'response time'],
-        items: ['Fastest: ' + ORDER_EN + '. We reply within 24 h by email or phone — as you choose — weekends and holidays included. Email: janez.rakovec28@gmail.com'] }),
+        items: ['Fastest: ' + ORDER_EN + '. We reply within 24 h by email or phone — as you choose — weekends and holidays included. Email: info@raxdevlab.com'] }),
       E({ intent: 'about', tags: ['upgrades', 'support'], keywords: ['upgrade', 'upgrades', 'maintenance', 'fix', 'support', 'after launch', 'redesign', 'existing site'],
         items: ['Upgrades whenever you like: a fix or a new wish goes back into the build, then we check and publish together. For an existing project choose "Upgrade of an existing project" in the form.'] }),
       E({ intent: 'sales', tags: ['discount', 'referral'], keywords: ['referral', 'refer a friend', 'referral code', 'coupon', 'friend discount'],
