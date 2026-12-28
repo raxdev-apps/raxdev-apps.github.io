@@ -33,6 +33,7 @@
     'kolaps': { burek: 40, najdba: -100, preskok: -100, retro: 30, tabla: 50, vijaki: -100, zlat: 80 },
     'life-path': { toplice: -100, zlat_metuljcek: 30, zlata_krona: 50 },
     'looloot': { diamantna_krona: 60, dvojni_kovanci: -100, neon_obroba: 40 },
+    'puzzlestudio': { pomocnik: -100, zametna_miza: 40, zlat_okvir: 30, zlat_prah: 50 },
     'rakagame': { modra_miza: 60, resi_niz: -100, zlata_zogica: 30, zlate_puscice: 40 },
     'ratescape': { kronica: 40, zlata_miza: 50, zlate_kocke: 30 },
     'ratescape-academy': { ocala: 30, resi_niz: -100, smaragdna_tema: 40 },

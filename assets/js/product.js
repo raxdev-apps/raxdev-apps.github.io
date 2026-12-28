@@ -117,7 +117,7 @@ function render(p) {
   const about = (page.about ? pick(page.about) : null) || [desc(p)];
   const others = [...new Map(catalog().projects.filter((x) => x.id !== p.id && x.status === 'live').map((x) => [x.id, x])).values()].sort((a, b) => (b.category === p.category) - (a.category === p.category));
 
-  main.replaceChildren(
+  main.replaceChildren(...[
     // 1. Naslovni del
     h('section', { class: 'p-hero', style: colors(p) },
       h('div', { class: 'p-hero-bg', 'aria-hidden': 'true' }),
@@ -180,7 +180,7 @@ function render(p) {
       h('div', { class: 'p-final', style: colors(p) },
         h('div', {}, h('h2', { class: 'h2', text: t('product.ctaTitle') }), h('p', { class: 'muted', text: t('product.ctaText') })),
         h('a', { class: 'btn btn-primary btn-lg', href: './#kontakt', text: t('product.similar') })))
-  );
+  ].filter(Boolean));
 
   initView();
   initLightbox(gal);
