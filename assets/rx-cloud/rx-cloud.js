@@ -1,6 +1,6 @@
 /*!
  * RAXDEV Cloud · rx-cloud.js
- * Ena Google prijava + shranjevanje v oblak za vse aplikacije na raxdev-apps.github.io.
+ * Ena Google prijava + shranjevanje v oblak za vse aplikacije na raxdevlab.com.
  *
  * Uporaba v aplikaciji (2 koraka):
  *   1) <script src="/assets/rx-cloud/rx-cloud.js"></script>
@@ -427,7 +427,7 @@
     var s = document.querySelector('script[data-rx-pocket]') || document.querySelector('script[src*="rxdev-pocket-os.js"]');
     if (!s) {
       s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/rxdev-pocket-os.js?v=25'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
+      s.src = 'https://raxdevlab.com/rxdev-pocket-os.js?v=25'; s.defer = true; s.setAttribute('data-rx-pocket', '1');
       document.head.appendChild(s);
     }
     var t0 = Date.now();
@@ -509,10 +509,10 @@
   }
   window.addEventListener('resize', reflow);
   // Enoten okrogel RX gumb (Ekonomija 3.0): mirovanje zelen, ob odprtem oknu bel. Google »G« je samo na gumbu za prijavo.
-  var RXB = '<span class="rxc-rx"><img src="https://raxdev-apps.github.io/assets/rx-cloud/rx-button.svg" alt=""><img class="on" src="https://raxdev-apps.github.io/assets/rx-cloud/rx-button-on.svg" alt=""></span>';
+  var RXB = '<span class="rxc-rx"><img src="https://raxdevlab.com/assets/rx-cloud/rx-button.svg" alt=""><img class="on" src="https://raxdevlab.com/assets/rx-cloud/rx-button-on.svg" alt=""></span>';
   /* ---------- skupno okno RX Portal (rx-portal.js): isto okno kot v RXHQ, v vseh aplikacijah ----------
      Naloži se ob prvem kliku (vnaprej se samo shrani v predpomnilnik). Če ga ni mogoče naložiti, velja rezerva. */
-  var PORTAL_JS = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-portal.js', portalP = null, portalBusy = false;
+  var PORTAL_JS = 'https://raxdevlab.com/assets/rx-cloud/rx-portal.js', portalP = null, portalBusy = false;
   function loadPortal() {
     if (window.RXPortal) return Promise.resolve();
     if (!portalP) portalP = new Promise(function (ok, no) {
@@ -542,7 +542,7 @@
   }
   /* ---------- gost: ponudba prijave ob pravem trenutku (rx-offer.js) ----------
      Ko dobi 💎 ali ima 10 minut igranja in shranjen napredek. Otroška aplikacija je ne pokaže nikoli, Breath samo ob 💎. */
-  var OFFER_JS = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-offer.js', NO_OFFER = { 'mavricni-prijatelji': 1 }, GEM_ONLY = { breath: 1 };
+  var OFFER_JS = 'https://raxdevlab.com/assets/rx-cloud/rx-offer.js', NO_OFFER = { 'mavricni-prijatelji': 1 }, GEM_ONLY = { breath: 1 };
   function guestGems() { try { var s = JSON.parse(localStorage.getItem('raxdev_ecosystem_v1')); return s && s.raxDiamonds >= 0 ? +s.raxDiamonds : null; } catch (e) { return null; } }
   function offer(reason, shown) {
     var go = function () { if (window.RXOffer.show({ lang: L === T.sl ? 'sl' : 'en', reason: reason, signIn: signIn }) && shown) shown(); };
@@ -564,7 +564,7 @@
   /* Vrnitev s prve prijave: denarnica preveri, ali računu pripada 1 💎 dobrodošlice. */
   function welcomeGem() {
     if (window.RAXDEV_BRIDGE || document.querySelector('script[src*="rx-wallet.js"]')) return;
-    var s = document.createElement('script'); s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-wallet.js'; s.async = true; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'https://raxdevlab.com/assets/rx-cloud/rx-wallet.js'; s.async = true; document.head.appendChild(s);
   }
   function warmPortal() {
     setTimeout(function () { if (window.RXPortal || portalP) return; var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = PORTAL_JS; document.head.appendChild(l); }, 5000);
@@ -762,7 +762,7 @@
     if (window.RXEconomy) return window.RXEconomy.open(o);
     if (!ecoLoading) ecoLoading = new Promise(function (ok, no) {
       var s = document.createElement('script');
-      s.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-economy.js?v=2'; s.onload = ok; s.onerror = no;
+      s.src = 'https://raxdevlab.com/assets/rx-cloud/rx-economy.js?v=2'; s.onload = ok; s.onerror = no;
       document.head.appendChild(s);
     });
     ecoLoading.then(function () { window.RXEconomy.open(o); }, function () { ecoLoading = null; });

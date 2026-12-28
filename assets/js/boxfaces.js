@@ -113,7 +113,7 @@ export function faceHTML(p, o = {}) {
         <span class="rb-hd">${p.icon ? `<img class="rb-ic" src="${esc(p.icon)}" alt="">` : ''}<span><span class="rb-bn ew">${esc(p.name)}</span><span class="rb-tg eg">${esc(pick(pg.tagline) || pick(typeOf(p).label))}</span></span></span>
         <span class="rb-tg em">${esc(pick(p.desc))}</span>
         <ul class="rb-ul">${feats.map((f) => `<li class="em"><b class="ew">${esc(pick(f.t))}</b>${esc(pick(f.d))}</li>`).join('')}</ul>
-        <span class="rb-bt"><span class="rb-mt em">RAXDEV · raxdev-apps.github.io<br>${esc(tx.devices)} · ${esc(ver)}<br>© ${new Date().getFullYear()} RAXDEV</span><span class="rb-bc">${barcode(p.id)}</span></span>
+        <span class="rb-bt"><span class="rb-mt em">RAXDEV · raxdevlab.com<br>${esc(tx.devices)} · ${esc(ver)}<br>© ${new Date().getFullYear()} RAXDEV</span><span class="rb-bc">${barcode(p.id)}</span></span>
       </span>` + shade;
   const th = (p.box && p.box.theme) || null;
   const lt = th ? ' lt' : '';

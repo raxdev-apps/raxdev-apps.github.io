@@ -1,4 +1,4 @@
-// Prijava z Google prek Supabase Auth (ena prijava za vse strani na raxdev-apps.github.io).
+// Prijava z Google prek Supabase Auth (ena prijava za vse strani na raxdevlab.com).
 import { CONFIG } from './config.js';
 import { t } from './i18n.js';
 

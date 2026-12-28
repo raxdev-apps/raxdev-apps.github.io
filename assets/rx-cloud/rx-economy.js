@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.RXEconomy) return;
-  var ORDER_URL = 'https://raxdev-apps.github.io/#kontakt';
+  var ORDER_URL = 'https://raxdevlab.com/#kontakt';
   var T = {
     sl: {
       title: 'Kako deluje RAXDEV ekonomija', intro: 'Tri valute, ena denarnica za vse RAXDEV igre in aplikacije.', close: 'Zapri',
@@ -60,7 +60,7 @@
     'button:focus-visible,a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}';
   /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
   function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
-  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdevlab.com/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   var host = null;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -87,7 +87,7 @@
       '<h3>' + esc(t.actT) + '</h3><p>' + esc(t.act) + '</p>' +
       '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0].toLocaleString(l === 'sl' ? 'sl-SI' : 'en-US', { useGrouping: 'always' }) + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
       '<h3>' + esc(t.buyT) + '</h3><p>' + esc(t.buy) + '</p><h3>' + esc(t.saveT) + '</h3><p>' + esc(t.save) + '</p>' +
-      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdev-apps.github.io/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>');
+      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p><p class="n"><a class="l" href="https://raxdevlab.com/pravice.html#ekonomija" target="_blank" rel="noopener">' + esc(t.rules) + '</a></p></main></dialog>');
     document.body.appendChild(host);
     var d = root.querySelector('dialog');
     // Igra pod oknom ne sme ujeti klikov in tipk (Esc zapre samo to okno).

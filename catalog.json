@@ -144,7 +144,7 @@
       "status": "live",
       "version": "5.4.1",
       "featured": true,
-      "path": "https://raxdev-apps.github.io/casino-tycoon/",
+      "path": "https://raxdevlab.com/casino-tycoon/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno v Las Vegasu.",
@@ -575,7 +575,7 @@
       "type": "game",
       "status": "live",
       "version": "3.5.0",
-      "path": "https://raxdev-apps.github.io/kolapssi/",
+      "path": "https://raxdevlab.com/kolapssi/",
       "added": "2026-12-23",
       "desc": {
         "sl": "Vodi nadzorni center avtocest: pošlji kombi, odpri reševalni pas in naroči pluge, preden zapade sneg.",
@@ -931,7 +931,7 @@
       "type": "game",
       "status": "live",
       "version": "1.3.0",
-      "path": "https://raxdev-apps.github.io/avtoplac/",
+      "path": "https://raxdevlab.com/avtoplac/",
       "added": "2026-12-22",
       "desc": {
         "sl": "Zgradi avtohišo od blatnega makadama do steklenega salona: kupuj, peri, popravljaj, nabildaj, dirkaj in prodajaj avte.",
@@ -1265,7 +1265,7 @@
       "type": "game",
       "status": "live",
       "version": "1.0.0",
-      "path": "https://raxdev-apps.github.io/sproxi/",
+      "path": "https://raxdevlab.com/sproxi/",
       "added": "2026-12-22",
       "new": true,
       "desc": {
@@ -3200,7 +3200,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "path": "https://raxdev-apps.github.io/CleanScan/",
+      "path": "https://raxdevlab.com/CleanScan/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Skenirajte sestavine s kamero: takoj vidite, ali je izdelek OK za vas.",
@@ -3431,7 +3431,7 @@
       "type": "game",
       "status": "live",
       "version": "2.0.1",
-      "path": "https://raxdev-apps.github.io/lifepath/",
+      "path": "https://raxdevlab.com/lifepath/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Življenje od 15. leta do finančne svobode: razporedi čas, skrbi zase, zgradi kariero in pametno ravnaj z denarjem.",
@@ -3740,7 +3740,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "path": "https://raxdev-apps.github.io/rakagame/",
+      "path": "https://raxdevlab.com/rakagame/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Štiri 3D igre v enem toplem salonu: pikado na ruleti, šah, biljard in golf. Sami, proti računalniku ali s prijatelji.",
@@ -3949,7 +3949,7 @@
       "type": "app",
       "status": "live",
       "version": "1.3.1",
-      "path": "https://raxdev-apps.github.io/goalcompound/",
+      "path": "https://raxdevlab.com/goalcompound/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Vsak dan 0–6 statistično izbranih stav na gole, fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga. Brezplačno.",
@@ -4266,7 +4266,7 @@
       "type": "app",
       "status": "live",
       "version": "2.9.0",
-      "path": "https://raxdev-apps.github.io/edge1x2/",
+      "path": "https://raxdevlab.com/edge1x2/",
       "added": "2026-12-15",
       "desc": {
         "sl": "Dnevni skener 1X2 in dvojne priložnosti (1, 2, 1X, X2) z Edge Scorom, podrobno statistiko tekem, primerjavo Top 10 stavnic, 1R mesečnim rebalansom in kalibracijo. Brezplačno.",
@@ -4594,7 +4594,7 @@
       "type": "app",
       "status": "live",
       "version": "1.1.0",
-      "path": "https://raxdev-apps.github.io/dailyfold/",
+      "path": "https://raxdevlab.com/dailyfold/",
       "added": "2026-12-17",
       "desc": {
         "sl": "Dnevni nogometni tiket z 2–3 nizkimi kvotami, tržnim modelom in analizo forme. Ravni vložek 1R, forward-test, igra ali spremljanje po najvišji kvoti, statistika s kalibracijo. Brezplačno.",
@@ -4790,7 +4790,7 @@
       "type": "app",
       "status": "live",
       "version": "1.9.0",
-      "path": "https://raxdev-apps.github.io/welcomi360/",
+      "path": "https://raxdevlab.com/welcomi360/",
       "added": "2026-12-13",
       "desc": {
         "sl": "Digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta.",
@@ -5020,7 +5020,7 @@
       "type": "app",
       "status": "live",
       "version": "3.0.1",
-      "path": "https://raxdev-apps.github.io/chefdice/",
+      "path": "https://raxdevlab.com/chefdice/",
       "added": "2026-10-01",
       "desc": {
         "sl": "Povej, kaj imaš doma, vrzi kocke in dobi recept v 10 sekundah. 168 receptov v 7 jezikih, brez računa in brez spleta.",
@@ -5337,7 +5337,7 @@
       "type": "app",
       "status": "live",
       "version": "2.3.2",
-      "path": "https://raxdev-apps.github.io/breath/",
+      "path": "https://raxdevlab.com/breath/",
       "added": "2026-12-08",
       "new": true,
       "desc": {
@@ -5693,7 +5693,7 @@
       "type": "fun",
       "status": "live",
       "version": "1.0.0",
-      "path": "https://raxdev-apps.github.io/looloot/",
+      "path": "https://raxdevlab.com/looloot/",
       "added": "2026-11-01",
       "desc": {
         "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom.",
@@ -6010,7 +6010,7 @@
       "type": "fun",
       "status": "live",
       "version": "1.5.1",
-      "path": "https://raxdev-apps.github.io/rainbowfriends/",
+      "path": "https://raxdevlab.com/rainbowfriends/",
       "added": "2026-12-18",
       "desc": {
         "sl": "10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, zaigraj Spomin in zbiraj nalepke. Deluje tudi brez povezave.",

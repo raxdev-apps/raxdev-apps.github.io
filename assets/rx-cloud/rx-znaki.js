@@ -11,7 +11,7 @@
   'use strict';
   if (window.RXZnaki) return;
   /* Male slike se vrtijo same (WebP): kovanec 3,6 s miruje obrnjen naprej, nato se zavrti. Kdor ima izklopljene animacije, vidi mirne. */
-  var B = 'https://raxdev-apps.github.io/assets/rx-cloud/znaki/', R = '?v=1', IM = { mrx: 'mrx', rx: 'rx', dia: 'diamant' };
+  var B = 'https://raxdevlab.com/assets/rx-cloud/znaki/', R = '?v=1', IM = { mrx: 'mrx', rx: 'rx', dia: 'diamant' };
   var MIR = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), SRC = {}, VEL = {};
   Object.keys(IM).forEach(function (k) { SRC[k] = B + IM[k] + (MIR ? '-mir' : '') + '.webp' + R; VEL[k] = B + IM[k] + '-1024.webp' + R; });
   var IME = { mRX: 'mrx', RX: 'rx', '💎': 'dia' };

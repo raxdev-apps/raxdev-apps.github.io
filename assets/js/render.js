@@ -54,7 +54,7 @@ export function renderHero(el) {
     // Tablica in »art« pokažeta predstavitveno sliko (cover), če obstaja, sicer namizni posnetek.
     const kind = ['phone', 'tablet', 'art'].includes(item.device) ? item.device : 'browser';
     const dev = h('div', { class: `device ${kind} d${i + 1}`, style: colors(p) });
-    if (kind === 'browser') dev.append(h('div', { class: 'chrome' }, h('i'), h('i'), h('i'), h('span', { class: 'url', text: `raxdev-apps.github.io/${p.id}` })));
+    if (kind === 'browser') dev.append(h('div', { class: 'chrome' }, h('i'), h('i'), h('i'), h('span', { class: 'url', text: `raxdevlab.com/${p.id}` })));
     const scr = h('div', { class: 'scr' });
     const src = (kind === 'art' || kind === 'tablet') && p.cover ? pick(p.cover)
       : p.screens && (kind === 'phone' ? p.screens.mobile : p.screens.desktop);

@@ -3,7 +3,7 @@
 export const CONFIG = {
   demo: true,
   contactEmail: 'janez.rakovec28@gmail.com',
-  siteUrl: 'https://raxdev-apps.github.io/',
+  siteUrl: 'https://raxdevlab.com/',
   supabase: {
     url: 'https://aruqrtbptaypfivhpoxe.supabase.co',
     anonKey: 'sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp' // javni publishable ključ (zaščita je v RLS)

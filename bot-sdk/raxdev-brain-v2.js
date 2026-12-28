@@ -16,8 +16,8 @@
 
   // Kje je portal (catalog.json, strani izdelkov) — isti strežnik kot ta skripta.
   const SCRIPT = document.currentScript && document.currentScript.src;
-  const ORIGIN = (() => { try { return new URL('../', SCRIPT || location.href).href; } catch (e) { return 'https://raxdev-apps.github.io/'; } })();
-  const PORTAL = 'https://raxdev-apps.github.io/';
+  const ORIGIN = (() => { try { return new URL('../', SCRIPT || location.href).href; } catch (e) { return 'https://raxdevlab.com/'; } })();
+  const PORTAL = 'https://raxdevlab.com/';
   const abs = (p) => { if (!p) return PORTAL; if (/^https?:/i.test(p)) return p; return PORTAL + String(p).replace(/^\/+/, ''); };
   const ORDER_SL = 'obrazec »Naročite projekt« na portalu (' + PORTAL + '#kontakt)';
   const ORDER_EN = 'the "Order a project" form on the portal (' + PORTAL + '#kontakt)';

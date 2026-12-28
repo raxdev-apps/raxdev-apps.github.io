@@ -22,7 +22,7 @@
 (function () {
   'use strict';
   if (window.RXShop) return;
-  var MPR = 1000, RX_DAY = 2500, MRX_HOUR = 3000, MRX_DAY = 20000, FORGE = [[100, 1], [500, 5], [1000, 10]], WALLET = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-wallet.js', ORDER = 'https://raxdev-apps.github.io/#kontakt';
+  var MPR = 1000, RX_DAY = 2500, MRX_HOUR = 3000, MRX_DAY = 20000, FORGE = [[100, 1], [500, 5], [1000, 10]], WALLET = 'https://raxdevlab.com/assets/rx-cloud/rx-wallet.js', ORDER = 'https://raxdevlab.com/#kontakt';
   /* CENE vseh iger: pozitivno število = 💎, negativno = RX. Enake morajo biti v tabeli rx_shop_items; ob odprtju trgovine jih potrdi še strežnik.
      Cena tukaj velja pred poljem gem v igri. Nov izdelek: vrstica tukaj in v tabeli. */
   var CENE = {
@@ -84,7 +84,7 @@
 
   /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
   function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
-  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdevlab.com/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -321,7 +321,7 @@
   'use strict';
   if (!window.RXShop || window.RXShop.app) return;
   var SB = 'https://aruqrtbptaypfivhpoxe.supabase.co/rest/v1/', KEY = 'sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp';
-  var TOKEN = 'sb-aruqrtbptaypfivhpoxe-auth-token', WALLET = 'raxdev_ecosystem_v1', CORE = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-wallet.js';
+  var TOKEN = 'sb-aruqrtbptaypfivhpoxe-auth-token', WALLET = 'raxdev_ecosystem_v1', CORE = 'https://raxdevlab.com/assets/rx-cloud/rx-wallet.js';
   var bridge = null, loading = null, buying = false, who = null, apps = {}, subs = [];
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* zasebno okno */ } }

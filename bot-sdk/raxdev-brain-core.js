@@ -6,7 +6,7 @@
  * Brez zunanjih storitev, brez stroškov, vse deluje v brskalniku.
  */
 (function () {
-  var SITE = 'https://raxdev-apps.github.io';
+  var SITE = 'https://raxdevlab.com';
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9\s?!.,-]/g, ' ').replace(/\s+/g, ' ').trim();

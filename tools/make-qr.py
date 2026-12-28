@@ -2,7 +2,7 @@
 """Ustvari kodo QR RAXDEV v slogu strani: kvadratni »mozaik« moduli, zaobljena očesa, RX iz kock v sredini.
 
 Uporaba:  python3 tools/make-qr.py [URL]
-Privzeti URL: https://raxdev-apps.github.io/
+Privzeti URL: https://raxdevlab.com/
 Rezultat: assets/qr/raxdev-qr.svg (za stran) in assets/qr/raxdev-qr.png (2000 px, za tisk)
 
 Berljivost za vsako kamero: popravljanje napak H (30 %), temni moduli na svetli podlagi (brez obrnjenih barv),
@@ -13,7 +13,7 @@ Potrebuje: pip install segno
 import os, sys
 import segno
 
-URL = sys.argv[1] if len(sys.argv) > 1 else 'https://raxdev-apps.github.io/'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://raxdevlab.com/'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'qr')
 

@@ -17,7 +17,7 @@
     'button{min-height:46px;padding:6px 10px;border:0;border-radius:14px;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}.y{background:#fff;color:#1d2420}.n{background:#2a3831;color:#e6ede8}button:focus-visible{outline:3px solid #4ade80;outline-offset:2px}';
   /* Znaki mRX, RX in 💎 so v rx-znaki.js. Dokler se ne naložijo, ostane besedilo. */
   function Z(s) { return window.RXZnaki ? window.RXZnaki.html(s) : s; }
-  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdev-apps.github.io/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
+  (function () { if (window.RXZnaki || document.querySelector('script[src*="rx-znaki.js"]')) return; var z = document.createElement('script'); z.src = 'https://raxdevlab.com/assets/rx-cloud/rx-znaki.js'; z.async = true; document.head.appendChild(z); })();
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function hide() { clearTimeout(timer); if (el) { el.remove(); el = null; } }
   function busy() {   // odprto je okno: počakamo na naslednjo priložnost

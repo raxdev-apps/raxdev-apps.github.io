@@ -3,7 +3,7 @@
 zamegljeno in pod kotom.  Uporaba: python3 tools/check-qr.py assets/qr/raxdev-qr.png [URL]
 Potrebuje: pip install zxing-cpp opencv-python-headless"""
 import sys, cv2, numpy as np, zxingcpp
-img = cv2.imread(sys.argv[1]); want = sys.argv[2] if len(sys.argv) > 2 else 'https://raxdev-apps.github.io/'
+img = cv2.imread(sys.argv[1]); want = sys.argv[2] if len(sys.argv) > 2 else 'https://raxdevlab.com/'
 ok = True
 def test(name, im):
     global ok
