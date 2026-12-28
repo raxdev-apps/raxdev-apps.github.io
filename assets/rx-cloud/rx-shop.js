@@ -16,6 +16,7 @@
  * rx_shop_items (app, item = id, gems = gem) v projektu raxdev. Ponudba brez once je enkratna poraba: tudi ta potrebuje vrstico,
  * s spend = true. Strežnik jo odšteje v enem koraku (rx_spend); če povezava pade, se isti nakup nikoli ne plača dvakrat.
  * give() mora stanje igre takoj shraniti.
+ * mrx: function () { return … } za igro, kjer mRX vodi strežnik (izvoz, rx_wagon): menjalnica jih samo pokaže.
  * noBuy: true skrije gumb »Kupi diamante« (aplikacije za mladoletne), menjalnica ostane.
  *   SHOP.earn(40)  SHOP.has('id')  SHOP.open('id' | 'exchange')  SHOP.big('dosezek')  SHOP.state()
  */
@@ -26,6 +27,7 @@
   /* CENE vseh iger: pozitivno število = 💎, negativno = RX. Enake morajo biti v tabeli rx_shop_items; ob odprtju trgovine jih potrdi še strežnik.
      Cena tukaj velja pred poljem gem v igri. Nov izdelek: vrstica tukaj in v tabeli. */
   var CENE = {
+    'alpinewood': { dolga_noc: -300, faza: -100, gozd_zlat: 300, izmena: -200, izmena_16: 150, krmil_3: 50, orel: 300, praznik: 30, tema_oreh: 20, vlak_les: 30, zaga_zlata: 50 },
     'adriaticskipper': { albatros: 90, aurora: 40, barka: -300, blisk: 30, delfin: 80, gumenjak: -100, kalipso: -600, kamen: -500, korzar: 110, kraljica: 150, lastovka: -200, levanda: 25, neptun: 60, netopir: 60, nevera: -600, odisej: -800, orka: -400, ostro: 30, perla: 90, ribic: -150, severnica: 120, sirena: -400, strela: -300, tramontana: 20, trizob: 110, volk: 70 },
     'avtoplac': { dirka: -100, drazba: -200, garaza: -300, kameleon: 60, kupec: -200, merilnik: 100, mesto: 150, oglasi: -100, pregled: -100, tabla: 50 },
     'breath': { aur: 100, dih: 150, grow: -100, gull: 50, p1: 30, p2: 30, p3: 30, p4: 30, p5: 30 },
@@ -46,17 +48,17 @@
       intro: 'Vse dobiš tudi brez diamantov. Z njimi je samo hitreje.', load: 'Denarnica se nalaga. Igra med tem deluje normalno.',
       askT: 'Uporabim {n} 💎?', left: 'Ostane ti {n} 💎.', yes: 'Da, uporabi {n} 💎', no: 'Ne, počakam', fewR: 'Premalo RX', fewT: 'Premalo diamantov', few: 'Potrebuješ {n} 💎, imaš jih {h}.',
       buy: 'Kupi diamante', buyS: 'Nakup po naročilu, odgovorimo v 24 urah', toEx: 'Zamenjaj RX za diamante', x1: 'mRX v RX', x1s: '1.000 mRX = 1 RX', x2: 'RX v diamante', x2s: 'Menjava nazaj ni mogoča.',
-      next: 'Do naslednjega RX še {n} mRX', today: 'Danes lahko zamenjaš še {n} RX', all: 'Vse ({n})', got: 'Zamenjano: +{n}', done: 'Tvoje je!', fail: 'Ni uspelo. Nič ti nismo odšteli.', big: 'Velik dosežek: +10 💎!', test: 'Testna denarnica', testS: 'Samo za ta preizkus. Tvoji pravi RX in 💎 se ne spremenijo.' },
+      next: 'Do naslednjega RX še {n} mRX', today: 'Danes lahko zamenjaš še {n} RX', all: 'Vse ({n})', got: 'Zamenjano: +{n}', done: 'Tvoje je!', fail: 'Ni uspelo. Nič ti nismo odšteli.', auto: 'V tej igri se 1.000 mRX samo spremeni v 1 RX.', big: 'Velik dosežek: +10 💎!', test: 'Testna denarnica', testS: 'Samo za ta preizkus. Tvoji pravi RX in 💎 se ne spremenijo.' },
     hr: { owed: 'Plaćeno je. Dobivaš čim bude moguće u igri.', signU: 'RX i dijamanti su spremljeni u tvom Google računu. Prijavi se da ih možeš koristiti.', signT: 'Prvo se prijavi', sign: 'Kupnja se sprema u tvoj Google račun i ostaje tvoja zauvijek, na svim uređajima.', signB: 'Prijava s Googleom', saving: 'Spremam u tvoj račun …', keep: 'Sprema se u tvoj Google račun, zauvijek.', later: 'Novčanik se još usklađuje. Pokušaj za trenutak.', unsure: 'Kupnja nije potvrđena. Provjeri vezu i pokušaj ponovno, dvaput ne plaćaš nikad.', shop: 'Trgovina', ex: 'Mjenjačnica', close: 'Zatvori', how: 'Kako radi?', wait: 'Pričekaj', use: 'Iskoristi {n} 💎', free: 'besplatno za {d} igranja', mine: 'Tvoje', on: 'Uključeno', off: 'Isključeno',
       intro: 'Sve dobivaš i bez dijamanata. S njima je samo brže.', load: 'Novčanik se učitava. Igra u međuvremenu radi normalno.',
       askT: 'Iskoristiti {n} 💎?', left: 'Ostaje ti {n} 💎.', yes: 'Da, iskoristi {n} 💎', no: 'Ne, pričekat ću', fewR: 'Premalo RX', fewT: 'Premalo dijamanata', few: 'Trebaš {n} 💎, imaš ih {h}.',
       buy: 'Kupi dijamante', buyS: 'Kupnja po narudžbi, odgovaramo u 24 sata', toEx: 'Zamijeni RX za 💎', x1: 'mRX u RX', x1s: '1.000 mRX = 1 RX', x2: 'RX u 💎', x2s: 'Zamjena natrag nije moguća.',
-      next: 'Do sljedećeg RX još {n} mRX', today: 'Danas možeš zamijeniti još {n} RX', all: 'Sve ({n})', got: 'Zamijenjeno: +{n}', done: 'Tvoje je!', fail: 'Nije uspjelo. Ništa ti nismo oduzeli.', big: 'Veliko postignuće: +10 💎!', test: 'Testni novčanik', testS: 'Samo za ovaj test. Tvoji pravi RX i 💎 se ne mijenjaju.' },
+      next: 'Do sljedećeg RX još {n} mRX', today: 'Danas možeš zamijeniti još {n} RX', all: 'Sve ({n})', got: 'Zamijenjeno: +{n}', done: 'Tvoje je!', fail: 'Nije uspjelo. Ništa ti nismo oduzeli.', auto: 'U ovoj igri se 1.000 mRX samo pretvori u 1 RX.', big: 'Veliko postignuće: +10 💎!', test: 'Testni novčanik', testS: 'Samo za ovaj test. Tvoji pravi RX i 💎 se ne mijenjaju.' },
     en: { owed: 'It’s paid. You’ll get it as soon as the game allows.', signU: 'RX and diamonds are kept in your Google account. Sign in to use them.', signT: 'Sign in first', sign: 'The purchase is saved to your Google account and stays yours for good, on every device.', signB: 'Sign in with Google', saving: 'Saving to your account …', keep: 'Saved to your Google account, for good.', later: 'The wallet is still syncing. Try again in a moment.', unsure: 'The purchase isn’t confirmed. Check the connection and try again, you never pay twice.', shop: 'Shop', ex: 'Exchange', close: 'Close', how: 'How does it work?', wait: 'Wait', use: 'Use {n} 💎', free: 'free after {d} of play', mine: 'Yours', on: 'On', off: 'Off',
       intro: 'You can get everything without diamonds. They only make it faster.', load: 'The wallet is loading. The game works normally meanwhile.',
       askT: 'Use {n} 💎?', left: 'You’ll have {n} 💎 left.', yes: 'Yes, use {n} 💎', no: 'No, I’ll wait', fewR: 'Not enough RX', fewT: 'Not enough diamonds', few: 'You need {n} 💎 and have {h}.',
       buy: 'Buy diamonds', buyS: 'Purchase by order, we reply within 24 hours', toEx: 'Exchange RX for diamonds', x1: 'mRX to RX', x1s: '1,000 mRX = 1 RX', x2: 'RX to diamonds', x2s: 'You can’t exchange back.',
-      next: '{n} mRX to your next RX', today: 'You can exchange {n} more RX today', all: 'All ({n})', got: 'Exchanged: +{n}', done: 'It’s yours!', fail: 'That didn’t work. Nothing was taken.', big: 'Big achievement: +10 💎!', test: 'Test wallet', testS: 'Only for this trial. Your real RX and 💎 don’t change.' }
+      next: '{n} mRX to your next RX', today: 'You can exchange {n} more RX today', all: 'All ({n})', got: 'Exchanged: +{n}', done: 'It’s yours!', fail: 'That didn’t work. Nothing was taken.', auto: 'In this game 1,000 mRX turn into 1 RX by themselves.', big: 'Big achievement: +10 💎!', test: 'Test wallet', testS: 'Only for this trial. Your real RX and 💎 don’t change.' }
   };
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}' +
     'dialog{width:min(480px,100vw);max-width:none;max-height:min(720px,92dvh);margin:auto;padding:0;border:0;border-radius:26px;background:var(--bg);color:var(--ink);font:600 16px/1.35 var(--font);box-shadow:0 24px 70px #0007;overflow:hidden}' +
@@ -250,7 +252,8 @@
       if (k === 'done') return '<div class="big"><div class="i">' + i.icon + '</div><h2>' + t('done') + '</h2><p>' + esc(tx(i, 0)) + '</p></div><button class="b a" data-x="close">OK</button>';
       if (k === 'exchange') {
         var max = Math.min(Math.floor(st.mrx / MPR), rxLeft()), dis = function (n) { return h.ok && n >= 1 && n <= max ? '' : 'disabled'; }, rest = st.mrx % MPR;
-        return m + L + '<div class="x"><div class="hd"><h3>' + t('x1') + '</h3><span class="s">' + t('x1s') + '</span></div><div class="bar"><i style="width:' + rest / MPR * 100 + '%"></i></div><p class="s">' + t('next', { n: num(MPR - rest) }) + '. ' + (rxLeft() < 100 ? t('today', { n: rxLeft() }) + '.' : '') + '</p><div class="three">' +
+        if (o.mrx) { rest = Math.max(0, o.mrx() || 0) % MPR; dis = function () { return 'disabled'; }; }   // mRX vodi strežnik in jih v RX spremeni sam
+        return m + L + '<div class="x"><div class="hd"><h3>' + t('x1') + '</h3><span class="s">' + t('x1s') + '</span></div><div class="bar"><i style="width:' + rest / MPR * 100 + '%"></i></div><p class="s">' + t('next', { n: num(MPR - rest) }) + '. ' + (rxLeft() < 100 ? t('today', { n: rxLeft() }) + '.' : '') + '</p>' + (o.mrx ? '<p>' + t('auto') + '</p>' : '') + '<div class="three"' + (o.mrx ? ' hidden style="display:none"' : '') + '>' +
           [1, 10].map(function (n) { return '<button class="b a" data-x="rx:' + n + '" ' + dis(n) + '>+' + num(n) + ' RX</button>'; }).join('') + '<button class="b a" data-x="rx:' + max + '" ' + dis(max) + '>' + t('all', { n: num(max) }) + '</button></div></div>' +
           '<div class="x"><div class="hd"><h3>' + t('x2') + '</h3><span class="s">' + t('x2s') + '</span></div><div class="three">' + FORGE.map(function (f, n) { return '<button class="b a" data-x="gem:' + n + '" ' + (h.ok && h.rx >= f[0] ? '' : 'disabled') + '>+' + f[1] + ' 💎<small>' + num(f[0]) + ' RX</small></button>'; }).join('') + '</div></div>' +
           (o.noBuy ? '' : '<a class="b" style="background:var(--card)" href="' + ORDER + '" target="_blank" rel="noopener">' + t('buy') + '<small>' + t('buyS') + '</small></a>') + tests();
@@ -300,7 +303,7 @@
     live[o.key] = function (c) { join(st, c); save(); };
     again[o.key] = function () { var c = parse(localStorage.getItem(o.key)); if (!c) return; Object.keys(st).forEach(function (k) { if (typeof c[k] === typeof st[k]) st[k] = c[k]; }); changed(); };
     var api = { open: open, close: close, earn: earn, has: has, active: active, big: big, balance: bal, state: function () { return JSON.parse(JSON.stringify(st)); }, _test: function (d) { Object.keys(d).forEach(function (k) { st[k] = d[k]; }); save(); } };
-    window.RX_PORTAL = { mrx: function () { return st.mrx; }, exchange: function () { open('exchange'); }, shop: function () { open('shop'); }, rxLeft: function () { return wallet() ? rxLeft() : null; },
+    window.RX_PORTAL = { mrx: function () { return o.mrx ? o.mrx() : st.mrx; }, exchange: function () { open('exchange'); }, shop: function () { open('shop'); }, rxLeft: function () { return wallet() ? rxLeft() : null; },
       toRx: function (n) { var a = st.mrx; toRx(n); return st.mrx < a; }, toGems: function (n) { var b = wallet(); if (!b || !b.recordForge || n < 1 || bal().rx < n * FORGE[0][0]) return false; b.recordForge(n * FORGE[0][0], n); changed(); return true; } };   // okno RX Portal pokaže mRX te igre
     return api;
   }
@@ -380,6 +383,9 @@
   /* Nagrada v 💎 za velik dosežek: vrstica v rx_rewards, enkrat na račun. Vrne 'given' | 'already' | 'early' | 'unknown' | 'signin' | 'busy' | 'error'. */
   function reward(app, key, round) { return trade(function () { return call('rpc/rx_reward', { p_app: app, p_key: key, p_round: round || null }); }); }
   function spend(app, item, ref, check) { return trade(function () { return call('rpc/rx_spend', { p_app: app, p_item: item, p_ref: ref, p_check: !!check }); }); }
+  /* Izvoz: poln vagon (tovor) odda igra, šteje in izplača ga samo strežnik (rx_wagon, meje v rx_export_rules). Ista oznaka ref šteje enkrat.
+     Brez ref vrne samo stanje. seen(d) dobi odgovor: mrx, rx, hour, per_hour, day, per_day, wait. Vrne 'sent' | 'state' | 'hour' | 'day' | 'fast' | 'unknown' | 'signin' | 'busy' | 'error'. */
+  function wagon(app, ref, seen) { return trade(function () { return call('rpc/rx_wagon', { p_app: app, p_ref: ref || null }); }, seen); }
   /* Oznaka nepotrjenega nakupa ostane na napravi, dokler igra ne pokliče used. */
   function marks(app) { return read('rx_use_' + app) || {}; }
   async function use(app, item) {
@@ -407,7 +413,7 @@
   function app(id) {
     if (apps[id]) return apps[id];
     var a = apps[id] = {
-      owned: function (i) { return owned(id, i); }, buy: function (i) { return buy(id, i); }, spend: function (i, ref, check) { return spend(id, i, ref, check); }, use: function (i) { return use(id, i); }, reward: function (k, n) { return reward(id, k, n); }, used: function (i) { used(id, i); }, refresh: function () { return refresh(id); }, onChange: function (f) { subs.push(f); },
+      owned: function (i) { return owned(id, i); }, buy: function (i) { return buy(id, i); }, spend: function (i, ref, check) { return spend(id, i, ref, check); }, use: function (i) { return use(id, i); }, reward: function (k, n) { return reward(id, k, n); }, used: function (i) { used(id, i); }, wagon: function (ref, seen) { return wagon(id, ref, seen); }, refresh: function () { return refresh(id); }, onChange: function (f) { subs.push(f); },
       prices: async function () { var d = await call('rx_shop_items?select=item,rx,gems&app=eq.' + encodeURIComponent(id)), o = {}; d.forEach(function (x) { o[x.item] = { rx: x.rx, gems: x.gems }; }); return o; }
     };
     if (session()) refresh(id); return a;
