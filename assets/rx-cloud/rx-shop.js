@@ -322,6 +322,8 @@
    use ob 'error' obdrži oznako: naslednji use istega izdelka je zastonj, če je bil prejšnji že plačan. used pokliči šele, ko je stvar podeljena.
    buy vrne: 'bought' | 'owned' | 'insufficient' | 'unknown' | 'signin' | 'busy' | 'error'; use tudi 'limit' (dnevna meja day_max).
    await RXShop.gemsToRx(n)  diamanti nazaj v RX, 1 💎 = 100 RX, vrne 'spent' ob uspehu.
+   await RXShop.mrxInfo()    { have, max, left }: mRX iz RXHQ, koliko RX lahko dobiš in koliko dopušča dnevno varovalo.
+   await RXShop.mrxToRx(n)   mRX v RX od kjerkoli, vrne 'spent' | 'insufficient' | 'limit' | 'signin' | 'busy' | 'error'.
    Strežnik (rx_buy) v enem koraku preveri ceno iz tabele rx_shop_items, odšteje RX ali 💎 in zapiše lastništvo k Google računu. */
 (function () {
   'use strict';
@@ -407,6 +409,79 @@
     var r = await trade(function () { return call('rpc/rx_gems_to_rx', { p_gems: m.n, p_ref: m.ref }); });
     if (r !== 'error' && r !== 'busy') try { localStorage.removeItem('rx_back'); } catch (e) { /* zasebno okno */ } return r;
   }
+
+  /* mRX v RX brez obiska RXHQ. mRX so del shranjene igre RXHQ (na napravi in v app_saves), zato jih odštejemo tam, RX pa pripiše
+     strežnik (rx_wallet_sync). Vrstni red: najprej odštejemo, potem pripišemo. Oznaka ref je v shranjeni igri (exchangeHistory) in v
+     wallet_ledger, zato se nič ne odšteje ali pripiše dvakrat. Prekinjeno menjavo dokonča naslednji klic (rx_mrx_job).
+     Odprto igro RXHQ obvesti rx_mrx_out; prevzem novega stanja je v rx-cloud.js (hqOut, hqSeen). */
+  var HQ = 'rxhq_igra_v1', JOB = 'rx_mrx_job', MPR = 1000, swapping = false;
+  function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function game(j) { try { var o = JSON.parse(j); return o && o.player ? o : null; } catch (e) { return null; } }
+  function marked(o, ref) { return !!(o && (o.player.exchangeHistory || []).some(function (x) { return x && x.id === ref; })); }
+  function debit(j, ref, n, plus) {
+    var o = game(j); if (!o || marked(o, ref)) return j; var p = o.player;
+    p.coins = Math.max(0, (+p.coins || 0) + (plus || 0) - n * MPR); p.totalRxMinted = (+p.totalRxMinted || 0) + n;
+    p.exchangeHistory = [{ id: ref, timestamp: Date.now(), kind: 'mrx_to_rx', mRxSpent: n * MPR, rxMinted: n }].concat(p.exchangeHistory || []).slice(0, 20);
+    return JSON.stringify(o);
+  }
+  async function saves(q, body) {
+    var s = session(); if (!s) throw new Error('RXShop signin');
+    var r = await fetch(SB + 'app_saves?app=eq.rxhq&user_id=eq.' + s.uid + q, { method: body ? 'PATCH' : 'GET', headers: { apikey: KEY, authorization: 'Bearer ' + s.at, 'content-type': 'application/json', prefer: 'return=representation' }, body: body ? JSON.stringify(body) : undefined });
+    if (!r.ok) throw new Error('RXShop ' + r.status); return r.json();
+  }
+  /* Katera shranjena igra velja: na tej napravi, če je zadnja pisala v oblak ona, sicer tista v oblaku. */
+  async function base() {
+    var s = session(), row = (await saves('&select=data,updated_at'))[0] || null, m = read('rx_sync_rxhq') || {}, L = game(raw(HQ)), K = row && row.data && row.data.keys, C = K ? game(K[HQ]) : null;
+    var last = !!row && ((m.uid === s.uid && m.cloudAt && Date.parse(m.cloudAt) >= Date.parse(row.updated_at)) || (m.sentUid === s.uid && m.sent && Date.parse(m.sent) === Date.parse(row.updated_at)));
+    var here = !!L && (!m.uid || m.uid === s.uid) && (!C || last), g = here ? L : C, pend = Math.max(0, Math.floor(bridge.getState().pendingExternalMrx || 0));
+    return { row: row, C: C, L: L, here: here, meta: m, pend: pend, have: (g ? Math.max(0, Math.floor(+g.player.coins || 0)) : 0) + pend };
+  }
+  function left() { var l = bridge.getWalletLimits(); return l ? l.rxLeftToday : 0; }
+  async function mrxInfo() {
+    if (!session()) return null; await wallet(); await finish(); var b = await base(), l = left();
+    return { have: b.have, left: l, max: ready() ? Math.max(0, Math.min(Math.floor(b.have / MPR), l)) : 0 };
+  }
+  function onDevice(J, plus, now) {
+    var j = raw(HQ), k = debit(j, J.ref, J.n, plus); if (k === j) return;
+    localStorage.setItem(HQ, k); if (now) { var m = read('rx_sync_rxhq') || {}; m.cloudAt = now; write('rx_sync_rxhq', m); }
+    write('rx_mrx_out', { ref: J.ref, n: J.n, uid: J.uid, at: Date.now() });
+  }
+  async function credit(J) {
+    var got = NaN, r = await trade(async function () { var d = await call('rpc/rx_wallet_sync', { p_ref: J.ref, p_rx: J.n, p_app: 'rxhq' }); if (!d || d.coins == null) return null; got = +d.rx_accepted; return { status: 'spent', coins: d.coins, gems: d.gems }; });
+    if (r !== 'spent') return r;
+    if (!(got >= J.n)) { try { var q = await call('wallet_ledger?select=rx_earned&user_id=eq.' + J.uid + '&ref=eq.' + encodeURIComponent(J.ref)); got = q[0] ? +q[0].rx_earned : 0; } catch (e) { return 'error'; } }
+    if (got < J.n) bridge.addDelta({ mRxCoins: (J.n - got) * MPR }, { fromExternalApp: true });   // česar strežnik zaradi meje ni sprejel, se vrne v mRX
+    localStorage.removeItem(JOB); return got > 0 ? 'spent' : 'limit';
+  }
+  /* Menjava, ki jo je prekinila povezava ali zaprta stran. */
+  async function finish() {
+    var J = read(JOB), s = session(); if (!J || !s || J.uid !== s.uid || swapping) return 'none'; if (!ready()) return 'busy';
+    if (J.step !== 2) { var b = await base(); if (!marked(b.C, J.ref) && !marked(b.L, J.ref)) { localStorage.removeItem(JOB); return 'none'; } if (J.here) onDevice(J, J.plus, b.row && b.row.updated_at); if (J.plus) bridge.consumeExternalRewards(); J.step = 2; write(JOB, J); }
+    return credit(J);
+  }
+  async function swap(n) {
+    await wallet(); for (var i = 0; i < 40 && !ready(); i++) await wait(150); if (!ready()) return 'busy';
+    var f = await finish(); if (f !== 'none' && f !== 'spent' && f !== 'limit') return f; swapping = true;
+    for (var k = 0; k < 3; k++) {
+      var s = session(), b = await base(), J = { uid: s.uid, ref: 'mrx:' + window.RXShop.ref(), n: n, step: 1, here: b.here, plus: b.pend }, now = null;
+      if (b.have < n * MPR) return 'insufficient'; if (left() < n) return 'limit';
+      write(JOB, J); if ((read(JOB) || {}).ref !== J.ref) return 'busy';   // brez shrambe ne menjamo
+      if (b.C) {
+        var d = Object.assign({}, b.row.data); d.keys = Object.assign({}, d.keys); d.keys[HQ] = debit(d.keys[HQ], J.ref, n, b.pend); now = new Date().toISOString();
+        if (!(await saves('&select=updated_at&updated_at=eq.' + encodeURIComponent(b.row.updated_at), { data: d, updated_at: now })).length) { localStorage.removeItem(JOB); continue; }   // igra je medtem shranila novo stanje: preberemo še enkrat
+      }
+      if (b.here) onDevice(J, b.pend, now);
+      if (b.pend) bridge.consumeExternalRewards();
+      if (!b.C && !b.here && b.have > n * MPR) bridge.addDelta({ mRxCoins: b.have - n * MPR }, { fromExternalApp: true });
+      bridge.updateWallet({ mRxCoins: b.have - n * MPR }); J.step = 2; write(JOB, J); return credit(J);
+    }
+    return 'busy';
+  }
+  async function mrxToRx(n) {
+    n = Math.floor(n); if (!session()) return 'signin'; if (!(n > 0)) return 'error'; if (swapping || buying) return 'busy';
+    var job = async function () { try { return await swap(n); } catch (e) { return 'error'; } finally { swapping = false; } };
+    return navigator.locks ? navigator.locks.request('raxdev-mrx', job) : job();
+  }
   function owned(app, item) { var c = read('rx_owned_' + app), s = session(); return !!(c && s && c.uid === s.uid && Array.isArray(c.items) && c.items.indexOf(item) > -1); }
   async function refresh(app) {
     var s = session(); if (!s) return false;
@@ -426,7 +501,7 @@
   window.addEventListener('storage', function (e) { if (e.key === TOKEN) changed(); });
 
   Object.assign(window.RXShop, {
-    gemsToRx: gemsToRx, app: app, wallet: wallet, ready: ready, balance: balance, signedIn: function () { return !!session(); }, uid: function () { return (session() || {}).uid || null; },
+    gemsToRx: gemsToRx, mrxInfo: mrxInfo, mrxToRx: mrxToRx, app: app, wallet: wallet, ready: ready, balance: balance, signedIn: function () { return !!session(); }, uid: function () { return (session() || {}).uid || null; },
     ref: function () { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); },
     earnRx: function (n) { if (ready() && n > 0) bridge.addDelta({ rxCoins: Math.floor(n) }); },
     toGems: function (rx, gems) { rx = gems * 100; if (!ready() || bridge.getState().rxCoins < rx) return false; bridge.recordForge(rx, gems); return true; }

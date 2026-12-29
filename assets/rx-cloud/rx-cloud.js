@@ -188,7 +188,7 @@
       if (cloudUnchanged) return upload(local);
       return askConflict(local, cloud, row.updated_at);
     }).catch(fail('reconcile'))
-      .finally(function () { syncing = false; });
+      .finally(function () { syncing = false; hqSeen(); });
   }
   function restore(cloud, at, quiet) {
     // quiet = drug račun na tej napravi: tujih zasebnih polj ne prenašamo vanj
@@ -207,6 +207,34 @@
     }
   }
 
+  /* ---------- RXHQ: mRX, zamenjani v RX Portalu ----------
+     Menjava v portalu odšteje mRX v shranjeni igri (rx-shop.js, mrxToRx). Igra, ki je medtem odprta, ima v pomnilniku še staro stanje:
+     ustavimo njeno shranjevanje (__stop) in jo osvežimo. Zamenjano na drugi napravi najdemo v wallet_ledger (ref mrx:…). */
+  var hqAt = Date.now(), hqStop = false;
+  function hqDebit(ref, n) {
+    var K = 'rxhq_igra_v1', o; try { o = JSON.parse(ls(K)); } catch (e) { return false; }
+    var p = o && o.player; if (!p || !(n > 0) || (p.exchangeHistory || []).some(function (x) { return x && x.id === ref; })) return false;
+    p.coins = Math.max(0, (+p.coins || 0) - n * 1000); p.totalRxMinted = (+p.totalRxMinted || 0) + n;
+    p.exchangeHistory = [{ id: ref, timestamp: Date.now(), kind: 'mrx_to_rx', mRxSpent: n * 1000, rxMinted: n }].concat(p.exchangeHistory || []).slice(0, 20);
+    ls(K, JSON.stringify(o)); return true;
+  }
+  function hqReload() { window.__stop = true; hqStop = true; ready = false; clearTimeout(timer); if (document.visibilityState === 'visible') location.reload(); }
+  function hqOut() {
+    if (opt.app !== 'rxhq') return; if (hqStop) return hqReload();
+    var o; try { o = JSON.parse(ls('rx_mrx_out')); } catch (e) { return; }
+    if (!o || !(o.at > hqAt) || (user && o.uid !== user.id)) return; hqAt = o.at; hqDebit(o.ref, o.n); hqReload();
+  }
+  function hqSeen() {
+    if (opt.app !== 'rxhq' || !user || hqStop || conflictOpen || !ready) return;
+    var id = user.id;
+    sb().then(function (c) { return c.from('wallet_ledger').select('ref,rx_delta,created_at').eq('user_id', id).like('ref', 'mrx:%').order('created_at', { ascending: false }).limit(10); }).then(function (r) {
+      if (r.error || !r.data || hqStop || !user || user.id !== id) return;
+      var s = null, hit = false; try { s = JSON.parse(ls('rx_mrx_seen')); } catch (e) {}
+      if (s && s.uid === id) r.data.forEach(function (x) { if (!s.t || Date.parse(x.created_at) > Date.parse(s.t)) hit = hqDebit(x.ref, x.rx_delta) || hit; });
+      ls('rx_mrx_seen', JSON.stringify({ uid: id, t: r.data[0] ? r.data[0].created_at : '' })); if (hit) hqReload();
+    }).catch(function () { /* naslednjič */ });
+  }
+
   /* ---------- spremljanje sprememb ---------- */
   function schedule() { clearTimeout(timer); timer = setTimeout(check, DEBOUNCE); }
   function check() {
@@ -223,6 +251,8 @@
       Storage.prototype.removeItem = function (k) { var r = origRm.apply(this, arguments); if (this === window.localStorage && matchKey(k)) schedule(); return r; };
     } catch (e) {}
     setInterval(check, 30000); setInterval(tick, 15000); activity();
+    window.addEventListener('storage', function (e) { if (e.key === 'rx_mrx_out') hqOut(); });
+    document.addEventListener('visibilitychange', hqOut, true); window.addEventListener('pageshow', hqOut);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); else if (user) reconcile(); });
     window.addEventListener('pagehide', flush);
     window.addEventListener('online', function () { if (user) reconcile(); });
