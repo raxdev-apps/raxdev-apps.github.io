@@ -1258,362 +1258,6 @@
       "new": true
     },
     {
-      "id": "puzzlestudio",
-      "name": "Puzzle Studio",
-      "initials": "PS",
-      "category": "igre",
-      "type": "game",
-      "status": "live",
-      "version": "1.1",
-      "path": "https://raxdevlab.com/puzzlestudio/",
-      "added": "2026-12-28",
-      "new": true,
-      "desc": {
-        "sl": "Tople sestavljanke z velikimi koščki, od 25 do 1000. Lepe slike živali in narave, brez naglice.",
-        "en": "Warm jigsaw puzzles with large pieces, 25 to 1000. Lovely pictures of animals and nature, no rush."
-      },
-      "long": {
-        "sl": "Odpri škatlo, stresi koščke na mizo in si sestavi lep dan. Igraš v brskalniku, na telefonu, tablici ali računalniku.",
-        "en": "Open the box, pour the pieces on the table and piece together a lovely day. Play in the browser on phone, tablet or computer."
-      },
-      "screens": {
-        "desktop": "assets/screens/puzzlestudio.webp?v=2",
-        "mobile": "assets/screens/puzzlestudio-m.webp?v=2"
-      },
-      "accent": "#FF9A6B",
-      "tint": "#3A1522",
-      "cover": {
-        "sl": "assets/products/puzzlestudio/keyart-sl.webp?v=2",
-        "en": "assets/products/puzzlestudio/keyart-en.webp?v=2"
-      },
-      "page": {
-        "keyart": {
-          "sl": "assets/products/puzzlestudio/keyart-sl.webp?v=2",
-          "en": "assets/products/puzzlestudio/keyart-en.webp?v=2"
-        },
-        "tagline": {
-          "sl": "Sestavi si lep dan.",
-          "en": "Piece together a lovely day."
-        },
-        "about": {
-          "sl": [
-            "Puzzle Studio je mirna, topla sestavljanka za vse, ki imajo radi prave puzzle. Izbereš škatlo, jo odpreš in koščki se stresejo na mizo. Ko košček najde svoje mesto, klikne.",
-            "Koščki in napisi so veliki, da jih dobro vidijo tudi starejši. Pomagajo ti povečava, lupa in bleda slika na mizi, vsak premik pa lahko vrneš s tipko Nazaj. Končano sliko uokviriš in shraniš v svoj album."
-          ],
-          "en": [
-            "Puzzle Studio is a calm, warm game for everyone who loves real jigsaw puzzles. Pick a box, open it and pour the pieces on the table. When a piece finds its place, it clicks.",
-            "Pieces and text are large, so they are easy to see for older players too. Zoom, a magnifier and a faint picture on the table help you along, and Undo takes back any move. Frame the finished picture and keep it in your album."
-          ]
-        },
-        "features": [
-          {
-            "icon": "eye",
-            "t": {
-              "sl": "Veliki koščki",
-              "en": "Large pieces"
-            },
-            "d": {
-              "sl": "Košček je lahko prijeti, podlaga pa se prilagodi sliki, da vse dobro vidiš.",
-              "en": "Pieces are easy to grab, and the table colour adapts to the picture so you see them well."
-            }
-          },
-          {
-            "icon": "star",
-            "t": {
-              "sl": "Od 25 do 1000 koščkov",
-              "en": "25 to 1000 pieces"
-            },
-            "d": {
-              "sl": "Trije razrezi in trije načini, od sproščenega odmora do pravega izziva.",
-              "en": "Three cuts and three ways to play, from a relaxed break to a real challenge."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Zvonček in korak nazaj",
-              "en": "A bell and a step back"
-            },
-            "d": {
-              "sl": "Zvonček postavi 1, 3, 5 ali 10 koščkov, Nazaj pa razveljavi vsak premik.",
-              "en": "The bell places 1, 3, 5 or 10 pieces, and Undo takes back any move."
-            }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "Album in okvirji",
-              "en": "Album and frames"
-            },
-            "d": {
-              "sl": "Vsako končano sliko uokviriš in obesiš na svojo steno.",
-              "en": "Frame every finished picture and hang it on your own wall."
-            }
-          },
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "Nadaljuj kjer koli",
-              "en": "Carry on anywhere"
-            },
-            "d": {
-              "sl": "Z Google prijavo te začeta slika počaka na telefonu, tablici in računalniku.",
-              "en": "With Google sign-in, a started picture waits for you on phone, tablet and computer."
-            }
-          },
-          {
-            "icon": "monitor",
-            "t": {
-              "sl": "Mirno in brez oglasov",
-              "en": "Calm and ad-free"
-            },
-            "d": {
-              "sl": "Nežna glasba, zvok lesenega klika in trije videzi mize.",
-              "en": "Gentle music, a wooden click and three table looks."
-            }
-          }
-        ],
-        "facts": [
-          {
-            "k": {
-              "sl": "Naprave",
-              "en": "Devices"
-            },
-            "v": {
-              "sl": "Telefon, tablica in računalnik (brskalnik)",
-              "en": "Phone, tablet and computer (browser)"
-            }
-          },
-          {
-            "k": {
-              "sl": "Jezika",
-              "en": "Languages"
-            },
-            "v": {
-              "sl": "Slovenščina, angleščina",
-              "en": "Slovenian, English"
-            }
-          },
-          {
-            "k": {
-              "sl": "Cena",
-              "en": "Price"
-            },
-            "v": {
-              "sl": "Brezplačno, brez oglasov",
-              "en": "Free, no ads"
-            }
-          },
-          {
-            "k": {
-              "sl": "Različica",
-              "en": "Version"
-            },
-            "v": {
-              "sl": "1.1",
-              "en": "1.1"
-            }
-          }
-        ],
-        "gallery": [
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d1-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d1-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Postavi zadnji košček in začni",
-              "en": "Place the last piece and begin"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d2-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d2-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Izberi sliko: živali in narava",
-              "en": "Pick a picture: animals and nature"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d3-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d3-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Zajčki na kavi, 100 koščkov",
-              "en": "Bunnies at coffee, 100 pieces"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d4-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d4-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Prašiček z jagodo, 500 koščkov",
-              "en": "Guinea pig with a strawberry, 500 pieces"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d5-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d5-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Končano sliko uokviriš po svoje",
-              "en": "Frame the finished picture your way"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/d6-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/d6-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Moj album na steni",
-              "en": "My album on the wall"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m1-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m1-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Na telefonu kar s prstom",
-              "en": "On your phone, with a finger"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m2-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m2-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Slike za izbiro",
-              "en": "Pictures to choose from"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m3-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m3-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Od 25 do 1000 koščkov in trije razrezi",
-              "en": "25 to 1000 pieces and three cuts"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m4-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m4-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Odpri škatlo",
-              "en": "Open the box"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m5-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m5-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Veliki koščki na mizi",
-              "en": "Large pieces on the table"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m6-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m6-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Bleda slika pokaže, kam gre košček",
-              "en": "A faint picture shows where a piece belongs"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m7-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m7-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Čudovito, uspelo ti je!",
-              "en": "Wonderful, you did it!"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m8-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m8-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Album sestavljenih slik",
-              "en": "Album of finished pictures"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m9-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m9-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "RX trgovina in druge igre v razvoju",
-              "en": "RX shop and more games in the making"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m10-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m10-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Izziv s 1000 koščki",
-              "en": "The 1000-piece challenge"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/puzzlestudio/m11-sl.webp?v=2",
-              "en": "assets/products/puzzlestudio/m11-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Večerni videz",
-              "en": "Evening look"
-            }
-          }
-        ]
-      },
-      "icon": "assets/icons/apps/puzzlestudio.png",
-      "box": {
-        "back": {
-          "sl": "assets/products/puzzlestudio/back-sl.webp?v=2",
-          "en": "assets/products/puzzlestudio/back-en.webp?v=2"
-        }
-      }
-    },
-    {
       "id": "sproxi",
       "name": "Sproxi",
       "initials": "SP",
@@ -6038,6 +5682,362 @@
         "back": {
           "sl": "assets/products/breath/back-sl.webp",
           "en": "assets/products/breath/back-en.webp"
+        }
+      }
+    },
+    {
+      "id": "game11v1",
+      "name": "Game11v1",
+      "initials": "11",
+      "category": "zabava",
+      "type": "game",
+      "status": "live",
+      "version": "1.0",
+      "path": "https://raxdevlab.com/game11v1/",
+      "added": "2026-12-29",
+      "new": true,
+      "desc": {
+        "sl": "Enajst sproščujočih iger v enem paketu: križanka, sudoku, kača, pasjansa, puzzle in druge. Ene same kontrole.",
+        "en": "Eleven relaxing games in one pack: crossword, sudoku, snake, solitaire, puzzles and more. One set of controls."
+      },
+      "long": {
+        "sl": "Izberi igro in uživaj. Vse igre imajo enake gumbe, velike črke in štiri stopnje. Igraš v brskalniku, na telefonu, tablici ali računalniku.",
+        "en": "Pick a game and enjoy. All games share the same buttons, large letters and four levels. Play in the browser on phone, tablet or computer."
+      },
+      "screens": {
+        "desktop": "assets/screens/game11v1.webp?v=1",
+        "mobile": "assets/screens/game11v1-m.webp?v=1"
+      },
+      "accent": "#8B6CF0",
+      "tint": "#1B1440",
+      "cover": {
+        "sl": "assets/products/game11v1/keyart-sl.webp?v=1",
+        "en": "assets/products/game11v1/keyart-en.webp?v=1"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/game11v1/keyart-sl.webp?v=1",
+          "en": "assets/products/game11v1/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Enajst iger, en paket.",
+          "en": "Eleven games, one pack."
+        },
+        "about": {
+          "sl": [
+            "Game11v1 združuje enajst znanih iger: Puzzle, Križanko, Sudoku, Kačo, Pasjanso, Razbijanje opek, Padajoče kocke, Osmerosmerko, Šah, Mlin in Kdo bo prej doma. Križanke in osmerosmerke so v slovenščini.",
+            "Vse igre delujejo enako: poteg premakne, dotik izbere, spodaj so vedno isti štirje gumbi. Kar je za igro pomembno, je v barvnem okvirju, zato se hitro znajdejo tudi starejši igralci. Za dobro igro dobiš zvezdice, dosežke in mRX."
+          ],
+          "en": [
+            "Game11v1 brings together eleven familiar games: Puzzles, Crossword, Sudoku, Snake, Solitaire, Brick breaker, Falling blocks, Word search, Chess, Mill and Home first.",
+            "All games work the same way: drag moves, tap chooses, and the same four buttons are always at the bottom. What matters for play sits in a coloured frame, so older players find their way quickly too. Good play earns stars, achievements and mRX."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Enajst iger",
+              "en": "Eleven games"
+            },
+            "d": {
+              "sl": "Od križanke in sudokuja do kače in šaha, vse na eni strani.",
+              "en": "From crossword and sudoku to snake and chess, all on one page."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Ene same kontrole",
+              "en": "One set of controls"
+            },
+            "d": {
+              "sl": "Poteg premakne, dotik izbere. Ko znaš eno igro, znaš vse.",
+              "en": "Drag moves, tap chooses. Learn one game and you know them all."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Velike črke in barvni okvirji",
+              "en": "Large letters and coloured frames"
+            },
+            "d": {
+              "sl": "Ključni deli igre so označeni, da jih takoj najdeš.",
+              "en": "The key parts of each game are marked so you find them at once."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Stopnje, zvezdice in dosežki",
+              "en": "Levels, stars and achievements"
+            },
+            "d": {
+              "sl": "Štiri stopnje v vsaki igri, dnevne naloge in šestnajst dosežkov.",
+              "en": "Four levels in every game, daily tasks and sixteen achievements."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Nadaljuj kjer koli",
+              "en": "Carry on anywhere"
+            },
+            "d": {
+              "sl": "Z Google prijavo te napredek počaka na telefonu, tablici in računalniku.",
+              "en": "With Google sign-in your progress waits on phone, tablet and computer."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Mirno in brez oglasov",
+              "en": "Calm and ad-free"
+            },
+            "d": {
+              "sl": "Nežna glasba, temen, svetel ali topel videz in brez naglice.",
+              "en": "Gentle music, a dark, light or warm look and no rush."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.0",
+              "en": "1.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d1-sl.webp?v=1",
+              "en": "assets/products/game11v1/d1-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Enajst iger na eni strani",
+              "en": "Eleven games on one page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d2-sl.webp?v=1",
+              "en": "assets/products/game11v1/d2-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Križanka po slovensko",
+              "en": "A crossword with clear clues"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d3-sl.webp?v=1",
+              "en": "assets/products/game11v1/d3-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sudoku z zaobljenimi polji",
+              "en": "Sudoku with rounded cells"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d4-sl.webp?v=1",
+              "en": "assets/products/game11v1/d4-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kača s puščicami v križu",
+              "en": "Snake with a cross of arrows"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d5-sl.webp?v=1",
+              "en": "assets/products/game11v1/d5-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Pasjansa",
+              "en": "Solitaire"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/d6-sl.webp?v=1",
+              "en": "assets/products/game11v1/d6-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Šah proti računalniku",
+              "en": "Chess against the computer"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m1-sl.webp?v=1",
+              "en": "assets/products/game11v1/m1-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pozdrav in dnevne naloge",
+              "en": "A greeting and daily tasks"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m2-sl.webp?v=1",
+              "en": "assets/products/game11v1/m2-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vsaka igra ima svojo naslovnico",
+              "en": "Every game has its own cover"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m3-sl.webp?v=1",
+              "en": "assets/products/game11v1/m3-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Štiri stopnje in kratka navodila",
+              "en": "Four levels and short rules"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m4-sl.webp?v=1",
+              "en": "assets/products/game11v1/m4-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Opis besede je v barvnem okvirju",
+              "en": "The clue sits in a coloured frame"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m5-sl.webp?v=1",
+              "en": "assets/products/game11v1/m5-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Izberi številko",
+              "en": "Pick a number"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m6-sl.webp?v=1",
+              "en": "assets/products/game11v1/m6-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tri življenja in mirna igra",
+              "en": "Three lives and a calm game"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m7-sl.webp?v=1",
+              "en": "assets/products/game11v1/m7-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Karte z živalmi",
+              "en": "Cards with animals"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m8-sl.webp?v=1",
+              "en": "assets/products/game11v1/m8-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Padajoče kocke s poljem Shrani",
+              "en": "Falling blocks with a Keep box"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m9-sl.webp?v=1",
+              "en": "assets/products/game11v1/m9-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Poišči skrite besede",
+              "en": "Find the hidden words"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m10-sl.webp?v=1",
+              "en": "assets/products/game11v1/m10-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zvezdice, točke in dosežki",
+              "en": "Stars, points and achievements"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/game11v1/m11-sl.webp?v=1",
+              "en": "assets/products/game11v1/m11-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tudi v svetlem videzu",
+              "en": "In a light look too"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/game11v1.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/game11v1/back-sl.webp?v=1",
+          "en": "assets/products/game11v1/back-en.webp?v=1"
         }
       }
     },
