@@ -2604,11 +2604,12 @@ function swap(){if(state!=='idle'||!P.length||performance.now()<spinEnd)return;c
   glow=-1e9;vortex(SHAPE[shape],2500,shape==='lab'?1:-1);due=true;kick()}
 // Vstopi: glavna stran je že pripravljena pod uvodom, uvod se samo gladko umakne; kocke se ne premikajo
 // glavna stran se v mirnem trenutku nariše že POD uvodom (razred pre), zato klik samo še odgrne pogled: brez čakanja, brez preračunavanja postavitve
+const top0=()=>{if(scrollY)scrollTo({top:0,left:0,behavior:'instant'})};addEventListener('scroll',()=>{if(state!=='main'&&root.classList.contains('gated'))top0()},{passive:true});
 const under=['r','top','after','pp'],pre=()=>{if(root.classList.contains('pre'))return;window.raxStart();scrollTo(0,0);under.forEach(i=>{const e=document.getElementById(i);e&&e.setAttribute('aria-hidden','true')});root.classList.add('pre')},wake=()=>under.forEach(i=>{const e=document.getElementById(i);e&&e.removeAttribute('aria-hidden')});
 // tipkovnica med uvodom ne zaide na stran pod njim
-document.addEventListener('focusin',e=>{if(state!=='main'&&root.classList.contains('gated')&&!gate.contains(e.target)&&e.target.closest&&e.target.closest('#r,#top,#after,#pp'))document.getElementById('enter').focus({preventScroll:true})});
+document.addEventListener('focusin',e=>{if(state!=='main'&&root.classList.contains('gated')&&!gate.contains(e.target)&&e.target.closest&&e.target.closest('#r,#top,#after,#pp')){document.getElementById('enter').focus({preventScroll:true});top0()}});
 window.raxPre=()=>{if(root.classList.contains('gated'))(window.requestIdleCallback||(f=>setTimeout(f,60)))(()=>state!=='leaving'&&pre(),{timeout:1500})};
-function leave(target){if(state!=='idle')return;state='leaving';clear();spinEnd=0;pre();
+function leave(target){if(state!=='idle')return;state='leaving';clear();spinEnd=0;top0();pre();
   const finish=()=>{state='main';cancelAnimationFrame(raf);raf=0;gate.style.display='none';root.classList.remove('gated');gate.classList.remove('out');window.raxOutNow=false;setTimeout(wake,300);
     if(target){const el=document.getElementById(target);el&&el.scrollIntoView({behavior:'smooth'});window.raxSettle&&raxSettle(target)}setTimeout(()=>window.raxBot&&state==='main'&&raxBot(),1400)};
   if(calm){finish();return}
