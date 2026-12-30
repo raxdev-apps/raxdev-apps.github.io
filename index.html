@@ -1797,7 +1797,7 @@ window.raxSettle=id=>{let stop=false;const my=window._rxSt=(window._rxSt||0)+1;c
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1&&!a.dataset.legal&&!a.hasAttribute('data-back'))raxSettle(a.getAttribute('href').slice(1))});
 // film pisarn: kamera leti od robotka do robotka, gumb skoči naravnost k izbranemu
 const OT=[0,3,6.5,10,13.5,17,20.5,24];let ob=-1;window.raxOf=k=>{const v=document.getElementById('ofv');ob=k;hold=performance.now()+700;film(v).then(()=>{v.currentTime=OT[k+1]+1.15;v.play().catch(()=>{})})};
-let hold=0,fl=null;const film=v=>fl||(fl=fetch(innerWidth<=700?'p/pis-m.mp4':'p/pis.mp4').then(r=>r.blob()).then(b=>new Promise(ok=>{v.addEventListener('loadeddata',ok,{once:true});v.addEventListener('error',ok,{once:true});v.src=URL.createObjectURL(b);v.load()})).catch(()=>{fl=null}));
+let hold=0,fl=null;const film=v=>fl||(fl=fetch(innerWidth<=700?'p/pis-m.mp4?v=2':'p/pis.mp4?v=2').then(r=>r.blob()).then(b=>new Promise(ok=>{v.addEventListener('loadeddata',ok,{once:true});v.addEventListener('error',ok,{once:true});v.src=URL.createObjectURL(b);v.load()})).catch(()=>{fl=null}));
 const ofs=()=>{const v=document.getElementById('ofv');if(!v)return setTimeout(ofs,800);v.muted=true;let see=false;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 v.addEventListener('timeupdate',()=>{if(performance.now()<hold)return;let i=0;while(i<6&&v.currentTime>=OT[i+1]+.55)i++;if(i-1!==ob){ob=i-1;raxRb(ob)}});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{e[0].isIntersecting&&!calm&&!document.documentElement.classList.contains('gated')?(see=true,film(v).then(()=>see&&v.play().catch(()=>{}))):(see=false,v.pause())},{threshold:.35}).observe(v)};ofs();
