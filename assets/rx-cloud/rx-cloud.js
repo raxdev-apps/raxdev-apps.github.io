@@ -558,7 +558,7 @@
     if (btn) btn.setAttribute('aria-busy', 'true');
     loadPortal().then(function () {
       if (btn) btn.setAttribute('aria-expanded', 'true');
-      window.RXPortal.open({
+      return window.RXPortal.open({
         lang: L === T.sl ? 'sl' : 'en', app: opt.app, signIn: signIn, signOut: signOut,
         user: function () { if (!user) return null; var p = profile(); return { id: user.id, email: p.email, username: p.name, avatarUrl: p.avatar || undefined }; },
         statusText: opt.hubOnly ? null : statusText,
@@ -809,6 +809,7 @@
     init: init,
     signIn: signIn,
     signOut: signOut,
+    deleteAccount: askDelete,
     sync: function () { return flush().then(reconcile); },
     user: function () { return user; },
     status: function () { return status; },
