@@ -298,7 +298,7 @@
     '.rxc-g:focus-visible,.rxc-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}' +
     '.rxc-a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-tx);white-space:nowrap}' +
     '.rxc-av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 60%,transparent);display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#04120a;font-weight:700}' +
-    '.rxc-rx{position:relative;width:32px;height:32px;flex:none;display:block}.rxc-rx img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .18s}.rxc-rx .on,.rxc-a[aria-expanded=true] .rxc-rx img{opacity:0}.rxc-a[aria-expanded=true] .rxc-rx .on{opacity:1}.rxc[data-compact] .rxc-a .rxc-rx{width:100%;height:100%}' +
+    '.rxc-rx{position:relative;width:32px;height:32px;flex:none;display:block}.rxc-rx img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .18s}.rxc[data-compact] .rxc-a .rxc-rx{width:100%;height:100%}' +
     '.rxc-eco{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:42px;margin-top:10px}.rxc-eco i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#4ade80;color:#06210f;font:700 12px/1 system-ui,sans-serif}' +
     '.rxc-dot{width:8px;height:8px;border-radius:50%;background:#8E918F;flex:none}.rxc-dot[data-s=saved]{background:#34A853}.rxc-dot[data-s=saving]{background:#FBBC05}.rxc-dot[data-s=offline]{background:#EA4335}' +
     '[data-rx-slot]{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:var(--rxc-s,40px);min-height:var(--rxc-s,40px)}.rxc-holder{display:inline-flex}' +
@@ -538,8 +538,8 @@
     } catch (e) { /* prezri */ }
   }
   window.addEventListener('resize', reflow);
-  // Enoten okrogel RX gumb (Ekonomija 3.0): mirovanje zelen, ob odprtem oknu bel. Google »G« je samo na gumbu za prijavo.
-  var RXB = '<span class="rxc-rx"><img src="https://raxdevlab.com/assets/rx-cloud/rx-button.svg" alt=""><img class="on" src="https://raxdevlab.com/assets/rx-cloud/rx-button-on.svg" alt=""></span>';
+  // Enoten okrogel RX gumb (Ekonomija 3.0): prijavljen igralec ima vedno zelen znak, enako kot na raxdevlab.com. Google »G« je samo na gumbu za prijavo.
+  var RXB = '<span class="rxc-rx"><img src="https://raxdevlab.com/assets/rx-cloud/rx-button-on.svg" alt=""></span>';
   /* ---------- skupno okno RX Portal (rx-portal.js): isto okno kot v RXHQ, v vseh aplikacijah ----------
      Naloži se ob prvem kliku (vnaprej se samo shrani v predpomnilnik). Če ga ni mogoče naložiti, velja rezerva. */
   var PORTAL_JS = 'https://raxdevlab.com/assets/rx-cloud/rx-portal.js', portalP = null, portalBusy = false;
