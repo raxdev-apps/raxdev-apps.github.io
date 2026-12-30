@@ -2504,16 +2504,21 @@ window.raxLogo=function(cv,width,split){const L=layout(width,split),d=Math.min(d
 const gate=document.getElementById('gate');if(!gate)return;
 const root=document.documentElement,cv=document.getElementById('cubes'),ctx=cv.getContext('2d'),orbit=document.getElementById('orbit'),stage=document.getElementById('stage');
 const APPS=[['rxhq','RXHQ','g'],['predracun','Predračun v minuti','a'],['casino-tycoon','Casino Tycoon','g'],['cutreceipt','CutReceipt','a'],['kolaps','Kolaps SI','g'],['looloot','LooLoot','f'],['avtoplac','Avtoplac','g'],['cleanscan-studio','CleanScan','a'],['sproxi','Sproxi','g'],['game11v1','Game11v1','f'],['goalcompound','GoalCompound','a'],['ratescape','Ratescape','g'],['edge1x2','Edge 1X2','a'],['life-path','Life Path','g'],['mavricni-prijatelji','Mavrični prijatelji','f'],['rakagame','RAKAGAME','g'],['dailyfold','DailyFold','a'],['ratescape-academy','Ratescape Academy','a'],['welcomi360','Welcomi360','a'],['chefdice','ChefDice','a'],['breath','Breath','a']];
+// izbranih 11: na telefonu krožijo samo te, na računalniku so ob prihodu spredaj (RXHQ na sredini, naslednje pridejo po vrsti). Vrstni red velja tudi za trak kartic.
+const BEST=window.raxBest=['rxhq','casino-tycoon','ratescape','avtoplac','welcomi360','chefdice','sproxi','life-path','predracun','dailyfold','game11v1'];
+const R11=(()=>{const b=BEST.map(i=>APPS.find(a=>a[0]===i)),n=b.length;return b.map((_,i)=>b[(n-i)%n])})();
+const RALL=(()=>{const n=BEST.length,k=(n-1)>>1;return[...R11.slice(0,n-k),...APPS.filter(a=>!BEST.includes(a[0])),...R11.slice(n-k)]})();
+let RG=RALL,arr=true;
 // kartuše krožijo po zaobljenem pravokotniku okoli logotipa; na telefonu jih je hkrati vidnih manj, ob vsakem krogu pridejo na vrsto naslednje
 window.raxPack=1;
 let carts=[],hoverC=false;
-function setApp(c,n){n=((n%APPS.length)+APPS.length)%APPS.length;if(c.n===n)return;c.n=n;const A=APPS[n];const k=window.raxPack;c.el.className='mc p'+k+' s'+A[2];c.el.setAttribute('aria-label',A[1]);c.im.src=k===1?'img/c/i-'+A[0]+'.webp':'img/p/'+(k===2?'bs-':'cs-')+A[0]+'.webp';c.tip.textContent=c.nm.textContent=A[1];setPic(c)}
+function setApp(c,n){n=((n%RG.length)+RG.length)%RG.length;if(c.n===n)return;c.n=n;const A=RG[n];const k=window.raxPack;c.el.className='mc p'+k+' s'+A[2];c.el.setAttribute('aria-label',A[1]);c.im.src=k===1?'img/c/i-'+A[0]+'.webp':'img/p/'+(k===2?'bs-':'cs-')+A[0]+'.webp';c.tip.textContent=c.nm.textContent=A[1];setPic(c)}
 // najprej ikone (hitro), predstavitvene slike pridejo za njimi; na telefonu slika čez celo okno
 let picOK=true;
-function setPic(c){if(!picOK||c.n<0)return;const u='img/m/'+(window.raxLang==='en'?'en/':'')+APPS[c.n][0]+'.webp';if(c.u===u)return;c.u=u;c.pic.style.opacity=0;c.pic.src=u}
+function setPic(c){if(!picOK||c.n<0)return;const u='img/m/'+(window.raxLang==='en'?'en/':'')+RG[c.n][0]+'.webp';if(c.u===u)return;c.u=u;c.pic.style.opacity=0;c.pic.src=u}
 const pics=()=>{carts.forEach(setPic);if(window._rxLd)APPS.forEach(a=>{new Image().src='img/m/'+(window.raxLang==='en'?'en/':'')+a[0]+'.webp'})};document.addEventListener('rx:lang',pics);
 function makeCarts(n){while(carts.length<n){const el=document.createElement('button');el.type='button';const im=new Image(),pic=new Image(),nm=document.createElement('b'),tip=document.createElement('span');im.alt=pic.alt='';im.decoding=pic.decoding='async';pic.className='pi';nm.setAttribute('aria-hidden','true');pic.onload=()=>{pic.style.opacity=1};el.append(pic,im,nm,tip);const c={el,im,pic,nm,tip,n:-1,o:-1};
-    el.addEventListener('click',()=>{if(state!=='idle')return;window.raxStart();window.raxShow(APPS[c.n][0])});orbit.appendChild(el);carts.push(c)}
+    el.addEventListener('click',()=>{if(state!=='idle')return;window.raxStart();window.raxShow(RG[c.n][0])});orbit.appendChild(el);carts.push(c)}
   while(carts.length>n)carts.pop().el.remove()}
 orbit.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hoverC=true});orbit.addEventListener('pointerout',()=>{hoverC=false});
 let TR={a:1,b:1,r:1,len:1};
@@ -2528,7 +2533,7 @@ const cap=document.createElement('p');cap.id='cap';cap.setAttribute('aria-hidden
 let drag=null,vel=0,hold=0,stepN=null,dragged=0;
 gate.addEventListener('pointerdown',e=>{if(state!=='idle'||e.button>0||e.target.closest('.copy,header,#kts'))return;drag={x:e.clientX,id:e.pointerId,on:false,t:performance.now()};vel=0});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.on){if(Math.abs(dx)<8)return;drag.on=true;gate.classList.add('drag')}const t=performance.now();orbitA-=dx;vel=vel*.6-dx/Math.max(8,t-drag.t)*1000*.4;drag.x=e.clientX;drag.t=t},{passive:true});
-const dend=e=>{if(!drag||(e.pointerId!==undefined&&e.pointerId!==drag.id))return;if(drag.on){dragged=performance.now();gate.classList.remove('drag');if(performance.now()-drag.t>90)vel=0;vel=Math.max(-1600,Math.min(1600,vel));hold=performance.now()+1500;stepN=null}drag=null};addEventListener('pointerup',dend);addEventListener('pointercancel',dend);
+const dend=e=>{if(!drag||(e.pointerId!==undefined&&e.pointerId!==drag.id))return;if(drag.on){arr=false;dragged=performance.now();gate.classList.remove('drag');if(performance.now()-drag.t>90)vel=0;vel=Math.max(-1600,Math.min(1600,vel));hold=performance.now()+1500;stepN=null}drag=null};addEventListener('pointerup',dend);addEventListener('pointercancel',dend);
 gate.addEventListener('click',e=>{if(performance.now()-dragged<60){e.stopPropagation();e.preventDefault()}},true);
 // znak RX: 275 kock končnega logotipa, povsod na istih mestih
 let W,H,dpr,cx,cy,rx,ry,cw,ch=1,SHAPE={},P=[],raf=0,state='idle',timers=[],orbitA=0,orbitTo=0,last=performance.now(),cell=10,glow=-1e9,due=false,sparks=[],LX=0,LW=1;const GLOW=980,c01=v=>v<0?0:v>1?1:v;
@@ -2544,8 +2549,10 @@ function size(){W=gate.clientWidth||innerWidth;H=gate.clientHeight||innerHeight;
   for(let i=0;i<40;i++){all=w*1.15*(f+b0)+rh+gp*2;if(all<=F)break;w*=.975}
   const ex=Math.max(0,Math.min(F-all,W*(small?.16:.05)));gp+=ex/2;all+=ex;
   const h=w*1.15,hb=h*b0,hf=h*f,a=(Math.min(W-10,Math.max(show?1120:1180,W*.74))-w*zsc(0))/2,top=Math.min(cy-all/2,Math.max(r.top+4,r.bottom-2-NM-all)),yb=top+hb/2,yf=top+all-hf/2;cy=top+hb+gp+rh/2;
-  TR={a,b:(yf-yb)/2,oy:(yf+yb)/2-cy,f};TR.tab=orbitTable(TR.a,TR.b);TR.len=TR.tab[360];const n=Math.min(APPS.length,Math.floor(TR.len/(w*(small?1.36:1.22))));
-  cw=w*f;ch=cw*1.15;TR.n=n;TR.gap=TR.len/n;stepN=null;
+  // p = za koliko kartic je krog obrnjen; ob spremembi velikosti ostane spredaj ista kartica
+  const p0=TR.gap?(orbitA-TR.len/2)/TR.gap:null;
+  TR={a,b:(yf-yb)/2,oy:(yf+yb)/2-cy,f};TR.tab=orbitTable(TR.a,TR.b);TR.len=TR.tab[360];const n=Math.min(small?R11.length:APPS.length,Math.floor(TR.len/(w*(small?1.36:1.22)))),ring=small?R11:RALL;if(ring!==RG){RG=ring;carts.forEach(c=>{c.n=-1})}
+  cw=w*f;ch=cw*1.15;TR.n=n;TR.gap=TR.len/n;stepN=null;orbitA=TR.len/2+(p0===null?-.3-83/TR.gap:p0)*TR.gap;
   const lw=Math.min(small?W*.4:Math.min(420,rw*2.3),2*a-w-30),L=layout(lw,small);
   SHAPE.lab=L.pts.map(p=>({x:p.x+cx-lw/2,y:p.y+cy-L.h/2,s:L.cell,c:p.lab?(Math.random()<.8?S.g:S.h):white()}));
   SHAPE.rx=RXL.c.map(([x,y,s,a,c])=>({x:cx-rw/2+x*rh,y:cy-rh/2+y*rh,s:s*rh,a,c,fix:1}));
@@ -2589,15 +2596,15 @@ function frame(now){raf=0;const dt=Math.min(50,now-last)/1000;last=now;
   if(free){orbitA+=vel*dt;
     if(!window.raxOrb)orbitA+=calm?0:dt*((hoverC?4:18)+orbitTo*170);
     else if(orbitTo>.06&&!calm){orbitA+=dt*orbitTo*170;stepN=null}
-    else if(Math.abs(vel)<60){const o=(TR.len/2)%TR.gap;if(stepN===null){stepN=Math.round((orbitA-o)/TR.gap);hold=now+2600}if(now>hold&&!hoverC&&!calm&&!document.querySelector('.md')){stepN++;hold=now+3400}orbitA+=(stepN*TR.gap+o-orbitA)*(1-Math.exp(-dt*4.2))}}
+    else if(Math.abs(vel)<60){const o=(TR.len/2)%TR.gap;if(stepN===null){stepN=Math.round(((arr?TR.len/2:orbitA)-o)/TR.gap);arr=false;hold=now+2600}if(now>hold&&!hoverC&&!calm&&!document.querySelector('.md')){stepN++;hold=now+3400}orbitA+=(stepN*TR.gap+o-orbitA)*(1-Math.exp(-dt*4.2))}}
   let best=null,bz=-2;
   const show=gate.classList.contains('show'),N=TR.n,h=ch;
-  carts.forEach((c,i)=>{const raw=i*TR.gap+orbitA,s=raw-Math.floor(raw/TR.len)*TR.len,q=raw-(N%2?0:TR.gap/2),lap=Math.floor(q/TR.len),d=q-lap*TR.len,sw=N<APPS.length?Math.min(1,Math.min(d,TR.len-d)/(TR.gap*.34)):1,ed=(1-Math.sin(sw*Math.PI/2))*(d<TR.len/2?-88:88);setApp(c,i-lap*N);
+  carts.forEach((c,i)=>{const raw=i*TR.gap+orbitA,s=raw-Math.floor(raw/TR.len)*TR.len,q=raw-(N%2?0:TR.gap/2),lap=Math.floor(q/TR.len),d=q-lap*TR.len,sw=N<RG.length?Math.min(1,Math.min(d,TR.len-d)/(TR.gap*.34)):1,ed=(1-Math.sin(sw*Math.PI/2))*(d<TR.len/2?-88:88);setApp(c,i-lap*N);
     const [x,y,z]=orbitAt(s),o=show?1:0;
     const k=zsc(z)/TR.f;c.el.style.transform='translate3d('+(cx+x-cw/2).toFixed(1)+'px,'+(cy+TR.oy+y-h/2).toFixed(1)+'px,0) scale('+k.toFixed(3)+') perspective(620px) rotateY('+(x/TR.a*-34*sw+ed).toFixed(1)+'deg)';if(z>bz){bz=z;best=c}
     const zi=z<0?2:7;if(c.zi!==zi)c.el.style.zIndex=c.zi=zi;const sh=Math.round((1-z)*(1-z)*5.5)/50;if(c.sh!==sh)c.el.style.setProperty('--sh',c.sh=sh)
     c.o+=(o-Math.max(0,c.o))*(calm?1:.14);if(c.o<0)c.o=0;const op=c.o>.99?'1':c.o.toFixed(2);if(c.op!==op)c.el.style.opacity=c.op=op});
-  if(window.raxOrb&&best){const on=bz>.97?best:null;if(TR.fr!==on||(on&&TR.fn!==on.n)){TR.fr&&TR.fr.el.classList.remove('fr');TR.fr=on;if(on){TR.fn=on.n;on.el.classList.add('fr');on.el.style.zIndex=on.zi=8;cap.textContent=APPS[on.n][1]}cap.classList.toggle('on',!!on)}}
+  if(window.raxOrb&&best){const on=bz>.97?best:null;if(TR.fr!==on||(on&&TR.fn!==on.n)){TR.fr&&TR.fr.el.classList.remove('fr');TR.fr=on;if(on){TR.fn=on.n;on.el.classList.add('fr');on.el.style.zIndex=on.zi=8;cap.textContent=RG[on.n][1]}cap.classList.toggle('on',!!on)}}
   if(state!=='main'&&state!=='leaving'&&!document.hidden&&(!calm||moving))raf=requestAnimationFrame(frame)}
 const kick=()=>{if(!raf&&state!=='main'&&state!=='leaving'){last=performance.now();raf=requestAnimationFrame(frame)}};
 // prihod na predstavitveno stran: vrtinec → RX → vrtinec → RAXDEVLAB
@@ -2737,7 +2744,7 @@ class Component extends DCLogic {
     const cur = this.state.filter;
     if (!this.mix) { const G = {}; L.forEach((x) => (G[x[3]] = G[x[3]] || []).push(x[1])); const pos = [];
       for (const k in G) { const g = G[k].map((id) => [Math.random(), id]).sort((a, b) => a[0] - b[0]); const off = Math.random(); g.forEach((x, i) => pos.push([(i + off * 0.8 + 0.1) / g.length, x[1]])); }
-      pos.sort((a, b) => a[0] - b[0]); this.mix = pos.map((x) => x[1]); }
+      pos.sort((a, b) => a[0] - b[0]); const B = window.raxBest || []; this.mix = [...B, ...pos.map((x) => x[1]).filter((i) => !B.includes(i))]; }
     all.sort((a, b) => this.mix.indexOf(a.id) - this.mix.indexOf(b.id));
     const shown = all.filter((b) => cur === 'all' || L.find((x) => x[1] === b.id)[3] === cur);
     const boxes = (shown.length > 4 ? [0, 1] : [0]).flatMap((c) => shown.map((b) => ({ ...b, copy: c === 1, tab: c === 1 ? -1 : 0 })));
