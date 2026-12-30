@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.RXPortal) return;
-  var me = document.currentScript && document.currentScript.src, B = me ? new URL('../../', me).href : 'https://raxdevlab.com/', V = '6e75c148';
+  var me = document.currentScript && document.currentScript.src, B = me ? new URL('../../', me).href : 'https://raxdevlab.com/', V = '6e75c148b';
   var O = {}, P = null, host = null, sh = null, hub = !!window.raxP2Live, TK = 'rx_portal_theme';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* zasebno okno */ } }
