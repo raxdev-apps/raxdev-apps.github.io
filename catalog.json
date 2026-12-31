@@ -3820,7 +3820,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "0.40.5",
+      "version": "0.40.6",
       "path": "/skitriglave/",
       "added": "2026-12-31",
       "desc": {
@@ -3962,8 +3962,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "0.40",
-              "en": "0.40"
+              "sl": "0.40.6",
+              "en": "0.40.6"
             }
           }
         ],
@@ -4036,8 +4036,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/skitriglave/d06-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d06-en.webp?v=1"
+              "sl": "assets/products/skitriglave/d06-sl.webp?v=2",
+              "en": "assets/products/skitriglave/d06-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4135,8 +4135,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/skitriglave/m07-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m07-en.webp?v=1"
+              "sl": "assets/products/skitriglave/m07-sl.webp?v=2",
+              "en": "assets/products/skitriglave/m07-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
