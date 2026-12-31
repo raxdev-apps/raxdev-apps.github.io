@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.RXPortal) return;
-  var me = document.currentScript && document.currentScript.src, B = me ? new URL('../../', me).href : 'https://raxdevlab.com/', V = '7021c08d9';
+  var me = document.currentScript && document.currentScript.src, B = me ? new URL('../../', me).href : 'https://raxdevlab.com/', V = 'f219ff1b9';
   var O = {}, P = null, host = null, sh = null, hub = !!window.raxP2Live, TK = 'rx_portal_theme';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* zasebno okno */ } }
@@ -48,7 +48,7 @@
   window.RXPortal = {
     open: function (o) {
       O = o || {}; if (X_lang) O.lang = X_lang;
-      return load().then(function () { window.raxPortal2.open('dom', { close: function () { if (O.onClose) O.onClose(); } }); window.raxPortal2.sync(); });
+      return load().then(function () { window.raxPortal2.open(O.tab || 'dom', { close: function () { if (O.onClose) O.onClose(); } }); window.raxPortal2.sync(); });
     },
     close: function () { if (window.raxPortal2) window.raxPortal2.close(); },
     isOpen: function () { return !!(window.raxPortal2 && window.raxPortal2.on); },

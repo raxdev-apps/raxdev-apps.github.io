@@ -274,6 +274,7 @@
     var p = progress, h = here; progress = here = false;
     return sb().then(function (c) { return c.rpc('rx_activity_beat', { p_app: opt.app, p_progress: p, p_here: h }); }).then(function (r) {
       if (r && r.data && r.data.status === 'ask') ask();
+      if (r && r.data && r.data.status === 'counted') inviteMinute();
       return !!(r && r.error);
     }, function (e) { progress = progress || p; here = here || h; throw e; });
   }
@@ -285,6 +286,41 @@
     r.querySelector('button').onclick = function (e) { if (!e.isTrusted) return; box.remove(); asking = null; here = progress = true; beat().catch(function () { /* poskusi ob naslednji minuti */ }); };
     ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (k) { box.addEventListener(k, function (e) { e.stopPropagation(); }); });
     document.body.appendChild(box);
+  }
+
+  /* ---------- Povabi prijatelja ----------
+     Povezava https://raxdevlab.com/[igra]/?p=KODA velja v vsaki igri: kodo shranimo za 30 dni (prva povezava velja), ob prvi prijavi jo sprejme strežnik.
+     Diamante izplača samo strežnik (rx_povabi_*). Okna so v p/portal2.js. */
+  var VK = 'rx_vabilo', guestInfo = null;
+  function invite() { try { var o = JSON.parse(ls(VK)); return o && o.k && Date.now() - o.at < 2592e6 ? o : null; } catch (e) { return null; } }
+  (function () {
+    try {
+      var u = new URL(location.href), k = (u.searchParams.get('p') || '').toUpperCase(); if (!/^[2-9A-HJKMNP-Z]{7}$/.test(k)) return;
+      u.searchParams.delete('p'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      var o = invite(); if (!o) o = { k: k, at: Date.now() }; if (o.k === k) o.show = 1; ls(VK, JSON.stringify(o));
+    } catch (e) { /* brez shrambe */ }
+  })();
+  function deviceId() { var d = ls('rx_naprava'); if (!d) { d = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 10); ls('rx_naprava', d); } return d; }
+  function greet() {   // pozdrav povabljenega gosta: samo enkrat, ko odpre povezavo
+    var o = invite(); if (!o || !o.show || user || ls(TOKEN_KEY) || NO_OFFER[opt.app]) return; delete o.show; ls(VK, JSON.stringify(o));
+    fetch(SB_URL + '/rest/v1/rpc/rx_povabi_kdo', { method: 'POST', headers: { apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_koda: o.k }) }).then(function (r) { if (!r.ok) throw new Error('kdo ' + r.status); return r.json(); }).then(function (d) {
+      if (!d) { ls(VK, null); return; }
+      guestInfo = d; if (window.raxP2) window.raxP2('vabi'); else openPortal(null, null, 'vabi');
+    }).catch(function (e) { o.show = 1; ls(VK, JSON.stringify(o)); note('vabilo ' + ((e && e.message) || e)); });
+  }
+  function acceptInvite() {
+    var o = invite(); if (!user || !o) return; var id = user.id, sl = L === T.sl;
+    sb().then(function (c) { return c.rpc('rx_povabi_sprejmi', { p_koda: o.k, p_naprava: deviceId() }); }).then(function (r) {
+      if (r.error) throw r.error; var d = r.data || {}; ls(VK, null); note('vabilo ' + d.status); if (!user || user.id !== id) return;
+      if (d.status === 'sprejeto') { ls('rx_vabilo_min', id); toast(sl ? (d.ime ? 'Zdaj si v ekipi: ' + d.ime : 'Zdaj si v ekipi svojega prijatelja') : (d.ime ? 'You’re now in ' + d.ime + '’s team' : 'You’re now in your friend’s team')); }
+      else if (d.status === 'star') toast(sl ? 'Ta račun že imaš. Povabilo velja za nove igralce.' : 'You already have this account. Invites are for new players.');
+      else if (d.status === 'naprava') toast(sl ? 'Na tej napravi je že igral drug račun, zato povabilo ne šteje.' : 'Another account already played on this device, so the invite doesn’t count.');
+    }).catch(function (e) { note('ERR vabilo ' + ((e && e.message) || e)); });   // poskusi ob naslednjem nalaganju
+  }
+  /* Povabljeni prvih 10 minut: po vsaki šteti minuti strežnik preveri, ali prijatelj že dobi drugi del. */
+  function inviteMinute() {
+    if (!user || ls('rx_vabilo_min') !== user.id) return;
+    sb().then(function (c) { return c.rpc('rx_povabi_preveri'); }).then(function (r) { if (!r.error && r.data && r.data.status !== 'caka') ls('rx_vabilo_min', null); }).catch(function () { /* naslednjo minuto */ });
   }
 
   /* ---------- UI ---------- */
@@ -553,13 +589,13 @@
     }).catch(function (e) { portalP = null; throw e || new Error('rx-portal'); });
     return portalP;
   }
-  function openPortal(btn, fallback) {
+  function openPortal(btn, fallback, tab) {
     if (portalBusy) return; portalBusy = true;
     if (btn) btn.setAttribute('aria-busy', 'true');
     loadPortal().then(function () {
       if (btn) btn.setAttribute('aria-expanded', 'true');
       return window.RXPortal.open({
-        lang: L === T.sl ? 'sl' : 'en', app: opt.app, signIn: signIn, signOut: signOut,
+        lang: L === T.sl ? 'sl' : 'en', app: opt.app, tab: tab, signIn: signIn, signOut: signOut,
         user: function () { if (!user) return null; var p = profile(); return { id: user.id, email: p.email, username: p.name, avatarUrl: p.avatar || undefined }; },
         statusText: opt.hubOnly ? null : statusText,
         statusState: function () { return status.state; },
@@ -744,7 +780,7 @@
     var lastLT = '';
     try { new MutationObserver(function () { setLang(); var k = (document.documentElement.lang || '') + '|' + theme(); if (k !== lastLT) { lastLT = k; render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class', 'data-mode', 'data-theme'] }); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var ready = function () { mount(opt.mount); if (opt.slot) slots(); warmPortal(); watchGuest(); };
+    var ready = function () { mount(opt.mount); if (opt.slot) slots(); warmPortal(); watchGuest(); setTimeout(greet, window.raxP2 ? 300 : 1500); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
     if (!opt.hubOnly) watch();
 
@@ -781,6 +817,7 @@
       if (returning) { history.replaceState(null, '', returnUrl() + location.hash); toast(user ? L.welcome + ', ' + profile().first + '!' : L.failed); }
       emit();
       if (user && returning) ls('rx_welcome_due', '1');
+      if (user) setTimeout(acceptInvite, returning ? 2600 : 600);
       if (user) return reconcile().then(function () { if (ls('rx_welcome_due')) { ls('rx_welcome_due', null); setTimeout(welcomeGem, 3000); } return user; });
       return null;
     }).catch(function (e) { started = false; fail('init')(e); return null; });
@@ -815,6 +852,7 @@
     status: function () { return status; },
     onChange: function (f) { listeners.push(f); },
     mount: mount,
+    invite: { guest: function () { return guestInfo; }, device: deviceId },
     debug: function () { return { user: user && user.email, status: status, lastError: lastError, log: log.slice(), ua: navigator.userAgent }; }
   };
 })();
