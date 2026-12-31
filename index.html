@@ -2505,7 +2505,7 @@ const gate=document.getElementById('gate');if(!gate)return;
 const root=document.documentElement,cv=document.getElementById('cubes'),ctx=cv.getContext('2d'),orbit=document.getElementById('orbit'),stage=document.getElementById('stage');
 const APPS=[['rxhq','RXHQ','g'],['predracun','Predračun v minuti','a'],['casino-tycoon','Casino Tycoon','g'],['cutreceipt','CutReceipt','a'],['kolaps','Kolaps SI','g'],['looloot','LooLoot','f'],['avtoplac','Avtoplac','g'],['cleanscan-studio','CleanScan','a'],['sproxi','Sproxi','g'],['game11v1','Game11v1','f'],['goalcompound','GoalCompound','a'],['ratescape','Ratescape','g'],['edge1x2','Edge 1X2','a'],['life-path','Life Path','g'],['mavricni-prijatelji','Mavrični prijatelji','f'],['animata','Animata','g'],['dailyfold','DailyFold','a'],['ratescape-academy','Ratescape Academy','a'],['welcomi360','Welcomi360','a'],['chefdice','ChefDice','a'],['breath','Breath','a']];
 // izbranih 11: na telefonu krožijo samo te, na računalniku so ob prihodu spredaj (RXHQ na sredini, naslednje pridejo po vrsti). Vrstni red velja tudi za trak kartic.
-const BEST=window.raxBest=['rxhq','game11v1','casino-tycoon','ratescape','avtoplac','welcomi360','chefdice','sproxi','life-path','predracun','dailyfold'];
+const BEST=window.raxBest=['rxhq','game11v1','avtoplac','casino-tycoon','ratescape','welcomi360','chefdice','sproxi','life-path','predracun','dailyfold'];
 const R11=(()=>{const b=BEST.map(i=>APPS.find(a=>a[0]===i)),n=b.length;return b.map((_,i)=>b[(n-i)%n])})();
 const RALL=(()=>{const n=BEST.length,k=(n-1)>>1;return[...R11.slice(0,n-k),...APPS.filter(a=>!BEST.includes(a[0])),...R11.slice(n-k)]})();
 let RG=RALL,arr=true;
