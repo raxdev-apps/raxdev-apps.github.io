@@ -291,7 +291,7 @@
   /* ---------- Povabi prijatelja ----------
      Povezava https://raxdevlab.com/[igra]/?p=KODA velja v vsaki igri: kodo shranimo za 30 dni (prva povezava velja), ob prvi prijavi jo sprejme strežnik.
      Diamante izplača samo strežnik (rx_povabi_*). Okna so v p/portal2.js. */
-  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '', giftMsg = '';
+  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '';
   function invite() { try { var o = JSON.parse(ls(VK)); return o && o.k && Date.now() - o.at < 2592e6 ? o : null; } catch (e) { return null; } }
   (function () {
     try {
@@ -319,14 +319,28 @@
       if (!inviteMsg) return; toast(inviteMsg); if (window.raxPortal2 && window.raxPortal2.invited) window.raxPortal2.invited();   // odprto okno portala je nad obvestilom, zato ga pokaže tudi samo
     }).catch(function (e) { note('ERR vabilo ' + ((e && e.message) || e)); });   // poskusi ob naslednjem nalaganju
   }
-  /* Testerji (seznam ureja lastnik v razvojnem pogledu) dobijo enkrat dodatne diamante. Preverimo ob prijavi in sicer enkrat na dan. */
-  function testerGift(force) {
-    if (!user) return; var id = user.id, sl = L === T.sl, k = id + '|' + new Date().toDateString(); if (!force && ls('rx_tester_dan') === k) return;
+  /* Testerji: seznam in nagrade ureja lastnik v razvojnem pogledu, izplača jih strežnik (rx_tester). Ob vsaki nagradi igralec vidi zahvalo; dokler je ne zapre, ostane označena.
+     Navaden igralec preveri enkrat na dan, tester ob vsakem obisku in na dve minuti. */
+  var giftBox = null, giftAt = 0;
+  function testerGift(force, returning) {
+    if (!user || giftBox) return; var id = user.id, k = id + '|' + new Date().toDateString(), T1 = ls('rx_tester') === id;
+    if (!force && (T1 ? Date.now() - giftAt < 60000 : ls('rx_tester_dan') === k)) return; giftAt = Date.now();
     sb().then(function (c) { return c.rpc('rx_tester'); }).then(function (r) {
-      if (r.error) throw r.error; ls('rx_tester_dan', k); var n = r.data && r.data.got; if (!(n > 0) || !user || user.id !== id) return;
-      giftMsg = sl ? 'Hvala, da testiraš! Dobil si še ' + n + ' diamantov.' : 'Thanks for testing! You got ' + n + ' extra diamonds.';
-      toast(giftMsg); if (window.RXShop && window.RXShop.tester) window.RXShop.tester(); if (window.raxPortal2 && window.raxPortal2.invited) window.raxPortal2.invited();
+      if (r.error) throw r.error; var d = r.data || {}, N = d.nagrade || []; ls('rx_tester_dan', k); ls('rx_tester', d.status === 'ni' ? null : id);
+      if (!N.length || !user || user.id !== id) return; if (window.RXShop && window.RXShop.tester) window.RXShop.tester();
+      var n = 0; (function wait() { var p = window.raxPortal2; if (returning && window.raxP2 && !(p && p.on) && n++ < 24) return setTimeout(wait, 250); setTimeout(function () { giftCard(N, id); }, returning ? 700 : 0); })();   // po prijavi na raxdevlab se najprej odpre portal
     }).catch(function (e) { note('ERR tester ' + ((e && e.message) || e)); });
+  }
+  function giftCard(N, id) {
+    if (giftBox || !user || user.id !== id) return; var sl = L === T.sl, sum = N.reduce(function (a, x) { return a + x.gems; }, 0), top = Math.max.apply(null, N.map(function (x) { return x.id; })), neu = N.some(function (x) { return x.vrsta === 'dobrodoslica'; }), U = 'https://raxdevlab.com/', m100 = sum % 100,
+      word = sl ? (m100 === 1 ? 'diamant' : m100 === 2 ? 'diamanta' : m100 === 3 || m100 === 4 ? 'diamanti' : 'diamantov') : (sum === 1 ? 'diamond' : 'diamonds'), notes = N.filter(function (x) { return x.sporocilo; });
+    var host = giftBox = document.createElement('div'), r = host.attachShadow({ mode: 'open' });
+    r.innerHTML = '<style>dialog{box-sizing:border-box;width:min(370px,calc(100vw - 32px));max-height:calc(100dvh - 24px);margin:auto;padding:22px 22px 24px;border:2px solid #35d07f;border-radius:26px;overflow:auto;text-align:center;color:#eef6f0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),#111a15 url(' + U + 'img/u/usnje-dark.webp) 0 0/720px 144px;box-shadow:0 0 0 6px rgba(20,70,44,.7),0 30px 90px #000;font:500 16px/1.45 Inter,system-ui,sans-serif}dialog::backdrop{background:rgba(2,6,4,.72)}dialog:focus{outline:none}i{display:block;width:92px;height:153px;margin:0 auto 6px;background:url(' + U + 'img/u/ek-r.webp) 0 0/600% 100%}h2{margin:0 0 4px;font:700 25px/1.2 "Space Grotesk",Inter,sans-serif}p{margin:0;color:#c9d6ce}.g{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;padding:10px 14px;border-radius:18px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1.5px #5ab6dc}.g img{width:66px;height:66px;object-fit:contain}.g b{font:700 34px/1 "Space Grotesk",Inter,sans-serif}.g span{font-weight:650;color:#bfe8ff}q{display:block;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;quotes:none;overflow-wrap:anywhere}button{width:100%;min-height:54px;border:0;border-radius:99px;background:linear-gradient(#4bdc8c,#25a35c);color:#04130a;font:700 18px Inter,system-ui,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-height:560px){i{width:54px;height:90px}}</style>' +
+      '<dialog aria-labelledby="h"><i></i><h2 id="h">' + (sl ? 'Hvala za testiranje!' : 'Thank you for testing!') + '</h2><p>' + (neu ? (sl ? 'Zdaj si med testerji RAXDEVLAB. Tole je zate:' : 'You’re now a RAXDEVLAB tester. This is for you:') : (sl ? 'Zelo nam pomagaš. Tvoja nagrada:' : 'You’re a great help. Your reward:')) + '</p><div class="g"><img src="' + U + 'assets/rx-cloud/znaki/diamant-512.webp" alt=""><b>+' + sum + '</b><span>' + word + '</span></div>' + notes.map(function (x) { return '<q>' + esc(x.sporocilo) + '</q>'; }).join('') + '<button type="button">' + (sl ? 'Super!' : 'Great!') + '</button></dialog>';
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'click', 'keydown', 'keyup', 'wheel'].forEach(function (n) { host.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+    document.body.appendChild(host); var D = r.querySelector('dialog'); r.querySelector('button').onclick = function () { D.close(); };
+    D.addEventListener('close', function () { host.remove(); giftBox = null; sb().then(function (c) { return c.rpc('rx_tester', { p_videno: top }); }).catch(function () { /* zahvala se pokaže še enkrat */ }); });
+    D.showModal();
   }
   /* Povabljeni prvih 10 minut: po vsaki šteti minuti strežnik preveri, ali prijatelj že dobi drugi del. */
   function inviteMinute() {
@@ -805,6 +819,8 @@
     window.addEventListener('storage', function (e) { if (e.key === TOKEN_KEY && e.newValue && !started) start(false); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !started && ls(TOKEN_KEY)) start(false); });
     window.addEventListener('pageshow', function (e) { if (e.persisted && user) reconcile(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') testerGift(); });
+    setInterval(function () { if (document.visibilityState === 'visible' && user && ls('rx_tester') === user.id) testerGift(); }, 120000);
     if (!returning && !ls(TOKEN_KEY)) return Promise.resolve(null); // ni prijave → knjižnice ne nalagamo
     return start(returning);
   }
@@ -828,7 +844,7 @@
       if (returning) { history.replaceState(null, '', returnUrl() + location.hash); toast(user ? L.welcome + ', ' + profile().first + '!' : L.failed); }
       emit();
       if (user && returning) ls('rx_welcome_due', '1');
-      if (user) { setTimeout(acceptInvite, returning ? 200 : 600); setTimeout(function () { testerGift(returning); }, returning ? 400 : 2500); }
+      if (user) { setTimeout(acceptInvite, returning ? 200 : 600); setTimeout(function () { testerGift(returning, returning); }, returning ? 400 : 2500); }
       if (user) return reconcile().then(function () { if (ls('rx_welcome_due')) { ls('rx_welcome_due', null); setTimeout(welcomeGem, 3000); } return user; });
       return null;
     }).catch(function (e) { started = false; fail('init')(e); return null; });
@@ -863,7 +879,7 @@
     status: function () { return status; },
     onChange: function (f) { listeners.push(f); },
     mount: mount,
-    invite: { guest: function () { return guestInfo; }, message: function () { return [inviteMsg, giftMsg].filter(Boolean).join('\n'); }, device: deviceId },
+    invite: { guest: function () { return guestInfo; }, message: function () { return inviteMsg; }, device: deviceId },
     debug: function () { return { user: user && user.email, status: status, lastError: lastError, log: log.slice(), ua: navigator.userAgent }; }
   };
 })();
