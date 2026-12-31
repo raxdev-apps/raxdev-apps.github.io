@@ -2723,6 +2723,340 @@
       }
     },
     {
+      "id": "skitriglave",
+      "name": "SkiTriglave",
+      "initials": "ST",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "0.40.6",
+      "path": "/skitriglave/",
+      "added": "2026-12-31",
+      "desc": {
+        "sl": "Smučaj z vrha Triglava v Krmo: prave gore, pravo vreme in 1915 metrov spusta. Samo igra, ne vodič.",
+        "en": "Ski from the top of Triglav to Krma: real mountains, real weather and 1915 metres of descent. Only a game, not a guide."
+      },
+      "screens": {
+        "desktop": "assets/screens/skitriglave.webp?v=1",
+        "mobile": "assets/screens/skitriglave-m.webp?v=1"
+      },
+      "accent": "#FF8A4B",
+      "tint": "#1B1512",
+      "cover": {
+        "sl": "assets/products/skitriglave/keyart-sl.webp?v=1",
+        "en": "assets/products/skitriglave/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/skitriglave.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/skitriglave/keyart-sl.webp?v=1",
+          "en": "assets/products/skitriglave/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Z vrha Triglava v Krmo.",
+          "en": "From the top of Triglav to Krma."
+        },
+        "about": {
+          "sl": [
+            "Stojiš ob stolpu na 2864 metrih. Pred tabo je ozek greben, spodaj Kredarica, čisto na dnu Krma. Gore so narejene po natančnih meritvah iz zraka, zato so vsak vrh, vsaka dolina in vsak rob tam, kjer so v resnici.",
+            "Ura, sneg in veter so taki, kot jih ta trenutek izmerijo na Kredarici. Ponoči voziš s svetilko, ob mrazu je proga ledena. Smučarska pot je izmišljena za igro: v resnici je tam življenjsko nevarno, zato nikoli ne smučaj tako s Triglava."
+          ],
+          "en": [
+            "You stand by the tower at 2864 metres. A narrow ridge lies ahead, Kredarica below it and Krma at the very bottom. The mountains are built from precise aerial measurements, so every peak, valley and edge is where it really is.",
+            "The time, snow and wind match what is measured on Kredarica right now. At night you ski with a headlamp, in the cold the route turns to ice. The ski route was made up for the game: the real place is deadly dangerous, so never ski down Triglav like this."
+          ]
+        },
+        "features": [
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Prave gore",
+              "en": "Real mountains"
+            },
+            "d": {
+              "sl": "Triglav, Mali Triglav, Kredarica in Krma po natančnih meritvah iz zraka.",
+              "en": "Triglav, Mali Triglav, Kredarica and Krma, built from precise aerial measurements."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Pravo vreme",
+              "en": "Real weather"
+            },
+            "d": {
+              "sl": "Temperatura, sneg in veter s Kredarice. Če tam sneži, sneži tudi v igri.",
+              "en": "Temperature, snow and wind from Kredarica. If it snows there, it snows in the game."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Dve progi",
+              "en": "Two routes"
+            },
+            "d": {
+              "sl": "Nevarna z ozkim grebenom, skalami in plazovi ali lažja, kjer življenj ne izgubljaš.",
+              "en": "The dangerous one with a narrow ridge, rocks and avalanches, or an easier one where you lose no lives."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Mesečna lestvica",
+              "en": "Monthly leaderboard"
+            },
+            "d": {
+              "sl": "Prvi trije na nevarni progi dobijo 100, 50 in 30 diamantov.",
+              "en": "The top three on the dangerous route win 100, 50 and 30 diamonds."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Izzovi prijatelja",
+              "en": "Challenge a friend"
+            },
+            "d": {
+              "sl": "Pošlji svoj čas. Ko prijatelj igra 5 minut, dobiš 3 življenja in 5 diamantov.",
+              "en": "Send your time. When your friend plays for 5 minutes, you get 3 lives and 5 diamonds."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Oprema za vedno",
+              "en": "Gear for good"
+            },
+            "d": {
+              "sl": "Smuči za led in pršič ter zlata gamsja čelada ostanejo v tvojem Google računu.",
+              "en": "Ice and powder skis and the golden chamois helmet stay in your Google account."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina in še 5 jezikov",
+              "en": "English, Slovenian and 5 more"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "0.40.6",
+              "en": "0.40.6"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d00-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Ozek greben tik pod vrhom",
+              "en": "The narrow ridge just below the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d01-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Skozi gozd nad Krmo",
+              "en": "Through the forest above Krma"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d02-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Start ob stolpu, robotek pomaha",
+              "en": "The start by the tower, with a waving robot"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d03-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Prava karta z obema progama",
+              "en": "The real map with both routes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d04-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Po grebenu proti Malemu Triglavu",
+              "en": "Along the ridge towards Mali Triglav"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d05-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mesečna lestvica",
+              "en": "Monthly leaderboard"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d06-sl.webp?v=2",
+              "en": "assets/products/skitriglave/d06-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Smuči in čelade",
+              "en": "Skis and helmets"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/d07-sl.webp?v=1",
+              "en": "assets/products/skitriglave/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m00-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m01-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ozek greben tik pod vrhom",
+              "en": "The narrow ridge just below the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m02-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pohodniki na grebenu",
+              "en": "Hikers on the ridge"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m03-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prava karta z obema progama",
+              "en": "The real map with both routes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m04-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Skozi gozd nad Krmo",
+              "en": "Through the forest above Krma"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m05-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Cilj v Krmi z vmesnimi časi",
+              "en": "The finish in Krma with split times"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m06-sl.webp?v=1",
+              "en": "assets/products/skitriglave/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Mesečna lestvica",
+              "en": "Monthly leaderboard"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skitriglave/m07-sl.webp?v=2",
+              "en": "assets/products/skitriglave/m07-en.webp?v=2"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Smuči in čelade",
+              "en": "Skis and helmets"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "predracun",
       "name": "Predračun v minuti",
       "initials": "PM",
@@ -3811,340 +4145,6 @@
           "sl": "assets/products/life-path/back-sl.webp",
           "en": "assets/products/life-path/back-en.webp"
         }
-      }
-    },
-    {
-      "id": "skitriglave",
-      "name": "SkiTriglave",
-      "initials": "ST",
-      "category": "igre",
-      "type": "game",
-      "status": "live",
-      "version": "0.40.6",
-      "path": "/skitriglave/",
-      "added": "2026-12-31",
-      "desc": {
-        "sl": "Smučaj z vrha Triglava v Krmo: prave gore, pravo vreme in 1915 metrov spusta. Samo igra, ne vodič.",
-        "en": "Ski from the top of Triglav to Krma: real mountains, real weather and 1915 metres of descent. Only a game, not a guide."
-      },
-      "screens": {
-        "desktop": "assets/screens/skitriglave.webp?v=1",
-        "mobile": "assets/screens/skitriglave-m.webp?v=1"
-      },
-      "accent": "#FF8A4B",
-      "tint": "#1B1512",
-      "cover": {
-        "sl": "assets/products/skitriglave/keyart-sl.webp?v=1",
-        "en": "assets/products/skitriglave/keyart-en.webp?v=1"
-      },
-      "icon": "assets/icons/apps/skitriglave.png?v=1",
-      "page": {
-        "keyart": {
-          "sl": "assets/products/skitriglave/keyart-sl.webp?v=1",
-          "en": "assets/products/skitriglave/keyart-en.webp?v=1"
-        },
-        "tagline": {
-          "sl": "Z vrha Triglava v Krmo.",
-          "en": "From the top of Triglav to Krma."
-        },
-        "about": {
-          "sl": [
-            "Stojiš ob stolpu na 2864 metrih. Pred tabo je ozek greben, spodaj Kredarica, čisto na dnu Krma. Gore so narejene po natančnih meritvah iz zraka, zato so vsak vrh, vsaka dolina in vsak rob tam, kjer so v resnici.",
-            "Ura, sneg in veter so taki, kot jih ta trenutek izmerijo na Kredarici. Ponoči voziš s svetilko, ob mrazu je proga ledena. Smučarska pot je izmišljena za igro: v resnici je tam življenjsko nevarno, zato nikoli ne smučaj tako s Triglava."
-          ],
-          "en": [
-            "You stand by the tower at 2864 metres. A narrow ridge lies ahead, Kredarica below it and Krma at the very bottom. The mountains are built from precise aerial measurements, so every peak, valley and edge is where it really is.",
-            "The time, snow and wind match what is measured on Kredarica right now. At night you ski with a headlamp, in the cold the route turns to ice. The ski route was made up for the game: the real place is deadly dangerous, so never ski down Triglav like this."
-          ]
-        },
-        "features": [
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "Prave gore",
-              "en": "Real mountains"
-            },
-            "d": {
-              "sl": "Triglav, Mali Triglav, Kredarica in Krma po natančnih meritvah iz zraka.",
-              "en": "Triglav, Mali Triglav, Kredarica and Krma, built from precise aerial measurements."
-            }
-          },
-          {
-            "icon": "eye",
-            "t": {
-              "sl": "Pravo vreme",
-              "en": "Real weather"
-            },
-            "d": {
-              "sl": "Temperatura, sneg in veter s Kredarice. Če tam sneži, sneži tudi v igri.",
-              "en": "Temperature, snow and wind from Kredarica. If it snows there, it snows in the game."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Dve progi",
-              "en": "Two routes"
-            },
-            "d": {
-              "sl": "Nevarna z ozkim grebenom, skalami in plazovi ali lažja, kjer življenj ne izgubljaš.",
-              "en": "The dangerous one with a narrow ridge, rocks and avalanches, or an easier one where you lose no lives."
-            }
-          },
-          {
-            "icon": "star",
-            "t": {
-              "sl": "Mesečna lestvica",
-              "en": "Monthly leaderboard"
-            },
-            "d": {
-              "sl": "Prvi trije na nevarni progi dobijo 100, 50 in 30 diamantov.",
-              "en": "The top three on the dangerous route win 100, 50 and 30 diamonds."
-            }
-          },
-          {
-            "icon": "users",
-            "t": {
-              "sl": "Izzovi prijatelja",
-              "en": "Challenge a friend"
-            },
-            "d": {
-              "sl": "Pošlji svoj čas. Ko prijatelj igra 5 minut, dobiš 3 življenja in 5 diamantov.",
-              "en": "Send your time. When your friend plays for 5 minutes, you get 3 lives and 5 diamonds."
-            }
-          },
-          {
-            "icon": "monitor",
-            "t": {
-              "sl": "Oprema za vedno",
-              "en": "Gear for good"
-            },
-            "d": {
-              "sl": "Smuči za led in pršič ter zlata gamsja čelada ostanejo v tvojem Google računu.",
-              "en": "Ice and powder skis and the golden chamois helmet stay in your Google account."
-            }
-          }
-        ],
-        "facts": [
-          {
-            "k": {
-              "sl": "Naprave",
-              "en": "Devices"
-            },
-            "v": {
-              "sl": "Telefon, tablica in računalnik (brskalnik)",
-              "en": "Phone, tablet and computer (browser)"
-            }
-          },
-          {
-            "k": {
-              "sl": "Jeziki",
-              "en": "Languages"
-            },
-            "v": {
-              "sl": "Slovenščina, angleščina in še 5 jezikov",
-              "en": "English, Slovenian and 5 more"
-            }
-          },
-          {
-            "k": {
-              "sl": "Cena",
-              "en": "Price"
-            },
-            "v": {
-              "sl": "Brezplačno",
-              "en": "Free"
-            }
-          },
-          {
-            "k": {
-              "sl": "Različica",
-              "en": "Version"
-            },
-            "v": {
-              "sl": "0.40.6",
-              "en": "0.40.6"
-            }
-          }
-        ],
-        "gallery": [
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d00-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d00-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Ozek greben tik pod vrhom",
-              "en": "The narrow ridge just below the top"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d01-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d01-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Skozi gozd nad Krmo",
-              "en": "Through the forest above Krma"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d02-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d02-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Start ob stolpu, robotek pomaha",
-              "en": "The start by the tower, with a waving robot"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d03-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d03-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Prava karta z obema progama",
-              "en": "The real map with both routes"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d04-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d04-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Po grebenu proti Malemu Triglavu",
-              "en": "Along the ridge towards Mali Triglav"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d05-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d05-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Mesečna lestvica",
-              "en": "Monthly leaderboard"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d06-sl.webp?v=2",
-              "en": "assets/products/skitriglave/d06-en.webp?v=2"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Smuči in čelade",
-              "en": "Skis and helmets"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/d07-sl.webp?v=1",
-              "en": "assets/products/skitriglave/d07-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m00-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m00-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m01-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m01-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Ozek greben tik pod vrhom",
-              "en": "The narrow ridge just below the top"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m02-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m02-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Pohodniki na grebenu",
-              "en": "Hikers on the ridge"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m03-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m03-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Prava karta z obema progama",
-              "en": "The real map with both routes"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m04-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m04-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Skozi gozd nad Krmo",
-              "en": "Through the forest above Krma"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m05-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m05-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Cilj v Krmi z vmesnimi časi",
-              "en": "The finish in Krma with split times"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m06-sl.webp?v=1",
-              "en": "assets/products/skitriglave/m06-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Mesečna lestvica",
-              "en": "Monthly leaderboard"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/skitriglave/m07-sl.webp?v=2",
-              "en": "assets/products/skitriglave/m07-en.webp?v=2"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Smuči in čelade",
-              "en": "Skis and helmets"
-            }
-          }
-        ]
       }
     },
     {
