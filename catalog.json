@@ -5813,7 +5813,7 @@
       "category": "zabava",
       "type": "game",
       "status": "live",
-      "version": "1.2",
+      "version": "1.3",
       "path": "https://raxdevlab.com/game11v1/",
       "added": "2026-12-29",
       "new": true,
@@ -5822,8 +5822,8 @@
         "en": "Eleven relaxing games in one pack: crossword, sudoku, snake, solitaire, puzzles and more. One set of controls."
       },
       "long": {
-        "sl": "Izberi igro in uživaj. Vse igre imajo enake gumbe, velike črke in štiri stopnje. Igraš v brskalniku, na telefonu, tablici ali računalniku.",
-        "en": "Pick a game and enjoy. All games share the same buttons, large letters and four levels. Play in the browser on phone, tablet or computer."
+        "sl": "Izberi igro in uživaj. Vse igre imajo enake gumbe, velike črke in stopnje od lahke do težje. Igraš v brskalniku, na telefonu, tablici ali računalniku.",
+        "en": "Pick a game and enjoy. All games share the same buttons, large letters and levels from easy to hard. Play in the browser on phone, tablet or computer."
       },
       "screens": {
         "desktop": "assets/screens/game11v1.webp?v=2",
@@ -5897,8 +5897,8 @@
               "en": "Levels, stars and achievements"
             },
             "d": {
-              "sl": "Štiri stopnje v vsaki igri, dnevne naloge in osemnajst dosežkov.",
-              "en": "Four levels in every game, daily tasks and eighteen achievements."
+              "sl": "Tri ali štiri stopnje v vsaki igri, dnevne naloge in osemnajst dosežkov.",
+              "en": "Three or four levels in every game, daily tasks and eighteen achievements."
             }
           },
           {
@@ -6062,8 +6062,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Štiri stopnje in kratka navodila",
-              "en": "Four levels and short rules"
+              "sl": "Stopnje in kratka navodila",
+              "en": "Levels and short rules"
             }
           },
           {
@@ -6159,8 +6159,8 @@
       "icon": "assets/icons/apps/game11v1.png",
       "box": {
         "back": {
-          "sl": "assets/products/game11v1/back-sl.webp?v=1",
-          "en": "assets/products/game11v1/back-en.webp?v=1"
+          "sl": "assets/products/game11v1/back-sl.webp?v=3",
+          "en": "assets/products/game11v1/back-en.webp?v=3"
         }
       }
     },
