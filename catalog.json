@@ -4192,7 +4192,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "2.0",
+      "version": "2.2",
       "path": "/animata/",
       "added": "2026-12-31",
       "desc": {
@@ -4200,20 +4200,20 @@
         "en": "Living chess, moved by your voice: stone pieces walk, fight and shatter. Play by voice or touch."
       },
       "screens": {
-        "desktop": "assets/screens/animata.webp?v=1",
-        "mobile": "assets/screens/animata-m.webp?v=1"
+        "desktop": "assets/screens/animata.webp?v=2",
+        "mobile": "assets/screens/animata-m.webp?v=2"
       },
       "accent": "#E9AE45",
       "tint": "#1A130C",
       "cover": {
-        "sl": "assets/products/animata/keyart-sl.webp?v=1",
-        "en": "assets/products/animata/keyart-en.webp?v=1"
+        "sl": "assets/products/animata/keyart-sl.webp?v=2",
+        "en": "assets/products/animata/keyart-en.webp?v=2"
       },
-      "icon": "assets/icons/apps/animata.png?v=1",
+      "icon": "assets/icons/apps/animata.png?v=2",
       "page": {
         "keyart": {
-          "sl": "assets/products/animata/keyart-sl.webp?v=1",
-          "en": "assets/products/animata/keyart-en.webp?v=1"
+          "sl": "assets/products/animata/keyart-sl.webp?v=2",
+          "en": "assets/products/animata/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Živi šah na tvoj glas.",
@@ -4324,8 +4324,8 @@
               "en": "Price"
             },
             "v": {
-              "sl": "Brezplačno",
-              "en": "Free"
+              "sl": "Brezplačno: 3 partije na dan. Dodatni ključ za ogled oglasa ali 1 diamant.",
+              "en": "Free: 3 games a day. An extra key for watching an ad or for 1 diamond."
             }
           },
           {
@@ -4334,16 +4334,27 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.0",
-              "en": "2.0"
+              "sl": "2.2",
+              "en": "2.2"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/animata/d02-sl.webp?v=1",
-              "en": "assets/products/animata/d02-en.webp?v=1"
+              "sl": "assets/products/animata/d01-sl.webp?v=2",
+              "en": "assets/products/animata/d01-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetek: kamniti skakač oživi",
+              "en": "Start: the stone knight comes alive"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/d02-sl.webp?v=2",
+              "en": "assets/products/animata/d02-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4353,8 +4364,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d03-sl.webp?v=1",
-              "en": "assets/products/animata/d03-en.webp?v=1"
+              "sl": "assets/products/animata/d03-sl.webp?v=2",
+              "en": "assets/products/animata/d03-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4364,8 +4375,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d07-sl.webp?v=1",
-              "en": "assets/products/animata/d07-en.webp?v=1"
+              "sl": "assets/products/animata/d04-sl.webp?v=2",
+              "en": "assets/products/animata/d04-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Ključ odklene partijo",
+              "en": "The key unlocks a game"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/d07-sl.webp?v=2",
+              "en": "assets/products/animata/d07-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4375,8 +4397,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d06-sl.webp?v=1",
-              "en": "assets/products/animata/d06-en.webp?v=1"
+              "sl": "assets/products/animata/d06-sl.webp?v=2",
+              "en": "assets/products/animata/d06-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4386,8 +4408,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d05-sl.webp?v=1",
-              "en": "assets/products/animata/d05-en.webp?v=1"
+              "sl": "assets/products/animata/d05-sl.webp?v=2",
+              "en": "assets/products/animata/d05-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4397,8 +4419,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d00-sl.webp?v=1",
-              "en": "assets/products/animata/d00-en.webp?v=1"
+              "sl": "assets/products/animata/d00-sl.webp?v=2",
+              "en": "assets/products/animata/d00-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4408,30 +4430,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/d01-sl.webp?v=1",
-              "en": "assets/products/animata/d01-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/animata/m01-sl.webp?v=1",
-              "en": "assets/products/animata/m01-en.webp?v=1"
+              "sl": "assets/products/animata/m01-sl.webp?v=2",
+              "en": "assets/products/animata/m01-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
+              "sl": "Začetek: kamniti skakač oživi",
+              "en": "Start: the stone knight comes alive"
             }
           },
           {
             "src": {
-              "sl": "assets/products/animata/m02-sl.webp?v=1",
-              "en": "assets/products/animata/m02-en.webp?v=1"
+              "sl": "assets/products/animata/m02-sl.webp?v=2",
+              "en": "assets/products/animata/m02-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4441,8 +4452,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m03-sl.webp?v=1",
-              "en": "assets/products/animata/m03-en.webp?v=1"
+              "sl": "assets/products/animata/m03-sl.webp?v=2",
+              "en": "assets/products/animata/m03-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4452,8 +4463,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m04-sl.webp?v=1",
-              "en": "assets/products/animata/m04-en.webp?v=1"
+              "sl": "assets/products/animata/m08-sl.webp?v=2",
+              "en": "assets/products/animata/m08-en.webp?v=2"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ključ odklene partijo",
+              "en": "The key unlocks a game"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m04-sl.webp?v=2",
+              "en": "assets/products/animata/m04-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4463,8 +4485,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m07-sl.webp?v=1",
-              "en": "assets/products/animata/m07-en.webp?v=1"
+              "sl": "assets/products/animata/m07-sl.webp?v=2",
+              "en": "assets/products/animata/m07-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4474,8 +4496,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m06-sl.webp?v=1",
-              "en": "assets/products/animata/m06-en.webp?v=1"
+              "sl": "assets/products/animata/m06-sl.webp?v=2",
+              "en": "assets/products/animata/m06-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4485,8 +4507,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m05-sl.webp?v=1",
-              "en": "assets/products/animata/m05-en.webp?v=1"
+              "sl": "assets/products/animata/m05-sl.webp?v=2",
+              "en": "assets/products/animata/m05-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4496,8 +4518,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/animata/m00-sl.webp?v=1",
-              "en": "assets/products/animata/m00-en.webp?v=1"
+              "sl": "assets/products/animata/m00-sl.webp?v=2",
+              "en": "assets/products/animata/m00-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4506,12 +4528,6 @@
             }
           }
         ]
-      },
-      "box": {
-        "back": {
-          "sl": "assets/products/animata/back-sl.webp",
-          "en": "assets/products/animata/back-en.webp"
-        }
       }
     },
     {
