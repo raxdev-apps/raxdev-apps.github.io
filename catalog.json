@@ -3734,210 +3734,331 @@
       }
     },
     {
-      "id": "rakagame",
-      "name": "RAKAGAME",
-      "initials": "RG",
+      "id": "animata",
+      "name": "Animata",
+      "initials": "AN",
       "category": "igre",
       "type": "game",
       "status": "live",
-      "path": "https://raxdevlab.com/rakagame/",
-      "added": "2026-11-01",
+      "version": "2.0",
+      "path": "/animata/",
+      "added": "2026-12-31",
       "desc": {
-        "sl": "Štiri 3D igre v enem toplem salonu: pikado na ruleti, šah, biljard in golf. Sami, proti računalniku ali s prijatelji.",
-        "en": "Four 3D games in one warm lounge: roulette darts, chess, pool and golf. Solo, against the computer or with friends."
+        "sl": "Živi šah na tvoj glas: kamnite figure se sprehodijo, spopadejo in razbijejo. Igraj z glasom ali dotikom.",
+        "en": "Living chess, moved by your voice: stone pieces walk, fight and shatter. Play by voice or touch."
       },
       "screens": {
-        "desktop": "assets/screens/rakagame.webp",
-        "mobile": "assets/screens/rakagame-m.webp"
+        "desktop": "assets/screens/animata.webp?v=1",
+        "mobile": "assets/screens/animata-m.webp?v=1"
       },
-      "version": "1.0.0",
-      "accent": "#E6A73C",
-      "tint": "#241A10",
+      "accent": "#E9AE45",
+      "tint": "#1A130C",
       "cover": {
-        "sl": "assets/products/rakagame/keyart-sl.webp?v=2",
-        "en": "assets/products/rakagame/keyart-en.webp?v=2"
+        "sl": "assets/products/animata/keyart-sl.webp?v=1",
+        "en": "assets/products/animata/keyart-en.webp?v=1"
       },
-      "icon": "assets/icons/apps/rakagame.png",
+      "icon": "assets/icons/apps/animata.png?v=1",
       "page": {
         "keyart": {
-          "sl": "assets/products/rakagame/keyart-sl.webp?v=2",
-          "en": "assets/products/rakagame/keyart-en.webp?v=2"
+          "sl": "assets/products/animata/keyart-sl.webp?v=1",
+          "en": "assets/products/animata/keyart-en.webp?v=1"
         },
         "tagline": {
-          "sl": "Štiri 3D svetovi, en topel salon.",
-          "en": "Four 3D worlds, one warm lounge."
+          "sl": "Živi šah na tvoj glas.",
+          "en": "Living chess, moved by your voice."
         },
         "about": {
           "sl": [
-            "RAKAGAME je 3D salon s štirimi klubskimi igrami: pikado na ruleti, klesani šah, biljard na mahagoniju in sončni golf. Vse igraš kar v brskalniku, na računalniku ali telefonu.",
-            "Igraš sam, proti računalniku ali s prijatelji. Napredek (stopnja, XP in zmage) se z RAXDEV Google prijavo shrani v oblak in te čaka na vseh napravah."
+            "V kraški jami stojita dve kamniti vojski. Rečeš »skakač na F3« in figura se odpravi na pot, vsaka s svojo hojo in svojim udarcem. Pravila so prava šahovska, boji pa takšni, kot bi figure oživele.",
+            "Glas prepoznava igra sama na tvoji napravi, v slovenščini in angleščini. Namesto glasu lahko vedno uporabiš dotik ali miško. V dvoje igrata na enem zaslonu, igra pa si zapomni oba glasova."
           ],
           "en": [
-            "RAKAGAME is a 3D lounge with four club games: roulette darts, carved chess, mahogany pool and sunny golf. Play right in your browser, on a computer or phone.",
-            "Play solo, against the computer or with friends. Your progress (level, XP and wins) is saved to the cloud with your RAXDEV Google sign-in and waits for you on every device."
+            "Two stone armies stand in a karst cave. Say “knight to F3” and the piece sets off, each with its own walk and its own strike. The rules are real chess, the fights look as if the pieces came alive.",
+            "The game recognises your voice on your own device, in English and Slovenian. Touch or mouse always works too. Two players share one screen and the game remembers both voices."
           ]
         },
         "features": [
           {
             "icon": "star",
             "t": {
-              "sl": "Pikado na ruleti",
-              "en": "Roulette darts"
+              "sl": "Igraj z glasom",
+              "en": "Play by voice"
             },
             "d": {
-              "sl": "Klasičen pikado na vrteči se tarči v slogu rulete.",
-              "en": "Classic darts on a spinning roulette-style board."
+              "sl": "Reci figuro in polje. Gumb spodaj desno glas vklopi ali izklopi, deluje tudi v menijih.",
+              "en": "Say the piece and the square. One button turns voice on or off, and it works in menus too."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Figure, ki se borijo",
+              "en": "Pieces that fight"
+            },
+            "d": {
+              "sl": "Konj skoči, kraljica udari s sulico, trdnjava zdrobi. Ob matu sledi napad na kralja.",
+              "en": "The knight leaps, the queen strikes with her spear, the rook crushes. Checkmate ends with an attack on the king."
             }
           },
           {
             "icon": "eye",
             "t": {
-              "sl": "Klesani 3D šah",
-              "en": "Carved 3D chess"
+              "sl": "Navadni in čarovniški šah",
+              "en": "Classic and wizard chess"
             },
             "d": {
-              "sl": "Šah z ročno oblikovanimi figurami v toplem 3D svetu.",
-              "en": "Chess with hand-shaped pieces in a warm 3D world."
+              "sl": "Navadni šteje za rejting. Čarovniški doda led, ščit, skok in menjavo, vsakega enkrat na partijo.",
+              "en": "Classic games count for your rating. Wizard chess adds ice, shield, leap and swap, each once per game."
             }
           },
           {
-            "icon": "deal",
+            "icon": "users",
             "t": {
-              "sl": "Biljard in nožni biljard",
-              "en": "Pool and foot pool"
+              "sl": "Dva igralca, en zaslon",
+              "en": "Two players, one screen"
             },
             "d": {
-              "sl": "Biljard s palico ali z nogo na mahagonijevi mizi.",
-              "en": "Pool with a cue or with your foot on a mahogany table."
+              "sl": "Mala šahovnica se obrne k tistemu, ki je na potezi. Za telefon, tablico ali TV.",
+              "en": "The mini board turns to the player to move. For a phone, tablet or TV."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Studio figur",
+              "en": "Piece studio"
+            },
+            "d": {
+              "sl": "Vsaka figura od blizu v 3D, z načrti, gibanjem in udarcem.",
+              "en": "Every piece up close in 3D, with blueprints, movement and strike."
             }
           },
           {
             "icon": "globe",
             "t": {
-              "sl": "Golf in nožni golf",
-              "en": "Golf and foot golf"
+              "sl": "En račun",
+              "en": "One account"
             },
             "d": {
-              "sl": "Sončna igrišča za golf s palico ali z žogo za nogomet.",
-              "en": "Sunny courses for golf with a club or with a football."
+              "sl": "Google prijava shrani napredek, RX in diamante na vseh napravah.",
+              "en": "Google sign-in saves your progress, RX and diamonds on every device."
             }
           }
         ],
         "facts": [
           {
             "k": {
-              "sl": "Vrsta",
-              "en": "Type"
-            },
-            "v": {
-              "sl": "3D zbirka iger",
-              "en": "3D game collection"
-            }
-          },
-          {
-            "k": {
-              "sl": "Igre",
-              "en": "Games"
-            },
-            "v": {
-              "sl": "Pikado · Šah · Biljard · Golf",
-              "en": "Darts · Chess · Pool · Golf"
-            }
-          },
-          {
-            "k": {
               "sl": "Naprave",
               "en": "Devices"
             },
             "v": {
-              "sl": "Računalnik · telefon",
-              "en": "Desktop · phone"
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
             }
           },
           {
             "k": {
-              "sl": "Račun",
-              "en": "Account"
+              "sl": "Jezika",
+              "en": "Languages"
             },
             "v": {
-              "sl": "RAXDEV Google prijava",
-              "en": "RAXDEV Google sign-in"
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0",
+              "en": "2.0"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/rakagame/back-sl.webp",
-              "en": "assets/products/rakagame/back-en.webp"
+              "sl": "assets/products/animata/d02-sl.webp?v=1",
+              "en": "assets/products/animata/d02-en.webp?v=1"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Vse štiri igre na računalniku in telefonu",
-              "en": "All four games on computer and phone"
+              "sl": "Skakač na F3, izgovorjen na glas",
+              "en": "Knight to C3, spoken aloud"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rakagame/g-darts.webp",
-              "en": "assets/products/rakagame/g-darts.webp"
+              "sl": "assets/products/animata/d03-sl.webp?v=1",
+              "en": "assets/products/animata/d03-en.webp?v=1"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Darts Wheel 3D: pikado na kolesu rulete",
-              "en": "Darts Wheel 3D: darts on a roulette wheel"
+              "sl": "Šah mat: napad na kralja",
+              "en": "Checkmate: the attack on the king"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rakagame/g-chess.webp",
-              "en": "assets/products/rakagame/g-chess.webp"
+              "sl": "assets/products/animata/d07-sl.webp?v=1",
+              "en": "assets/products/animata/d07-en.webp?v=1"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Magic Chess 3D",
-              "en": "Magic Chess 3D"
+              "sl": "Čarovniški šah z ledom, ščitom, skokom in menjavo",
+              "en": "Wizard chess with ice, shield, leap and swap"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rakagame/g-pool.webp",
-              "en": "assets/products/rakagame/g-pool.webp"
+              "sl": "assets/products/animata/d06-sl.webp?v=1",
+              "en": "assets/products/animata/d06-en.webp?v=1"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Biljard s palico na mahagonijevi mizi",
-              "en": "Cue pool on a mahogany table"
+              "sl": "Dva igralca na enem zaslonu",
+              "en": "Two players on one screen"
             }
           },
           {
             "src": {
-              "sl": "assets/products/rakagame/g-footgolf.webp",
-              "en": "assets/products/rakagame/g-footgolf.webp"
+              "sl": "assets/products/animata/d05-sl.webp?v=1",
+              "en": "assets/products/animata/d05-en.webp?v=1"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Foot Golf na sončnem igrišču",
-              "en": "Foot Golf on a sunny course"
+              "sl": "Kraljica v studiu figur",
+              "en": "The queen in the piece studio"
             }
           },
           {
             "src": {
-              "sl": "assets/screens/rakagame-m.webp",
-              "en": "assets/screens/rakagame-m.webp"
+              "sl": "assets/products/animata/d00-sl.webp?v=1",
+              "en": "assets/products/animata/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Glavna stran s tremi načini",
+              "en": "Home page with three modes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/d01-sl.webp?v=1",
+              "en": "assets/products/animata/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m01-sl.webp?v=1",
+              "en": "assets/products/animata/m01-en.webp?v=1"
             },
             "device": "mobile",
             "cap": {
-              "sl": "RAKAGAME na telefonu",
-              "en": "RAKAGAME on a phone"
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m02-sl.webp?v=1",
+              "en": "assets/products/animata/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Skakač na F3, izgovorjen na glas",
+              "en": "Knight to C3, spoken aloud"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m03-sl.webp?v=1",
+              "en": "assets/products/animata/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Šah mat: napad na kralja",
+              "en": "Checkmate: the attack on the king"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m04-sl.webp?v=1",
+              "en": "assets/products/animata/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Povzetek partije z dosežki",
+              "en": "Game summary with achievements"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m07-sl.webp?v=1",
+              "en": "assets/products/animata/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Čarovniški šah",
+              "en": "Wizard chess"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m06-sl.webp?v=1",
+              "en": "assets/products/animata/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dva igralca na enem telefonu",
+              "en": "Two players on one phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m05-sl.webp?v=1",
+              "en": "assets/products/animata/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kraljica v studiu figur",
+              "en": "The queen in the piece studio"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/animata/m00-sl.webp?v=1",
+              "en": "assets/products/animata/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Glavna stran",
+              "en": "Home page"
             }
           }
         ]
       },
       "box": {
         "back": {
-          "sl": "assets/products/rakagame/back-sl.webp",
-          "en": "assets/products/rakagame/back-en.webp"
+          "sl": "assets/products/animata/back-sl.webp",
+          "en": "assets/products/animata/back-en.webp"
         }
       }
     },

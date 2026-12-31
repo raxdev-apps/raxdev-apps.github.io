@@ -15,7 +15,7 @@
   // Izdelki: ime, povezava, kratek opis (SL/EN), ključne besede za priporočila.
   var P = {
     rxhq: { n: 'RXHQ', u: '/rxhq/', sl: 'mesto robotkov, ki dela tudi, ko te ni: šest materialov, Kovnica in RX za vse igre RAXDEV.', en: 'a robot city that works even while you’re away: six materials, a Mint, and RX for every RAXDEV game.' },
-    rakagame: { n: 'RAKAGAME', u: '/rakagame/', sl: 'štiri 3D igre v enem salonu: pikado na ruleti, šah, biljard in golf.', en: 'four 3D games in one lounge: roulette darts, chess, pool and golf.' },
+    rakagame: { n: 'Animata', u: '/animata/', sl: 'živi 3D šah: kamnite figure v jami premikaš z glasom ali dotikom.', en: 'living 3D chess: move stone pieces in a cave with your voice or a tap.' },
     casino: { n: 'Casino Tycoon', u: '/casino-tycoon/', sl: 'gradiš igralniški imperij od treh avtomatov do resorta v Las Vegasu.', en: 'build a casino empire from three slot machines to a Las Vegas resort.' },
     game11: { n: 'Game11v1', u: '/game11v1/', sl: 'enajst sproščujočih iger v enem paketu: križanka, sudoku, kača, pasjansa, puzzle in druge, vse z enakimi kontrolami.', en: 'eleven relaxing games in one pack: crossword, sudoku, snake, solitaire, puzzles and more, all with the same controls.' },
     ratescape: { n: 'Ratescape', u: '/ratescape/', sl: 'družabna igra o denarju za družine in šole.', en: 'the board game about money for families and schools.' },
@@ -32,7 +32,7 @@
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
-  var CAT_ID = { rxhq: 'rxhq', rakagame: 'rakagame', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
   var CAT = {};
   try {
     fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -192,7 +192,7 @@
       return l === 'sl' ? 'Recovr (regeneracija po treningu z obroki po meri) je v pripravi in pride kmalu. Do takrat te morda zanima ' + link('chefdice', l) + ' za hitre recepte.' : 'Recovr (post-workout recovery with custom meals) is in the works and coming soon. Meanwhile you might like ' + link('chefdice', l) + ' for quick recipes.';
     }],
     [/(smesn\w*|zabav\w*|hec\w*|funny|fun app|stranisc\w*|toilet)/, function (l) { return (l === 'sl' ? 'Za smeh: ' : 'For a laugh: ') + link('looloot', l) + ' — ' + P.looloot[l]; }],
-    [/(sah\w*|biljard\w*|pikado|golf\w*|chess|pool|billiard\w*|darts)/, function (l) { return (l === 'sl' ? 'To je v ' : 'That is in ') + link('rakagame', l) + ': ' + P.rakagame[l]; }],
+    [/(sah|saha|sahovsk\w*|sahir\w*|chess)/, function (l) { return (l === 'sl' ? 'To je v ' : 'That is in ') + link('rakagame', l) + ': ' + P.rakagame[l]; }],
     [/(puzz?l\w*|sestavljank\w*|jigsaw\w*|krizank\w*|crossword\w*|sudoku|pasjans\w*|solitaire|osmerosmerk\w*)/, function (l) { return (l === 'sl' ? 'To je v ' : 'That is in ') + link('game11', l) + ': ' + P.game11[l]; }],
     [/(igralnic\w*|casino|tycoon|imperij\w*|empire)/, function (l) { return link('casino', l) + ': ' + P.casino[l]; }],
 
@@ -231,7 +231,7 @@
     [/daily ?fold|red ?ticket/, 'dailyfold'], [/goal ?compound/, 'goalcompound'], [/edge ?1 ?x ?2/, 'edge1x2'],
     [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
     [/ratescape academy|academy/, 'academy'], [/ratescape/, 'ratescape'], [/life ?path|life simulator/, 'lifepath'],
-    [/raka ?game/, 'rakagame'], [/game ?11 ?v ?1|game ?11|enajst iger|paket iger|11 ?v ?1|puzzle ?studio|puzzlestudio/, 'game11'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
+    [/animata|raka ?game/, 'rakagame'], [/game ?11 ?v ?1|game ?11|enajst iger|paket iger|11 ?v ?1|puzzle ?studio|puzzlestudio/, 'game11'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
   ];
 
   function reply(text, lang) {

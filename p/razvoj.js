@@ -2,7 +2,7 @@
 (function(){
 if(window.raxRz)return;
 const SB='https://aruqrtbptaypfivhpoxe.supabase.co',K='sb_publishable_QbsHqY8PkpiXXwkLOk9oWg_0AsbT1Gp',TK='sb-aruqrtbptaypfivhpoxe-auth-token';
-const N={rxhq:'RXHQ','casino-tycoon':'Casino Tycoon',ratescape:'Ratescape',avtoplac:'Avtoplac',welcomi360:'Welcomi360',chefdice:'ChefDice',sproxi:'Sproxi','life-path':'Life Path',predracun:'Predračun v minuti',dailyfold:'DailyFold',game11v1:'Game11v1',kolaps:'Kolaps SI',rakagame:'RAKAGAME',cutreceipt:'CutReceipt','cleanscan-studio':'CleanScan',breath:'Breath','ratescape-academy':'Ratescape Academy',goalcompound:'GoalCompound',edge1x2:'Edge 1X2',looloot:'LooLoot','mavricni-prijatelji':'Mavrični prijatelji'};
+const N={rxhq:'RXHQ','casino-tycoon':'Casino Tycoon',ratescape:'Ratescape',avtoplac:'Avtoplac',welcomi360:'Welcomi360',chefdice:'ChefDice',sproxi:'Sproxi','life-path':'Life Path',predracun:'Predračun v minuti',dailyfold:'DailyFold',game11v1:'Game11v1',kolaps:'Kolaps SI',animata:'Animata',cutreceipt:'CutReceipt','cleanscan-studio':'CleanScan',breath:'Breath','ratescape-academy':'Ratescape Academy',goalcompound:'GoalCompound',edge1x2:'Edge 1X2',looloot:'LooLoot','mavricni-prijatelji':'Mavrični prijatelji'};
 const F=[['nadgrajen','Nadgrajen'],['povezan','Povezan na RX'],['slog','Nov slog'],['preizkusen','Preizkušen']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ses=()=>{try{const j=JSON.parse(localStorage.getItem(TK)),q=j&&(j.currentSession||j);return q&&q.access_token?q:null}catch(e){return null}};
