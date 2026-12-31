@@ -388,6 +388,8 @@
   function reward(app, key, round) { return trade(function () { return call('rpc/rx_reward', { p_app: app, p_key: key, p_round: round || null }); }); }
   /* Povabljeni prijatelji: stanje in v istem koraku nova denarnica, ko strežnik izplača diamante. */
   function invites(device, seen) { return trade(function () { return call('rpc/rx_povabi_stanje', { p_naprava: device || null }); }, seen); }
+  /* Ime igralca za vse igre: prvič brezplačno, zamenjava stane cost diamantov. done dobi cel odgovor strežnika. */
+  function name(value, cost, done) { return trade(function () { return call('rpc/rx_ime', { p_ime: value, p_cena: cost || null }); }, done); }
   /* Po dodatku za testerje denarnica prevzame stanje s strežnika. */
   function tester() { return trade(function () { return call('rpc/rx_tester', {}); }); }
   function spend(app, item, ref, check) { return trade(function () { return call('rpc/rx_spend', { p_app: app, p_item: item, p_ref: ref, p_check: !!check }); }); }
@@ -505,7 +507,7 @@
   window.addEventListener('storage', function (e) { if (e.key === TOKEN) changed(); });
 
   Object.assign(window.RXShop, {
-    invites: invites, tester: tester,
+    invites: invites, tester: tester, name: name,
     gemsToRx: gemsToRx, mrxInfo: mrxInfo, mrxToRx: mrxToRx, app: app, wallet: wallet, ready: ready, balance: balance, signedIn: function () { return !!session(); }, uid: function () { return (session() || {}).uid || null; },
     ref: function () { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); },
     earnRx: function (n) { if (ready() && n > 0) bridge.addDelta({ rxCoins: Math.floor(n) }); },
