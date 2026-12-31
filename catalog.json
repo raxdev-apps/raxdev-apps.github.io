@@ -6278,19 +6278,19 @@
         "en": "Pick a game and enjoy. All games share the same buttons, large letters and levels from easy to hard. Play in the browser on phone, tablet or computer."
       },
       "screens": {
-        "desktop": "assets/screens/game11v1.webp?v=2",
-        "mobile": "assets/screens/game11v1-m.webp?v=2"
+        "desktop": "assets/screens/game11v1.webp?v=4",
+        "mobile": "assets/screens/game11v1-m.webp?v=4"
       },
       "accent": "#2FBF5B",
       "tint": "#0C1A12",
       "cover": {
-        "sl": "assets/products/game11v1/keyart-sl.webp?v=2",
-        "en": "assets/products/game11v1/keyart-en.webp?v=2"
+        "sl": "assets/products/game11v1/keyart-sl.webp?v=4",
+        "en": "assets/products/game11v1/keyart-en.webp?v=4"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/game11v1/keyart-sl.webp?v=2",
-          "en": "assets/products/game11v1/keyart-en.webp?v=2"
+          "sl": "assets/products/game11v1/keyart-sl.webp?v=4",
+          "en": "assets/products/game11v1/keyart-en.webp?v=4"
         },
         "tagline": {
           "sl": "Enajst iger, en paket.",
@@ -6421,8 +6421,8 @@
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/game11v1/d1-sl.webp?v=2",
-              "en": "assets/products/game11v1/d1-en.webp?v=2"
+              "sl": "assets/products/game11v1/d1-sl.webp?v=4",
+              "en": "assets/products/game11v1/d1-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6432,8 +6432,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d2-sl.webp?v=2",
-              "en": "assets/products/game11v1/d2-en.webp?v=2"
+              "sl": "assets/products/game11v1/d2-sl.webp?v=4",
+              "en": "assets/products/game11v1/d2-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6443,8 +6443,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d3-sl.webp?v=2",
-              "en": "assets/products/game11v1/d3-en.webp?v=2"
+              "sl": "assets/products/game11v1/d3-sl.webp?v=4",
+              "en": "assets/products/game11v1/d3-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6454,8 +6454,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d4-sl.webp?v=2",
-              "en": "assets/products/game11v1/d4-en.webp?v=2"
+              "sl": "assets/products/game11v1/d4-sl.webp?v=4",
+              "en": "assets/products/game11v1/d4-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6465,8 +6465,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d5-sl.webp?v=2",
-              "en": "assets/products/game11v1/d5-en.webp?v=2"
+              "sl": "assets/products/game11v1/d5-sl.webp?v=4",
+              "en": "assets/products/game11v1/d5-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6476,8 +6476,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d6-sl.webp?v=2",
-              "en": "assets/products/game11v1/d6-en.webp?v=2"
+              "sl": "assets/products/game11v1/d6-sl.webp?v=4",
+              "en": "assets/products/game11v1/d6-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -6487,8 +6487,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m1-sl.webp?v=2",
-              "en": "assets/products/game11v1/m1-en.webp?v=2"
+              "sl": "assets/products/game11v1/m1-sl.webp?v=4",
+              "en": "assets/products/game11v1/m1-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6498,8 +6498,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m2-sl.webp?v=2",
-              "en": "assets/products/game11v1/m2-en.webp?v=2"
+              "sl": "assets/products/game11v1/m2-sl.webp?v=4",
+              "en": "assets/products/game11v1/m2-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6509,8 +6509,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m3-sl.webp?v=2",
-              "en": "assets/products/game11v1/m3-en.webp?v=2"
+              "sl": "assets/products/game11v1/m3-sl.webp?v=4",
+              "en": "assets/products/game11v1/m3-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6520,8 +6520,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m4-sl.webp?v=2",
-              "en": "assets/products/game11v1/m4-en.webp?v=2"
+              "sl": "assets/products/game11v1/m4-sl.webp?v=4",
+              "en": "assets/products/game11v1/m4-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6531,8 +6531,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m5-sl.webp?v=2",
-              "en": "assets/products/game11v1/m5-en.webp?v=2"
+              "sl": "assets/products/game11v1/m5-sl.webp?v=4",
+              "en": "assets/products/game11v1/m5-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6542,8 +6542,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m6-sl.webp?v=2",
-              "en": "assets/products/game11v1/m6-en.webp?v=2"
+              "sl": "assets/products/game11v1/m6-sl.webp?v=4",
+              "en": "assets/products/game11v1/m6-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6553,8 +6553,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m7-sl.webp?v=2",
-              "en": "assets/products/game11v1/m7-en.webp?v=2"
+              "sl": "assets/products/game11v1/m7-sl.webp?v=4",
+              "en": "assets/products/game11v1/m7-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6564,8 +6564,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m8-sl.webp?v=2",
-              "en": "assets/products/game11v1/m8-en.webp?v=2"
+              "sl": "assets/products/game11v1/m8-sl.webp?v=4",
+              "en": "assets/products/game11v1/m8-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6575,8 +6575,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m9-sl.webp?v=2",
-              "en": "assets/products/game11v1/m9-en.webp?v=2"
+              "sl": "assets/products/game11v1/m9-sl.webp?v=4",
+              "en": "assets/products/game11v1/m9-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6586,8 +6586,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m10-sl.webp?v=2",
-              "en": "assets/products/game11v1/m10-en.webp?v=2"
+              "sl": "assets/products/game11v1/m10-sl.webp?v=4",
+              "en": "assets/products/game11v1/m10-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6597,8 +6597,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m11-sl.webp?v=2",
-              "en": "assets/products/game11v1/m11-en.webp?v=2"
+              "sl": "assets/products/game11v1/m11-sl.webp?v=4",
+              "en": "assets/products/game11v1/m11-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -6611,8 +6611,8 @@
       "icon": "assets/icons/apps/game11v1.png",
       "box": {
         "back": {
-          "sl": "assets/products/game11v1/back-sl.webp?v=3",
-          "en": "assets/products/game11v1/back-en.webp?v=3"
+          "sl": "assets/products/game11v1/back-sl.webp?v=4",
+          "en": "assets/products/game11v1/back-en.webp?v=4"
         }
       }
     },
