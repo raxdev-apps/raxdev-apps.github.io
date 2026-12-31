@@ -1703,17 +1703,17 @@
       "path": "/ratescape/",
       "added": "2026-11-01",
       "desc": {
-        "sl": "Družabna igra o denarju za družine in šole – na telefonu, tablici ali računalniku.",
-        "en": "The board game about money for families and schools – on a phone, tablet or computer."
+        "sl": "Družabna igra o denarju za družine in šole, zdaj v 3D: les, usnje in štiri plišaste miške.",
+        "en": "The board game about money for families and schools, now in 3D: wood, leather and four plush mice."
       },
       "screens": {
-        "desktop": "assets/screens/ratescape.webp",
-        "mobile": "assets/screens/ratescape-m.webp"
+        "desktop": "assets/screens/ratescape.webp?v=3",
+        "mobile": "assets/screens/ratescape-m.webp?v=3"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/ratescape/keyart-sl.webp",
-          "en": "assets/products/ratescape/keyart-en.webp"
+          "sl": "assets/products/ratescape/keyart-sl.webp?v=3",
+          "en": "assets/products/ratescape/keyart-en.webp?v=3"
         },
         "tagline": {
           "sl": "Od plače do svobode.",
@@ -1721,35 +1721,46 @@
         },
         "about": {
           "sl": [
-            "Ratescape je družabna igra o denarju za 1–4 igralce od 10. leta naprej. Začnete s službo, plačo in stroški. Vlagate v stanovanja, podjetja, delnice in lastne projekte, ki vam vsak mesec prinašajo denar, in spoznate, kaj vam denar jemlje.",
-            "Ko pasivni dohodek dvakrat zapored pokrije vse stroške, pobegnete v Krog svobode in se v izbranem vozilu odpeljete proti svojim sanjam. Po vsaki potezi vidite, kam teče vaš denar, vsaka karta pa ima kratko lekcijo, zato se osnov finančne pismenosti naučite kar med igro."
+            "Ratescape je družabna igra o denarju za 1–4 igralce od 10. leta naprej. Začneš s službo, plačo in stroški. Vlagaš v stanovanja, podjetja, delnice in svoje projekte, ki ti vsak mesec prinašajo denar, in spoznaš, kaj ti denar jemlje.",
+            "Ko pasivni dohodek dvakrat zapored pokrije vse stroške, tvoja miška pobegne v Krog svobode in se v izbranem vozilu odpelje proti sanjam. Po vsaki potezi vidiš, kam teče denar, vsaka karta pa ima kratko lekcijo."
           ],
           "en": [
             "Ratescape is a board game about money for 1–4 players aged 10 and up. You start with a job, a salary and expenses. You invest in homes, businesses, shares and your own projects that pay you every month, and you learn what takes your money away.",
-            "Once your passive income covers all your expenses on two paydays in a row, you escape to the Freedom Ring and drive off towards your dream in the vehicle you picked. After every move you see where your money goes, and every card carries a short lesson, so you pick up the basics of financial literacy while you play."
+            "Once your passive income covers all your expenses on two paydays in a row, your mouse escapes to the Freedom Ring and drives off towards its dream in the vehicle you picked. After every move you see where the money goes, and every card carries a short lesson."
           ]
         },
         "features": [
           {
             "icon": "users",
             "t": {
-              "sl": "Sami ali v družbi",
+              "sl": "Sam ali v družbi",
               "en": "Solo or with friends"
             },
             "d": {
-              "sl": "Igrajte sami, proti računalniku ali z 2–4 igralci na eni napravi. Igra na spletu je v pripravi.",
+              "sl": "Igraj sam, proti računalniku ali z 2–4 igralci na eni napravi. Igra na spletu je v pripravi.",
               "en": "Play solo, against the computer or with 2–4 players on one device. Online play is in the works."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Miške, ki jih vzljubiš",
+              "en": "Mice you will love"
+            },
+            "d": {
+              "sl": "Rubi, Oli, Meta in Luna so toliko bolj vesele, kolikor boljši je tvoj denarni tok. V garaži jih čaka šest vozil.",
+              "en": "Rubi, Oli, Meta and Luna get happier the better your cash flow is. Six vehicles wait in the garage."
             }
           },
           {
             "icon": "flow",
             "t": {
-              "sl": "Vidite, kam teče denar",
+              "sl": "Vidiš, kam teče denar",
               "en": "See where the money goes"
             },
             "d": {
-              "sl": "Pladenj z gotovino, izkaz prihodkov, bilanca in merilnik pobega po vsaki potezi.",
-              "en": "Cash tray, income statement, balance sheet and the escape meter after every move."
+              "sl": "Povzetek po vsaki potezi, graf, izkaz prihodkov, bilanca in pot do svobode.",
+              "en": "A summary after every move, a chart, an income statement, a balance sheet and the path to freedom."
             }
           },
           {
@@ -1759,30 +1770,19 @@
               "en": "Four kinds of investment"
             },
             "d": {
-              "sl": "Nepremičnine, podjetja, delnice in lastni projekti. Gospodarska ura z razcvetom in zlomom ter Trener ob vsaki odločitvi.",
-              "en": "Property, businesses, shares and your own projects. An economy clock with booms and crashes, and a coach at every decision."
-            }
-          },
-          {
-            "icon": "job",
-            "t": {
-              "sl": "Sedem poklicev, svoje sanje",
-              "en": "Seven jobs, your own dream"
-            },
-            "d": {
-              "sl": "Od dostavljavca do arhitektke, vsak z drugačno plačo. Vaša miška je toliko bolj vesela, kolikor boljši je vaš denarni tok.",
-              "en": "From delivery rider to architect, each with its own salary. Your mouse gets happier the better your cash flow is."
+              "sl": "Nepremičnine, podjetja, delnice in lastni projekti. Gospodarstvo gre skozi razcvet in zlom, Trener pomaga pri odločitvi.",
+              "en": "Property, businesses, shares and your own projects. The economy booms and crashes, and a coach helps you decide."
             }
           },
           {
             "icon": "eye",
             "t": {
-              "sl": "Sedem tabel",
-              "en": "Seven boards"
+              "sl": "Sedem 3D tabel",
+              "en": "Seven 3D boards"
             },
             "d": {
-              "sl": "Okrogle in kvadratne table v lesu, zlatu in kremi. Vsako lahko povečate in premikate.",
-              "en": "Round and square boards in wood, gold and cream. You can zoom and move every one of them."
+              "sl": "Pet okroglih in dve kvadratni, v lesu, zlatu in kremi. Zavrti jih, povečaj in tapni polje za razlago.",
+              "en": "Five round and two square ones in wood, gold and cream. Turn them, zoom in and tap a space to learn what it does."
             }
           },
           {
@@ -1792,8 +1792,8 @@
               "en": "For schools, in four languages"
             },
             "d": {
-              "sl": "Album 27 kartic znanja, tri ravni, kratka igra, projektor in učni načrt za 16 ur. Slovenščina, angleščina, nemščina, hrvaščina.",
-              "en": "A 27-card knowledge album, three levels, a short game, projector mode and a 16-lesson plan. Slovenian, English, German, Croatian."
+              "sl": "Album 27 kartic znanja, tri ravni, kratka igra, projektor z glasovanjem in učni načrt za 16 ur.",
+              "en": "A 27-card knowledge album, three levels, a short game, projector mode with voting and a 16-lesson plan."
             }
           }
         ],
@@ -1852,19 +1852,30 @@
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/ratescape/d01-sl.webp",
-              "en": "assets/products/ratescape/d01-en.webp"
+              "sl": "assets/products/ratescape/d00-sl.webp?v=3",
+              "en": "assets/products/ratescape/d00-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Na mizi ali na zaslonu: škatla in igra na vseh napravah",
-              "en": "On the table or on screen: the box and the game on every device"
+              "sl": "Tabla iz pravega lesa, karte in kocki",
+              "en": "A board of real wood, cards and dice"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/d02-sl.webp",
-              "en": "assets/products/ratescape/d02-en.webp"
+              "sl": "assets/products/ratescape/d01-sl.webp?v=3",
+              "en": "assets/products/ratescape/d01-en.webp?v=3"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Vsak posel ti Trener razloži v enem stavku",
+              "en": "The coach explains every deal in one sentence"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d02-sl.webp?v=3",
+              "en": "assets/products/ratescape/d02-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
@@ -1874,107 +1885,140 @@
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/d03-sl.webp",
-              "en": "assets/products/ratescape/d03-en.webp"
+              "sl": "assets/products/ratescape/d03-sl.webp?v=3",
+              "en": "assets/products/ratescape/d03-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Začetni zaslon na računalniku",
-              "en": "Start screen on a computer"
+              "sl": "Moj denar: kam teče in koliko ti ostane",
+              "en": "My money: where it flows and what you keep"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/d04-sl.webp",
-              "en": "assets/products/ratescape/d04-en.webp"
+              "sl": "assets/products/ratescape/d04-sl.webp?v=3",
+              "en": "assets/products/ratescape/d04-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Tabla in igralna podloga na tablici",
-              "en": "Board and money mat on a tablet"
+              "sl": "Kvadratna tabla Mesec",
+              "en": "The square Month board"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/d05-sl.webp",
-              "en": "assets/products/ratescape/d05-en.webp"
+              "sl": "assets/products/ratescape/d05-sl.webp?v=3",
+              "en": "assets/products/ratescape/d05-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Karta podjetja: vodite sami ali najmete vodjo",
-              "en": "Business card: run it yourself or hire a manager"
+              "sl": "Projektor: razred glasuje o odločitvi",
+              "en": "Projector mode: the class votes"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/d06-sl.webp",
-              "en": "assets/products/ratescape/d06-en.webp"
+              "sl": "assets/products/ratescape/d06-sl.webp?v=3",
+              "en": "assets/products/ratescape/d06-en.webp?v=3"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Projektorski način: razred glasuje o odločitvi",
-              "en": "Projector mode: the class votes on the decision"
+              "sl": "Temna tema",
+              "en": "Dark theme"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m01-sl.webp",
-              "en": "assets/products/ratescape/m01-en.webp"
+              "sl": "assets/products/ratescape/d07-sl.webp?v=3",
+              "en": "assets/products/ratescape/d07-en.webp?v=3"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m00-sl.webp?v=3",
+              "en": "assets/products/ratescape/m00-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Začetni zaslon na telefonu",
-              "en": "Start screen on a phone"
+              "sl": "Izberi svojo miško",
+              "en": "Pick your mouse"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m02-sl.webp",
-              "en": "assets/products/ratescape/m02-en.webp"
+              "sl": "assets/products/ratescape/m01-sl.webp?v=3",
+              "en": "assets/products/ratescape/m01-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Odločitev o naložbi s Trenerjem in lekcijo",
-              "en": "An investment decision with the coach and a lesson"
+              "sl": "Vrzi kocki in pojdi po tabli",
+              "en": "Roll the dice and move"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m03-sl.webp",
-              "en": "assets/products/ratescape/m03-en.webp"
+              "sl": "assets/products/ratescape/m02-sl.webp?v=3",
+              "en": "assets/products/ratescape/m02-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Pladenj, merilnik pobega in tok denarja",
-              "en": "Cash tray, escape meter and money flow"
+              "sl": "Kupiš ali preskočiš?",
+              "en": "Buy or pass?"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m04-sl.webp",
-              "en": "assets/products/ratescape/m04-en.webp"
+              "sl": "assets/products/ratescape/m03-sl.webp?v=3",
+              "en": "assets/products/ratescape/m03-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Pobeg v Krog svobode z izbranim vozilom",
-              "en": "Escape to the Freedom Ring in your vehicle"
+              "sl": "Moj denar: tok, graf in bilanca",
+              "en": "My money: flow, chart and balance"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m05-sl.webp",
-              "en": "assets/products/ratescape/m05-en.webp"
+              "sl": "assets/products/ratescape/m04-sl.webp?v=3",
+              "en": "assets/products/ratescape/m04-en.webp?v=3"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pobeg v Krog svobode z avtom",
+              "en": "Out to the Freedom Ring by car"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m05-sl.webp?v=3",
+              "en": "assets/products/ratescape/m05-en.webp?v=3"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Garaža s šestimi vozili",
+              "en": "A garage with six vehicles"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m06-sl.webp?v=3",
+              "en": "assets/products/ratescape/m06-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
               "sl": "Album znanja s 27 karticami",
-              "en": "Knowledge album with 27 cards"
+              "en": "A knowledge album with 27 cards"
             }
           },
           {
             "src": {
-              "sl": "assets/products/ratescape/m06-sl.webp",
-              "en": "assets/products/ratescape/m06-en.webp"
+              "sl": "assets/products/ratescape/m07-sl.webp?v=3",
+              "en": "assets/products/ratescape/m07-en.webp?v=3"
             },
             "device": "mobile",
             "cap": {
@@ -1987,17 +2031,11 @@
       "accent": "#3DCB8F",
       "tint": "#12241B",
       "cover": {
-        "sl": "assets/products/ratescape/keyart-sl.webp",
-        "en": "assets/products/ratescape/keyart-en.webp"
+        "sl": "assets/products/ratescape/keyart-sl.webp?v=3",
+        "en": "assets/products/ratescape/keyart-en.webp?v=3"
       },
-      "version": "2.0.0",
-      "icon": "assets/icons/apps/ratescape.png",
-      "box": {
-        "back": {
-          "sl": "assets/products/ratescape/back-sl.webp",
-          "en": "assets/products/ratescape/back-en.webp"
-        }
-      }
+      "version": "3.0.0",
+      "icon": "assets/icons/apps/ratescape.png?v=3"
     },
     {
       "id": "ratescape-academy",
