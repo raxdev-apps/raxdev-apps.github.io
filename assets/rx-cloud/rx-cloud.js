@@ -289,14 +289,19 @@
   }
 
   /* ---------- Povabi prijatelja ----------
-     Povezava https://raxdevlab.com/[igra]/?p=KODA velja v vsaki igri: kodo shranimo za 30 dni (prva povezava velja), ob prvi prijavi jo sprejme strežnik.
+     Povezava https://raxdevlab.com/[igra]/?ime (ali starejša ?p=KODA) velja v vsaki igri: kodo shranimo za 30 dni (prva povezava velja), ob prvi prijavi jo sprejme strežnik.
      Diamante izplača samo strežnik (rx_povabi_*). Okna so v p/portal2.js. */
-  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '';
+  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '', slug = '', NO_NAME = /^(test|debug|dev|reset|admin|apps?|lang|theme|tema|jezik|code|error|state|ref|gate|prehod|anim|wow|demo|new|novo|portal|raxdev|raxdevlab|install|source|utm|info|login|prijava|mute|live|beta|sandbox|preview|embed|full|start|play)$/i;
+  function cleanSlug() { if (!slug) return; try { var u = new URL(location.href); u.searchParams.delete(slug); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* naslov ostane */ } slug = ''; }
   function invite() { try { var o = JSON.parse(ls(VK)); return o && o.k && Date.now() - o.at < 2592e6 ? o : null; } catch (e) { return null; } }
   (function () {
     try {
-      var u = new URL(location.href), k = (u.searchParams.get('p') || '').toUpperCase(); if (!/^[2-9A-HJKMNP-Z]{7}$/.test(k)) return;
-      u.searchParams.delete('p'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      var u = new URL(location.href), k = (u.searchParams.get('p') || '').toUpperCase();
+      if (/^[2-9A-HJKMNP-Z]{7}$/.test(k)) { u.searchParams.delete('p'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+      else {   // ?ime brez vrednosti; iz naslova ga umaknemo šele, ko strežnik potrdi, da je to povabilo
+        var q = /^\?([a-z][a-z0-9]{2,23})(?:=?(?:&|$))/i.exec(u.search); if (!q || NO_NAME.test(q[1])) return;
+        k = '@' + q[1].toLowerCase(); slug = q[1];
+      }
       var o = invite(); if (!o) o = { k: k, at: Date.now() }; if (o.k === k) o.show = 1; ls(VK, JSON.stringify(o));
     } catch (e) { /* brez shrambe */ }
   })();
@@ -305,13 +310,13 @@
     var o = invite(); if (!o || !o.show || user || ls(TOKEN_KEY) || NO_OFFER[opt.app]) return; delete o.show; ls(VK, JSON.stringify(o));
     fetch(SB_URL + '/rest/v1/rpc/rx_povabi_kdo', { method: 'POST', headers: { apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_koda: o.k }) }).then(function (r) { if (!r.ok) throw new Error('kdo ' + r.status); return r.json(); }).then(function (d) {
       if (!d) { ls(VK, null); return; }
-      guestInfo = d; if (window.raxP2) window.raxP2('vabi'); else openPortal(null, null, 'vabi');
+      cleanSlug(); guestInfo = d; if (window.raxP2) window.raxP2('vabi'); else openPortal(null, null, 'vabi');
     }).catch(function (e) { o.show = 1; ls(VK, JSON.stringify(o)); note('vabilo ' + ((e && e.message) || e)); });
   }
   function acceptInvite() {
     var o = invite(); if (!user || !o) return; var id = user.id, sl = L === T.sl;
     sb().then(function (c) { return c.rpc('rx_povabi_sprejmi', { p_koda: o.k, p_naprava: deviceId() }); }).then(function (r) {
-      if (r.error) throw r.error; var d = r.data || {}; ls(VK, null); note('vabilo ' + d.status); if (!user || user.id !== id) return;
+      if (r.error) throw r.error; var d = r.data || {}; ls(VK, null); note('vabilo ' + d.status); if (d.status !== 'neznana') cleanSlug(); if (!user || user.id !== id) return;
       if (d.status === 'sprejeto') ls('rx_vabilo_min', id);
       inviteMsg = d.status === 'sprejeto' ? (sl ? (d.ime ? 'Zdaj si v ekipi: ' + d.ime : 'Zdaj si v ekipi svojega prijatelja') : (d.ime ? 'You’re now in ' + d.ime + '’s team' : 'You’re now in your friend’s team'))
         : d.status === 'star' ? (sl ? 'Ta račun že imaš. Povabilo velja za nove igralce.' : 'You already have this account. Invites are for new players.')

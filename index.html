@@ -1520,7 +1520,7 @@ s.textContent=E+'{background:'+RXI+' center/100% 100% no-repeat!important;box-sh
 document.addEventListener('rx:lang',()=>setTimeout(mark));let first=false,hooked=false,cloudP=null;const ime=u=>{const m=u&&u.user_metadata||{};return String(m.full_name||m.name||(u&&u.email||'').split('@')[0]).split(' ')[0]};
 // skupna knjižnica RXCloud (ista seja kot v igrah); obiskovalcu brez prijave se naloži šele, ko jo potrebuje
 function cloud(){return cloudP||(cloudP=(window.RXCloud?Promise.resolve():load('/assets/rx-cloud/rx-cloud.js')).then(()=>{RXCloud.onChange(x=>{demo=x.user||null;mark();document.dispatchEvent(new CustomEvent('rx:auth',{detail:{user:demo}}))});RXCloud.init({app:'raxdev-home',hubOnly:true,theme:()=>document.documentElement.dataset.theme==='light'?'light':'dark',lang:()=>document.documentElement.lang||'sl'})}).catch(e=>{cloudP=null;throw e}))}
-window.raxCloud=cloud;if(/[?&]p=[2-9a-hj-km-np-z]{7}(&|$)/i.test(location.search))cloud().catch(()=>{});
+window.raxCloud=cloud;if(/[?&]p=[2-9a-hj-km-np-z]{7}(&|$)|^\?[a-z][a-z0-9]{2,23}=?(&|$)/i.test(location.search))cloud().catch(()=>{});
 function hook(){if(hooked||!window.RXPortal)return;hooked=true;const P=window.RXPortal,o=P.open;P.open=x=>{op=true;coin();const c=x.onClose;x.onClose=()=>{op=false;coin();c&&c()};const v=o.call(P,x);dress(first);first=false;return v}}
 {const q=new URLSearchParams(location.search),back=q.has('code')||q.has('error')||q.has('error_description');let tok=null;try{tok=localStorage.getItem('sb-aruqrtbptaypfivhpoxe-auth-token')}catch(e){}
  if(back||tok)cloud().catch(()=>{});
@@ -2257,7 +2257,7 @@ html[data-ik] #gate .chips{gap:8px 24px;flex-wrap:wrap;margin-top:22px;font-size
 
 </style><script>window.raxP2Live=true;(function(){let P=null;const api=()=>window.RAXDEV_POCKET_OS,stub={open:t=>need().then(()=>api().open(t)).catch(()=>{})};
 const need=()=>P||(P=new Promise((ok,no)=>{window.__RAXDEV_POCKET_BASE__=location.origin+'/';const s=document.createElement('script');s.src='p/pocket.js';s.onload=ok;s.onerror=()=>{P=null;s.remove();no(new Error('pocket'))};document.head.append(s)}));window.RAXDEV_POCKET_OS=stub})();</script><script>(function(){let P=null,old=false;const R=document.documentElement,LV=!!window.raxP2Live,TK='sb-aruqrtbptaypfivhpoxe-auth-token';
-const load=()=>P||(P=new Promise((ok,no)=>{const s=document.createElement('script');s.src='p/portal2.js?v=71599a4fe';s.onload=ok;s.onerror=()=>{P=null;s.remove();no()};document.head.append(s)}));
+const load=()=>P||(P=new Promise((ok,no)=>{const s=document.createElement('script');s.src='p/portal2.js?v=45ad6280e';s.onload=ok;s.onerror=()=>{P=null;s.remove();no()};document.head.append(s)}));
 const glow=v=>document.querySelectorAll('#top .rxp').forEach(b=>{b.classList.toggle('g',v);b.classList.toggle('in',v);b.style.setProperty('--r',(v?180:0)+'deg')});
 const old_=()=>{old=true;const b=document.querySelector('#top .rxp');LV||glow(false);b&&b.click();old=false};
 const go=async tab=>{const B=document.querySelectorAll('.rxp');B.forEach(b=>b.setAttribute('aria-busy','true'));try{await load();raxPortal2.open(tab,{user:LV?null:glow,close:v=>LV&&glow(v),page:id=>{if(location.hash==='#izdelek-'+id)history.replaceState(null,'','#');location.hash='izdelek-'+id},old:old_});requestAnimationFrame(()=>glow(true));if(LV)raxCloud().then(()=>raxPortal2.sync()).catch(()=>{})}catch(e){if(LV)old_()}finally{B.forEach(b=>b.removeAttribute('aria-busy'))}};
