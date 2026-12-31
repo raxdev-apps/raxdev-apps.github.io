@@ -5813,7 +5813,7 @@
       "category": "zabava",
       "type": "game",
       "status": "live",
-      "version": "1.0",
+      "version": "1.1",
       "path": "https://raxdevlab.com/game11v1/",
       "added": "2026-12-29",
       "new": true,
@@ -5826,19 +5826,19 @@
         "en": "Pick a game and enjoy. All games share the same buttons, large letters and four levels. Play in the browser on phone, tablet or computer."
       },
       "screens": {
-        "desktop": "assets/screens/game11v1.webp?v=1",
-        "mobile": "assets/screens/game11v1-m.webp?v=1"
+        "desktop": "assets/screens/game11v1.webp?v=2",
+        "mobile": "assets/screens/game11v1-m.webp?v=2"
       },
-      "accent": "#8B6CF0",
-      "tint": "#1B1440",
+      "accent": "#2FBF5B",
+      "tint": "#0C1A12",
       "cover": {
-        "sl": "assets/products/game11v1/keyart-sl.webp?v=1",
-        "en": "assets/products/game11v1/keyart-en.webp?v=1"
+        "sl": "assets/products/game11v1/keyart-sl.webp?v=2",
+        "en": "assets/products/game11v1/keyart-en.webp?v=2"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/game11v1/keyart-sl.webp?v=1",
-          "en": "assets/products/game11v1/keyart-en.webp?v=1"
+          "sl": "assets/products/game11v1/keyart-sl.webp?v=2",
+          "en": "assets/products/game11v1/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Enajst iger, en paket.",
@@ -5846,12 +5846,14 @@
         },
         "about": {
           "sl": [
-            "Game11v1 združuje enajst znanih iger: Puzzle, Križanko, Sudoku, Kačo, Pasjanso, Razbijanje opek, Padajoče kocke, Osmerosmerko, Šah, Mlin in Kdo bo prej doma. Križanke in osmerosmerke so v slovenščini.",
-            "Vse igre delujejo enako: poteg premakne, dotik izbere, spodaj so vedno isti štirje gumbi. Kar je za igro pomembno, je v barvnem okvirju, zato se hitro znajdejo tudi starejši igralci. Za dobro igro dobiš zvezdice, dosežke in mRX."
+            "Game11v1 združuje enajst znanih iger: Puzzle, Križanko, Sudoku, Kačo, Pasjanso, Razbijanje opek, Padajoče kocke, Osmerosmerko, Šah, Mlin in Kdo bo prej doma. Križanke in osmerosmerke so v slovenščini, Puzzle ima 57 pravih fotografij.",
+            "Vse igre delujejo enako: poteg premakne, dotik izbere, spodaj so vedno isti štirje gumbi. Kar je za igro pomembno, je v barvnem okvirju, zato se hitro znajdejo tudi starejši igralci. Za dobro igro dobiš zvezdice, dosežke in mRX.",
+            "Povabi prijatelja: pošlji mu isti sudoku ali križanko in poglejta, kdo zbere več točk. Ko prijatelj igra, dobiš diamante in srčke za nadaljevanje igre, pri enajstih prijateljih pa mavrično kačo."
           ],
           "en": [
-            "Game11v1 brings together eleven familiar games: Puzzles, Crossword, Sudoku, Snake, Solitaire, Brick breaker, Falling blocks, Word search, Chess, Mill and Home first.",
-            "All games work the same way: drag moves, tap chooses, and the same four buttons are always at the bottom. What matters for play sits in a coloured frame, so older players find their way quickly too. Good play earns stars, achievements and mRX."
+            "Game11v1 brings together eleven familiar games: Puzzles, Crossword, Sudoku, Snake, Solitaire, Brick breaker, Falling blocks, Word search, Chess, Mill and Home first. Puzzles come with 57 real photos.",
+            "All games work the same way: drag moves, tap chooses, and the same four buttons are always at the bottom. What matters for play sits in a coloured frame, so older players find their way quickly too. Good play earns stars, achievements and mRX.",
+            "Invite a friend: send them the same sudoku or crossword and see who scores more. When your friend plays you get diamonds and hearts to carry on, and with eleven friends a rainbow snake."
           ]
         },
         "features": [
@@ -5917,8 +5919,8 @@
               "en": "Calm and ad-free"
             },
             "d": {
-              "sl": "Nežna glasba, temen, svetel ali topel videz in brez naglice.",
-              "en": "Gentle music, a dark, light or warm look and no rush."
+              "sl": "Nežna glasba, temen ali svetel videz in brez naglice.",
+              "en": "Gentle music, a dark or light look and no rush."
             }
           }
         ],
@@ -5959,16 +5961,16 @@
               "en": "Version"
             },
             "v": {
-              "sl": "1.0",
-              "en": "1.0"
+              "sl": "1.1",
+              "en": "1.1"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/game11v1/d1-sl.webp?v=1",
-              "en": "assets/products/game11v1/d1-en.webp?v=1"
+              "sl": "assets/products/game11v1/d1-sl.webp?v=2",
+              "en": "assets/products/game11v1/d1-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -5978,8 +5980,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d2-sl.webp?v=1",
-              "en": "assets/products/game11v1/d2-en.webp?v=1"
+              "sl": "assets/products/game11v1/d2-sl.webp?v=2",
+              "en": "assets/products/game11v1/d2-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -5989,8 +5991,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d3-sl.webp?v=1",
-              "en": "assets/products/game11v1/d3-en.webp?v=1"
+              "sl": "assets/products/game11v1/d3-sl.webp?v=2",
+              "en": "assets/products/game11v1/d3-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -6000,8 +6002,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d4-sl.webp?v=1",
-              "en": "assets/products/game11v1/d4-en.webp?v=1"
+              "sl": "assets/products/game11v1/d4-sl.webp?v=2",
+              "en": "assets/products/game11v1/d4-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -6011,19 +6013,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d5-sl.webp?v=1",
-              "en": "assets/products/game11v1/d5-en.webp?v=1"
+              "sl": "assets/products/game11v1/d5-sl.webp?v=2",
+              "en": "assets/products/game11v1/d5-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Pasjansa",
-              "en": "Solitaire"
+              "sl": "Puzzle s pravimi fotografijami",
+              "en": "Puzzles with real photos"
             }
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/d6-sl.webp?v=1",
-              "en": "assets/products/game11v1/d6-en.webp?v=1"
+              "sl": "assets/products/game11v1/d6-sl.webp?v=2",
+              "en": "assets/products/game11v1/d6-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -6033,8 +6035,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m1-sl.webp?v=1",
-              "en": "assets/products/game11v1/m1-en.webp?v=1"
+              "sl": "assets/products/game11v1/m1-sl.webp?v=2",
+              "en": "assets/products/game11v1/m1-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6044,8 +6046,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m2-sl.webp?v=1",
-              "en": "assets/products/game11v1/m2-en.webp?v=1"
+              "sl": "assets/products/game11v1/m2-sl.webp?v=2",
+              "en": "assets/products/game11v1/m2-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6055,8 +6057,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m3-sl.webp?v=1",
-              "en": "assets/products/game11v1/m3-en.webp?v=1"
+              "sl": "assets/products/game11v1/m3-sl.webp?v=2",
+              "en": "assets/products/game11v1/m3-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6066,8 +6068,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m4-sl.webp?v=1",
-              "en": "assets/products/game11v1/m4-en.webp?v=1"
+              "sl": "assets/products/game11v1/m4-sl.webp?v=2",
+              "en": "assets/products/game11v1/m4-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6077,8 +6079,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m5-sl.webp?v=1",
-              "en": "assets/products/game11v1/m5-en.webp?v=1"
+              "sl": "assets/products/game11v1/m5-sl.webp?v=2",
+              "en": "assets/products/game11v1/m5-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6088,8 +6090,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m6-sl.webp?v=1",
-              "en": "assets/products/game11v1/m6-en.webp?v=1"
+              "sl": "assets/products/game11v1/m6-sl.webp?v=2",
+              "en": "assets/products/game11v1/m6-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6099,8 +6101,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m7-sl.webp?v=1",
-              "en": "assets/products/game11v1/m7-en.webp?v=1"
+              "sl": "assets/products/game11v1/m7-sl.webp?v=2",
+              "en": "assets/products/game11v1/m7-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6110,8 +6112,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m8-sl.webp?v=1",
-              "en": "assets/products/game11v1/m8-en.webp?v=1"
+              "sl": "assets/products/game11v1/m8-sl.webp?v=2",
+              "en": "assets/products/game11v1/m8-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6121,19 +6123,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m9-sl.webp?v=1",
-              "en": "assets/products/game11v1/m9-en.webp?v=1"
+              "sl": "assets/products/game11v1/m9-sl.webp?v=2",
+              "en": "assets/products/game11v1/m9-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Poišči skrite besede",
-              "en": "Find the hidden words"
+              "sl": "Izzovi prijatelja",
+              "en": "Challenge a friend"
             }
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m10-sl.webp?v=1",
-              "en": "assets/products/game11v1/m10-en.webp?v=1"
+              "sl": "assets/products/game11v1/m10-sl.webp?v=2",
+              "en": "assets/products/game11v1/m10-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -6143,8 +6145,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/game11v1/m11-sl.webp?v=1",
-              "en": "assets/products/game11v1/m11-en.webp?v=1"
+              "sl": "assets/products/game11v1/m11-sl.webp?v=2",
+              "en": "assets/products/game11v1/m11-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
