@@ -35,6 +35,7 @@
     'welcomi360': { names: ['welcomi360', 'welcomi 360', 'welcomi', 'digitalna recepcija', 'stay360'], tags: [] },
     'chefdice': { names: ['chefdice', 'chef dice', 'kaj skuhati', 'kaj skuhati zdaj'], tags: [] },
     'rakagame': { names: ['animata', 'rakagame', 'raka game'], tags: [] },
+    'skitriglave': { names: ['skitriglave', 'ski triglave', 'ski triglav'], tags: [] },
     'recovr': { names: ['recovr', 'recover'], tags: ['recovr', 'recovery'] },
     'breath': { names: ['breath', 'dihalne vaje'], tags: ['habits'] },
     'looloot': { names: ['looloot', 'loo loot', 'pooppay'], tags: [] },
