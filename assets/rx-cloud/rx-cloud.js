@@ -291,7 +291,7 @@
   /* ---------- Povabi prijatelja ----------
      Povezava https://raxdevlab.com/[igra]/?p=KODA velja v vsaki igri: kodo shranimo za 30 dni (prva povezava velja), ob prvi prijavi jo sprejme strežnik.
      Diamante izplača samo strežnik (rx_povabi_*). Okna so v p/portal2.js. */
-  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '';
+  var VK = 'rx_vabilo', guestInfo = null, inviteMsg = '', giftMsg = '';
   function invite() { try { var o = JSON.parse(ls(VK)); return o && o.k && Date.now() - o.at < 2592e6 ? o : null; } catch (e) { return null; } }
   (function () {
     try {
@@ -318,6 +318,15 @@
         : d.status === 'naprava' ? (sl ? 'Na tej napravi je že igral drug račun, zato povabilo ne šteje.' : 'Another account already played on this device, so the invite doesn’t count.') : '';
       if (!inviteMsg) return; toast(inviteMsg); if (window.raxPortal2 && window.raxPortal2.invited) window.raxPortal2.invited();   // odprto okno portala je nad obvestilom, zato ga pokaže tudi samo
     }).catch(function (e) { note('ERR vabilo ' + ((e && e.message) || e)); });   // poskusi ob naslednjem nalaganju
+  }
+  /* Testerji (seznam ureja lastnik v razvojnem pogledu) dobijo enkrat dodatne diamante. Preverimo ob prijavi in sicer enkrat na dan. */
+  function testerGift(force) {
+    if (!user) return; var id = user.id, sl = L === T.sl, k = id + '|' + new Date().toDateString(); if (!force && ls('rx_tester_dan') === k) return;
+    sb().then(function (c) { return c.rpc('rx_tester'); }).then(function (r) {
+      if (r.error) throw r.error; ls('rx_tester_dan', k); var n = r.data && r.data.got; if (!(n > 0) || !user || user.id !== id) return;
+      giftMsg = sl ? 'Hvala, da testiraš! Dobil si še ' + n + ' diamantov.' : 'Thanks for testing! You got ' + n + ' extra diamonds.';
+      toast(giftMsg); if (window.RXShop && window.RXShop.tester) window.RXShop.tester(); if (window.raxPortal2 && window.raxPortal2.invited) window.raxPortal2.invited();
+    }).catch(function (e) { note('ERR tester ' + ((e && e.message) || e)); });
   }
   /* Povabljeni prvih 10 minut: po vsaki šteti minuti strežnik preveri, ali prijatelj že dobi drugi del. */
   function inviteMinute() {
@@ -819,7 +828,7 @@
       if (returning) { history.replaceState(null, '', returnUrl() + location.hash); toast(user ? L.welcome + ', ' + profile().first + '!' : L.failed); }
       emit();
       if (user && returning) ls('rx_welcome_due', '1');
-      if (user) setTimeout(acceptInvite, returning ? 200 : 600);
+      if (user) { setTimeout(acceptInvite, returning ? 200 : 600); setTimeout(function () { testerGift(returning); }, returning ? 400 : 2500); }
       if (user) return reconcile().then(function () { if (ls('rx_welcome_due')) { ls('rx_welcome_due', null); setTimeout(welcomeGem, 3000); } return user; });
       return null;
     }).catch(function (e) { started = false; fail('init')(e); return null; });
@@ -854,7 +863,7 @@
     status: function () { return status; },
     onChange: function (f) { listeners.push(f); },
     mount: mount,
-    invite: { guest: function () { return guestInfo; }, message: function () { return inviteMsg; }, device: deviceId },
+    invite: { guest: function () { return guestInfo; }, message: function () { return [inviteMsg, giftMsg].filter(Boolean).join('\n'); }, device: deviceId },
     debug: function () { return { user: user && user.email, status: status, lastError: lastError, log: log.slice(), ua: navigator.userAgent }; }
   };
 })();
