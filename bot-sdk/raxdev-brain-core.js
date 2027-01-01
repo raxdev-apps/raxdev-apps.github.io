@@ -20,6 +20,7 @@
     alpinewood: { n: 'Alpinewood', u: '/alpinewood/', sl: 'velika lesna tovarna v alpski dolini: stroji, kamnolom, steklarna, voda in celo mesto.', en: 'a giant timber factory in an Alpine valley: machines, a quarry, a glassworks, water and a whole town.' },
     cubeinfinity: { n: 'CubeInfinity', u: '/cubeinfinity/', sl: 'igra podvajanja kock: 2, 4, 8 in naprej, iz ene kocke skozi nove svetove do vesolja.', en: 'a cube doubling game: 2, 4, 8 and on, from one cube through new worlds to the universe.' },
     avtoplac: { n: 'Avtoplac', u: '/avtoplac/', sl: 'igra o lastni avtohiši: kupuj, popravljaj in prodajaj avte, od makadama do steklenega salona.', en: 'a car dealership game: buy, fix and sell cars, from a gravel lot to a glass showroom.' },
+    skizvon: { n: 'SkiZvon', u: '/skizvon/', sl: 'igra, v kateri zgradiš smučišče na pravem hribu, žičnice, proge in koče, nato ga odsmučaš sam.', en: 'a game where you build a ski resort on a real mountain, with lifts, pistes and huts, and then ski it yourself.' },
     casino: { n: 'Casino Tycoon', u: '/casinotycoon/', sl: 'gradiš igralniški imperij od treh avtomatov do resorta v Las Vegasu.', en: 'build a casino empire from three slot machines to a Las Vegas resort.' },
     game11: { n: 'Game11v1', u: '/game11v1/', sl: 'enajst sproščujočih iger v enem paketu: križanka, sudoku, kača, pasjansa, puzzle in druge, vse z enakimi kontrolami.', en: 'eleven relaxing games in one pack: crossword, sudoku, snake, solitaire, puzzles and more, all with the same controls.' },
     ratescape: { n: 'Ratescape', u: '/ratescape/', sl: 'družabna igra o denarju za družine in šole.', en: 'the board game about money for families and schools.' },
@@ -36,7 +37,7 @@
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
-  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', skizvon: 'skizvon', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
   var CAT = {};
   try {
     fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -204,7 +205,7 @@
 
     // --- seznami in priporočila ---
     [/(priporoc\w*|predlagaj|svetuj|kaj naj (igram|poskusim|izberem)|recommend|suggest|what should i (play|try)).*(igr\w*|game\w*)|(katera|kaksn\w*|which|what) .*(igra|igre|game)|(kje|where).*(igr\w*|games)|^igre\??$|^games\??$|^(seznam )?iger\??$/, function (l) {
-      return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'ratescape', 'casino', 'rakagame', 'game11', 'alpinewood', 'cubeinfinity', 'avtoplac', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
+      return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'ratescape', 'casino', 'rakagame', 'game11', 'alpinewood', 'cubeinfinity', 'avtoplac', 'skizvon', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
     }],
     [/(priporoc\w*|predlagaj|svetuj|recommend|suggest).*(aplikacij\w*|app\w*|orodj\w*|tool\w*)|(katere|which|what) .*(aplikacij\w*|apps)|(kje|where).*(aplikacij\w*|apps)|^aplikacije\??$|^apps\??$/, function (l) {
       return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['cutreceipt', 'cleanscan', 'chefdice', 'welcomi', 'dailyfold', 'academy'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
@@ -237,7 +238,7 @@
     [/daily ?fold|red ?ticket/, 'dailyfold'], [/goal ?compound/, 'goalcompound'], [/edge ?1 ?x ?2/, 'edge1x2'],
     [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
     [/ratescape academy|academy/, 'academy'], [/ratescape/, 'ratescape'], [/life ?path|life simulator/, 'lifepath'],
-    [/animata|raka ?game/, 'rakagame'], [/ski ?triglave?/, 'skitriglave'], [/alpine ?wood/, 'alpinewood'], [/cube ?infinity/, 'cubeinfinity'], [/avto ?plac/, 'avtoplac'], [/game ?11 ?v ?1|game ?11|enajst iger|paket iger|11 ?v ?1|puzzle ?studio|puzzlestudio/, 'game11'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
+    [/animata|raka ?game/, 'rakagame'], [/ski ?triglave?/, 'skitriglave'], [/alpine ?wood/, 'alpinewood'], [/cube ?infinity/, 'cubeinfinity'], [/avto ?plac/, 'avtoplac'], [/ski ?zvon/, 'skizvon'], [/game ?11 ?v ?1|game ?11|enajst iger|paket iger|11 ?v ?1|puzzle ?studio|puzzlestudio/, 'game11'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
   ];
 
   function reply(text, lang) {

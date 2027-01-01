@@ -3366,6 +3366,345 @@
       "new": true
     },
     {
+      "id": "skizvon",
+      "name": "SkiZvon",
+      "initials": "SZ",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "3.24.0",
+      "path": "/skizvon/",
+      "added": "2027-01-01",
+      "new": true,
+      "desc": {
+        "sl": "Zgradi smučišče na pravem hribu: žičnice, proge, koče in topovi. Potem ga odsmučaj sam, podnevi, ob zahodu ali ponoči.",
+        "en": "Build a ski resort on a real mountain: lifts, pistes, huts and snow guns. Then ski it yourself by day, at sunset or at night."
+      },
+      "long": {
+        "sl": "Zgradi smučišče na pravem hribu: žičnice, proge, koče in topovi. Potem ga odsmučaj sam, podnevi, ob zahodu ali ponoči.",
+        "en": "Build a ski resort on a real mountain: lifts, pistes, huts and snow guns. Then ski it yourself by day, at sunset or at night."
+      },
+      "screens": {
+        "desktop": "assets/screens/skizvon.webp?v=1",
+        "mobile": "assets/screens/skizvon-m.webp?v=1"
+      },
+      "accent": "#E0A63C",
+      "tint": "#15110D",
+      "cover": {
+        "sl": "assets/products/skizvon/keyart-sl.webp?v=1",
+        "en": "assets/products/skizvon/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/skizvon.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/skizvon/keyart-sl.webp?v=1",
+          "en": "assets/products/skizvon/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Zgradi ga. Potem ga odsmučaj.",
+          "en": "Build it. Then ski it."
+        },
+        "about": {
+          "sl": [
+            "Začneš z nekaj starimi žičnicami in dvema progama. Postaviš nove naprave, urediš proge, poskrbiš za sneg, malico in kratke vrste. Gradnja teče v pravem času, tudi ko te ni, zaslužek pa gre v naslednjo žičnico.",
+            "Hrib je narejen iz lidarskih meritev, v merilu 1 : 1. Z vrha Zvona do doline je več kot 5 kilometrov smučanja, nazaj te odpelje gondola. V načinu LiveSki se meriš na lestvici v živo, čaka te tudi pokal. Igra je neuradna in ni povezana z upravljavcem smučišča."
+          ],
+          "en": [
+            "You start with a few old lifts and two pistes. Put up new ones, groom the runs and take care of snow, food and short queues. Building goes on in real time, even when you are away, and what you earn pays for the next lift.",
+            "The mountain is made from lidar measurements at 1 : 1 scale. From the summit to the valley you get more than 5 kilometres of skiing, and a gondola takes you back up. In LiveSki you race for a place on the live leaderboard, and there is a cup to win. This is an unofficial game with no connection to the resort operator."
+          ]
+        },
+        "features": [
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Zgradi smučišče",
+              "en": "Build the resort"
+            },
+            "d": {
+              "sl": "Žičnice, proge, koče, topovi, osebje in cene. Delavci gradijo tudi, ko te ni.",
+              "en": "Lifts, pistes, huts, snow guns, staff and prices. Crews keep building while you are away."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Pravi hrib",
+              "en": "A real mountain"
+            },
+            "d": {
+              "sl": "Relief in gozd sta iz lidarskih meritev, vreme je lahko takšno kot zdaj na hribu.",
+              "en": "Terrain and forest come from lidar data, and the weather can match the mountain right now."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Vse tudi odsmučaš",
+              "en": "Ski all of it"
+            },
+            "d": {
+              "sl": "Vsako odprto progo lahko prevoziš. Zavoji, led, celec in noge, ki se utrudijo.",
+              "en": "Every open piste can be skied. Real turns, ice, powder and legs that get tired."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "LiveSki z lestvico v živo",
+              "en": "LiveSki with a live leaderboard"
+            },
+            "d": {
+              "sl": "Z vrha do zgornje gondole ali 5 kilometrov do doline. Vsak mesec nova lestvica, tekmuješ lahko proti prvemu.",
+              "en": "From the summit to the upper gondola, or 5 kilometres to the valley. A new leaderboard every month, and you can race the leader."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Dom prijateljev",
+              "en": "Friends’ hut"
+            },
+            "d": {
+              "sl": "Ko prijatelj igra 5 minut, dobiš 5 kart za žičnico in 5 diamantov.",
+              "en": "When a friend plays for 5 minutes, you get 5 lift tickets and 5 diamonds."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "RX za vse igre",
+              "en": "RX for every game"
+            },
+            "d": {
+              "sl": "mRX zaslužiš z igranjem. RX in diamanti veljajo v vseh igrah RAXDEVLAB.",
+              "en": "Earn mRX by playing. RX and diamonds work in every RAXDEVLAB game."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina, nemščina",
+              "en": "Slovenian, English, German"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "3.24.0",
+              "en": "3.24.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d00-sl.webp?v=1",
+              "en": "assets/products/skizvon/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Smuk ob sončnem zahodu, pod tabo morje oblakov",
+              "en": "Downhill at sunset above a sea of clouds"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d01-sl.webp?v=1",
+              "en": "assets/products/skizvon/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tvoje smučišče: žičnice, proge, gostje in cene",
+              "en": "Your resort: lifts, pistes, guests and prices"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d02-sl.webp?v=1",
+              "en": "assets/products/skizvon/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetna stran",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d03-sl.webp?v=1",
+              "en": "assets/products/skizvon/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Izberi vrh, progo in snežne razmere",
+              "en": "Choose a summit, a piste and the snow"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d04-sl.webp?v=1",
+              "en": "assets/products/skizvon/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nočni veleslalom pod reflektorji",
+              "en": "Night giant slalom under floodlights"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d05-sl.webp?v=1",
+              "en": "assets/products/skizvon/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Prosta smuka v merilu 1 : 1",
+              "en": "Free skiing at 1 : 1 scale"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d06-sl.webp?v=1",
+              "en": "assets/products/skizvon/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "LiveSki: tekme na čas, zlato, srebro in bron",
+              "en": "LiveSki: timed races for gold, silver and bronze"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/d07-sl.webp?v=1",
+              "en": "assets/products/skizvon/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Smučarska karta: vsak dan 5 voženj zastonj",
+              "en": "Ski pass: 5 free rides every day"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m00-sl.webp?v=1",
+              "en": "assets/products/skizvon/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m01-sl.webp?v=1",
+              "en": "assets/products/skizvon/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Smuk ob zahodu",
+              "en": "Downhill at sunset"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m02-sl.webp?v=1",
+              "en": "assets/products/skizvon/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tvoje smučišče",
+              "en": "Your resort"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m03-sl.webp?v=1",
+              "en": "assets/products/skizvon/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prosta smuka",
+              "en": "Free skiing"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m04-sl.webp?v=1",
+              "en": "assets/products/skizvon/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Izberi svoj spust",
+              "en": "Choose your run"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m05-sl.webp?v=1",
+              "en": "assets/products/skizvon/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nočna tekma",
+              "en": "Night race"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m06-sl.webp?v=1",
+              "en": "assets/products/skizvon/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "LiveSki",
+              "en": "LiveSki"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/skizvon/m07-sl.webp?v=1",
+              "en": "assets/products/skizvon/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Smučarska karta",
+              "en": "Ski pass"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "kolaps",
       "name": "Kolaps SI",
       "initials": "KS",
