@@ -29,6 +29,7 @@
     lifepath: { n: 'Life Path', u: '/lifepath/', sl: 'življenje od 15. leta do finančne svobode: čas, kariera in denar.', en: 'life from age 15 to financial freedom: time, career and money.' },
     cutreceipt: { n: 'CutReceipt', u: '/cutreceipt/', sl: 'razreže račun iz restavracije ali trgovine, vsak dobi svoj del s QR kodo za plačilo.', en: 'splits a restaurant or shop bill, everyone gets their share with a payment QR code.' },
     cleanscan: { n: 'CleanScan', u: '/CleanScan/', sl: 'skeniraš sestavine s kamero in takoj vidiš, ali je izdelek OK zate (alergeni).', en: 'scan ingredients with your camera and see instantly if a product is OK for you (allergens).' },
+    vaultok: { n: 'Vaultok', u: '/vaultok/', sl: 'računi, naročnine, termini in beležke na enem mestu, s šifriranim trezorjem. Podatki ostanejo na tvoji napravi.', en: 'bills, subscriptions, appointments and notes in one place, with an encrypted vault. Your data stays on your device.' },
     chefdice: { n: 'ChefDice', u: '/chefdice/', sl: 'izbereš sestavine, ki jih imaš doma, in dobiš recepte iz njih, nato kuhaš po korakih s časovniki.', en: 'pick the ingredients you have at home, get recipes that use them and cook step by step with timers.' },
     dailyfold: { n: 'DailyFold', u: '/dailyfold/', sl: 'dnevni nogometni tiket z 2–3 nizkimi kvotami in analizo forme.', en: 'a daily football ticket with 2–3 low-odds picks and form analysis.' },
     goalcompound: { n: 'GoalCompound', u: '/goalcompound/', sl: 'vsak dan 0–6 statistično izbranih stav na gole z mesečnim rebalansom.', en: 'every day 0–6 statistically picked goal bets with a monthly rebalance.' },
@@ -38,7 +39,7 @@
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
-  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', skizvon: 'skizvon', sproxi: 'sproxi', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', skizvon: 'skizvon', sproxi: 'sproxi', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', vaultok: 'vaultok', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
   var CAT = {};
   try {
     fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -180,6 +181,7 @@
     // --- iskanje po potrebi (pred splošnimi seznami) ---
     [/(razdel\w*|razrez\w*|deli\w*|delj\w*|split).*(racun\w*|bill|receipt)|(racun\w*|bill).*(razdel\w*|deli\w*|delj\w*|split)/, function (l) { return (l === 'sl' ? 'Za to je ' : 'That is ') + link('cutreceipt', l) + (l === 'sl' ? ': ' : ': ') + P.cutreceipt[l]; }],
     [/(alergen\w*|allerg\w*|sestavin\w*|ingredient\w*|gluten|laktoz\w*|lactose|skenir\w* izdel\w*)/, function (l) { return (l === 'sl' ? 'Poskusi ' : 'Try ') + link('cleanscan', l) + ': ' + P.cleanscan[l]; }],
+    [/(narocnin\w*|opomnik\w*|polozni\w*|trezor\w*|subscription\w*|reminder\w*|vault)/, function (l) { return (l === 'sl' ? 'Poskusi ' : 'Try ') + link('vaultok', l) + ': ' + P.vaultok[l]; }],
     [/(recept\w*|kuhat\w*|kuhan\w*|kaj (naj )?skuham|jest|vecerj\w*|kosil\w*|recipe\w*|cook\w*|dinner|lunch)/, function (l) { return (l === 'sl' ? 'Poskusi ' : 'Try ') + link('chefdice', l) + ': ' + P.chefdice[l]; }],
     [/^(?!kdo |who |koliko je |kdaj )(.*)(nogomet\w*|stav\w*|tiket\w*|kvot\w*|football|soccer|betting|bets?|odds)/, function (l) {
       return (l === 'sl' ? 'Za nogomet imamo tri orodja:\n' : 'We have three football tools:\n') + list(['dailyfold', 'goalcompound', 'edge1x2'], l) + (l === 'sl' ? '\nStave so tvegane, igraj odgovorno in samo z zneski, ki si jih lahko privoščiš izgubiti (18+).' : '\nBetting is risky; play responsibly and only with money you can afford to lose (18+).');
@@ -210,7 +212,7 @@
       return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'ratescape', 'casino', 'rakagame', 'game11', 'alpinewood', 'cubeinfinity', 'avtoplac', 'skizvon', 'sproxi', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
     }],
     [/(priporoc\w*|predlagaj|svetuj|recommend|suggest).*(aplikacij\w*|app\w*|orodj\w*|tool\w*)|(katere|which|what) .*(aplikacij\w*|apps)|(kje|where).*(aplikacij\w*|apps)|^aplikacije\??$|^apps\??$/, function (l) {
-      return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['cutreceipt', 'cleanscan', 'chefdice', 'welcomi', 'dailyfold', 'academy'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
+      return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['vaultok', 'cutreceipt', 'cleanscan', 'chefdice', 'welcomi', 'dailyfold', 'academy'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
     }],
     [/^(priporoc\w*|predlagaj|svetuj|recommend|suggest)\w*( mi| me)?( nekaj| something)?[ ?!.]*$|kaj mi priporocas|what do you recommend/, function (l) {
       return l === 'sl' ? 'Z veseljem! Kaj te bolj zanima: igra (3D, strategija, za družino) ali uporabna aplikacija (račun, recepti, alergeni, nogomet, nastanitve)? Lahko pa začneš z RXHQ, našo 3D pisarno robotkov: ' + SITE + '/rxhq/' : 'Sure! What are you after: a game (3D, strategy, family) or a useful app (bill splitting, recipes, allergens, football, accommodation)? Or start with RXHQ, our 3D robot office: ' + SITE + '/rxhq/';
@@ -236,7 +238,7 @@
 
   // Ime izdelka samo po sebi ali »kaj je X« → kratek opis z navodilom.
   var NAMES = [
-    [/cut ?receipt|razrezi si/, 'cutreceipt'], [/clean ?scan/, 'cleanscan'], [/chef ?dice|kaj skuhati/, 'chefdice'],
+    [/cut ?receipt|razrezi si/, 'cutreceipt'], [/clean ?scan/, 'cleanscan'], [/vault ?ok/, 'vaultok'], [/chef ?dice|kaj skuhati/, 'chefdice'],
     [/daily ?fold|red ?ticket/, 'dailyfold'], [/goal ?compound/, 'goalcompound'], [/edge ?1 ?x ?2/, 'edge1x2'],
     [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
     [/ratescape academy|academy/, 'academy'], [/ratescape/, 'ratescape'], [/life ?path|life simulator/, 'lifepath'],

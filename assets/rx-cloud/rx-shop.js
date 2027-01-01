@@ -33,6 +33,7 @@
     'breath': { aur: 100, dih: 150, grow: -100, gull: 50, p1: 30, p2: 30, p3: 30, p4: 30, p5: 30 },
     'cubeinfinity': { kristal: 30, neon: -300, orodja: -100, resi: -100, smaragd: -200, zlato: 50 },
     'skizvon': { hitro: -100, prsic: -100, termos: 30, oprema: 50, ekipa: 100, karte_3: 1, karte_10: 3, karte_40: 10, karte_100: 20 },
+    'vaultok': { letno_porocilo: -200, sklopi: 50, trezor2: 80, vrata_oreh: 15, vrata_polnoc: 30, vrata_zlata: 100 },
     'chefdice': { velika_kuhinja: 40, resi_niz: -100, zlata_kuhinja: 50, zlate_kocke: 30 },
     'kolaps': { burek: 40, najdba: -100, preskok: -100, retro: 30, tabla: 50, vijaki: -100, zlat: 80 },
     'life-path': { toplice: -100, zlat_metuljcek: 30, zlata_krona: 50 },

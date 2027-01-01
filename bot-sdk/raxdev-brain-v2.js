@@ -33,6 +33,7 @@
     'goalcompound': { names: ['goalcompound', 'goal compound'], tags: ['goalcompound', 'bankroll', 'value'] },
     'edge1x2': { names: ['edge1x2', 'edge 1x2', 'edge'], tags: ['edge1x2', 'doublechance'] },
     'welcomi360': { names: ['welcomi360', 'welcomi 360', 'welcomi', 'digitalna recepcija', 'stay360'], tags: [] },
+    'vaultok': { names: ['vaultok', 'vault ok'], tags: [] },
     'chefdice': { names: ['chefdice', 'chef dice', 'kaj skuhati', 'kaj skuhati zdaj'], tags: [] },
     'rakagame': { names: ['animata', 'rakagame', 'raka game'], tags: [] },
     'skitriglave': { names: ['skitriglave', 'ski triglave', 'ski triglav'], tags: [] },

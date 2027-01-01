@@ -5331,6 +5331,339 @@
       }
     },
     {
+      "id": "vaultok",
+      "name": "Vaultok",
+      "initials": "VT",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "3.7.1",
+      "path": "https://raxdevlab.com/vaultok/",
+      "added": "2027-01-01",
+      "new": true,
+      "desc": {
+        "sl": "Računi, naročnine, termini in beležke na enem mestu, s šifriranim trezorjem. Napišeš en stavek, ostalo uredi Vaultok. Podatki ostanejo na tvoji napravi.",
+        "en": "Bills, subscriptions, appointments and notes in one place, with an encrypted vault. Type one sentence and Vaultok does the rest. Your data stays on your device."
+      },
+      "long": {
+        "sl": "Računi, naročnine, termini in beležke na enem mestu, s šifriranim trezorjem. Napišeš en stavek, ostalo uredi Vaultok. Podatki ostanejo na tvoji napravi.",
+        "en": "Bills, subscriptions, appointments and notes in one place, with an encrypted vault. Type one sentence and Vaultok does the rest. Your data stays on your device."
+      },
+      "screens": {
+        "desktop": "assets/screens/vaultok.webp",
+        "mobile": "assets/screens/vaultok-m.webp"
+      },
+      "accent": "#4FDC7F",
+      "tint": "#0A0E0C",
+      "cover": {
+        "sl": "assets/products/vaultok/keyart-sl.webp",
+        "en": "assets/products/vaultok/keyart-en.webp"
+      },
+      "icon": "assets/icons/apps/vaultok.png",
+      "box": {
+        "back": {
+          "sl": "assets/products/vaultok/back-sl.webp",
+          "en": "assets/products/vaultok/back-en.webp"
+        }
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/vaultok/keyart-sl.webp",
+          "en": "assets/products/vaultok/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Nič več pozabljenih plačil in rokov.",
+          "en": "No more forgotten payments or dates."
+        },
+        "about": {
+          "sl": [
+            "Napišeš »Elektrika 54,20 mesečno 3.« in račun je na koledarju. Vaultok loči naročnine, račune, termine in beležke ter na vrh vedno postavi tisto, kar je najbolj nujno. Ko plačaš, pritisneš Opravljeno, v zgodovini pa ostane, kaj si plačal in kdaj.",
+            "Stroški pokažejo, koliko te stane mesec, kateri meseci bodo dragi in katera naročnina se kmalu podaljša. Mesečno poročilo preneseš kot PDF. Zasebne povezave, kode in zapiske zakleneš v trezor s svojo frazo, ki je ne pozna nihče drug. Računa ne potrebuješ, podatki ostanejo na tvoji napravi."
+          ],
+          "en": [
+            "Type “Electricity 54.20 monthly 3rd” and the bill is on your calendar. Vaultok tells subscriptions, bills, appointments and notes apart and always puts the most urgent thing on top. When you pay, press Done, and the history keeps what you paid and when.",
+            "Costs show what a month costs you, which months will be expensive and which subscription renews soon. You can download the monthly report as a PDF. Lock private links, codes and notes in the vault with a passphrase nobody else knows. You need no account and your data stays on your device."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "En stavek je dovolj",
+              "en": "One sentence is enough"
+            },
+            "d": {
+              "sl": "Datum, znesek in ponavljanje prebere sam. Lahko pa izbereš s seznama.",
+              "en": "It reads the date, the amount and the repeat. Or pick from a list."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Stroški na pogled",
+              "en": "Costs at a glance"
+            },
+            "d": {
+              "sl": "Povprečje na mesec, dragi meseci in naročnine, ki se kmalu podaljšajo.",
+              "en": "Monthly average, expensive months and subscriptions about to renew."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Šifriran trezor",
+              "en": "Encrypted vault"
+            },
+            "d": {
+              "sl": "Odklene ga samo tvoja fraza ali obnovitveni ključ. Shrani oboje na varno.",
+              "en": "Only your passphrase or recovery key opens it. Keep both somewhere safe."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Poročila v PDF",
+              "en": "PDF reports"
+            },
+            "d": {
+              "sl": "Mesečno je brezplačno, letno odkleneš za 200 RX.",
+              "en": "The monthly one is free, the yearly one unlocks for 200 RX."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Po tvojem okusu",
+              "en": "Your way"
+            },
+            "d": {
+              "sl": "Temna ali svetla tema, 16 valut, svoje ime in izbira, kaj vidiš na Pregledu.",
+              "en": "Dark or light theme, 16 currencies, your name and what the Overview shows."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "RX za vse izdelke",
+              "en": "RX for everything"
+            },
+            "d": {
+              "sl": "mRX zaslužiš z redom. Z RX in diamanti odkleneš nova vrata trezorja in dodatke.",
+              "en": "Earn mRX by staying organised. RX and diamonds unlock new vault doors and extras."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik, namestitev)",
+              "en": "Phone, tablet and computer (browser, installable)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Brez interneta",
+              "en": "Offline"
+            },
+            "v": {
+              "sl": "Da",
+              "en": "Yes"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, račun ni potreben",
+              "en": "Free, no account needed"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "3.7.1",
+              "en": "3.7.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d01-sl.webp",
+              "en": "assets/products/vaultok/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Najnujnejše je vedno na vrhu",
+              "en": "The most urgent thing is always on top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d02-sl.webp",
+              "en": "assets/products/vaultok/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Stroški in dragi meseci",
+              "en": "Costs and expensive months"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d03-sl.webp",
+              "en": "assets/products/vaultok/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Napišeš stavek ali izbereš s seznama",
+              "en": "Type a sentence or pick from the list"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d04-sl.webp",
+              "en": "assets/products/vaultok/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Šifriran trezor",
+              "en": "Encrypted vault"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d05-sl.webp",
+              "en": "assets/products/vaultok/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Poročilo v PDF",
+              "en": "PDF report"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/d06-sl.webp",
+              "en": "assets/products/vaultok/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Svetla tema",
+              "en": "Light theme"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m01-sl.webp",
+              "en": "assets/products/vaultok/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pregled",
+              "en": "Overview"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m02-sl.webp",
+              "en": "assets/products/vaultok/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "En stavek ali izbira s seznama",
+              "en": "One sentence or a pick from the list"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m03-sl.webp",
+              "en": "assets/products/vaultok/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Stroški",
+              "en": "Costs"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m04-sl.webp",
+              "en": "assets/products/vaultok/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Roki in termini",
+              "en": "Dates and appointments"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m05-sl.webp",
+              "en": "assets/products/vaultok/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Šifriran trezor",
+              "en": "Encrypted vault"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m06-sl.webp",
+              "en": "assets/products/vaultok/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Poročilo v PDF",
+              "en": "PDF report"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m07-sl.webp",
+              "en": "assets/products/vaultok/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kaj in kdaj si plačal",
+              "en": "What you paid and when"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/vaultok/m08-sl.webp",
+              "en": "assets/products/vaultok/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema",
+              "en": "Light theme"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "predracun",
       "name": "Predračun v minuti",
       "initials": "PM",
