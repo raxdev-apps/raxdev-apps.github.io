@@ -485,7 +485,7 @@
   }
 
   /* ---------- moje aplikacije ---------- */
-  var SKRITO = { seapalace: 1, alpinewood: 1 };   // v izdelavi: dosegljivo samo z neposredno povezavo, v meniju nikoli
+  var SKRITO = { seapalace: 1 };   // v izdelavi: dosegljivo samo z neposredno povezavo, v meniju nikoli
   var ICON = { cutreceipt: 'icon.svg', chefdice: 'img/icon-192.png', 'cleanscan-studio': 'icon-192.png', welcomi360: 'icons/logo.svg' };   // drugje: icons/icon-192.png
   function catalog() {
     if (!CAT) CAT = fetch('/catalog.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })

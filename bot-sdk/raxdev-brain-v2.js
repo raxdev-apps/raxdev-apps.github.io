@@ -36,6 +36,7 @@
     'chefdice': { names: ['chefdice', 'chef dice', 'kaj skuhati', 'kaj skuhati zdaj'], tags: [] },
     'rakagame': { names: ['animata', 'rakagame', 'raka game'], tags: [] },
     'skitriglave': { names: ['skitriglave', 'ski triglave', 'ski triglav'], tags: [] },
+    'alpinewood': { names: ['alpinewood', 'alpine wood', 'kranjski les'], tags: [] },
     'recovr': { names: ['recovr', 'recover'], tags: ['recovr', 'recovery'] },
     'breath': { names: ['breath', 'dihalne vaje'], tags: ['habits'] },
     'looloot': { names: ['looloot', 'loo loot', 'pooppay'], tags: [] },
