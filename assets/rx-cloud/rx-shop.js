@@ -37,7 +37,7 @@
     'looloot': { diamantna_krona: 60, dvojni_kovanci: -100, neon_obroba: 40 },
     'game11v1': { pomocnik: -100, zametna_miza: 40, zlat_okvir: 30, zlat_prah: 50, zlata_kaca: 30, zlate_karte: 40, zvezdna_miza: 50 },
     'puzzlestudio': { pomocnik: -100, zametna_miza: 40, zlat_okvir: 30, zlat_prah: 50 },
-    'rakagame': { modra_miza: 60, resi_niz: -100, zlata_zogica: 30, zlate_puscice: 40 },
+    'rakagame': { kljuc: 1, resi_niz: -100, trije_kljuci: 3 },
     'ratescape': { kronica: 40, zlata_miza: 50, zlate_kocke: 30 },
     'ratescape-academy': { ocala: 30, resi_niz: -100, smaragdna_tema: 40 },
     'rxhq': { badge_ceo_month: 250, badge_chain_master: -700, badge_hq_builder: -300, badge_rax_visionary: 120, booster_full_energy: -300, booster_rx_2x_30m: -200, perm_mult_x2: 180, perm_mult_x5: 450, prompts_auto_pack: -1800, prompts_dev_pack: -400, prompts_growth_pack: -900, save_slot_2: -600, save_slot_3: -1500, skin_cyber_neon: -1000, skin_diamond_apex: 350, skin_gold_founder: 150, skin_obsidian_stealth: -1600, theme_cyber_cobalt: -1200, theme_emerald_matrix: -800, theme_oled_black: -400 },

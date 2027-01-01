@@ -258,12 +258,12 @@
     window.addEventListener('online', function () { if (user) reconcile(); });
   }
 
-  /* Aktivne minute za dnevno nagrado robotkov v RXHQ: ena na minuto, samo če se je igralec strani res dotaknil.
+  /* Aktivne minute za dnevno nagrado robotkov v RXHQ: ena na minuto, samo če se je igralec strani res dotaknil ali je igra izvedla njegov izgovorjen ukaz (RXCloud.active()).
      Minute šteje strežnik po svoji uri (rx_activity_beat), za cel račun skupaj. Prvi dve uri brez preverjanja, potem šteje samo ob
      napredku (RXCloud.progress(), pri igrah z RXShop.earn samodejno), na pol ure pa vpraša »Si še tu?«. */
-  var progress = false, here = false, asking = null;
+  var progress = false, here = false, asking = null, acted = false;
   function activity() {
-    var acted = false, off = 0;
+    var off = 0;
     ['pointerdown', 'keydown', 'wheel'].forEach(function (k) { window.addEventListener(k, function (e) { if (e.isTrusted) acted = true; }, { capture: true, passive: true }); });
     setInterval(function () {
       if (!acted || !user || off > 2 || asking || document.visibilityState !== 'visible') return;
@@ -907,6 +907,7 @@
     open: function () { openPortal(null, null); },   // odpre okno RX Portal
     economy: economy,
     progress: function () { progress = true; },   // pokliči ob nadgradnji, naročilu, končani stopnji (ne ob navadnem dotiku)
+    active: function () { acted = true; },   // igra z glasom: pokliči, ko igra izvede izgovorjen ukaz (ne ob samem govoru)
     init: init,
     signIn: signIn,
     signOut: signOut,
