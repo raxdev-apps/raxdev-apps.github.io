@@ -28,7 +28,7 @@
     lifepath: { n: 'Life Path', u: '/lifepath/', sl: 'življenje od 15. leta do finančne svobode: čas, kariera in denar.', en: 'life from age 15 to financial freedom: time, career and money.' },
     cutreceipt: { n: 'CutReceipt', u: '/cutreceipt/', sl: 'razreže račun iz restavracije ali trgovine, vsak dobi svoj del s QR kodo za plačilo.', en: 'splits a restaurant or shop bill, everyone gets their share with a payment QR code.' },
     cleanscan: { n: 'CleanScan', u: '/CleanScan/', sl: 'skeniraš sestavine s kamero in takoj vidiš, ali je izdelek OK zate (alergeni).', en: 'scan ingredients with your camera and see instantly if a product is OK for you (allergens).' },
-    chefdice: { n: 'ChefDice', u: '/chefdice/', sl: 'poveš, kaj imaš doma, vržeš kocke in dobiš recept v 10 sekundah.', en: 'tell it what you have at home, roll the dice and get a recipe in 10 seconds.' },
+    chefdice: { n: 'ChefDice', u: '/chefdice/', sl: 'izbereš sestavine, ki jih imaš doma, in dobiš recepte iz njih, nato kuhaš po korakih s časovniki.', en: 'pick the ingredients you have at home, get recipes that use them and cook step by step with timers.' },
     dailyfold: { n: 'DailyFold', u: '/dailyfold/', sl: 'dnevni nogometni tiket z 2–3 nizkimi kvotami in analizo forme.', en: 'a daily football ticket with 2–3 low-odds picks and form analysis.' },
     goalcompound: { n: 'GoalCompound', u: '/goalcompound/', sl: 'vsak dan 0–6 statistično izbranih stav na gole z mesečnim rebalansom.', en: 'every day 0–6 statistically picked goal bets with a monthly rebalance.' },
     edge1x2: { n: 'Edge 1X2', u: '/edge1x2/', sl: 'dnevni skener 1X2 in dvojnih priložnosti z Edge Scorom.', en: 'a daily 1X2 and double-chance scanner with Edge Score.' },

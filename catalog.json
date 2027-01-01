@@ -6879,23 +6879,23 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "3.0.1",
+      "version": "4.0.1",
       "path": "https://raxdevlab.com/chefdice/",
       "added": "2026-10-01",
       "desc": {
-        "sl": "Povej, kaj imaš doma, vrzi kocke in dobi recept v 10 sekundah. 168 receptov v 7 jezikih, brez računa in brez spleta.",
-        "en": "Tell it what you have at home, roll the dice and get a recipe in 10 seconds. 168 recipes in 7 languages, no account, works offline."
+        "sl": "Izbereš sestavine, ki jih imaš doma, in dobiš recepte, ki jih porabijo čim več. 240 receptov v 7 jezikih, tudi brez računa in brez spleta.",
+        "en": "Pick the ingredients you have at home and get recipes that use as many of them as possible. 240 recipes in 7 languages, no account needed, works offline."
       },
       "long": {
-        "sl": "Kuharska aplikacija, ki konča večno vprašanje »kaj bomo jedli?«. Izbereš obrok, vržeš kocke ali izbereš sestavine, ki jih imaš doma, aplikacija pa predlaga recepte s časom, kalorijami in korak za korakom navodili.",
-        "en": "A cooking app that ends the eternal question “what shall we eat?”. Pick a meal, roll the dice or choose the ingredients you have at home, and the app suggests recipes with time, calories and step-by-step instructions."
+        "sl": "Kuharska aplikacija za vprašanje »kaj bomo jedli?«. Tapneš sestavine, ki jih imaš doma, dobiš tri recepte in kuhaš po korakih s časovniki.",
+        "en": "A cooking app for the question “what shall we eat?”. Tap the ingredients you have at home, get three recipes and cook step by step with timers."
       },
       "screens": {
         "desktop": "assets/screens/chefdice.webp",
         "mobile": "assets/screens/chefdice-m.webp"
       },
-      "accent": "#FFD60A",
-      "tint": "#14110A",
+      "accent": "#E9A23B",
+      "tint": "#0F1A15",
       "cover": {
         "sl": "assets/products/chefdice/keyart-sl.webp",
         "en": "assets/products/chefdice/keyart-en.webp"
@@ -6906,84 +6906,84 @@
           "en": "assets/products/chefdice/keyart-en.webp"
         },
         "tagline": {
-          "sl": "Vrzi kocke. Skuhaj večerjo.",
-          "en": "Roll the dice. Cook dinner."
+          "sl": "Poveš, kaj imaš doma. Dobiš recepte.",
+          "en": "Say what you have. Get recipes."
         },
         "about": {
           "sl": [
-            "ChefDice je aplikacija za vse, ki ne vedo, kaj bi skuhali. Izbereš obrok (zajtrk, kosilo, večerja, sladica), nastaviš želje (zdravo, vegansko, brez glutena) in vržeš kocke: tri sestavine se zavrtijo, ena ali vse se lahko zaklenejo, nato pa aplikacija razkrije recept. Ali pa izbereš do šest sestavin, ki jih imaš doma, in dobiš tri ideje.",
-            "V aplikaciji je 168 receptov s sliko jedi, časom, ocenjenimi kalorijami in beljakovinami, kuhanje pa vodi korak za korakom s časovnikom. Shramba si zapomni sestavine, recept dneva pa te vsak dan preseneti. Deluje v 7 jezikih, brez računa in brez povezave, na voljo pa je v igrivem ali elegantnem videzu."
+            "Tapneš sestavine, ki jih imaš doma, in ChefDice poišče tri recepte, ki jih porabijo čim več. Pri vsakem vidiš, kaj še manjka, in to z enim dotikom dodaš na nakupovalni seznam. Če se ne moreš odločiti, namesto tebe izberejo kocke.",
+            "Vsak od 240 receptov ima sliko, čas ter oceno kalorij in beljakovin. Kuhanje te vodi po korakih, časovniki pa tečejo naprej, tudi ko zakleneš telefon. Prehrano in alergije nastaviš enkrat. Do 6 sestavin in osnovni recepti so brezplačni, Velika kuhinja pa odklene do 10 sestavin in 40 bogatejših receptov."
           ],
           "en": [
-            "ChefDice is an app for everyone who never knows what to cook. Pick a meal (breakfast, lunch, dinner, dessert), set your wishes (healthy, vegan, gluten-free) and roll the dice: three ingredients spin, you can lock any of them, then the app reveals a recipe. Or choose up to six ingredients you have at home and get three ideas.",
-            "The app holds 168 recipes with a dish illustration, time, estimated calories and protein, and guides you through cooking step by step with a timer. The pantry remembers your ingredients and the recipe of the day surprises you every day. It works in 7 languages, with no account and offline, in a playful or an elegant look."
+            "Tap the ingredients you have at home and ChefDice finds three recipes that use as many of them as possible. Each one shows what is still missing, and one tap puts it on your shopping list. Can’t decide? Let the dice choose for you.",
+            "Each of the 240 recipes has a picture, a time and an estimate of calories and protein. Cooking goes step by step, and the timers keep running even when you lock your phone. You set your diet and allergies once. Up to 6 ingredients and the basic recipes are free; the Big kitchen unlocks up to 10 ingredients and 40 richer recipes."
           ]
         },
         "features": [
           {
-            "icon": "flow",
-            "t": {
-              "sl": "Kocke odločijo",
-              "en": "Dice decide"
-            },
-            "d": {
-              "sl": "Zakleni sestavino in vrzi znova. Zvok, tresenje telefona in 3D razkritje recepta.",
-              "en": "Lock an ingredient and roll again. Sound, phone shake and a 3D recipe reveal."
-            }
-          },
-          {
             "icon": "deal",
             "t": {
-              "sl": "Kuhaj iz shrambe",
-              "en": "Cook from your pantry"
+              "sl": "Najprej sestavine",
+              "en": "Ingredients first"
             },
             "d": {
-              "sl": "Shrani, kar imaš doma, in dobi ideje samo iz tega.",
-              "en": "Save what you have at home and get ideas only from it."
-            }
-          },
-          {
-            "icon": "eye",
-            "t": {
-              "sl": "168 receptov s sliko",
-              "en": "168 illustrated recipes"
-            },
-            "d": {
-              "sl": "Vsak recept ima svojo ilustracijo, čas, kalorije in beljakovine.",
-              "en": "Every recipe has its own illustration, time, calories and protein."
-            }
-          },
-          {
-            "icon": "star",
-            "t": {
-              "sl": "Dva videza",
-              "en": "Two looks"
-            },
-            "d": {
-              "sl": "Igriv za družino ali eleganten za odrasle, vsak z lastnimi barvnimi temami.",
-              "en": "Playful for the family or elegant for adults, each with its own colour themes."
+              "sl": "Izbereš, kar imaš doma, ali dobiš predloge kar iz svoje shrambe.",
+              "en": "Pick what you have at home, or get ideas straight from your pantry."
             }
           },
           {
             "icon": "job",
             "t": {
-              "sl": "Kuhanje korak za korakom",
+              "sl": "Kuhanje po korakih",
               "en": "Step-by-step cooking"
             },
             "d": {
-              "sl": "Časovnik, porcije in enote po izbiri. Zaslon ostane prižgan.",
-              "en": "Timer, servings and units of your choice. The screen stays on."
+              "sl": "Količine po porcijah in več časovnikov hkrati. Zaslon ostane prižgan.",
+              "en": "Amounts per serving and several timers at once. The screen stays on."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "240 receptov s sliko",
+              "en": "240 illustrated recipes"
+            },
+            "d": {
+              "sl": "Vsak ima čas ter oceno kalorij in beljakovin.",
+              "en": "Each one has a time and an estimate of calories and protein."
             }
           },
           {
             "icon": "users",
             "t": {
-              "sl": "Moj profil",
-              "en": "My profile"
+              "sl": "Prehrana in alergije",
+              "en": "Diet and allergies"
             },
             "d": {
-              "sl": "Prehrana in alergije kot trdi filtri, cilji kot mehka želja. Vse ostane v tvoji napravi.",
-              "en": "Diet and allergies as hard filters, goals as a soft wish. Everything stays on your device."
+              "sl": "Nastaviš enkrat, neprimerni recepti se ne pokažejo več. Sestavine na embalaži vseeno preveri.",
+              "en": "Set them once and unsuitable recipes stay hidden. Still check the packaging."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Velika kuhinja",
+              "en": "Big kitchen"
+            },
+            "d": {
+              "sl": "Do 10 sestavin in 40 bogatejših receptov. 40 diamantov, plačaš enkrat.",
+              "en": "Up to 10 ingredients and 40 richer recipes. 40 diamonds, you pay once."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Kocke za neodločene",
+              "en": "Dice for the undecided"
+            },
+            "d": {
+              "sl": "Vržeš kocke in dobiš recept. Sestavino, ki ti je všeč, lahko zakleneš.",
+              "en": "Roll the dice and get a recipe. You can lock an ingredient you like."
             }
           }
         ],
@@ -6994,8 +6994,8 @@
               "en": "Devices"
             },
             "v": {
-              "sl": "Telefon in računalnik (brskalnik, namestitev)",
-              "en": "Phone and computer (browser, installable)"
+              "sl": "Telefon, tablica in računalnik (brskalnik, namestitev)",
+              "en": "Phone, tablet and computer (browser, installable)"
             }
           },
           {
@@ -7004,8 +7004,8 @@
               "en": "Recipes"
             },
             "v": {
-              "sl": "168",
-              "en": "168"
+              "sl": "240",
+              "en": "240"
             }
           },
           {
@@ -7024,8 +7024,8 @@
               "en": "Price"
             },
             "v": {
-              "sl": "Brezplačno, brez računa",
-              "en": "Free, no account"
+              "sl": "Brezplačno, račun ni potreben",
+              "en": "Free, no account needed"
             }
           },
           {
@@ -7034,8 +7034,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "3.0.1",
-              "en": "3.0.1"
+              "sl": "4.0.1",
+              "en": "4.0.1"
             }
           }
         ],
@@ -7047,8 +7047,8 @@
             },
             "device": "desktop",
             "cap": {
-              "sl": "Predstavitev: kocke in uvod",
-              "en": "Overview: dice and landing"
+              "sl": "Izbereš, kar imaš doma",
+              "en": "Pick what you have at home"
             }
           },
           {
@@ -7058,8 +7058,8 @@
             },
             "device": "desktop",
             "cap": {
-              "sl": "Sestavine, predlogi in kuhanje",
-              "en": "Ingredients, ideas and cooking"
+              "sl": "Trije recepti iz tvojih sestavin",
+              "en": "Three recipes from your ingredients"
             }
           },
           {
@@ -7069,8 +7069,30 @@
             },
             "device": "desktop",
             "cap": {
-              "sl": "Dva videza",
-              "en": "Two looks"
+              "sl": "Recept: sestavine in postopek",
+              "en": "Recipe: ingredients and method"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/d04-sl.webp",
+              "en": "assets/products/chefdice/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kuhanje po korakih s časovniki",
+              "en": "Step-by-step cooking with timers"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/d05-sl.webp",
+              "en": "assets/products/chefdice/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Temna kuhinja",
+              "en": "Dark kitchen"
             }
           },
           {
@@ -7080,19 +7102,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Uvodni zaslon",
-              "en": "Landing screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/chefdice/m08-sl.webp",
-              "en": "assets/products/chefdice/m08-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Kako deluje",
-              "en": "How it works"
+              "sl": "Izbereš, kar imaš doma",
+              "en": "Pick what you have at home"
             }
           },
           {
@@ -7102,8 +7113,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Kaj bi rad jedel? in recept dneva",
-              "en": "What do you feel like eating? and recipe of the day"
+              "sl": "Recepti zate",
+              "en": "Recipes for you"
             }
           },
           {
@@ -7113,8 +7124,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Kocke razkrijejo recept",
-              "en": "The dice reveal a recipe"
+              "sl": "Recept",
+              "en": "Recipe"
             }
           },
           {
@@ -7124,8 +7135,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Izbira sestavin",
-              "en": "Picking ingredients"
+              "sl": "Kuhanje po korakih",
+              "en": "Step-by-step cooking"
             }
           },
           {
@@ -7135,8 +7146,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Trije predlogi",
-              "en": "Three ideas"
+              "sl": "Velika kuhinja",
+              "en": "Big kitchen"
             }
           },
           {
@@ -7146,8 +7157,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Kuhanje korak za korakom",
-              "en": "Cooking step by step"
+              "sl": "Kocke izberejo namesto tebe",
+              "en": "Let the dice decide"
             }
           },
           {
@@ -7157,8 +7168,8 @@
             },
             "device": "mobile",
             "cap": {
-              "sl": "Eleganten videz",
-              "en": "Elegant look"
+              "sl": "Temna kuhinja",
+              "en": "Dark kitchen"
             }
           }
         ]
