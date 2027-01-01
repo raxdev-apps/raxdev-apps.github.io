@@ -4067,112 +4067,112 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "1.0.0",
+      "version": "2.0.1",
       "path": "https://raxdevlab.com/sproxi/",
       "added": "2026-12-22",
       "new": true,
       "desc": {
-        "sl": "Virtualni ljubljenček Kalček, ki raste, ko skrbiš zase: navade, fokus, počitek, vrtiček in mini-igre.",
-        "en": "A virtual pet that grows when you look after yourself: habits, focus, rest, a garden and mini-games."
+        "sl": "Iz jajčka se izvali Kalček, tvoj 3D ljubljenček. Nahrani ga, igraj se z njim in poskrbi še zase, pa raste s teboj.",
+        "en": "Kalček, your 3D pet, hatches from an egg. Feed him, play with him and look after yourself too, and he grows with you."
       },
       "long": {
-        "sl": "Izvali Kalčka iz jajčka in ga spremljaj do odraslega popotnika. Igraš v brskalniku, na telefonu ali računalniku.",
-        "en": "Hatch Sproxi from an egg and follow your pet all the way to a grown-up traveller. Play in the browser on phone or computer."
+        "sl": "Iz jajčka se izvali Kalček, tvoj 3D ljubljenček. Nahrani ga, igraj se z njim in poskrbi še zase, pa raste s teboj.",
+        "en": "Kalček, your 3D pet, hatches from an egg. Feed him, play with him and look after yourself too, and he grows with you."
       },
       "screens": {
-        "desktop": "assets/screens/sproxi.webp",
-        "mobile": "assets/screens/sproxi-m.webp"
+        "desktop": "assets/screens/sproxi.webp?v=2",
+        "mobile": "assets/screens/sproxi-m.webp?v=2"
       },
       "accent": "#8BC34A",
       "tint": "#1B2A14",
       "cover": {
-        "sl": "assets/products/sproxi/keyart-sl.webp",
-        "en": "assets/products/sproxi/keyart-en.webp"
+        "sl": "assets/products/sproxi/keyart-sl.webp?v=2",
+        "en": "assets/products/sproxi/keyart-en.webp?v=2"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/sproxi/keyart-sl.webp",
-          "en": "assets/products/sproxi/keyart-en.webp"
+          "sl": "assets/products/sproxi/keyart-sl.webp?v=2",
+          "en": "assets/products/sproxi/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Skrbi zase. Kalček raste s teboj.",
-          "en": "Care for yourself. Sproxi grows with you."
+          "en": "Care for yourself. Kalček grows with you."
         },
         "about": {
           "sl": [
-            "Kalček je majhen, topel in malo radoveden. Nahraniš ga, pobožaš, okopaš in daš spat, on pa ti pove, kako se počuti. Lahko je vesel, lačen, zaspan, žalosten ali čemeren, in vse se mu vidi na obrazu.",
-            "Največ zraste takrat, ko poskrbiš zase. Popiješ kozarec vode, se razgibaš, 25 minut v miru delaš ali zapišeš, kako si. Vmes posadiš jagode v vrtičku, obiščeš pet prostorov in odigraš polminutno igro. V uravnoteženem načinu nikoli ne umre, zato te čaka tudi po slabšem dnevu."
+            "Kalček je majhen, topel in malo radoveden. Nahraniš ga, okopaš, se igraš z njim in ga daš spat. Zjutraj je v sobi, čez dan na vrtu in zvečer na podstrešju, glasba pa gre z dnevom.",
+            "Zraste tudi takrat, ko poskrbiš zase: kozarec vode, sprehod ali nekaj časa miru za delo. Vsak dan dobiš tri kresničke in z njimi odpreš nočni vrt. Tam s svetilko iščeta semena, iz njih pa zrastejo nove oblekice."
           ],
           "en": [
-            "Sproxi is small, warm and a little curious. You feed, cuddle, bathe and tuck in your pet, and the face tells you how it feels: happy, hungry, sleepy, sad or grumpy.",
-            "Your pet grows most when you look after yourself. Drink a glass of water, move a little, work in peace for 25 minutes or note down how you feel. In between, plant berries in the garden, visit five rooms and play a half-minute game. In balanced mode your pet never dies, so it will be there even after a rough day."
+            "Kalček is small, warm and a little curious. You feed him, bathe him, play with him and tuck him in. He spends the morning in the living room, the day in the garden and the evening in the attic, and the music follows along.",
+            "He also grows when you look after yourself: a glass of water, a walk or some quiet time to work. Every day you get three fireflies that open the night garden. There you look for seeds by lantern light, and the seeds grow into new outfits."
           ]
         },
         "features": [
           {
             "icon": "users",
             "t": {
-              "sl": "Živ značaj",
-              "en": "A real character"
+              "sl": "Prava 3D igra",
+              "en": "A real 3D game"
             },
             "d": {
-              "sl": "Dvanajst razpoloženj, od navdušenja do trme. Kalček se odzove na dotik, hrano in počitek.",
-              "en": "Twelve moods, from delight to stubbornness. Your pet reacts to touch, food and rest."
-            }
-          },
-          {
-            "icon": "job",
-            "t": {
-              "sl": "Navade in razpoloženje",
-              "en": "Habits and mood"
-            },
-            "d": {
-              "sl": "Odkljukaš svoje dnevne navade in v ogledalu razpoloženja zapišeš, kako si.",
-              "en": "Tick off your daily habits and use the mood mirror to note how you feel."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Fokus soborec",
-              "en": "Focus buddy"
-            },
-            "d": {
-              "sl": "Časovnik do 45 minut z zvoki dežja, kamina in vrta. Kalček dela s teboj.",
-              "en": "A timer of up to 45 minutes with rain, fireplace and garden sounds. Your pet works alongside you."
-            }
-          },
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "Vrtiček in vreme",
-              "en": "Garden and weather"
-            },
-            "d": {
-              "sl": "Posadi jagode, meto, medeni cvet ali zlati nektar in poberi brezplačne obroke.",
-              "en": "Plant berries, mint, honey blossom or golden nectar and harvest free meals."
+              "sl": "Kalček se premika, smeji in odziva na dotik.",
+              "en": "Kalček moves, laughs and reacts to your touch."
             }
           },
           {
             "icon": "star",
             "t": {
-              "sl": "Pet razvojnih stopenj",
+              "sl": "Pet stopenj rasti",
               "en": "Five growth stages"
             },
             "d": {
-              "sl": "Jajce, dojenček, otrok, najstnik in odrasel, vsak s svojo podobo.",
-              "en": "Egg, baby, child, teen and adult, each with a look of its own."
+              "sl": "Jajce, dojenček, otrok, najstnik in odrasel, ki ima lahko prave brke.",
+              "en": "Egg, baby, child, teen and an adult who can wear a real moustache."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Nočni vrt",
+              "en": "Night garden"
+            },
+            "d": {
+              "sl": "S svetilko iščeta tri svetleča semena. Domov vedno prineseta priboljšek.",
+              "en": "Look for three glowing seeds by lantern light. There is always a treat to bring home."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Navade in fokus",
+              "en": "Habits and focus"
+            },
+            "d": {
+              "sl": "Odkljukaš dnevne navade ali v miru delaš s časovnikom. Kalček raste s teboj.",
+              "en": "Tick off daily habits or work in peace with a timer. Kalček grows with you."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Obleke in shramba",
+              "en": "Outfits and pantry"
+            },
+            "d": {
+              "sl": "Zberi oblekice, okrasi dom in shrani priboljške za pozneje.",
+              "en": "Collect outfits, decorate the home and keep treats for later."
             }
           },
           {
             "icon": "deal",
             "t": {
-              "sl": "Štiri mini-igre",
-              "en": "Four mini-games"
+              "sl": "RX za vse igre",
+              "en": "RX for every game"
             },
             "d": {
-              "sl": "Lov na kapljice, Skok med oblaki, Srčni ritem in Smoothie bar. Vsaka traja 30 sekund.",
-              "en": "Catch dewdrops, hop across clouds, tap to the heart rhythm and mix smoothies. Each takes 30 seconds."
+              "sl": "mRX zaslužiš z igranjem. RX in diamanti veljajo v vseh igrah RAXDEVLAB.",
+              "en": "Earn mRX by playing. RX and diamonds work in every RAXDEVLAB game."
             }
           }
         ],
@@ -4183,8 +4183,8 @@
               "en": "Devices"
             },
             "v": {
-              "sl": "Telefon in računalnik (brskalnik)",
-              "en": "Phone and computer (browser)"
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
             }
           },
           {
@@ -4203,8 +4203,8 @@
               "en": "Price"
             },
             "v": {
-              "sl": "Brezplačno, brez oglasov",
-              "en": "Free, no ads"
+              "sl": "Brezplačno",
+              "en": "Free"
             }
           },
           {
@@ -4213,206 +4213,195 @@
               "en": "Version"
             },
             "v": {
-              "sl": "1.0.0",
-              "en": "1.0.0"
+              "sl": "2.0.1",
+              "en": "2.0.1"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/sproxi/d1-sl.webp",
-              "en": "assets/products/sproxi/d1-en.webp"
+              "sl": "assets/products/sproxi/d00-sl.webp?v=2",
+              "en": "assets/products/sproxi/d00-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Kalček v sončni sobici",
-              "en": "Sproxi in the sunny living room"
+              "sl": "Zjutraj v topli sobi",
+              "en": "Morning in the warm living room"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/d2-sl.webp",
-              "en": "assets/products/sproxi/d2-en.webp"
+              "sl": "assets/products/sproxi/d01-sl.webp?v=2",
+              "en": "assets/products/sproxi/d01-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Otrok na sprehodu po vrtu",
-              "en": "Out in the garden as a child"
+              "sl": "Dan na vrtu",
+              "en": "A day in the garden"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/d3-sl.webp",
-              "en": "assets/products/sproxi/d3-en.webp"
+              "sl": "assets/products/sproxi/d02-sl.webp?v=2",
+              "en": "assets/products/sproxi/d02-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Vrtiček: posadi in poberi obroke",
-              "en": "Garden: plant and harvest meals"
+              "sl": "S svetilko v nočni vrt",
+              "en": "Into the night garden with a lantern"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/d4-sl.webp",
-              "en": "assets/products/sproxi/d4-en.webp"
+              "sl": "assets/products/sproxi/d03-sl.webp?v=2",
+              "en": "assets/products/sproxi/d03-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Štiri mini-igre po 30 sekund",
-              "en": "Four 30-second mini-games"
+              "sl": "Zvečer na podstrešju, v novi obleki",
+              "en": "Evening in the attic, in a new outfit"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/d5-sl.webp",
-              "en": "assets/products/sproxi/d5-en.webp"
+              "sl": "assets/products/sproxi/d04-sl.webp?v=2",
+              "en": "assets/products/sproxi/d04-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Zaspan v podstrešni spalnici",
-              "en": "Sleepy in the attic bedroom"
+              "sl": "Čas za kopel",
+              "en": "Bath time"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/d6-sl.webp",
-              "en": "assets/products/sproxi/d6-en.webp"
+              "sl": "assets/products/sproxi/d05-sl.webp?v=2",
+              "en": "assets/products/sproxi/d05-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Odrasel Kalček v kuhinji s krušno pečjo",
-              "en": "Grown up, in the kitchen with a bread oven"
+              "sl": "Pravkar izvaljen",
+              "en": "Just hatched"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m1-sl.webp",
-              "en": "assets/products/sproxi/m1-en.webp"
+              "sl": "assets/products/sproxi/d06-sl.webp?v=2",
+              "en": "assets/products/sproxi/d06-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Odrasel Kalček z brki",
+              "en": "Grown up, moustache and all"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/sproxi/d07-sl.webp?v=2",
+              "en": "assets/products/sproxi/d07-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Shramba in trgovina",
+              "en": "Pantry and shop"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/sproxi/m00-sl.webp?v=2",
+              "en": "assets/products/sproxi/m00-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
               "sl": "Dojenček Kalček",
-              "en": "Baby Sproxi"
+              "en": "Baby Kalček"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m2-sl.webp",
-              "en": "assets/products/sproxi/m2-en.webp"
+              "sl": "assets/products/sproxi/m01-sl.webp?v=2",
+              "en": "assets/products/sproxi/m01-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Tapkaj jajčko, da se izvali",
-              "en": "Tap the egg until it hatches"
+              "sl": "Otrok na vrtu",
+              "en": "A child in the garden"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m3-sl.webp",
-              "en": "assets/products/sproxi/m3-en.webp"
+              "sl": "assets/products/sproxi/m02-sl.webp?v=2",
+              "en": "assets/products/sproxi/m02-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Hrana: vsak obrok deluje drugače",
-              "en": "Food: every meal works differently"
+              "sl": "Nočni vrt",
+              "en": "Night garden"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m4-sl.webp",
-              "en": "assets/products/sproxi/m4-en.webp"
+              "sl": "assets/products/sproxi/m03-sl.webp?v=2",
+              "en": "assets/products/sproxi/m03-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Fokus časovnik z zvoki okolja",
-              "en": "Focus timer with ambient sounds"
+              "sl": "Najstnik v svoji obleki",
+              "en": "A teenager with style"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m5-sl.webp",
-              "en": "assets/products/sproxi/m5-en.webp"
+              "sl": "assets/products/sproxi/m04-sl.webp?v=2",
+              "en": "assets/products/sproxi/m04-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Dnevne navade in niz",
-              "en": "Daily habits and your streak"
+              "sl": "Kopel z milnimi mehurčki",
+              "en": "A bubble bath"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m6-sl.webp",
-              "en": "assets/products/sproxi/m6-en.webp"
+              "sl": "assets/products/sproxi/m05-sl.webp?v=2",
+              "en": "assets/products/sproxi/m05-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Zeliščni vrtiček",
-              "en": "Herb garden"
+              "sl": "Pravkar izvaljen",
+              "en": "Just hatched"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m7-sl.webp",
-              "en": "assets/products/sproxi/m7-en.webp"
+              "sl": "assets/products/sproxi/m06-sl.webp?v=2",
+              "en": "assets/products/sproxi/m06-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Izberi mini-igro",
-              "en": "Pick a mini-game"
+              "sl": "Odrasel, z brki",
+              "en": "Grown up, with a moustache"
             }
           },
           {
             "src": {
-              "sl": "assets/products/sproxi/m8-sl.webp",
-              "en": "assets/products/sproxi/m8-en.webp"
+              "sl": "assets/products/sproxi/m07-sl.webp?v=2",
+              "en": "assets/products/sproxi/m07-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Nega, spanje in dnevni obredi",
-              "en": "Care, sleep and daily rituals"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/sproxi/m9-sl.webp",
-              "en": "assets/products/sproxi/m9-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Botanični spa",
-              "en": "Botanical spa"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/sproxi/m10-sl.webp",
-              "en": "assets/products/sproxi/m10-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Najstnik na vrtu",
-              "en": "A teenager in the garden"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/sproxi/m11-sl.webp",
-              "en": "assets/products/sproxi/m11-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Lahko noč, Kalček",
-              "en": "Good night, Sproxi"
+              "sl": "Shramba in trgovina",
+              "en": "Pantry and shop"
             }
           }
         ]
       },
-      "icon": "assets/icons/apps/sproxi.png",
+      "icon": "assets/icons/apps/sproxi.png?v=2",
       "box": {
         "back": {
-          "sl": "assets/products/sproxi/back-sl.webp",
-          "en": "assets/products/sproxi/back-en.webp"
+          "sl": "assets/products/sproxi/back-sl.webp?v=2",
+          "en": "assets/products/sproxi/back-en.webp?v=2"
         }
       }
     },
