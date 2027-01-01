@@ -45,7 +45,7 @@
     'rxhq': { badge_ceo_month: 250, badge_chain_master: -700, badge_hq_builder: -300, badge_rax_visionary: 120, booster_full_energy: -300, booster_rx_2x_30m: -200, perm_mult_x2: 180, perm_mult_x5: 450, prompts_auto_pack: -1800, prompts_dev_pack: -400, prompts_growth_pack: -900, save_slot_2: -600, save_slot_3: -1500, skin_cyber_neon: -1000, skin_diamond_apex: 350, skin_gold_founder: 150, skin_obsidian_stealth: -1600, theme_cyber_cobalt: -1200, theme_emerald_matrix: -800, theme_oled_black: -400 },
     'seapalace': { barka: 100, barve: -500, baterija: 30, mesto: 50, vrvica: 30 },
     'skitriglave': { gamsja_celada: 150, nova_zivljenja: 3, smuci_led: 20, smuci_prsic: 20 },
-    'sproxi': { golden_can: 80, instant_harvest: -100, plot4: 40, plot5: 60, royal_aurora: 120, weather_studio: 50 }
+    'sproxi': { golden_can: 80, instant_harvest: -100, plot4: 40, plot5: 60, royal_aurora: 120, weather_studio: 50, mala_kosarica: -100, piknik_kosara: -200, kresnicka: 1, tri_kresnicke: 3 }
   };
   var T = {
     sl: { owed: 'Plačano je. Dobiš takoj, ko bo v igri mogoče.', signU: 'RX in diamanti so shranjeni v tvojem Google računu. Prijavi se, da jih lahko uporabiš.', signT: 'Najprej se prijavi', sign: 'Nakup se shrani v tvoj Google račun in ostane tvoj za vedno, na vseh napravah.', signB: 'Prijava z Google', saving: 'Shranjujem v tvoj račun …', keep: 'Shrani se v tvoj Google račun, za vedno.', later: 'Denarnica se še usklajuje. Poskusi čez trenutek.', unsure: 'Nakup ni potrjen. Preveri povezavo in poskusi znova, dvakrat ne plačaš nikoli.', shop: 'Trgovina', ex: 'Menjalnica', close: 'Zapri', how: 'Kako deluje?', wait: 'Počakaj', use: 'Uporabi {n} 💎', free: 'brezplačno čez {d} igranja', mine: 'Tvoje', on: 'Vklopljeno', off: 'Izklopljeno',
