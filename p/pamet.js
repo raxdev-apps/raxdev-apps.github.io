@@ -200,7 +200,7 @@
 
     // --- seznami in priporočila ---
     [/(priporoc\w*|predlagaj|svetuj|kaj naj (igram|poskusim|izberem)|recommend|suggest|what should i (play|try)).*(igr\w*|game\w*)|(katera|kaksn\w*|which|what) .*(igra|igre|game)|(kje|where).*(igr\w*|games)|^igre\??$|^games\??$|^(seznam )?iger\??$/, function (l) {
-      return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'rakagame', 'casino', 'game11', 'ratescape', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
+      return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'ratescape', 'casino', 'rakagame', 'game11', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
     }],
     [/(priporoc\w*|predlagaj|svetuj|recommend|suggest).*(aplikacij\w*|app\w*|orodj\w*|tool\w*)|(katere|which|what) .*(aplikacij\w*|apps)|(kje|where).*(aplikacij\w*|apps)|^aplikacije\??$|^apps\??$/, function (l) {
       return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['cutreceipt', 'cleanscan', 'chefdice', 'welcomi', 'dailyfold', 'academy'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
