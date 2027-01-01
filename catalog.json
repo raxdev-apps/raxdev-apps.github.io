@@ -2285,7 +2285,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "2.1",
+      "version": "3.0",
       "path": "https://raxdevlab.com/avtoplac/",
       "added": "2026-12-22",
       "desc": {
@@ -2297,19 +2297,19 @@
         "en": "A warm car dealership game set in Slovenian towns. You start with one dirty Lipa on a gravel lot and end up with a golden car on the roof. Play in the browser on phone or computer, even offline."
       },
       "screens": {
-        "desktop": "assets/screens/avtoplac.webp?v=3",
-        "mobile": "assets/screens/avtoplac-m.webp?v=3"
+        "desktop": "assets/screens/avtoplac.webp?v=4",
+        "mobile": "assets/screens/avtoplac-m.webp?v=4"
       },
       "accent": "#FF8A3C",
       "tint": "#0E1712",
       "cover": {
-        "sl": "assets/products/avtoplac/keyart-sl.webp?v=3",
-        "en": "assets/products/avtoplac/keyart-en.webp?v=3"
+        "sl": "assets/products/avtoplac/keyart-sl.webp?v=4",
+        "en": "assets/products/avtoplac/keyart-en.webp?v=4"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/avtoplac/keyart-sl.webp?v=3",
-          "en": "assets/products/avtoplac/keyart-en.webp?v=3"
+          "sl": "assets/products/avtoplac/keyart-sl.webp?v=4",
+          "en": "assets/products/avtoplac/keyart-en.webp?v=4"
         },
         "tagline": {
           "sl": "Od blatnega makadama do steklenega salona.",
@@ -2432,16 +2432,16 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.1",
-              "en": "2.1"
+              "sl": "3.0",
+              "en": "3.0"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/avtoplac/d02-sl.webp?v=3",
-              "en": "assets/products/avtoplac/d02-en.webp?v=3"
+              "sl": "assets/products/avtoplac/d02-sl.webp?v=4",
+              "en": "assets/products/avtoplac/d02-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -2451,8 +2451,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/d03-sl.webp?v=3",
-              "en": "assets/products/avtoplac/d03-en.webp?v=3"
+              "sl": "assets/products/avtoplac/d03-sl.webp?v=4",
+              "en": "assets/products/avtoplac/d03-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -2462,8 +2462,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/d05-sl.webp?v=3",
-              "en": "assets/products/avtoplac/d05-en.webp?v=3"
+              "sl": "assets/products/avtoplac/d05-sl.webp?v=4",
+              "en": "assets/products/avtoplac/d05-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -2473,8 +2473,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/d09-sl.webp?v=3",
-              "en": "assets/products/avtoplac/d09-en.webp?v=3"
+              "sl": "assets/products/avtoplac/d09-sl.webp?v=4",
+              "en": "assets/products/avtoplac/d09-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -2484,8 +2484,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/d08-sl.webp?v=3",
-              "en": "assets/products/avtoplac/d08-en.webp?v=3"
+              "sl": "assets/products/avtoplac/d08-sl.webp?v=4",
+              "en": "assets/products/avtoplac/d08-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -2495,8 +2495,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m01-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m01-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m01-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m01-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2506,8 +2506,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m02-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m02-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m02-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m02-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2517,8 +2517,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m11-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m11-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m11-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m11-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2528,8 +2528,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m04-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m04-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m04-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m04-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2539,8 +2539,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m10-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m10-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m10-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m10-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2550,8 +2550,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m03-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m03-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m03-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m03-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2561,8 +2561,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m07-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m07-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m07-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m07-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2572,8 +2572,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m05-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m05-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m05-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m05-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2583,8 +2583,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m06-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m06-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m06-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m06-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2594,8 +2594,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m09-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m09-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m09-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m09-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2605,8 +2605,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m08-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m08-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m08-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m08-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2616,8 +2616,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/avtoplac/m12-sl.webp?v=3",
-              "en": "assets/products/avtoplac/m12-en.webp?v=3"
+              "sl": "assets/products/avtoplac/m12-sl.webp?v=4",
+              "en": "assets/products/avtoplac/m12-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
@@ -2633,8 +2633,8 @@
           },
           "items": [
             {
-              "src": "assets/products/avtoplac/rast0.webp?v=3",
-              "srcm": "assets/products/avtoplac/rast0m.webp?v=3",
+              "src": "assets/products/avtoplac/rast0.webp?v=4",
+              "srcm": "assets/products/avtoplac/rast0m.webp?v=4",
               "t": {
                 "sl": "Makadam",
                 "en": "Gravel lot"
@@ -2645,8 +2645,8 @@
               }
             },
             {
-              "src": "assets/products/avtoplac/rast1.webp?v=3",
-              "srcm": "assets/products/avtoplac/rast1m.webp?v=3",
+              "src": "assets/products/avtoplac/rast1.webp?v=4",
+              "srcm": "assets/products/avtoplac/rast1m.webp?v=4",
               "t": {
                 "sl": "Pisarna",
                 "en": "Office"
@@ -2657,8 +2657,8 @@
               }
             },
             {
-              "src": "assets/products/avtoplac/rast2.webp?v=3",
-              "srcm": "assets/products/avtoplac/rast2m.webp?v=3",
+              "src": "assets/products/avtoplac/rast2.webp?v=4",
+              "srcm": "assets/products/avtoplac/rast2m.webp?v=4",
               "t": {
                 "sl": "Stekleni salon",
                 "en": "Glass showroom"
@@ -2669,8 +2669,8 @@
               }
             },
             {
-              "src": "assets/products/avtoplac/rast3.webp?v=3",
-              "srcm": "assets/products/avtoplac/rast3m.webp?v=3",
+              "src": "assets/products/avtoplac/rast3.webp?v=4",
+              "srcm": "assets/products/avtoplac/rast3m.webp?v=4",
               "t": {
                 "sl": "VIP avtohiša",
                 "en": "VIP dealership"
@@ -2683,11 +2683,11 @@
           ]
         }
       },
-      "icon": "assets/icons/apps/avtoplac.png?v=3",
+      "icon": "assets/icons/apps/avtoplac.png?v=4",
       "box": {
         "back": {
-          "sl": "assets/products/avtoplac/back-sl.webp?v=3",
-          "en": "assets/products/avtoplac/back-en.webp?v=3"
+          "sl": "assets/products/avtoplac/back-sl.webp?v=4",
+          "en": "assets/products/avtoplac/back-en.webp?v=4"
         }
       },
       "new": true
