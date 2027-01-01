@@ -2613,6 +2613,345 @@
       }
     },
     {
+      "id": "cubeinfinity",
+      "name": "CubeInfinity",
+      "initials": "CI",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "0.6",
+      "path": "/cubeinfinity/",
+      "added": "2027-01-01",
+      "new": true,
+      "desc": {
+        "sl": "Dve enaki kocki sta ena večja. Združuj, sproži verigo in gradi od mize do vesolja, skozi osem svetov.",
+        "en": "Two equal cubes make one bigger. Merge, set off chains and build from a table to the universe, across eight worlds."
+      },
+      "long": {
+        "sl": "Dve enaki kocki sta ena večja. Združuj, sproži verigo in gradi od mize do vesolja, skozi osem svetov.",
+        "en": "Two equal cubes make one bigger. Merge, set off chains and build from a table to the universe, across eight worlds."
+      },
+      "screens": {
+        "desktop": "assets/screens/cubeinfinity.webp?v=1",
+        "mobile": "assets/screens/cubeinfinity-m.webp?v=1"
+      },
+      "accent": "#47D37C",
+      "tint": "#0A1712",
+      "cover": {
+        "sl": "assets/products/cubeinfinity/keyart-sl.webp?v=1",
+        "en": "assets/products/cubeinfinity/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/cubeinfinity.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cubeinfinity/keyart-sl.webp?v=1",
+          "en": "assets/products/cubeinfinity/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Iz ene kocke do vesolja.",
+          "en": "From one cube to the universe."
+        },
+        "about": {
+          "sl": [
+            "Postaviš kocko ob enako in združita se v dvakrat večjo: 1, 2, 4, 8, 16 in naprej. Če se nova spet dotika enake, sledi veriga. Ko zgradiš ciljno kocko, se kamera odmakne in ves tvoj svet postane del večjega: miza, soba, hiša, mesto, dolina, planet, galaksija in vesolje.",
+            "Vsak svet prinese nekaj novega: zlato kocko, kamne, veter, mraz, meteorje, črno luknjo in portale. Vsak dan te čaka nova plošča, enaka za vse, v načinu Neskončno pa gradiš brez konca. Igra ti sproti pove, kako velika je tvoja kocka: od oreha prek Triglava do Lune."
+          ],
+          "en": [
+            "Place a cube next to an equal one and they merge into one twice as big: 1, 2, 4, 8, 16 and on. If the new cube touches another equal one, a chain follows. Build the goal cube and the camera zooms out, making your whole world part of a bigger one: table, room, house, city, valley, planet, galaxy and universe.",
+            "Every world brings something new: a golden cube, stones, wind, frost, meteors, a black hole and portals. A new board, the same for everyone, waits every day, and in Endless you build without an end. The game tells you how big your cube is as you go: from a walnut past Mount Triglav to the Moon."
+          ]
+        },
+        "features": [
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Osem svetov",
+              "en": "Eight worlds"
+            },
+            "d": {
+              "sl": "Od mize do vesolja. Vsak ima svojo posebnost, potem se začne novo vesolje.",
+              "en": "From a table to the universe. Each has its own twist, then a new universe begins."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dnevni izziv",
+              "en": "Daily challenge"
+            },
+            "d": {
+              "sl": "Ena plošča za vse, vsak dan nova. Imaš tri poskuse.",
+              "en": "One board for everyone, new every day. You get three tries."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Verige",
+              "en": "Chains"
+            },
+            "d": {
+              "sl": "Ena dobra poteza lahko združi pol plošče.",
+              "en": "One good move can merge half the board."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Šest videzov kock",
+              "en": "Six cube looks"
+            },
+            "d": {
+              "sl": "Les dobiš z igranjem. Smaragd, Neon, Kristal in Žlahtne kovine lahko prej preizkusiš.",
+              "en": "Earn Wood by playing. Try Emerald, Neon, Crystal and Precious metals before you choose."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "RX za vse igre",
+              "en": "RX for every game"
+            },
+            "d": {
+              "sl": "mRX zaslužiš z igranjem. RX in diamanti veljajo v vseh igrah RAXDEVLAB.",
+              "en": "Earn mRX by playing. RX and diamonds work in every RAXDEVLAB game."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Telefon in računalnik",
+              "en": "Phone and computer"
+            },
+            "d": {
+              "sl": "Napredek se shrani v tvoj Google račun in te počaka na vsaki napravi.",
+              "en": "Your progress is saved to your Google account and waits for you on every device."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "0.6",
+              "en": "0.6"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d00-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mesto: veter vsakih osem potez potisne kocke",
+              "en": "City: every eight moves the wind pushes the cubes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d01-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Prvi svet: miza in kocka 64",
+              "en": "The first world: a table and a 64 cube"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d02-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Planet: rdeči krog pokaže, kam pade meteor",
+              "en": "Planet: the red ring shows where the meteor lands"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d03-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Vesolje s portaloma, kocke v videzu Kristal",
+              "en": "Universe with portals, cubes in the Crystal look"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d04-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dolina: zamrznjeno kocko odtališ z združevanjem",
+              "en": "Valley: thaw a frozen cube by merging next to it"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d05-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Galaksija s črno luknjo, kocke v videzu Neon",
+              "en": "Galaxy with a black hole, cubes in the Neon look"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d06-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Cilj: kamera se odmakne v večji svet",
+              "en": "The goal: the camera zooms out to a bigger world"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/d07-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m00-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m01-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prvi svet: miza",
+              "en": "The first world: a table"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m02-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Mesto in veter",
+              "en": "City and wind"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m03-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dolina in mraz",
+              "en": "Valley and frost"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m04-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Planet in meteorji",
+              "en": "Planet and meteors"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m05-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dnevni izziv: ena plošča za vse",
+              "en": "Daily challenge: one board for everyone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m06-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tri zvezdice za malo potez",
+              "en": "Three stars for fewer moves"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cubeinfinity/m07-sl.webp?v=1",
+              "en": "assets/products/cubeinfinity/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kako velika je tvoja kocka",
+              "en": "How big is your cube"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "avtoplac",
       "name": "Avtoplac",
       "initials": "AP",
@@ -3025,345 +3364,6 @@
         }
       },
       "new": true
-    },
-    {
-      "id": "cubeinfinity",
-      "name": "CubeInfinity",
-      "initials": "CI",
-      "category": "igre",
-      "type": "game",
-      "status": "live",
-      "version": "0.6",
-      "path": "/cubeinfinity/",
-      "added": "2027-01-01",
-      "new": true,
-      "desc": {
-        "sl": "Dve enaki kocki sta ena večja. Združuj, sproži verigo in gradi od mize do vesolja, skozi osem svetov.",
-        "en": "Two equal cubes make one bigger. Merge, set off chains and build from a table to the universe, across eight worlds."
-      },
-      "long": {
-        "sl": "Dve enaki kocki sta ena večja. Združuj, sproži verigo in gradi od mize do vesolja, skozi osem svetov.",
-        "en": "Two equal cubes make one bigger. Merge, set off chains and build from a table to the universe, across eight worlds."
-      },
-      "screens": {
-        "desktop": "assets/screens/cubeinfinity.webp?v=1",
-        "mobile": "assets/screens/cubeinfinity-m.webp?v=1"
-      },
-      "accent": "#47D37C",
-      "tint": "#0A1712",
-      "cover": {
-        "sl": "assets/products/cubeinfinity/keyart-sl.webp?v=1",
-        "en": "assets/products/cubeinfinity/keyart-en.webp?v=1"
-      },
-      "icon": "assets/icons/apps/cubeinfinity.png?v=1",
-      "page": {
-        "keyart": {
-          "sl": "assets/products/cubeinfinity/keyart-sl.webp?v=1",
-          "en": "assets/products/cubeinfinity/keyart-en.webp?v=1"
-        },
-        "tagline": {
-          "sl": "Iz ene kocke do vesolja.",
-          "en": "From one cube to the universe."
-        },
-        "about": {
-          "sl": [
-            "Postaviš kocko ob enako in združita se v dvakrat večjo: 1, 2, 4, 8, 16 in naprej. Če se nova spet dotika enake, sledi veriga. Ko zgradiš ciljno kocko, se kamera odmakne in ves tvoj svet postane del večjega: miza, soba, hiša, mesto, dolina, planet, galaksija in vesolje.",
-            "Vsak svet prinese nekaj novega: zlato kocko, kamne, veter, mraz, meteorje, črno luknjo in portale. Vsak dan te čaka nova plošča, enaka za vse, v načinu Neskončno pa gradiš brez konca. Igra ti sproti pove, kako velika je tvoja kocka: od oreha prek Triglava do Lune."
-          ],
-          "en": [
-            "Place a cube next to an equal one and they merge into one twice as big: 1, 2, 4, 8, 16 and on. If the new cube touches another equal one, a chain follows. Build the goal cube and the camera zooms out, making your whole world part of a bigger one: table, room, house, city, valley, planet, galaxy and universe.",
-            "Every world brings something new: a golden cube, stones, wind, frost, meteors, a black hole and portals. A new board, the same for everyone, waits every day, and in Endless you build without an end. The game tells you how big your cube is as you go: from a walnut past Mount Triglav to the Moon."
-          ]
-        },
-        "features": [
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "Osem svetov",
-              "en": "Eight worlds"
-            },
-            "d": {
-              "sl": "Od mize do vesolja. Vsak ima svojo posebnost, potem se začne novo vesolje.",
-              "en": "From a table to the universe. Each has its own twist, then a new universe begins."
-            }
-          },
-          {
-            "icon": "star",
-            "t": {
-              "sl": "Dnevni izziv",
-              "en": "Daily challenge"
-            },
-            "d": {
-              "sl": "Ena plošča za vse, vsak dan nova. Imaš tri poskuse.",
-              "en": "One board for everyone, new every day. You get three tries."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Verige",
-              "en": "Chains"
-            },
-            "d": {
-              "sl": "Ena dobra poteza lahko združi pol plošče.",
-              "en": "One good move can merge half the board."
-            }
-          },
-          {
-            "icon": "eye",
-            "t": {
-              "sl": "Šest videzov kock",
-              "en": "Six cube looks"
-            },
-            "d": {
-              "sl": "Les dobiš z igranjem. Smaragd, Neon, Kristal in Žlahtne kovine lahko prej preizkusiš.",
-              "en": "Earn Wood by playing. Try Emerald, Neon, Crystal and Precious metals before you choose."
-            }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "RX za vse igre",
-              "en": "RX for every game"
-            },
-            "d": {
-              "sl": "mRX zaslužiš z igranjem. RX in diamanti veljajo v vseh igrah RAXDEVLAB.",
-              "en": "Earn mRX by playing. RX and diamonds work in every RAXDEVLAB game."
-            }
-          },
-          {
-            "icon": "monitor",
-            "t": {
-              "sl": "Telefon in računalnik",
-              "en": "Phone and computer"
-            },
-            "d": {
-              "sl": "Napredek se shrani v tvoj Google račun in te počaka na vsaki napravi.",
-              "en": "Your progress is saved to your Google account and waits for you on every device."
-            }
-          }
-        ],
-        "facts": [
-          {
-            "k": {
-              "sl": "Naprave",
-              "en": "Devices"
-            },
-            "v": {
-              "sl": "Telefon, tablica in računalnik (brskalnik)",
-              "en": "Phone, tablet and computer (browser)"
-            }
-          },
-          {
-            "k": {
-              "sl": "Jezika",
-              "en": "Languages"
-            },
-            "v": {
-              "sl": "Slovenščina, angleščina",
-              "en": "Slovenian, English"
-            }
-          },
-          {
-            "k": {
-              "sl": "Cena",
-              "en": "Price"
-            },
-            "v": {
-              "sl": "Brezplačno",
-              "en": "Free"
-            }
-          },
-          {
-            "k": {
-              "sl": "Različica",
-              "en": "Version"
-            },
-            "v": {
-              "sl": "0.6",
-              "en": "0.6"
-            }
-          }
-        ],
-        "gallery": [
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d00-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d00-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Mesto: veter vsakih osem potez potisne kocke",
-              "en": "City: every eight moves the wind pushes the cubes"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d01-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d01-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Prvi svet: miza in kocka 64",
-              "en": "The first world: a table and a 64 cube"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d02-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d02-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Planet: rdeči krog pokaže, kam pade meteor",
-              "en": "Planet: the red ring shows where the meteor lands"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d03-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d03-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Vesolje s portaloma, kocke v videzu Kristal",
-              "en": "Universe with portals, cubes in the Crystal look"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d04-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d04-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Dolina: zamrznjeno kocko odtališ z združevanjem",
-              "en": "Valley: thaw a frozen cube by merging next to it"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d05-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d05-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Galaksija s črno luknjo, kocke v videzu Neon",
-              "en": "Galaxy with a black hole, cubes in the Neon look"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d06-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d06-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Cilj: kamera se odmakne v večji svet",
-              "en": "The goal: the camera zooms out to a bigger world"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/d07-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/d07-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m00-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m00-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m01-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m01-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Prvi svet: miza",
-              "en": "The first world: a table"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m02-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m02-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Mesto in veter",
-              "en": "City and wind"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m03-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m03-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Dolina in mraz",
-              "en": "Valley and frost"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m04-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m04-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Planet in meteorji",
-              "en": "Planet and meteors"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m05-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m05-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Dnevni izziv: ena plošča za vse",
-              "en": "Daily challenge: one board for everyone"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m06-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m06-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Tri zvezdice za malo potez",
-              "en": "Three stars for fewer moves"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/cubeinfinity/m07-sl.webp?v=1",
-              "en": "assets/products/cubeinfinity/m07-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Kako velika je tvoja kocka",
-              "en": "How big is your cube"
-            }
-          }
-        ]
-      }
     },
     {
       "id": "kolaps",
