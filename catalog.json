@@ -2279,6 +2279,340 @@
       }
     },
     {
+      "id": "alpinewood",
+      "name": "Alpinewood",
+      "initials": "AW",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "3.6.0",
+      "path": "/alpinewood/",
+      "added": "2027-01-01",
+      "desc": {
+        "sl": "Zgradi lesno tovarno v alpski dolini: od prvega hloda do cele hiše, potem še kamnolom, steklarno, polnilnico in mesto.",
+        "en": "Build a timber factory in an Alpine valley: from the first log to a whole house, then a quarry, glassworks, bottling plant and a town."
+      },
+      "screens": {
+        "desktop": "assets/screens/alpinewood.webp?v=1",
+        "mobile": "assets/screens/alpinewood-m.webp?v=1"
+      },
+      "accent": "#E9A648",
+      "tint": "#1D120A",
+      "cover": {
+        "sl": "assets/products/alpinewood/keyart-sl.webp?v=1",
+        "en": "assets/products/alpinewood/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/alpinewood.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/alpinewood/keyart-sl.webp?v=1",
+          "en": "assets/products/alpinewood/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Iz prvega hloda velika tovarna.",
+          "en": "From the first log to a giant factory."
+        },
+        "about": {
+          "sl": [
+            "Začneš s trakom, žago in enim hlodom. Po načrtu postavljaš stroje, zaposluješ delavce in gledaš, kako les potuje po tovarni: deske, obloge, lepljeni nosilci, pohištvo in na koncu cele hiše. Vsako postajo lahko nadgradiš.",
+            "Iz tvojega lesa v dolini nastajajo koča, most, šola in vas. Potem odpreš kamnolom, steklarno in polnilnico gorske vode, na koncu pa zgradiš mesto s pet tisoč prebivalci. Ime mu izbereš sam. Ko te ni, tovarna dela naprej, zaslužek te počaka na tovornjakih."
+          ],
+          "en": [
+            "You start with a conveyor, a saw and a single log. Following the plan, you set up machines, hire workers and watch the wood travel through the factory: planks, cladding, glued beams, furniture and finally whole houses. Every station can be upgraded.",
+            "Your timber turns into a mountain hut, a bridge, a school and a village. Then you open a quarry, a glassworks and a mountain water bottling plant, and finally build a town of five thousand people. You choose its name. While you are away the factory keeps working and the earnings wait for you on the trucks."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "50 postaj",
+              "en": "50 stations"
+            },
+            "d": {
+              "sl": "Hlod potuje od rampe do gotove hiše, po vejah, ki jih povežeš sam.",
+              "en": "A log travels from the ramp to a finished house along branches you connect yourself."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Štiri obrti",
+              "en": "Four trades"
+            },
+            "d": {
+              "sl": "Les, kamen, steklo in voda. Vsaka ima svoje stroje in svoj način dela.",
+              "en": "Timber, stone, glass and water. Each has its own machines and its own way of working."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Mesto po tvoje",
+              "en": "Your own town"
+            },
+            "d": {
+              "sl": "Izbereš hiše, trg, šolo, dvorano in stadion. Tudi ime mesta je tvoje.",
+              "en": "Choose the houses, square, school, concert hall and stadium. The name is yours too."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Vedno nekaj novega",
+              "en": "Always something new"
+            },
+            "d": {
+              "sl": "Nujna naročila, obrtne vaje, tekme in presenečenja med gradnjo.",
+              "en": "Urgent orders, craft challenges, matches and surprises while you build."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Drevored prijateljev",
+              "en": "Avenue of friends"
+            },
+            "d": {
+              "sl": "Vsak prijatelj, ki začne igrati, dobi ob tvoji cesti zlato drevo, ti pa diamante.",
+              "en": "Every friend who starts playing gets a golden tree along your road, and you get diamonds."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Telefon in računalnik",
+              "en": "Phone and computer"
+            },
+            "d": {
+              "sl": "Ista dolina na vseh napravah, tudi brez interneta. Napredek je v tvojem Google računu.",
+              "en": "The same valley on every device, even offline. Your progress is kept in your Google account."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina, nemščina",
+              "en": "English, Slovenian, German"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "3.6.0",
+              "en": "3.6.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d00-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mesto iz tvojega lesa",
+              "en": "The town made from your timber"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d01-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Lesna tovarna od hloda do hiše",
+              "en": "The timber factory, from log to house"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d02-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Steklarna s pečjo in rastlinjakom",
+              "en": "The glassworks with furnace and greenhouse"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d03-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kamnolom in kamnita žaga",
+              "en": "The quarry and stone saws"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d04-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mesto ponoči",
+              "en": "The town at night"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d05-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dvorana, stadion in žičnica",
+              "en": "Concert hall, stadium and cable car"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d06-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Polnilnica gorske vode",
+              "en": "The mountain water bottling plant"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/d07-sl.webp?v=1",
+              "en": "assets/products/alpinewood/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadgradnja stroja",
+              "en": "Upgrading a machine"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m00-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m01-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tovarna na telefonu",
+              "en": "The factory on your phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m02-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Mesto iz tvojega lesa",
+              "en": "The town made from your timber"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m03-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nadgradnja stroja",
+              "en": "Upgrading a machine"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m04-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Steklarna in toplice",
+              "en": "The glassworks and spa"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m05-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kamnolom",
+              "en": "The quarry"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m06-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Načrt tovarne",
+              "en": "The factory plan"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/alpinewood/m07-sl.webp?v=1",
+              "en": "assets/products/alpinewood/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Mesto ponoči",
+              "en": "The town at night"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "avtoplac",
       "name": "Avtoplac",
       "initials": "AP",
@@ -2691,340 +3025,6 @@
         }
       },
       "new": true
-    },
-    {
-      "id": "alpinewood",
-      "name": "Alpinewood",
-      "initials": "AW",
-      "category": "igre",
-      "type": "game",
-      "status": "live",
-      "version": "3.6.0",
-      "path": "/alpinewood/",
-      "added": "2027-01-01",
-      "desc": {
-        "sl": "Zgradi lesno tovarno v alpski dolini: od prvega hloda do cele hiše, potem še kamnolom, steklarno, polnilnico in mesto.",
-        "en": "Build a timber factory in an Alpine valley: from the first log to a whole house, then a quarry, glassworks, bottling plant and a town."
-      },
-      "screens": {
-        "desktop": "assets/screens/alpinewood.webp?v=1",
-        "mobile": "assets/screens/alpinewood-m.webp?v=1"
-      },
-      "accent": "#E9A648",
-      "tint": "#1D120A",
-      "cover": {
-        "sl": "assets/products/alpinewood/keyart-sl.webp?v=1",
-        "en": "assets/products/alpinewood/keyart-en.webp?v=1"
-      },
-      "icon": "assets/icons/apps/alpinewood.png?v=1",
-      "page": {
-        "keyart": {
-          "sl": "assets/products/alpinewood/keyart-sl.webp?v=1",
-          "en": "assets/products/alpinewood/keyart-en.webp?v=1"
-        },
-        "tagline": {
-          "sl": "Iz prvega hloda velika tovarna.",
-          "en": "From the first log to a giant factory."
-        },
-        "about": {
-          "sl": [
-            "Začneš s trakom, žago in enim hlodom. Po načrtu postavljaš stroje, zaposluješ delavce in gledaš, kako les potuje po tovarni: deske, obloge, lepljeni nosilci, pohištvo in na koncu cele hiše. Vsako postajo lahko nadgradiš.",
-            "Iz tvojega lesa v dolini nastajajo koča, most, šola in vas. Potem odpreš kamnolom, steklarno in polnilnico gorske vode, na koncu pa zgradiš mesto s pet tisoč prebivalci. Ime mu izbereš sam. Ko te ni, tovarna dela naprej, zaslužek te počaka na tovornjakih."
-          ],
-          "en": [
-            "You start with a conveyor, a saw and a single log. Following the plan, you set up machines, hire workers and watch the wood travel through the factory: planks, cladding, glued beams, furniture and finally whole houses. Every station can be upgraded.",
-            "Your timber turns into a mountain hut, a bridge, a school and a village. Then you open a quarry, a glassworks and a mountain water bottling plant, and finally build a town of five thousand people. You choose its name. While you are away the factory keeps working and the earnings wait for you on the trucks."
-          ]
-        },
-        "features": [
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "50 postaj",
-              "en": "50 stations"
-            },
-            "d": {
-              "sl": "Hlod potuje od rampe do gotove hiše, po vejah, ki jih povežeš sam.",
-              "en": "A log travels from the ramp to a finished house along branches you connect yourself."
-            }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "Štiri obrti",
-              "en": "Four trades"
-            },
-            "d": {
-              "sl": "Les, kamen, steklo in voda. Vsaka ima svoje stroje in svoj način dela.",
-              "en": "Timber, stone, glass and water. Each has its own machines and its own way of working."
-            }
-          },
-          {
-            "icon": "globe",
-            "t": {
-              "sl": "Mesto po tvoje",
-              "en": "Your own town"
-            },
-            "d": {
-              "sl": "Izbereš hiše, trg, šolo, dvorano in stadion. Tudi ime mesta je tvoje.",
-              "en": "Choose the houses, square, school, concert hall and stadium. The name is yours too."
-            }
-          },
-          {
-            "icon": "star",
-            "t": {
-              "sl": "Vedno nekaj novega",
-              "en": "Always something new"
-            },
-            "d": {
-              "sl": "Nujna naročila, obrtne vaje, tekme in presenečenja med gradnjo.",
-              "en": "Urgent orders, craft challenges, matches and surprises while you build."
-            }
-          },
-          {
-            "icon": "users",
-            "t": {
-              "sl": "Drevored prijateljev",
-              "en": "Avenue of friends"
-            },
-            "d": {
-              "sl": "Vsak prijatelj, ki začne igrati, dobi ob tvoji cesti zlato drevo, ti pa diamante.",
-              "en": "Every friend who starts playing gets a golden tree along your road, and you get diamonds."
-            }
-          },
-          {
-            "icon": "monitor",
-            "t": {
-              "sl": "Telefon in računalnik",
-              "en": "Phone and computer"
-            },
-            "d": {
-              "sl": "Ista dolina na vseh napravah, tudi brez interneta. Napredek je v tvojem Google računu.",
-              "en": "The same valley on every device, even offline. Your progress is kept in your Google account."
-            }
-          }
-        ],
-        "facts": [
-          {
-            "k": {
-              "sl": "Naprave",
-              "en": "Devices"
-            },
-            "v": {
-              "sl": "Telefon, tablica in računalnik (brskalnik)",
-              "en": "Phone, tablet and computer (browser)"
-            }
-          },
-          {
-            "k": {
-              "sl": "Jeziki",
-              "en": "Languages"
-            },
-            "v": {
-              "sl": "Slovenščina, angleščina, nemščina",
-              "en": "English, Slovenian, German"
-            }
-          },
-          {
-            "k": {
-              "sl": "Cena",
-              "en": "Price"
-            },
-            "v": {
-              "sl": "Brezplačno",
-              "en": "Free"
-            }
-          },
-          {
-            "k": {
-              "sl": "Različica",
-              "en": "Version"
-            },
-            "v": {
-              "sl": "3.6.0",
-              "en": "3.6.0"
-            }
-          }
-        ],
-        "gallery": [
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d00-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d00-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Mesto iz tvojega lesa",
-              "en": "The town made from your timber"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d01-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d01-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Lesna tovarna od hloda do hiše",
-              "en": "The timber factory, from log to house"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d02-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d02-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Steklarna s pečjo in rastlinjakom",
-              "en": "The glassworks with furnace and greenhouse"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d03-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d03-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Kamnolom in kamnita žaga",
-              "en": "The quarry and stone saws"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d04-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d04-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Mesto ponoči",
-              "en": "The town at night"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d05-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d05-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Dvorana, stadion in žičnica",
-              "en": "Concert hall, stadium and cable car"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d06-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d06-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Polnilnica gorske vode",
-              "en": "The mountain water bottling plant"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/d07-sl.webp?v=1",
-              "en": "assets/products/alpinewood/d07-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Nadgradnja stroja",
-              "en": "Upgrading a machine"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m00-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m00-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m01-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m01-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Tovarna na telefonu",
-              "en": "The factory on your phone"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m02-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m02-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Mesto iz tvojega lesa",
-              "en": "The town made from your timber"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m03-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m03-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Nadgradnja stroja",
-              "en": "Upgrading a machine"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m04-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m04-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Steklarna in toplice",
-              "en": "The glassworks and spa"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m05-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m05-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Kamnolom",
-              "en": "The quarry"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m06-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m06-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Načrt tovarne",
-              "en": "The factory plan"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/alpinewood/m07-sl.webp?v=1",
-              "en": "assets/products/alpinewood/m07-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Mesto ponoči",
-              "en": "The town at night"
-            }
-          }
-        ]
-      }
     },
     {
       "id": "kolaps",
