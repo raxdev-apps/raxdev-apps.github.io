@@ -40,6 +40,7 @@
     'cubeinfinity': { names: ['cubeinfinity', 'cube infinity', 'neskoncna kocka'], tags: [] },
     'avtoplac': { names: ['avtoplac', 'avto plac', 'avtohisa'], tags: [] },
     'skizvon': { names: ['skizvon', 'ski zvon', 'smucisce'], tags: [] },
+    'sproxi': { names: ['sproxi', 'kalcek'], tags: [] },
     'recovr': { names: ['recovr', 'recover'], tags: ['recovr', 'recovery'] },
     'breath': { names: ['breath', 'dihalne vaje'], tags: ['habits'] },
     'looloot': { names: ['looloot', 'loo loot', 'pooppay'], tags: [] },
