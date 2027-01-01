@@ -560,7 +560,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "0.40.6",
+      "version": "0.40.7",
       "path": "/skitriglave/",
       "added": "2026-12-31",
       "desc": {
@@ -702,8 +702,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "0.40.6",
-              "en": "0.40.6"
+              "sl": "0.40.7",
+              "en": "0.40.7"
             }
           }
         ],
@@ -3372,7 +3372,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "3.25.0",
+      "version": "3.25.1",
       "path": "/skizvon/",
       "added": "2027-01-01",
       "new": true,
@@ -3519,8 +3519,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "3.25.0",
-              "en": "3.25.0"
+              "sl": "3.25.1",
+              "en": "3.25.1"
             }
           }
         ],
