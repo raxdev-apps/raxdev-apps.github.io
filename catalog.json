@@ -574,14 +574,14 @@
       "accent": "#FF8A4B",
       "tint": "#1B1512",
       "cover": {
-        "sl": "assets/products/skitriglave/keyart-sl.webp?v=3",
-        "en": "assets/products/skitriglave/keyart-en.webp?v=3"
+        "sl": "assets/products/skitriglave/keyart-sl.webp?v=4",
+        "en": "assets/products/skitriglave/keyart-en.webp?v=4"
       },
       "icon": "assets/icons/apps/skitriglave.png?v=1",
       "page": {
         "keyart": {
-          "sl": "assets/products/skitriglave/keyart-sl.webp?v=3",
-          "en": "assets/products/skitriglave/keyart-en.webp?v=3"
+          "sl": "assets/products/skitriglave/keyart-sl.webp?v=4",
+          "en": "assets/products/skitriglave/keyart-en.webp?v=4"
         },
         "tagline": {
           "sl": "Z vrha Triglava v Krmo.",
