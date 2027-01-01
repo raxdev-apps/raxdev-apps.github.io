@@ -37,6 +37,8 @@
     'rakagame': { names: ['animata', 'rakagame', 'raka game'], tags: [] },
     'skitriglave': { names: ['skitriglave', 'ski triglave', 'ski triglav'], tags: [] },
     'alpinewood': { names: ['alpinewood', 'alpine wood', 'kranjski les'], tags: [] },
+    'cubeinfinity': { names: ['cubeinfinity', 'cube infinity', 'neskoncna kocka'], tags: [] },
+    'avtoplac': { names: ['avtoplac', 'avto plac', 'avtohisa'], tags: [] },
     'recovr': { names: ['recovr', 'recover'], tags: ['recovr', 'recovery'] },
     'breath': { names: ['breath', 'dihalne vaje'], tags: ['habits'] },
     'looloot': { names: ['looloot', 'loo loot', 'pooppay'], tags: [] },

@@ -31,6 +31,7 @@
     'adriaticskipper': { albatros: 90, aurora: 40, barka: -300, blisk: 30, delfin: 80, gumenjak: -100, kalipso: -600, kamen: -500, korzar: 110, kraljica: 150, lastovka: -200, levanda: 25, neptun: 60, netopir: 60, nevera: -600, odisej: -800, orka: -400, ostro: 30, perla: 90, ribic: -150, severnica: 120, sirena: -400, strela: -300, tramontana: 20, trizob: 110, volk: 70 },
     'avtoplac': { dirka: -100, drazba: -200, garaza: -300, kameleon: 60, kupec: -200, merilnik: 100, mesto: 150, oglasi: -100, pregled: -100, tabla: 50 },
     'breath': { aur: 100, dih: 150, grow: -100, gull: 50, p1: 30, p2: 30, p3: 30, p4: 30, p5: 30 },
+    'cubeinfinity': { kristal: 30, neon: -300, orodja: -100, resi: -100, smaragd: -200, zlato: 50 },
     'chefdice': { resi_niz: -100, zlata_kuhinja: 50, zlate_kocke: 30 },
     'kolaps': { burek: 40, najdba: -100, preskok: -100, retro: 30, tabla: 50, vijaki: -100, zlat: 80 },
     'life-path': { toplice: -100, zlat_metuljcek: 30, zlata_krona: 50 },
