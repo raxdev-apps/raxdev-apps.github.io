@@ -3372,7 +3372,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "3.24.0",
+      "version": "3.25.0",
       "path": "/skizvon/",
       "added": "2027-01-01",
       "new": true,
@@ -3455,8 +3455,8 @@
               "en": "LiveSki with a live leaderboard"
             },
             "d": {
-              "sl": "Z vrha do zgornje gondole ali 5 kilometrov do doline. Vsak mesec nova lestvica, tekmuješ lahko proti prvemu.",
-              "en": "From the summit to the upper gondola, or 5 kilometres to the valley. A new leaderboard every month, and you can race the leader."
+              "sl": "Z vrha do zgornje gondole ali 5 kilometrov do doline. Vsak mesec nova lestvica. Prvi trije na tekmi do doline dobijo 100, 50 in 30 diamantov.",
+              "en": "From the summit to the upper gondola, or 5 kilometres to the valley. A new leaderboard every month. The top three on the valley race win 100, 50 and 30 diamonds."
             }
           },
           {
@@ -3519,8 +3519,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "3.24.0",
-              "en": "3.24.0"
+              "sl": "3.25.0",
+              "en": "3.25.0"
             }
           }
         ],
