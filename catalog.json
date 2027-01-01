@@ -142,111 +142,110 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "5.4.1",
+      "version": "5.5",
       "featured": true,
-      "path": "https://raxdevlab.com/casino-tycoon/",
+      "path": "https://raxdevlab.com/casinotycoon/",
       "added": "2026-11-01",
       "desc": {
-        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno v Las Vegasu.",
-        "en": "From three slot machines in a rented hall to a Las Vegas resort with a hotel, rooftop pool and arena."
+        "sl": "Od treh avtomatov v najeti dvorani do palače v Las Vegasu. Dobiček lahko zamenjaš v RX.",
+        "en": "From three slot machines in a rented hall to a palace in Las Vegas. You can exchange your profit for RX."
       },
       "long": {
-        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno. Vsaka odločitev je vaša. Igrate v brskalniku, na telefonu ali računalniku.",
-        "en": "From three slot machines in a rented hall to a resort with a hotel, rooftop pool and arena. Every decision is yours. Play in your browser, on your phone or on your computer."
+        "sl": "Od treh avtomatov v najeti dvorani do palače v Las Vegasu. Dobiček lahko zamenjaš v RX.",
+        "en": "From three slot machines in a rented hall to a palace in Las Vegas. You can exchange your profit for RX."
       },
-      "beta": true,
       "screens": {
-        "desktop": "assets/screens/casino-tycoon.webp",
-        "mobile": "assets/screens/casino-tycoon-m.webp"
+        "desktop": "assets/screens/casino-tycoon.webp?v=5",
+        "mobile": "assets/screens/casino-tycoon-m.webp?v=5"
       },
       "cover": {
-        "sl": "assets/products/casino-tycoon/keyart-sl.webp",
-        "en": "assets/products/casino-tycoon/keyart-en.webp"
+        "sl": "assets/products/casino-tycoon/keyart-sl.webp?v=5",
+        "en": "assets/products/casino-tycoon/keyart-en.webp?v=5"
       },
       "page": {
         "keyart": {
-          "sl": "assets/products/casino-tycoon/keyart-sl.webp",
-          "en": "assets/products/casino-tycoon/keyart-en.webp"
+          "sl": "assets/products/casino-tycoon/keyart-sl.webp?v=5",
+          "en": "assets/products/casino-tycoon/keyart-en.webp?v=5"
         },
         "tagline": {
           "sl": "Zgradi. Upravljaj. Osvoji svet.",
-          "en": "Build. Manage. Conquer the world."
+          "en": "Build. Manage. Rule the world."
         },
         "about": {
           "sl": [
-            "Casino Tycoon je igra upravljanja kazinoja. Začnete s tremi avtomati v najeti dvorani in postopoma zgradite resort v Las Vegasu s hotelom, live mizami, strešnim bazenom, športno areno in Sky Casinom v več nadstropjih.",
-            "Kupujete naprave, zaposlujete osebje, spremljate finance po dnevih in mesecih ter napredujete po lestvici lokacij. Igra teče v brskalniku, na računalniku in telefonu, napredek se shrani samodejno. Trenutno je v javni beta različici."
+            "Začneš s tremi avtomati in $30.000 ob jezeru v Luganu. Kupuješ naprave, zaposluješ ekipo, sprejemaš VIP goste in širiš kazino čez več nadstropij: dvorana, hotel, strešni bazen in športna arena.",
+            "Ko si dovolj velik, odpreš resorte v Limassolu, Monte-Carlu, Macau in Las Vegasu. Igraš v brskalniku, na telefonu ali računalniku, napredek pa se shrani v tvoj Google račun. Vse se dogaja z denarjem iz igre, pravih stav ni."
           ],
           "en": [
-            "Casino Tycoon is a casino management game. You start with three slot machines in a rented hall and step by step build a Las Vegas resort with a hotel, live tables, a rooftop pool, a sports arena and a multi-floor Sky Casino.",
-            "You buy machines, hire staff, track your finances day by day and month by month, and climb a ladder of locations. The game runs in the browser on computer and phone, and progress is saved automatically. It is currently in public beta."
+            "You start with three slot machines and $30,000 by the lake in Lugano. You buy machines, hire a team, welcome VIP guests and expand over several floors: gaming hall, hotel, rooftop pool and sports arena.",
+            "When you’re big enough, you open resorts in Limassol, Monte-Carlo, Macau and Las Vegas. Play in the browser, on your phone or computer, with progress saved to your Google account. It all runs on game money, with no real bets."
           ]
         },
         "features": [
           {
-            "icon": "star",
-            "t": {
-              "sl": "Od dvorane do resorta",
-              "en": "From hall to resort"
-            },
-            "d": {
-              "sl": "Več nadstropij z dvigalom: dvorana, live mize, hotel, strešni bazen, arena in Sky Casino.",
-              "en": "Several floors with a lift: gaming hall, live tables, hotel, rooftop pool, arena and Sky Casino."
-            }
-          },
-          {
             "icon": "deal",
             "t": {
-              "sl": "93+ naprav in miz",
-              "en": "93+ machines and tables"
+              "sl": "133+ naprav in objektov",
+              "en": "133+ machines and venues"
             },
             "d": {
-              "sl": "Avtomati, elektronske rulete, live mize in jackpoti, vsak s svojim donosom in nadgradnjami.",
-              "en": "Slots, electronic roulettes, live tables and jackpots, each with its own return and upgrades."
-            }
-          },
-          {
-            "icon": "users",
-            "t": {
-              "sl": "Osebje in gostje",
-              "en": "Staff and guests"
-            },
-            "d": {
-              "sl": "Zaposlite delivce, varnostnike in upravnika. Gostje se sprehajajo, igrajo in zapravljajo.",
-              "en": "Hire dealers, security and a manager. Guests walk around, play and spend."
-            }
-          },
-          {
-            "icon": "flow",
-            "t": {
-              "sl": "Finance in poročila",
-              "en": "Finances and reports"
-            },
-            "d": {
-              "sl": "Dnevni in mesečni pregled po virih prihodka, koledar hiše, statistika naprav in poročilo direktorju.",
-              "en": "Daily and monthly overview by income source, a house calendar, machine stats and a director's report."
+              "sl": "Avtomati, rulete, live mize, bari in sobe. Vsako napravo lahko nadgradiš.",
+              "en": "Slots, roulettes, live tables, bars and rooms. Every machine can be upgraded."
             }
           },
           {
             "icon": "globe",
             "t": {
-              "sl": "Pot do vrha",
-              "en": "Road to the top"
+              "sl": "Pet svetovnih resortov",
+              "en": "Five world resorts"
             },
             "d": {
-              "sl": "Lestvica lokacij od lokalne igralnice do Las Vegas Stripa, Macaa in Dubaja.",
-              "en": "A ladder of locations from a local gaming hall to the Las Vegas Strip, Macau and Dubai."
+              "sl": "Od Lugana do sedmih palač na Las Vegas Stripu.",
+              "en": "From Lugano to seven palaces on the Las Vegas Strip."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Ekipa in VIP gostje",
+              "en": "Team and VIP guests"
+            },
+            "d": {
+              "sl": "Zaposli delivce in varnostnike ter poskrbi za goste z velikimi vložki.",
+              "en": "Hire dealers and security, and look after your high rollers."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Turnirji in gala večeri",
+              "en": "Tournaments and gala nights"
+            },
+            "d": {
+              "sl": "Poker serije, hišni jackpoti in prireditve prinesejo več gostov.",
+              "en": "Poker series, house jackpots and events bring in more guests."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Dobiček v RX",
+              "en": "Profit into RX"
+            },
+            "d": {
+              "sl": "Milijon dobička zamenjaš za 1 RX, ki velja v vseh igrah RAXDEVLAB.",
+              "en": "Exchange a million in profit for 1 RX, used in every RAXDEVLAB game."
             }
           },
           {
             "icon": "monitor",
             "t": {
-              "sl": "Računalnik in telefon",
-              "en": "Computer and phone"
+              "sl": "Telefon in računalnik",
+              "en": "Phone and computer"
             },
             "d": {
-              "sl": "Igrate v brskalniku, slovensko ali angleško. Napredek se shranjuje samodejno.",
-              "en": "Play in the browser, in Slovenian or English. Progress saves automatically."
+              "sl": "En račun, ista igra, slovensko in angleško.",
+              "en": "One account, the same game, in Slovenian and English."
             }
           }
         ],
@@ -257,8 +256,8 @@
               "en": "Devices"
             },
             "v": {
-              "sl": "Računalnik in telefon (brskalnik)",
-              "en": "Computer and phone (browser)"
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
             }
           },
           {
@@ -273,12 +272,12 @@
           },
           {
             "k": {
-              "sl": "Faza",
-              "en": "Stage"
+              "sl": "Cena",
+              "en": "Price"
             },
             "v": {
-              "sl": "Javna beta",
-              "en": "Public beta"
+              "sl": "Brezplačno",
+              "en": "Free"
             }
           },
           {
@@ -287,93 +286,60 @@
               "en": "Version"
             },
             "v": {
-              "sl": "5.4.1",
-              "en": "5.4.1"
+              "sl": "5.5",
+              "en": "5.5"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d01-sl.webp",
-              "en": "assets/products/casino-tycoon/d01-en.webp"
+              "sl": "assets/products/casino-tycoon/d00-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d00-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Začetni zaslon",
-              "en": "Start screen"
+              "sl": "Pritličje: avtomati, rulete in live mize",
+              "en": "Ground floor: slots, roulettes and live tables"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d02-sl.webp",
-              "en": "assets/products/casino-tycoon/d02-en.webp"
+              "sl": "assets/products/casino-tycoon/d01-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d01-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Resort: pritličje",
-              "en": "Resort: ground floor"
+              "sl": "Strešni bazen ponoči",
+              "en": "The rooftop pool at night"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d03-sl.webp",
-              "en": "assets/products/casino-tycoon/d03-en.webp"
+              "sl": "assets/products/casino-tycoon/d02-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d02-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Velika dvorana z avtomati",
-              "en": "Main hall with slot machines"
+              "sl": "Hotel in zasebni saloni v 1. nadstropju",
+              "en": "Hotel and private salons on the 1st floor"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d04-sl.webp",
-              "en": "assets/products/casino-tycoon/d04-en.webp"
+              "sl": "assets/products/casino-tycoon/d03-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d03-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Live mize in ruleta",
-              "en": "Live tables and roulette"
+              "sl": "Športna arena z odrom",
+              "en": "The sports arena with a stage"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d05-sl.webp",
-              "en": "assets/products/casino-tycoon/d05-en.webp"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Strešni bazen",
-              "en": "Rooftop pool"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/d06-sl.webp",
-              "en": "assets/products/casino-tycoon/d06-en.webp"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Športna arena",
-              "en": "Sports arena"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/d07-sl.webp",
-              "en": "assets/products/casino-tycoon/d07-en.webp"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Sky Casino",
-              "en": "Sky Casino"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/d08-sl.webp",
-              "en": "assets/products/casino-tycoon/d08-en.webp"
+              "sl": "assets/products/casino-tycoon/d04-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d04-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
@@ -383,52 +349,41 @@
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d09-sl.webp",
-              "en": "assets/products/casino-tycoon/d09-en.webp"
+              "sl": "assets/products/casino-tycoon/d05-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d05-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Finance",
-              "en": "Finances"
+              "sl": "VIP Klub",
+              "en": "VIP Club"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d10-sl.webp",
-              "en": "assets/products/casino-tycoon/d10-en.webp"
+              "sl": "assets/products/casino-tycoon/d06-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d06-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Koledar hiše",
-              "en": "House calendar"
+              "sl": "Pet svetovnih resortov",
+              "en": "Five world resorts"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d11-sl.webp",
-              "en": "assets/products/casino-tycoon/d11-en.webp"
+              "sl": "assets/products/casino-tycoon/d07-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/d07-en.webp?v=5"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Pot do vrha",
-              "en": "Road to the top"
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/d12-sl.webp",
-              "en": "assets/products/casino-tycoon/d12-en.webp"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Lokacije: Las Vegas",
-              "en": "Locations: Las Vegas"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m01-sl.webp",
-              "en": "assets/products/casino-tycoon/m01-en.webp"
+              "sl": "assets/products/casino-tycoon/m00-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m00-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
@@ -438,41 +393,19 @@
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m02-sl.webp",
-              "en": "assets/products/casino-tycoon/m02-en.webp"
+              "sl": "assets/products/casino-tycoon/m01-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m01-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Glavna dvorana",
-              "en": "Main hall"
+              "sl": "Kazino na telefonu",
+              "en": "Your casino on the phone"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m03-sl.webp",
-              "en": "assets/products/casino-tycoon/m03-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Velika dvorana z avtomati",
-              "en": "Main hall with slot machines"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m04-sl.webp",
-              "en": "assets/products/casino-tycoon/m04-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Live mize in ruleta",
-              "en": "Live tables and roulette"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m05-sl.webp",
-              "en": "assets/products/casino-tycoon/m05-en.webp"
+              "sl": "assets/products/casino-tycoon/m02-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m02-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
@@ -482,30 +415,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m06-sl.webp",
-              "en": "assets/products/casino-tycoon/m06-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Športna arena",
-              "en": "Sports arena"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m07-sl.webp",
-              "en": "assets/products/casino-tycoon/m07-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Sky Casino",
-              "en": "Sky Casino"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m08-sl.webp",
-              "en": "assets/products/casino-tycoon/m08-en.webp"
+              "sl": "assets/products/casino-tycoon/m03-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m03-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
@@ -515,57 +426,58 @@
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m09-sl.webp",
-              "en": "assets/products/casino-tycoon/m09-en.webp"
+              "sl": "assets/products/casino-tycoon/m04-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m04-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Finance",
-              "en": "Finances"
+              "sl": "Svetovni resorti",
+              "en": "World resorts"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m10-sl.webp",
-              "en": "assets/products/casino-tycoon/m10-en.webp"
+              "sl": "assets/products/casino-tycoon/m05-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m05-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Koledar hiše",
-              "en": "House calendar"
+              "sl": "Menjava dobička v RX",
+              "en": "Exchange profit for RX"
             }
           },
           {
             "src": {
-              "sl": "assets/products/casino-tycoon/m11-sl.webp",
-              "en": "assets/products/casino-tycoon/m11-en.webp"
+              "sl": "assets/products/casino-tycoon/m06-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m06-en.webp?v=5"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Cilji in dosežki",
+              "en": "Goals and achievements"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m07-sl.webp?v=5",
+              "en": "assets/products/casino-tycoon/m07-en.webp?v=5"
             },
             "device": "mobile",
             "cap": {
               "sl": "Pot do vrha",
-              "en": "Road to the top"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/casino-tycoon/m12-sl.webp",
-              "en": "assets/products/casino-tycoon/m12-en.webp"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Lokacije: Las Vegas",
-              "en": "Locations: Las Vegas"
+              "en": "Path to the top"
             }
           }
         ]
       },
-      "icon": "assets/icons/apps/casino-tycoon.png",
+      "icon": "assets/icons/apps/casino-tycoon.png?v=5",
       "box": {
         "back": {
-          "sl": "assets/products/casino-tycoon/back-sl.webp",
-          "en": "assets/products/casino-tycoon/back-en.webp"
+          "sl": "assets/products/casino-tycoon/back-sl.webp?v=5",
+          "en": "assets/products/casino-tycoon/back-en.webp?v=5"
         }
-      }
+      },
+      "accent": "#F0B745"
     },
     {
       "id": "kolaps",
