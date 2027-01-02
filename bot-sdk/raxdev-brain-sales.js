@@ -1,6 +1,6 @@
 /**
  * RAXDEV Offline Knowledge Base - Paket 5: Prodaja, cene, popusti & vrhunski prodajalec (SL / EN)
- * Cena po dogovoru, ugodnosti za redne stranke (vsaj 2 izdelka na leto) in svetovalni prodajni nastop.
+ * Cena po dogovoru in svetovalni prodajni nastop.
  */
 (function () {
   if (!window.RAXDEV_BRAIN) {
@@ -46,15 +46,15 @@
       items: [
         {
           id: 'sl_dc_1',
-          text: 'Redne stranke imajo poseben popust — kot redna stranka se šteje vsak, ki naroči vsaj 2 izdelka na leto.',
+          text: 'Popusta ti ne morem obljubiti, cena je vedno po dogovoru. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt in povej, kaj potrebuješ.',
         },
         {
           id: 'sl_dc_2',
-          text: 'Če v letu dni naročiš vsaj 2 izdelka, že spadaš med redne stranke in ti pripada popust pri dogovoru. Več ko sodelujeva in več ko gradiva, boljši je tudi občutek in dolgoročna vrednost.',
+          text: 'Ceno določimo po dogovoru, glede na to, kaj potrebuješ. Vnaprej ne obljubljam ne zneska ne popusta. Piši na info@raxdevlab.com.',
         },
         {
           id: 'sl_dc_3',
-          text: 'Če že razmišljaš o več kot enem projektu ali izdelku v tem letu, je to super izhodišče: že pri drugem izdelku na leto gre za status redne stranke s popustom.',
+          text: 'Če razmišljaš o več izdelkih hkrati, to napiši že v povpraševanju na info@raxdevlab.com. O ceni se dogovoriš za vse skupaj.',
         },
       ],
     },
@@ -104,7 +104,7 @@
         },
         {
           id: 'sl_ob_3',
-          text: 'Vseeno si zapiši, kaj točno iščeš: ko bo pravi trenutek ali če v letu dni prideš vsaj do 2 izdelkov, že velja popust za redne stranke.',
+          text: 'Vseeno si zapiši, kaj točno iščeš. Ko bo pravi trenutek, piši na info@raxdevlab.com in o ceni se dogovorite.',
         },
       ],
     },
@@ -116,7 +116,7 @@
       items: [
         {
           id: 'sl_jk_s1',
-          text: 'Kakšna je razlika med "po dogovoru" in "dragim"? Po dogovoru pomeni, da se pogovoriva o tem, kaj res dobiš — in da redne stranke (2+ izdelka na leto) že imajo popust.',
+          text: 'Kakšna je razlika med "po dogovoru" in "dragim"? Po dogovoru pomeni, da se pogovoriva o tem, kaj res dobiš.',
         },
         {
           id: 'sl_jk_s2',
@@ -139,7 +139,7 @@
         },
         {
           id: 'en_sl_2',
-          text: 'Regular customers get a discount—anyone who orders at least 2 products per year qualifies as a regular customer.',
+          text: 'I can’t promise a discount, the price is always by agreement. Write to info@raxdevlab.com or fill in the form under Contact and say what you need.',
         },
         {
           id: 'en_sl_3',
@@ -155,7 +155,7 @@
       items: [
         {
           id: 'en_sl_jk1',
-          text: 'What is the best discount in tech? Ordering at least 2 products a year so you are officially a regular customer.',
+          text: 'Why did the price go to the meeting? Because it is always by agreement.',
         },
       ],
     },

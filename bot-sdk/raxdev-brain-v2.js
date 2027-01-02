@@ -216,7 +216,7 @@
         ] }),
       E({ intent: 'sales', tags: ['discount', 'referral'], keywords: ['priporocilo', 'priporočilo', 'priporocite prijatelja', 'koda priporocila', 'referral', 'popust za prijatelja', 'kupon'],
         items: [
-          'Priporočite prijatelja: prijatelj ob prvem naročilu prejme 10 % popusta, vi pa 20 % popusta za naslednjo storitev, ko on prejme svojo prvo storitev ali produkt. Na eno naročilo velja en popust; kuponi se ne seštevajo. Kodo priporočila vpišete v obrazec za naročilo.',
+          'Popusta ti ne morem obljubiti, cena je vedno po dogovoru. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt in povej, kaj potrebuješ. Če te je kdo priporočil, lahko v obrazec vpišeš njegovo kodo.',
         ] }),
       E({ intent: 'about', tags: ['why', 'sales'], keywords: ['zakaj vi', 'zakaj raxdev', 'prednosti', 'zakaj bi izbral', 'zakaj naj', 'kaj vas loci', 'zaupanje', 'izkusnje'],
         items: [
@@ -271,7 +271,7 @@
       E({ intent: 'about', tags: ['upgrades', 'support'], keywords: ['upgrade', 'upgrades', 'maintenance', 'fix', 'support', 'after launch', 'redesign', 'existing site'],
         items: ['Upgrades whenever you like: a fix or a new wish goes back into the build, then we check and publish together. For an existing project choose "Upgrade of an existing project" in the form.'] }),
       E({ intent: 'sales', tags: ['discount', 'referral'], keywords: ['referral', 'refer a friend', 'referral code', 'coupon', 'friend discount'],
-        items: ['Refer a friend: your friend gets 10% off their first order, and you get 20% off your next service once they receive their first service or product. One discount per order; coupons do not stack. Enter the referral code in the order form.'] }),
+        items: ['I can’t promise a discount, the price is always by agreement. Write to info@raxdevlab.com or fill in the form under Contact and say what you need. If someone referred you, you can enter their code in the form.'] }),
       E({ intent: 'about', tags: ['why', 'sales'], keywords: ['why you', 'why raxdev', 'advantages', 'why choose', 'what makes you different', 'trust', 'experience'],
         items: [`Why RAXDEV:\n• Reply within 24 h, weekends too.\n• A plan with price and timeline before building — no surprises.\n• Preview versions during the build, joint testing before launch.\n• Upgrades whenever you want later.\n• Proven work: ${liveNames.length} published products on the portal (e.g. ${ex}).`] }),
       E({ intent: 'sales', tags: ['consultation', 'sales'], keywords: ['i have an idea', 'i need', 'i want', 'looking for someone', 'could you build', 'interested in'],

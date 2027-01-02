@@ -67,7 +67,7 @@
       ],
     },
 
-    // Vrhunski prodajalec: paketi, 2+ izdelka na leto, sodelovanje po meri
+    // Vrhunski prodajalec: paketi, sodelovanje po meri
     {
       id: 'sales_master_pitch',
       intent: 'sales',
@@ -79,11 +79,11 @@
       items: [
         {
           id: 'smp_1',
-          text: 'Vsak projekt ali izdelek prilagodiva tvojemu cilju — cena je po dogovoru, ker plačaš za tisto, kar ti dejansko prinese rezultat. Če naročiš vsaj 2 izdelka na leto, pa že pridobiš status redne stranke in popust.',
+          text: 'Vsak projekt ali izdelek prilagodiva tvojemu cilju — cena je po dogovoru, ker plačaš za tisto, kar ti dejansko prinese rezultat. Piši na info@raxdevlab.com.',
         },
         {
           id: 'smp_2',
-          text: 'Najbolj pametne stranke pogosto začnejo z enim konkretnim orodjem ali rešitvijo, nato pa v istem letu dodajo še drugo — tako že izkoristijo popust za redne stranke (2+ izdelka na leto) in imajo vse usklajeno.',
+          text: 'Najbolj pametne stranke pogosto začnejo z enim konkretnim orodjem ali rešitvijo, nato pa v istem letu dodajo še drugo, da imajo vse usklajeno.',
         },
         {
           id: 'smp_3',
@@ -101,7 +101,7 @@
       items: [
         {
           id: 'jk_pro_1',
-          text: 'Zakaj je dober prodajalec kot dober algoritem? Ker najprej posluša vhodne podatke, šele potem ponudi rešitev — in rednim strankam (2+ izdelka na leto) vedno prizna popust.',
+          text: 'Zakaj je dober prodajalec kot dober algoritem? Ker najprej posluša vhodne podatke, šele potem ponudi rešitev.',
         },
         {
           id: 'jk_pro_2',
@@ -132,7 +132,7 @@
         },
         {
           id: 'en_gs_2',
-          text: 'All pricing is by agreement tailored to your scope and goals—and regular customers who order at least 2 products per year receive a discount.',
+          text: 'All pricing is by agreement tailored to your scope and goals. Write to info@raxdevlab.com.',
         },
       ],
     },

@@ -171,7 +171,7 @@
 
     // --- naročilo projekta, cena, kontakt ---
     [/(koliko stane|cen\w*|price|cost|how much|ponudb\w*|quote)/, function (l) {
-      return l === 'sl' ? 'Cena je odvisna od obsega: preprosta predstavitvena stran je hitro narejena, aplikacija ali igra z računi in oblakom pa vzame več časa. Najlažje je, da izpolniš kratek obrazec in v 24 urah dobiš konkreten predlog in ceno: ' + SITE + '/#kontakt' : 'The price depends on scope: a simple presentation site is quick, an app or game with accounts and cloud takes longer. The easiest way is to fill in the short form and get a concrete proposal and price within 24 hours: ' + SITE + '/#kontakt';
+      return l === 'sl' ? 'Cena in čas izdelave sta vedno po dogovoru, ker je vsak projekt drugačen. Oboje dobiš v načrtu gradnje, preden se delo začne. Piši na info@raxdevlab.com ali izpolni obrazec, odgovor dobiš v 24 urah: ' + SITE + '/#kontakt' : 'Price and build time are always by agreement, because every project is different. You get both in the build plan before work starts. Write to info@raxdevlab.com or fill in the form, you get a reply within 24 hours: ' + SITE + '/#kontakt';
     }],
     [/(narocit\w*|narocil\w*|naroci\w*|izdelav\w*|naredite|naredi mi|potrebujem|rabim|zelim|i need|i want|build me|make me|order).*(stran\w*|spletn\w*|aplikacij\w*|app\w*|igr\w*|website|site|game|program)|(spletna stran|website) za\b|za (svoj|moj|nas)\w* (salon|lokal|podjetj\w*|restavracij\w*|apartma\w*|hotel\w*|trgovin\w*|klub\w*|frizer\w*)/, function (l) {
       return l === 'sl' ? 'Super, to delamo! RAXDEV izdela spletne strani, aplikacije in igre po meri, od prve ideje do objave in kasnejših nadgradenj. Za salon, lokal ali apartma so pogosto dobra izbira predstavitvena stran z rezervacijo, zvestobni program ali digitalna recepcija (kot Welcomi360). Opiši, kaj rabiš, tukaj: ' + SITE + '/#kontakt (odgovor v 24 urah, tudi ob vikendih).' : 'Great, that is what we do! RAXDEV builds custom websites, apps and games, from the first idea to launch and later upgrades. For a salon, venue or apartment a presentation site with booking, a loyalty program or a digital reception (like Welcomi360) often works well. Describe what you need here: ' + SITE + '/#kontakt (reply within 24 hours, weekends included).';
@@ -1592,7 +1592,7 @@ window.RAXDEV_BRAIN = {
 
 ;/**
  * RAXDEV Offline Knowledge Base - Paket 5: Prodaja, cene, popusti & vrhunski prodajalec (SL / EN)
- * Cena po dogovoru, ugodnosti za redne stranke (vsaj 2 izdelka na leto) in svetovalni prodajni nastop.
+ * Cena po dogovoru in svetovalni prodajni nastop.
  */
 (function () {
   if (!window.RAXDEV_BRAIN) {
@@ -1638,15 +1638,15 @@ window.RAXDEV_BRAIN = {
       items: [
         {
           id: 'sl_dc_1',
-          text: 'Redne stranke imajo poseben popust — kot redna stranka se šteje vsak, ki naroči vsaj 2 izdelka na leto.',
+          text: 'Popusta ti ne morem obljubiti, cena je vedno po dogovoru. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt in povej, kaj potrebuješ.',
         },
         {
           id: 'sl_dc_2',
-          text: 'Če v letu dni naročiš vsaj 2 izdelka, že spadaš med redne stranke in ti pripada popust pri dogovoru. Več ko sodelujeva in več ko gradiva, boljši je tudi občutek in dolgoročna vrednost.',
+          text: 'Ceno določimo po dogovoru, glede na to, kaj potrebuješ. Vnaprej ne obljubljam ne zneska ne popusta. Piši na info@raxdevlab.com.',
         },
         {
           id: 'sl_dc_3',
-          text: 'Če že razmišljaš o več kot enem projektu ali izdelku v tem letu, je to super izhodišče: že pri drugem izdelku na leto gre za status redne stranke s popustom.',
+          text: 'Če razmišljaš o več izdelkih hkrati, to napiši že v povpraševanju na info@raxdevlab.com. O ceni se dogovoriš za vse skupaj.',
         },
       ],
     },
@@ -1696,7 +1696,7 @@ window.RAXDEV_BRAIN = {
         },
         {
           id: 'sl_ob_3',
-          text: 'Vseeno si zapiši, kaj točno iščeš: ko bo pravi trenutek ali če v letu dni prideš vsaj do 2 izdelkov, že velja popust za redne stranke.',
+          text: 'Vseeno si zapiši, kaj točno iščeš. Ko bo pravi trenutek, piši na info@raxdevlab.com in o ceni se dogovorite.',
         },
       ],
     },
@@ -1708,7 +1708,7 @@ window.RAXDEV_BRAIN = {
       items: [
         {
           id: 'sl_jk_s1',
-          text: 'Kakšna je razlika med "po dogovoru" in "dragim"? Po dogovoru pomeni, da se pogovoriva o tem, kaj res dobiš — in da redne stranke (2+ izdelka na leto) že imajo popust.',
+          text: 'Kakšna je razlika med "po dogovoru" in "dragim"? Po dogovoru pomeni, da se pogovoriva o tem, kaj res dobiš.',
         },
         {
           id: 'sl_jk_s2',
@@ -1731,7 +1731,7 @@ window.RAXDEV_BRAIN = {
         },
         {
           id: 'en_sl_2',
-          text: 'Regular customers get a discount—anyone who orders at least 2 products per year qualifies as a regular customer.',
+          text: 'I can’t promise a discount, the price is always by agreement. Write to info@raxdevlab.com or fill in the form under Contact and say what you need.',
         },
         {
           id: 'en_sl_3',
@@ -1747,7 +1747,7 @@ window.RAXDEV_BRAIN = {
       items: [
         {
           id: 'en_sl_jk1',
-          text: 'What is the best discount in tech? Ordering at least 2 products a year so you are officially a regular customer.',
+          text: 'Why did the price go to the meeting? Because it is always by agreement.',
         },
       ],
     },
@@ -1826,7 +1826,7 @@ window.RAXDEV_BRAIN = {
       ],
     },
 
-    // Vrhunski prodajalec: paketi, 2+ izdelka na leto, sodelovanje po meri
+    // Vrhunski prodajalec: paketi, sodelovanje po meri
     {
       id: 'sales_master_pitch',
       intent: 'sales',
@@ -1838,11 +1838,11 @@ window.RAXDEV_BRAIN = {
       items: [
         {
           id: 'smp_1',
-          text: 'Vsak projekt ali izdelek prilagodiva tvojemu cilju — cena je po dogovoru, ker plačaš za tisto, kar ti dejansko prinese rezultat. Če naročiš vsaj 2 izdelka na leto, pa že pridobiš status redne stranke in popust.',
+          text: 'Vsak projekt ali izdelek prilagodiva tvojemu cilju — cena je po dogovoru, ker plačaš za tisto, kar ti dejansko prinese rezultat. Piši na info@raxdevlab.com.',
         },
         {
           id: 'smp_2',
-          text: 'Najbolj pametne stranke pogosto začnejo z enim konkretnim orodjem ali rešitvijo, nato pa v istem letu dodajo še drugo — tako že izkoristijo popust za redne stranke (2+ izdelka na leto) in imajo vse usklajeno.',
+          text: 'Najbolj pametne stranke pogosto začnejo z enim konkretnim orodjem ali rešitvijo, nato pa v istem letu dodajo še drugo, da imajo vse usklajeno.',
         },
         {
           id: 'smp_3',
@@ -1860,7 +1860,7 @@ window.RAXDEV_BRAIN = {
       items: [
         {
           id: 'jk_pro_1',
-          text: 'Zakaj je dober prodajalec kot dober algoritem? Ker najprej posluša vhodne podatke, šele potem ponudi rešitev — in rednim strankam (2+ izdelka na leto) vedno prizna popust.',
+          text: 'Zakaj je dober prodajalec kot dober algoritem? Ker najprej posluša vhodne podatke, šele potem ponudi rešitev.',
         },
         {
           id: 'jk_pro_2',
@@ -1891,7 +1891,7 @@ window.RAXDEV_BRAIN = {
         },
         {
           id: 'en_gs_2',
-          text: 'All pricing is by agreement tailored to your scope and goals—and regular customers who order at least 2 products per year receive a discount.',
+          text: 'All pricing is by agreement tailored to your scope and goals. Write to info@raxdevlab.com.',
         },
       ],
     },
@@ -2119,7 +2119,7 @@ window.RAXDEV_BRAIN = {
         ] }),
       E({ intent: 'sales', tags: ['discount', 'referral'], keywords: ['priporocilo', 'priporočilo', 'priporocite prijatelja', 'koda priporocila', 'referral', 'popust za prijatelja', 'kupon'],
         items: [
-          'Priporočite prijatelja: prijatelj ob prvem naročilu prejme 10 % popusta, vi pa 20 % popusta za naslednjo storitev, ko on prejme svojo prvo storitev ali produkt. Na eno naročilo velja en popust; kuponi se ne seštevajo. Kodo priporočila vpišete v obrazec za naročilo.',
+          'Popusta ti ne morem obljubiti, cena je vedno po dogovoru. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt in povej, kaj potrebuješ. Če te je kdo priporočil, lahko v obrazec vpišeš njegovo kodo.',
         ] }),
       E({ intent: 'about', tags: ['why', 'sales'], keywords: ['zakaj vi', 'zakaj raxdev', 'prednosti', 'zakaj bi izbral', 'zakaj naj', 'kaj vas loci', 'zaupanje', 'izkusnje'],
         items: [
@@ -2174,7 +2174,7 @@ window.RAXDEV_BRAIN = {
       E({ intent: 'about', tags: ['upgrades', 'support'], keywords: ['upgrade', 'upgrades', 'maintenance', 'fix', 'support', 'after launch', 'redesign', 'existing site'],
         items: ['Upgrades whenever you like: a fix or a new wish goes back into the build, then we check and publish together. For an existing project choose "Upgrade of an existing project" in the form.'] }),
       E({ intent: 'sales', tags: ['discount', 'referral'], keywords: ['referral', 'refer a friend', 'referral code', 'coupon', 'friend discount'],
-        items: ['Refer a friend: your friend gets 10% off their first order, and you get 20% off your next service once they receive their first service or product. One discount per order; coupons do not stack. Enter the referral code in the order form.'] }),
+        items: ['I can’t promise a discount, the price is always by agreement. Write to info@raxdevlab.com or fill in the form under Contact and say what you need. If someone referred you, you can enter their code in the form.'] }),
       E({ intent: 'about', tags: ['why', 'sales'], keywords: ['why you', 'why raxdev', 'advantages', 'why choose', 'what makes you different', 'trust', 'experience'],
         items: [`Why RAXDEV:\n• Reply within 24 h, weekends too.\n• A plan with price and timeline before building — no surprises.\n• Preview versions during the build, joint testing before launch.\n• Upgrades whenever you want later.\n• Proven work: ${liveNames.length} published products on the portal (e.g. ${ex}).`] }),
       E({ intent: 'sales', tags: ['consultation', 'sales'], keywords: ['i have an idea', 'i need', 'i want', 'looking for someone', 'could you build', 'interested in'],
