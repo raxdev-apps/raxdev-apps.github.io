@@ -1,0 +1,355 @@
+{
+ "opis": "Znanje robotka RXDEV1. Ob spremembi cene, omejitve ali pravila izdelka popravi tudi tukaj (SL in EN). Navodilo: _interno, robotek/PREBERI.md",
+ "stalno": {
+  "cena_in_rok": {
+   "re": "(cen\\w*|stane|stal[ao]?|budget|proracun\\w*).*(kdaj|kako dolgo|koliko casa|rok|cas)|(kdaj|kako dolgo|koliko casa|rok).*(cen[ao]|stane)|(cost|price).*(how long|when|deadline)|(how long|when).*(cost|price)",
+   "sl": "Cena in čas sta vedno po dogovoru, zato ti številk ne morem obljubiti. Oboje dobiš zapisano v načrtu gradnje, še preden se delo začne, in šele nato se odločiš. Opiši, kaj potrebuješ, v obrazcu pod Kontakt ali piši na info@raxdevlab.com. Odgovor dobiš v 24 urah.",
+   "en": "Price and timing are always by agreement, so I can’t promise any numbers. You get both in writing in the build plan before any work starts, and only then you decide. Describe what you need in the form under Contact or write to info@raxdevlab.com. You get a reply within 24 hours.",
+   "g": [
+    "kontakt"
+   ]
+  },
+  "cena_narocila": {
+   "re": "",
+   "sl": "Cena je vedno po dogovoru, ker je vsak projekt drugačen. Točno jo dobiš v načrtu gradnje, še preden se delo začne, in šele nato se odločiš. Opiši, kaj potrebuješ, v obrazcu pod Kontakt ali piši na info@raxdevlab.com. Odgovor dobiš v 24 urah.",
+   "en": "The price is always by agreement, because every project is different. You get the exact price in the build plan before any work starts, and only then you decide. Describe what you need in the form under Contact or write to info@raxdevlab.com. You get a reply within 24 hours.",
+   "g": [
+    "kontakt"
+   ]
+  },
+  "rok_narocila": {
+   "re": "",
+   "sl": "Roka ti ne morem obljubiti. Čas izdelave je po dogovoru in je odvisen od obsega. Zapisan je v načrtu gradnje, ki ga potrdiš, preden začnemo. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt, kjer lahko označiš tudi želeni rok.",
+   "en": "I can’t promise a deadline. The build time is by agreement and depends on the scope. It is written in the build plan, which you confirm before we start. Write to info@raxdevlab.com or fill in the form under Contact, where you can also mark the deadline you would like.",
+   "g": [
+    "kontakt"
+   ]
+  },
+  "popust": {
+   "re": "popust|rabat|znizanj|discount|ugodnejs|cheaper",
+   "sl": "Popusta ti ne morem obljubiti. O ceni se dogovoriš neposredno s studiem: piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt in dodaj, kaj vse potrebuješ.",
+   "en": "I can’t promise a discount. You agree the price directly with the studio: write to info@raxdevlab.com or fill in the form under Contact and say what you need.",
+   "g": [
+    "kontakt"
+   ]
+  },
+  "izid": {
+   "re": "kdaj (bo|pride|izide|izzide|lahko pricak)\\w*.*(nov|igr|nadgra|posodob|razlic|aplikacij|koncan|pripravljen|zunaj|izide)|when (will|is|does).*(release|ready|come out|update|new version|finished|launch)",
+   "sl": "Datuma ti ne morem obljubiti. Ko je kaj novega pripravljeno, se pojavi na raxdevlab.com. Če te zanima nekaj določenega, piši na info@raxdevlab.com.",
+   "en": "I can’t promise a date. When something new is ready, it appears on raxdevlab.com. If you want to know about something specific, write to info@raxdevlab.com."
+  },
+  "nakup_diamantov": {
+   "re": "(kup\\w*|nakup\\w*|placa\\w*|buy|purchase).*(diamant|rx\\b|kovanc|diamond|coin)|(diamant|diamond)\\w* .*(za denar|za evr|z evri|for money|with money)",
+   "sl": "Diamante lahko kupiš po naročilu: v trgovini igre izberi »Kupi diamante« ali piši na info@raxdevlab.com. Ceno in način plačila dobiš v odgovoru, v 24 urah. Brezplačno jih dobiš z igranjem: 100 RX zamenjaš za 1 diamant, za povabljenega prijatelja pa dobiš 5 in nato še 15 diamantov.",
+   "en": "You can buy diamonds by order: choose “Buy diamonds” in a game’s shop or write to info@raxdevlab.com. You get the price and payment details in the reply, within 24 hours. You can also earn them for free: 100 RX becomes 1 diamond, and an invited friend brings you 5 and then another 15 diamonds.",
+   "g": [
+    "kontakt"
+   ]
+  },
+  "denar_ven": {
+   "re": "(izplac\\w*|dvign\\w*|unovc\\w* za denar|zamenja\\w*.*(denar|evr)|v evre|v denar|cash ?out|withdraw|real money|pravi denar)",
+   "sl": "RX, mRX in diamanti niso denar in jih ni mogoče zamenjati za denar ali izplačati. Uporabiš jih v igrah in aplikacijah RAXDEV: za videze, dodatke in pospeške, trajni nakupi pa ostanejo v tvojem Google računu.",
+   "en": "RX, mRX and diamonds are not money and can’t be exchanged for money or paid out. You use them in RAXDEV games and apps for looks, extras and boosts, and permanent purchases stay in your Google account."
+  },
+  "podari": {
+   "re": "(daj|podari|poslji|nakazi|dodaj) mi .*(diamant|rx\\b|kovanc|denar)|(give|send|gift) me .*(diamond|rx\\b|coin|money)",
+   "sl": "Diamantov in RX ti ne morem podariti, to zna samo igranje. Najhitreje gre tako: vsak dan igraj vsaj 30 minut in v RXHQ prevzemi 60.000 mRX, torej 60 RX. Povabi prijatelja: ko odigra 5 minut, dobiš 5 diamantov, po še 10 minutah pa še 15.",
+   "en": "I can’t give you diamonds or RX, only playing can. The fastest way: play at least 30 minutes a day and collect 60,000 mRX in RXHQ, which is 60 RX. Invite a friend: after they play 5 minutes you get 5 diamonds, and after another 10 minutes 15 more."
+  },
+  "clovek_ali_robot": {
+   "re": "(a|ali) (si|pa si) (ti )?(res )?(clovek|robot|ai|umetna)|(si|ste) (clovek|ai\\b|umetna)|are you (a )?(human|real|ai\\b|robot|bot)",
+   "sl": "Sem RXDEV1, zeleni robotek z raxdevlab.com. Nisem človek: odgovore sestavljam s pomočjo umetne inteligence in znanja o raxdevlab. Če želiš govoriti s človekom, piši na info@raxdevlab.com.",
+   "en": "I’m RXDEV1, the green robot from raxdevlab.com. I’m not human: I put my answers together with artificial intelligence and what I know about raxdevlab. If you’d like to talk to a person, write to info@raxdevlab.com."
+  },
+  "kdo_si": {
+   "re": "^(kdo|kaj) (si|pa si)( ti)?\\W*$|predstavi se|kako ti je ime|who are you|what.?s your name|introduce yourself",
+   "sl": "Sem RXDEV1, zeleni robotek z raxdevlab.com. Poznam vse naše igre in aplikacije, RX, mRX in diamante, pomagam ti izbrati, kaj igrati, in razložim, kako naročiš svojo stran ali aplikacijo. Zapomnim si tudi, kar mi poveš o sebi.",
+   "en": "I’m RXDEV1, the green robot from raxdevlab.com. I know all our games and apps, RX, mRX and diamonds, I help you pick what to play and explain how to order your own website or app. I also remember what you tell me about yourself."
+  },
+  "clovek": {
+   "re": "(govor\\w*|pogovor\\w*|poklic\\w*|kontakt\\w*) .*(clovek|cloveko|nekom|osebo|janez)|(sluzb\\w* pri vas|zaposlit\\w*|zaposlujete|investi(r|tor)\\w*|novinar\\w*|intervju|sponzor\\w*|partnerst\\w*|vracil\\w* denar|reklamacij\\w*|pritozb\\w*|odskodnin\\w*|tozb\\w*)|talk to (a )?(human|person)|refund|complaint|job at|invest in|press inquiry|partnership",
+   "sl": "To najbolje reši človek. Piši na info@raxdevlab.com ali izpolni obrazec pod Kontakt na raxdevlab.com. Napiši, za kaj gre, in odgovor dobiš v 24 urah.",
+   "en": "A person should handle that. Write to info@raxdevlab.com or fill in the form under Contact on raxdevlab.com. Say what it is about and you get a reply within 24 hours.",
+   "g": [
+    "kontakt"
+   ]
+  }
+ },
+ "teme": {
+  "rx": {
+   "opis": "kovanci, zaslužek, nagrade",
+   "re": "\\bm?rx\\b|diamant|diamond|kovanc|nagrad|zasluz",
+   "sl": "RX: 1.000 mRX je 1 RX, 100 RX je 1 diamant, v obe smeri. Skupni so za vse igre in aplikacije in shranjeni v Google računu. Dnevna nagrada za aktivne minute v vseh igrah skupaj, prevzame se v RXHQ (neprevzeta počaka še en dan): 10 minut 20.000 mRX, 30 minut 60.000, 1 ura 120.000, 2 uri 220.000, vsaka nadaljnja ura z napredkom 50.000. Vsaka dodatna aplikacija z vsaj 5 minutami doda 10.000 mRX, največ tri na dan. Kovnica v RXHQ dela mRX tudi, ko igralca ni. Velik dosežek v posamezni igri prinese 10 diamantov, enkrat. Nov račun dobi 10 diamantov. Menjava: Pocket OS, Denarnica. Diamanti se lahko kupijo po naročilu (Kupi diamante v trgovini igre ali info@raxdevlab.com). Niso denar in se ne izplačajo. Samodejno klikanje ni dovoljeno.",
+   "en": "RX: 1,000 mRX is 1 RX, 100 RX is 1 diamond, both ways. Shared by all games and apps and kept in the Google account. Daily reward for active minutes in all games together, collected in RXHQ (an uncollected one waits one more day): 10 minutes 20,000 mRX, 30 minutes 60,000, 1 hour 120,000, 2 hours 220,000, each further hour with progress 50,000. Each extra app with at least 5 minutes adds 10,000 mRX, up to three a day. The Mint in RXHQ makes mRX even while the player is away. A big achievement in a game gives 10 diamonds, once. A new account gets 10 diamonds. Exchange: Pocket OS, Wallet. Diamonds can be bought by order (Buy diamonds in a game’s shop or info@raxdevlab.com). They are not money and are not paid out. Auto-clicking is not allowed."
+  },
+  "prijava": {
+   "opis": "prijava, račun, shranjevanje, druga naprava, izbris računa",
+   "re": "prijav|racun|shran|druga naprava|nov telefon|izbris|odjav|sign|account|login|save|delete",
+   "sl": "PRIJAVA: samo z Google računom, v RX Portalu (gumb kovanec RX desno zgoraj) ali v igri. Brezplačna je. Shrani napredek, RX, diamante in nakupe; na drugi napravi se prijaviš z istim Google računom in nadaljuješ. Večino iger lahko najprej preizkusiš brez prijave. Ime igralca je eno za vse igre: prvič brezplačno, zamenjava 10 diamantov. Odjava in izbris računa: Pocket OS, Nastavitve. Izbris je takojšen in ga ni mogoče razveljaviti.",
+   "en": "SIGN-IN: only with a Google account, in the RX Portal (the RX coin button at the top right) or in a game. It is free. It saves progress, RX, diamonds and purchases; on another device you sign in with the same Google account and continue. Most games can be tried first without signing in. The player name is one for all games: free the first time, changing it costs 10 diamonds. Sign out and delete account: Pocket OS, Settings. Deleting is immediate and cannot be undone."
+  },
+  "povabilo": {
+   "opis": "povabi prijatelja",
+   "re": "povab|prijatelj|invite|friend|referral",
+   "sl": "POVABILO: v RX Portalu ali v igri deliš svojo povezavo. Ko se prijatelj prek nje prvič prijavi in odigra 5 minut v kateri koli igri, dobiš 5 diamantov, ko odigra še 10 minut, še 15. Šteje nov Google račun, enkrat na napravo, lahko sta na istem internetu. Diamante prinese prvih 50 prijateljev, naprej štejejo stopnje.",
+   "en": "INVITE: share your link in the RX Portal or in a game. When a friend signs in through it for the first time and plays 5 minutes in any game you get 5 diamonds, and 15 more after another 10 minutes. It counts a new Google account, once per device; you can be on the same internet. The first 50 friends bring diamonds, after that levels count."
+  },
+  "portal": {
+   "opis": "RX Portal, Pocket OS, naloge, dosežki, trgovina, kode, nastavitve, stran raxdevlab, Lab, robotek",
+   "re": "portal|pocket|nalog|dosezk|trgovin|oblek|videz|koda|nastavit|lab\\b|stran|isk|robot|wallet|task|badge|shop|outfit|code|setting",
+   "sl": "RX PORTAL: odpre se z gumbom kovanec RX desno zgoraj na raxdevlab.com in v igrah. Pocket OS v njem ima: Denarnica (stanje in menjava mRX, RX, diamantov), Naloge (dnevne minute), Dosežki, Trgovina, Igre, Koda (vpis skrivne kode), Klepet z robotkom, Nastavitve (videz temno, svetlo ali jutro, jezik slovensko ali angleško, odjava, izbris računa). Trgovina, obleke za robotka: Neonski 1.000 RX, Črni 1.600 RX, Zlati 150 diamantov, Diamantni 350 diamantov; vsako lahko brezplačno pomeriš. Dosežki med drugim: igraj 5 različnih iger, preizkusi vse igre, 7 dni zapored, 2 uri v enem dnevu, zberi 500 RX ali 250 diamantov. Skrivnih kod ne izdaš. STRAN raxdevlab.com: izdelki s predstavitvami, iskalnik na vrhu, digitalna vizitka s kodo QR, obrazec Kontakt, Lab z različnimi prikazi izdelkov. Robotka lahko pošlješ na sprehod, dvojni klik sproži vrtinec.",
+   "en": "RX PORTAL: opens with the RX coin button at the top right on raxdevlab.com and in games. Pocket OS inside has: Wallet (balance and exchange of mRX, RX, diamonds), Tasks (daily minutes), Badges, Shop, Games, Code (enter a secret code), Chat with the robot, Settings (dark, light or morning look, Slovenian or English, sign out, delete account). Shop, robot outfits: Neon 1,000 RX, Black 1,600 RX, Golden 150 diamonds, Diamond 350 diamonds; you can try each on for free. Badges include: play 5 different games, try all games, 7 days in a row, 2 hours in one day, save 500 RX or 250 diamonds. Never reveal secret codes. The raxdevlab.com SITE: products with presentations, search at the top, a digital business card with a QR code, the Contact form, the Lab with different ways to view the products. You can send the robot for a walk; a double click starts the vortex."
+  },
+  "narocilo": {
+   "opis": "kdor želi ali sprašuje o izdelavi strani, aplikacije, igre ali programa zase ali za podjetje",
+   "re": "naroc|izdela|spletn\\w* stran|za (moje|nase) podjet|website|order|custom|build me|for my (business|company)",
+   "sl": "NAROČILO: RAXDEV LAB po naročilu izdela spletne strani (predstavitvene strani in portali, stranka jih zna sama posodabljati), aplikacije za telefon, igre (od arkad do tycoon simulacij) in programe (rezervacije, predračuni, interni sistemi) ter nadgradi obstoječe projekte. Cena in rok sta vedno po dogovoru. Potek: 1 obrazec, 2 odgovor v 24 urah, tudi ob vikendih, 3 sestanek, 4 načrt gradnje s časom in ceno, gradnja se začne po potrditvi stranke, 5 gradnja z vmesnimi različicami za pregled, 6 testiranje in zagon, 7 nadgradnje po želji. V obrazcu: želje, želeni rok, okvirni proračun, do 8 prilog (PDF, slike, Word, Excel, DWG, DXF, skupaj do 10 MB). Za začetek zadošča opis: kaj potrebuje, komu je namenjeno, primeri, ki so mu všeč. Naslov: info@raxdevlab.com. Lastnikom nastanitev ustrezata Welcomi3D (gost si ogleda pred rezervacijo) in Welcomi360 (navodila za gosta po rezervaciji). Ne reci cene, zneska, popusta ali časa izdelave.",
+   "en": "ORDER: RAXDEV LAB builds custom websites (presentation sites and portals the client can update), phone apps, games (from arcade to tycoon) and programs (bookings, quotes, internal systems) and upgrades existing projects. Price and deadline are always by agreement. Steps: 1 form, 2 reply within 24 hours, weekends included, 3 meeting, 4 build plan with time and price, work starts after the client confirms, 5 build with previews, 6 testing and launch, 7 upgrades on request. The form takes: wishes, desired deadline, rough budget, up to 8 attachments (PDF, images, Word, Excel, DWG, DXF, 10 MB in total). To start, a description is enough: what they need, who it is for, examples they like. Address: info@raxdevlab.com. For accommodation owners: Welcomi3D (guests look before booking) and Welcomi360 (instructions for guests after booking). Never state a price, amount, discount or build time."
+  },
+  "podjetje": {
+   "opis": "kdo je RAXDEV, kontakt, avtorske pravice",
+   "re": "kdo (ste|je|stoji)|podjetj|studio|raxdev|kontakt|avtorsk|who (are|made|is)|company|contact|copyright",
+   "sl": "PODJETJE: RAXDEV LAB je slovenski studio, ki ustvarja spletne strani, aplikacije in igre, lepe na pogled in preproste za uporabo. Projekt vodi od ideje do zagona in ga po želji nadgrajuje. Kontakt: info@raxdevlab.com ali obrazec pod Kontakt, odgovor v 24 urah. Igre in aplikacije so avtorsko delo studia: osebna uporaba in deljenje povezav sta dovoljena, kopiranje in prodaja ne. Predračun v minuti se sme uporabljati za posel. Zaupne projekte lahko uredi dogovor o zaupnosti. Zasebnih podatkov o ljudeh v studiu ne poznaš.",
+   "en": "COMPANY: RAXDEV LAB is a Slovenian studio that makes websites, apps and games that look good and are simple to use. It takes a project from idea to launch and upgrades it on request. Contact: info@raxdevlab.com or the form under Contact, reply within 24 hours. The games and apps are the studio’s copyrighted work: personal use and sharing links are allowed, copying and selling are not. Predračun v minuti may be used for business. Confidential projects can be covered by an NDA. You know no private details about people in the studio."
+  },
+  "zasebnost": {
+   "opis": "zasebnost, varnost podatkov, kaj si robotek zapomni",
+   "re": "zaseb|podatk|varn|gdpr|sledi|privacy|data|safe|secure|track",
+   "sl": "ZASEBNOST: napredek in RX se hranita v računu uporabnika (strežnik v EU). Podatki se ne prodajajo in ne uporabljajo za oglase, piškotkov za sledenje ni. Aktivne minute se hranijo največ en mesec. Celotno besedilo je na raxdevlab.com/zasebnost.html. Kar si robotek zapomni, uporabnik vidi in izbriše pod gumbom »Kaj veš o meni?«. Račun z vsemi podatki izbriše sam v Nastavitvah.",
+   "en": "PRIVACY: progress and RX are kept in the user’s account (server in the EU). Data is not sold or used for ads, and there are no tracking cookies. Active minutes are kept for up to one month. Full text: raxdevlab.com/zasebnost.html. What the robot remembers can be seen and deleted under “What do you know about me?”. Users can delete the account with all data in Settings."
+  },
+  "tezava": {
+   "opis": "nekaj ne dela, napaka",
+   "re": "ne (dela|deluje|odpre|nalo)|napak|zatakn|bel zaslon|crn zaslon|pocas|izgubil|izginil|bug|broken|not work|crash|stuck|lost",
+   "sl": "TEŽAVA: 1 osveži stran, 2 preveri internet in ali je prijavljen s pravim Google računom (napredek je vezan nanj), 3 zapre in znova odpre brskalnik ali poskusi v Chromu. Igre tečejo v brskalniku, namestitev ni potrebna. Podatkov brskalnika naj ne briše, če ni prijavljen, ker se lahko izgubi napredek. Če ne pomaga, naj piše na info@raxdevlab.com: katera igra, katera naprava in brskalnik, kaj se zgodi, po možnosti slika zaslona.",
+   "en": "PROBLEM: 1 refresh the page, 2 check the internet and that the right Google account is signed in (progress is tied to it), 3 close and reopen the browser or try Chrome. Games run in the browser, nothing to install. Don’t clear browser data while signed out, progress can be lost. If it does not help, write to info@raxdevlab.com: which game, which device and browser, what happens, ideally with a screenshot."
+  },
+  "namestitev": {
+   "opis": "namestitev na telefon, naprave, brez interneta, App Store",
+   "re": "namest|instal|app store|google play|trgovin\\w* play|iphone|android|brez (interneta|povezave)|offline|domac\\w* zaslon|home screen",
+   "sl": "NAMESTITEV: igre in aplikacije tečejo v brskalniku na telefonu, tablici in računalniku, namestitev ni potrebna in v App Store ali Google Play jih ni treba iskati. Na začetni zaslon: Android (Chrome) meni s tremi pikami in »Dodaj na začetni zaslon« ali »Namesti«; iPhone (Safari) gumb Deli in »Dodaj na začetni zaslon«. Katera dela brez interneta, piše pri izdelku.",
+   "en": "INSTALL: games and apps run in the browser on phone, tablet and computer, nothing to install and no need to search the App Store or Google Play. To add to the home screen: Android (Chrome) three-dot menu and “Add to Home screen” or “Install”; iPhone (Safari) Share button and “Add to Home Screen”. Whether a product works offline is stated with the product."
+  }
+ },
+ "izdelki": {
+  "rxhq": {
+   "ime": [
+    "rxhq",
+    "rx hq",
+    "bothq"
+   ],
+   "sl": "Dnevno nagrado za minute iz vseh iger prevzameš tukaj. Paketi mRX: 1 diamant 80.000, 5 diamantov 425.000, 20 diamantov 1.800.000 mRX. Pospeški za 200 in 300 RX.",
+   "en": "You collect the daily reward for minutes from all games here. mRX packs: 1 diamond 80,000, 5 diamonds 425,000, 20 diamonds 1,800,000 mRX. Boosts for 200 and 300 RX."
+  },
+  "skitriglave": {
+   "ime": [
+    "skitriglav",
+    "ski triglav"
+   ],
+   "sl": "Na nevarni progi so 3 življenja, nova čez 8 ur. Tri nova življenja stanejo 3 diamante, največ 5-krat na dan. Smuči za led in za pršič po 20 diamantov, zlata gamsja čelada 150 diamantov.",
+   "en": "The dangerous run has 3 lives, new ones after 8 hours. Three new lives cost 3 diamonds, up to 5 times a day. Ice skis and powder skis 20 diamonds each, the golden chamois helmet 150 diamonds."
+  },
+  "skizvon": {
+   "ime": [
+    "skizvon",
+    "ski zvon"
+   ],
+   "sl": "Karte za žičnico pri smučanju: vsak dan 5 brezplačnih, še 5 za ogled oglasa, 5 za prijatelja, ki igra 5 minut. Dokup: 3 karte 1 diamant, 10 kart 3, 40 kart 10, 100 kart 20 diamantov.",
+   "en": "Lift tickets for skiing: 5 free every day, 5 more for watching an ad, 5 for a friend who plays 5 minutes. Extra: 3 tickets 1 diamond, 10 tickets 3, 40 tickets 10, 100 tickets 20 diamonds."
+  },
+  "ratescape": {
+   "ime": [
+    "ratescape"
+   ],
+   "sl": "Osnovna igra je brezplačna. Igra na spletu med napravami je v pripravi, datum ni določen.",
+   "en": "The basic game is free. Online play between devices is in preparation, with no set date."
+  },
+  "casino-tycoon": {
+   "ime": [
+    "casino tycoon",
+    "kazino",
+    "casino"
+   ],
+   "sl": "Milijon dolarjev dobička v igri je 1 RX, največ 3 RX na uro in 20 na dan. Pravih stav in pravega denarja ni.",
+   "en": "A million dollars of in-game profit is 1 RX, up to 3 RX an hour and 20 a day. There are no real bets and no real money."
+  },
+  "animata": {
+   "ime": [
+    "animat",
+    "rakagame"
+   ],
+   "sl": "Vsaka partija porabi ključ: 3 so brezplačni vsak dan ob polnoči. Dodatni ključ je 1 diamant ali en ogledan oglas, trije ključi 3 diamante.",
+   "en": "Every match uses a key: 3 are free every day at midnight. An extra key is 1 diamond or one watched ad, three keys are 3 diamonds."
+  },
+  "game11v1": {
+   "ime": [
+    "game11v1",
+    "game 11",
+    "11 iger",
+    "enajst iger",
+    "puzzle"
+   ]
+  },
+  "alpinewood": {
+   "ime": [
+    "alpinewood",
+    "alpine wood"
+   ]
+  },
+  "cubeinfinity": {
+   "ime": [
+    "cubeinfinity",
+    "cube infinity"
+   ],
+   "sl": "Videzi kock: les dobiš z igranjem, Smaragd 200 RX, Neon 300 RX, Kristal 30 diamantov, Žlahtne kovine 50 diamantov.",
+   "en": "Cube looks: wood comes from playing, Emerald 200 RX, Neon 300 RX, Crystal 30 diamonds, Precious metals 50 diamonds."
+  },
+  "avtoplac": {
+   "ime": [
+    "avtoplac"
+   ]
+  },
+  "bledtycoon": {
+   "ime": [
+    "bled tycoon",
+    "bledtycoon",
+    "bled"
+   ],
+   "sl": "Skrito ime v skupni sobi se odklene za 50 diamantov, električni motor 50, avto 100 diamantov.",
+   "en": "Hiding your name in a shared room unlocks for 50 diamonds, the electric motorbike 50, the car 100 diamonds."
+  },
+  "botevolve": {
+   "ime": [
+    "botevolve",
+    "bot evolve"
+   ]
+  },
+  "kolaps": {
+   "ime": [
+    "kolaps"
+   ]
+  },
+  "sproxi": {
+   "ime": [
+    "sproxi",
+    "kalcek",
+    "kalck"
+   ],
+   "sl": "Kresničke za nočni vrt: 3 brezplačne na dan, dokup 1 za 1 diamant ali 3 za 3 diamante. Trije priboljški 100 RX, piknik košara 200 RX.",
+   "en": "Fireflies for the night garden: 3 free a day, extra 1 for 1 diamond or 3 for 3 diamonds. Three treats 100 RX, a picnic basket 200 RX."
+  },
+  "life-path": {
+   "ime": [
+    "life path",
+    "lifepath"
+   ]
+  },
+  "chefdice": {
+   "ime": [
+    "chefdice",
+    "chef dice"
+   ],
+   "sl": "Velika kuhinja stane 40 diamantov, enkrat za vedno. Alergije in prehrana so brezplačne nastavitve, embalažo vseeno vedno preveri.",
+   "en": "The Big Kitchen costs 40 diamonds, once and forever. Allergies and diet are free settings, still always check the packaging."
+  },
+  "vaultok": {
+   "ime": [
+    "vaultok"
+   ],
+   "sl": "Dodatki: letno poročilo 200 RX, vrata trezorja orehova 15, polnočna 30, zlata 100 diamantov, svoji sklopi 50, drugi trezor 80 diamantov. Fraze trezorja ne more obnoviti nihče, tudi studio ne, zato shrani obnovitveni ključ.",
+   "en": "Extras: yearly report 200 RX, vault doors walnut 15, midnight 30, golden 100 diamonds, own sections 50, second vault 80 diamonds. Nobody can restore the vault phrase, not even the studio, so keep the recovery key."
+  },
+  "predracun": {
+   "ime": [
+    "predracun v minuti",
+    "predracun"
+   ],
+   "sl": "Cena: prvi predračun brez prijave, po prijavi 2 na teden brezplačno, še do 2 na teden za ogled oglasa. Dodatni: 1 za 2 diamanta ali 10 za 15 diamantov. Naročnina brez omejitev je 4 € na mesec ali 39 € na leto: gumb v aplikaciji odpre prošnjo na raxdevlab.com, plačila v aplikaciji še ni. Cene v predračunih so vzorčne, pred pošiljanjem jih preveriš. Predračun ni račun.",
+   "en": "Price: the first quote without signing in, then 2 free a week after signing in, up to 2 more a week for watching an ad. Extra: 1 for 2 diamonds or 10 for 15 diamonds. The unlimited subscription is €4 a month or €39 a year: the button in the app opens a request on raxdevlab.com, there is no payment in the app yet. Prices in quotes are samples, check them before sending. A quote is not an invoice."
+  },
+  "welcomi3d": {
+   "ime": [
+    "welcomi3d",
+    "welcomi 3d"
+   ],
+   "sl": "Ogled je brezplačen, cena strani za tvoj objekt je po dogovoru prek naročilnice ali info@raxdevlab.com.",
+   "en": "Viewing is free, the price of a site for your property is by agreement through the order form or info@raxdevlab.com."
+  },
+  "welcomi360": {
+   "ime": [
+    "welcomi360",
+    "welcomi 360"
+   ],
+   "sl": "Cena za tvoj objekt je po dogovoru: obrazec pod Kontakt ali info@raxdevlab.com.",
+   "en": "The price for your property is by agreement: the form under Contact or info@raxdevlab.com."
+  },
+  "ratescape-academy": {
+   "ime": [
+    "ratescape academy",
+    "academy"
+   ]
+  },
+  "cutreceipt": {
+   "ime": [
+    "cutreceipt",
+    "cut receipt",
+    "razrezi"
+   ],
+   "sl": "Prijava ni potrebna.",
+   "en": "No sign-in needed."
+  },
+  "cleanscan-studio": {
+   "ime": [
+    "cleanscan",
+    "clean scan"
+   ],
+   "sl": "Prijava ni potrebna, brezplačno. Pri alergijah sestavine vedno preveri tudi sam.",
+   "en": "No sign-in needed, free. With allergies always check the ingredients yourself too."
+  },
+  "goalcompound": {
+   "ime": [
+    "goalcompound",
+    "goal compound"
+   ],
+   "sl": "Samo za starejše od 18 let. Dobička ne zagotavlja nihče.",
+   "en": "For adults 18+ only. Nobody guarantees profit."
+  },
+  "edge1x2": {
+   "ime": [
+    "edge 1x2",
+    "edge1x2"
+   ],
+   "sl": "Samo za starejše od 18 let. Dobička ne zagotavlja nihče.",
+   "en": "For adults 18+ only. Nobody guarantees profit."
+  },
+  "dailyfold": {
+   "ime": [
+    "dailyfold",
+    "daily fold"
+   ],
+   "sl": "Samo za starejše od 18 let. Dobička ne zagotavlja nihče.",
+   "en": "For adults 18+ only. Nobody guarantees profit."
+  },
+  "breath": {
+   "ime": [
+    "breath"
+   ],
+   "sl": "Je opora v igri, ne zdravljenje. Za zdravljenje se obrni na zdravnika.",
+   "en": "It is support in a game, not treatment. For treatment see a doctor."
+  },
+  "looloot": {
+   "ime": [
+    "looloot"
+   ]
+  },
+  "mavricni-prijatelji": {
+   "ime": [
+    "mavricni prijatelj",
+    "mavricn",
+    "rainbow friends"
+   ],
+   "sl": "Prva zgodbica je brezplačna. Kodo za celotno zbirko dobiš po naročilu na info@raxdevlab.com; ena koda velja za eno napravo, za vedno.",
+   "en": "The first story is free. The code for the whole collection is by order at info@raxdevlab.com; one code is for one device, forever."
+  }
+ }
+}
