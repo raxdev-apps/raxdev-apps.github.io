@@ -717,7 +717,12 @@ function initCircuit({ hero, colors = [] } = {}) {
   const base = document.createElement('canvas'); base.className = 'rx-circuit rx-base'; document.body.prepend(base);   // statične sledi (narisane enkrat)
   const bctx = base.getContext('2d');
 
-  let W = 0, H = 0, dpr = 1, paths = [], nodes = [], pulses = [];
+  let W = 0, H = 0, dpr = 1, D0 = 1, paths = [], nodes = [], pulses = [];
+  // drobne iskrice ne rabijo polne ločljivosti; prijem (kocke RX) jo dobi
+  const qual = (hi) => { const d = hi ? D0 : Math.min(D0, 1.15); if (d === dpr && cv.width === Math.round(W * d) && cv.height === Math.round(H * d)) return; dpr = d; cv.width = Math.round(W * d); cv.height = Math.round(H * d); };
+  // med drsenjem mirujejo; kadar plošče prekrijejo ves zaslon, se ne rišejo
+  let scT = -1e9, pkT = -1e9, pk = false; addEventListener('scroll', () => { scT = performance.now(); }, { passive: true });
+  const pokrito = (n) => { if (W >= 760) return false; if (n - pkT < 260) return pk; pkT = n; let y = 0, v = 0; for (const r of slabs().filter((q) => q[2] > W - 44).sort((a, b) => a[1] - b[1])) { if (r[1] > y) v += r[1] - y; y = Math.max(y, r[1] + r[3]); } if (y < H) v += H - y; return pk = v < 30; };
   let pal = { line: '255,255,255', a: 0.07, acc: '#F2A65A', hues: colors };
   const ptr = { x: -9999, y: -9999, tx: 0, ty: 0, ox: 0, oy: 0, active: false };
   let raf = 0, last = 0, running = false;
@@ -768,8 +773,8 @@ function initCircuit({ hero, colors = [] } = {}) {
   }
 
   function drawBase() {
-    base.style.width = (W + PAD * 2) + 'px'; base.style.height = (H + PAD * 2) + 'px'; base.width = (W + PAD * 2) * dpr; base.height = (H + PAD * 2) * dpr;
-    bctx.setTransform(dpr, 0, 0, dpr, PAD * dpr, PAD * dpr);
+    base.style.width = (W + PAD * 2) + 'px'; base.style.height = (H + PAD * 2) + 'px'; base.width = (W + PAD * 2) * D0; base.height = (H + PAD * 2) * D0;
+    bctx.setTransform(D0, 0, 0, D0, PAD * D0, PAD * D0);
     bctx.clearRect(-PAD, -PAD, W + PAD * 2, H + PAD * 2);
     bctx.lineWidth = 1; bctx.lineJoin = 'round'; bctx.lineCap = 'round';
     bctx.strokeStyle = `rgba(${pal.line},${pal.a})`;
@@ -786,9 +791,9 @@ function initCircuit({ hero, colors = [] } = {}) {
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 760 ? 2 : 1.5);
+    D0 = Math.min(window.devicePixelRatio || 1, innerWidth < 760 ? 2 : 1.5);
     W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
+    qual(0);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     readPalette(); generate(); drawBase();
     pulses = [];
@@ -815,17 +820,34 @@ function initCircuit({ hero, colors = [] } = {}) {
     return Math.max(0, hcB - scrollY);
   }
 
+  // telefon: iskrice so majhni elementi, ki jih premika grafični čip; platno čez cel zaslon se pokaže samo ob prijemu
+  const ps = document.createElement('div'); ps.className = 'rx-circuit rx-puls'; ps.setAttribute('aria-hidden', 'true'); document.body.prepend(ps); let psN = 0, psT = 0;
+  function iskra() {
+    const q = pick(paths); if (!q) return; const P = Math.random() < 0.5 ? q.P : [...q.P].reverse(), K = []; let d = 0, a0 = null;
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; let g = Math.atan2(b.y - a.y, b.x - a.x); if (a0 !== null) { while (g - a0 > Math.PI) g -= 2 * Math.PI; while (g - a0 < -Math.PI) g += 2 * Math.PI; }
+      const t = (p, r) => `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${r.toFixed(3)}rad)`; if (a0 === null) K.push({ offset: 0, transform: t(a, g) }); else K.push({ offset: Math.min(1, (d + 7) / q.L), transform: t({ x: a.x + Math.cos(g) * 7, y: a.y + Math.sin(g) * 7 }, g) });
+      d += Math.hypot(b.x - a.x, b.y - a.y); K.push({ offset: Math.min(1, d / q.L), transform: t(b, g) }); a0 = g; }
+    const e = document.createElement('i'), T = q.L / rnd(70, 150) * 1000; e.style.setProperty('--h', pick(pal.hues)); ps.append(e); psN++;
+    e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.86 }, { opacity: 0 }], { duration: T, fill: 'both' }); const k = () => { e.remove(); psN--; }; e.animate(K, { duration: T, fill: 'both' }).finished.then(k, k);
+  }
   let skip = false;
   function frame(now) {
     // varčno: polovica sličic, mirovanje pod predstranjo in odprtim oknom
     skip = !skip;
     if (raf && !document.hidden && ((skip && !grab) || document.documentElement.classList.contains('gated') || now < (window.raxCalm || 0) || (!grab && now < (window.raxHot || 0)) || document.querySelector('.md'))) { raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    const cut = heroCut(); if (cut >= H && blank && !grab) { if (raf) raf = requestAnimationFrame(frame); return; } blank = cut >= H;
+    const cut = heroCut(); if (!grab && blank && (cut >= H || pokrito(now))) { if (raf) raf = requestAnimationFrame(frame); return; } if (!grab && !cut && !blank && now - scT < 110) { if (raf) raf = requestAnimationFrame(frame); return; } const pkr = !grab && pokrito(now); blank = cut >= H || pkr;
+    const mali = W < 760 && !grab; cv.style.display = mali ? 'none' : '';
+    if (mali) {
+      base.style.visibility = ps.style.visibility = blank ? 'hidden' : '';
+      if (!blank) { const c = cut > 0 ? 'inset(' + (cut + PAD).toFixed(0) + 'px 0 0 0)' : 'none'; if (base._c !== c) { base._c = c; base.style.clipPath = c; ps.style.clipPath = cut > 0 ? 'inset(' + cut.toFixed(0) + 'px 0 0 0)' : 'none'; } if (!reduceC.matches && psN < 7 && now - psT > 260) { psT = now; iskra(); } }
+      running = !reduceC.matches && !document.hidden; raf = running ? requestAnimationFrame(frame) : 0; return;
+    }
+    ps.style.visibility = 'hidden'; base._c = null; qual(grab);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H); if (grab) clipOn();
     base.style.visibility = cut < H ? '' : 'hidden';
-    if (cut < H) {
+    if (cut < H && !pkr) {
       // paralaksa (počasno sledenje kazalcu)
       if (!reduceC.matches) { ptr.ox += (ptr.tx - ptr.ox) * 0.06; ptr.oy += (ptr.ty - ptr.oy) * 0.06; }
       const ox = ptr.ox, oy = ptr.oy;
@@ -1436,7 +1458,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-portal]'))porta
 // ---------- podstrani izdelkov: ista stran, svež naslov, vsebina se naloži šele ob potrebi ----------
 {const R=document.documentElement,pp=document.getElementById('pp');let on=null,back=0,api=null,home=document.title;
 const need=()=>api||(api=Promise.all([load('p/prod.js?v=12'),fetch('p/data.json').then(r=>r.json())]).then(x=>{raxProd.data=x[1]}).catch(e=>{api=null;throw e}));window.raxProdNeed=()=>need().catch(()=>{});
-async function openP(id,push){const gated=R.classList.contains('gated');if(gated)raxStart();try{await need()}catch(e){say('Predstavitve ni bilo mogoče naložiti. Poskusite znova.');return}
+async function openP(id,push){const gated=R.classList.contains('gated');if(gated)raxStart();try{await(gated?need():raxCakaj(need()))}catch(e){say('Predstavitve ni bilo mogoče naložiti. Poskusite znova.');return}
  if(!raxProd.data.items.some(x=>x.id===id))return;if(!on&&!gated)back=scrollY;raxHide();const first=on!==id;on=id;pp.hidden=false;R.classList.add('prod');raxProd.render(id,first);window.raxWalls&&raxWalls();scrollTo(0,0);if(push)try{history.pushState(null,'','#izdelek-'+id)}catch(e){}
  pp.animate&&pp.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});if(gated)raxGate.leave();else pp.focus({preventScroll:true})}
 function closeP(y,push){if(!on)return;on=null;R.classList.remove('prod');pp.hidden=true;pp.innerHTML='';document.title=home;if(push)try{history.pushState(null,'','#')}catch(e){}if(y!=null)scrollTo(0,y);window.raxLit&&setTimeout(raxLit,60)}
@@ -2157,12 +2179,12 @@ html[data-pl="1"][data-mi=b] #music-btn .mB{inset:10px}html[data-pl="1"] #music-
 html[data-ik] #gate .chips{gap:8px 24px;flex-wrap:wrap;margin-top:22px;font-size:14px}html[data-ik] #gate .chips i{display:inline-flex;align-items:center;gap:9px;padding:0;border:0}html[data-ik] #gate .chips i::before{content:"";width:9px;height:9px;border-radius:2.500px;background:linear-gradient(145deg,#9BF5BB,#3FC26D 55%,#24884A);rotate:-6deg;box-shadow:0 1px 3px rgba(0,0,0,.6)}html[data-ik] #gate .chips i:nth-child(2)::before{background:linear-gradient(145deg,#fff,#E4DFD4 55%,#B7AF9F);rotate:8deg}
 @media(max-width:640px){html[data-ik] #gate #enter{width:300px;height:80px;font-size:21px}html[data-ik] #gate .chips{gap:8px 16px;font-size:13px;margin-top:20px}html[data-ik] #gate .chips i{gap:7px}}@media(prefers-reduced-motion:reduce){#enter *,#enter *::before{animation:none!important}}
 
-</style><script>window.raxP2Live=true;(function(){let P=null;const api=()=>window.RAXDEV_POCKET_OS,stub={open:t=>need().then(()=>api().open(t)).catch(()=>{})};
+</style><script>window.raxCakaj=p=>{let e=null;const t=setTimeout(()=>{e=document.createElement('div');e.id='cakaj';e.innerHTML='<rx-kocke size="76"></rx-kocke>';document.body.append(e)},320),k=()=>{clearTimeout(t);if(e){e.classList.add('gre');setTimeout(()=>e.remove(),260)}};p.then(k,k);return p};window.raxP2Live=true;(function(){let P=null;const api=()=>window.RAXDEV_POCKET_OS,stub={open:t=>need().then(()=>api().open(t)).catch(()=>{})};
 const need=()=>P||(P=new Promise((ok,no)=>{window.__RAXDEV_POCKET_BASE__=location.origin+'/';const s=document.createElement('script');s.src='p/pocket.js';s.onload=ok;s.onerror=()=>{P=null;s.remove();no(new Error('pocket'))};document.head.append(s)}));window.RAXDEV_POCKET_OS=stub})();</script><script>(function(){let P=null,old=false;const R=document.documentElement,LV=!!window.raxP2Live,TK='sb-aruqrtbptaypfivhpoxe-auth-token';
 const load=()=>P||(P=new Promise((ok,no)=>{const s=document.createElement('script');s.src='p/portal2.js?v=75204f96d';s.onload=ok;s.onerror=()=>{P=null;s.remove();no()};document.head.append(s)}));
 const glow=v=>document.querySelectorAll('#top .rxp').forEach(b=>{b.classList.toggle('g',v);b.classList.toggle('in',v);b.style.setProperty('--r',(v?180:0)+'deg')});
 const old_=()=>{old=true;const b=document.querySelector('#top .rxp');LV||glow(false);b&&b.click();old=false};
-const go=async tab=>{const B=document.querySelectorAll('.rxp');B.forEach(b=>b.setAttribute('aria-busy','true'));try{await load();raxPortal2.open(tab,{user:LV?null:glow,close:v=>LV&&glow(v),page:id=>{if(location.hash==='#izdelek-'+id)history.replaceState(null,'','#');location.hash='izdelek-'+id},old:old_});requestAnimationFrame(()=>glow(true));if(LV)raxCloud().then(()=>raxPortal2.sync()).catch(()=>{})}catch(e){if(LV)old_()}finally{B.forEach(b=>b.removeAttribute('aria-busy'))}};
+const go=async tab=>{const B=document.querySelectorAll('.rxp');B.forEach(b=>b.setAttribute('aria-busy','true'));try{await raxCakaj(load());raxPortal2.open(tab,{user:LV?null:glow,close:v=>LV&&glow(v),page:id=>{if(location.hash==='#izdelek-'+id)history.replaceState(null,'','#');location.hash='izdelek-'+id},old:old_});requestAnimationFrame(()=>glow(true));if(LV)raxCloud().then(()=>raxPortal2.sync()).catch(()=>{})}catch(e){if(LV)old_()}finally{B.forEach(b=>b.removeAttribute('aria-busy'))}};
 addEventListener('click',e=>{if(old||R.classList.contains('gated'))return;const p=e.composedPath();if(p.some(x=>x.matches&&x.matches('[data-portal],.rxp'))){e.preventDefault();e.stopImmediatePropagation();go('dom')}},true);
 const warm=()=>load().then(()=>raxPortal2.warm()).catch(()=>{}),near=e=>{if(e.target.closest&&e.target.closest('[data-portal],.rxp,#rbx'))warm()};document.addEventListener('pointerdown',near,{passive:true,capture:true});document.addEventListener('pointerover',near,{passive:true});window.raxP2=go;window.raxBotOpen=()=>go('os');window.raxBotWarm=warm;
 // vrnitev s prijave: portal se odpre sam, prvič z dobrodošlico
@@ -2460,16 +2482,18 @@ class Component extends DCLogic {
   componentDidMount() {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pos = 0;
-    this.roll = setInterval(() => {
+    // premik po sličicah zaslona (47 px na sekundo), samo ko je trak viden
+    let zad = 0; const tek = (n) => {
+      requestAnimationFrame(tek); const dt = Math.min(50, n - zad); zad = n; if (document.hidden || scrollY > innerHeight * 1.5) return;
       const el = document.querySelector('[data-strip]');
       if (!el || calm || document.documentElement.classList.contains('gated') || this.state.paused || this.state.open || this.hover || Date.now() < (this.hold || 0)) { if (el) pos = el.scrollLeft; return; }
       const half = el.scrollWidth / 2;
       if (!el.querySelector('[aria-hidden="true"]') || half < el.clientWidth) return;
       if (Math.abs(pos - el.scrollLeft) > 3) pos = el.scrollLeft;
-      pos += 1.4;
+      pos += dt * 0.0467;
       if (pos >= half) pos -= half;
       el.scrollLeft = pos;
-    }, 30);
+    }; requestAnimationFrame(tek);
   }
   go(e, dir) {
     const el = e.currentTarget.parentNode.querySelector('[data-strip]');
@@ -2700,7 +2724,7 @@ html[data-ik][data-mi=s] #top #music-btn.ib{box-sizing:border-box;width:44px;hei
 #iskalo .izk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:600 15px/1 Inter,sans-serif;color:#CFE3D6;text-decoration:none}#iskalo .izk a:hover{color:#fff;text-decoration:underline}
 @media(max-width:619px){#iskalo .rz{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 4px;padding-top:16px}}
 /* Lab čez ves zaslon */
-#labo{position:fixed;inset:0;z-index:160;background:#030605;display:grid;place-items:center}#labo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}#labo.ok iframe{opacity:1}#labo>span{display:grid;grid-template-columns:repeat(3,11px);gap:3px}#labo>span i{height:11px;border-radius:2.5px;background:#ECE8DF;animation:lk 1.1s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}#labo>span i:nth-child(3n+2){background:#4fe08a}@keyframes lk{0%,100%{transform:scale(1)}50%{transform:scale(.55);opacity:.5}}
+.rx-puls{inset:0;overflow:hidden}.rx-puls i{position:absolute;left:-44px;top:-5px;width:49px;height:10px;transform-origin:44px 5px;background:radial-gradient(circle at 44px 5px,var(--h) 0 2px,color-mix(in srgb,var(--h) 45%,transparent) 2.6px,transparent 5px),linear-gradient(90deg,transparent,color-mix(in srgb,var(--h) 60%,transparent)) 0 50%/44px 1.6px no-repeat}#cakaj{position:fixed;inset:0;z-index:158;display:grid;place-items:center;background:rgba(3,8,6,.5);pointer-events:none;animation:vC .3s ease both}#cakaj.gre{opacity:0;transition:opacity .25s;animation:none}@keyframes vC{from{opacity:0}}#labo{position:fixed;inset:0;z-index:160;background:#030605 radial-gradient(70% 46% at 50% 46%,#11392480 0,#11392400 100%);display:grid;place-items:center}#labo>rx-kocke{animation:vC .35s ease .25s both}#labo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease}#labo.ok iframe{opacity:1}
 html.labo,html.labo body,html.isk,html.isk body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){#labo>span i,#music-btn .kq *{animation:none!important}}
 </style><div id="iskalo" role="dialog" aria-modal="true" hidden><div class="vr_"><label><i class="kq"><svg viewBox="-.6 -.6 21.5 21.5" aria-hidden="true"><g transform="rotate(-1 4.25 1.3)"><rect x="2.95" y="0.0" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="3.25" y="0.25" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(4 7.2 1.3)"><rect x="5.9" y="0.0" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="6.2" y="0.25" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-4 10.15 1.3)"><rect x="8.85" y="0.0" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="9.15" y="0.25" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-2 1.3 4.25)"><rect x="0.0" y="2.95" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="0.3" y="3.2" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(5 13.1 4.25)"><rect x="11.8" y="2.95" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="12.1" y="3.2" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(2 1.3 7.2)"><rect x="0.0" y="5.9" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="0.3" y="6.15" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-4 13.1 7.2)"><rect x="11.8" y="5.9" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="12.1" y="6.15" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(6 1.3 10.15)"><rect x="0.0" y="8.85" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="0.3" y="9.1" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(0 13.1 10.15)"><rect x="11.8" y="8.85" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="12.1" y="9.1" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(2 4.25 13.1)"><rect x="2.95" y="11.8" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="3.25" y="12.05" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-6 7.2 13.1)"><rect x="5.9" y="11.8" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="6.2" y="12.05" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-1 10.15 13.1)"><rect x="8.85" y="11.8" width="2.6" height="2.6" rx=".6" fill="#ECE8DF"/><rect x="9.15" y="12.05" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(4 13.1 13.1)"><rect x="11.8" y="11.8" width="2.6" height="2.6" rx=".6" fill="#5FE08B"/><rect x="12.1" y="12.05" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(0 16.05 16.05)"><rect x="14.75" y="14.75" width="2.6" height="2.6" rx=".6" fill="#5FE08B"/><rect x="15.05" y="15.0" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g><g transform="rotate(-4 19.0 19.0)"><rect x="17.7" y="17.7" width="2.6" height="2.6" rx=".6" fill="#5FE08B"/><rect x="18.0" y="17.95" width="2" height=".7" rx=".35" fill="#fff" opacity=".7"/></g></svg></i><input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><span aria-live="polite"></span></label><button type="button" class="zx">✕</button></div><div class="rz"></div></div><script>(function(){
@@ -2718,9 +2742,9 @@ addEventListener('keydown',e=>{if(!B.hidden){if(e.key==='Escape'){e.preventDefau
  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!R.classList.contains('labo')){e.preventDefault();raxIsci()}},true);
 // Lab: odpre se neposredno, krog se razširi iz gumba; naložen je samo, ko je odprt
 let F=null,P0=[0,0];const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,krog=()=>{const[x,y]=P0;return Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))};
-window.raxLab=(b,brez)=>{if(F)return;zapri();const r=b||{left:innerWidth/2,top:innerHeight/2,width:0,height:0};P0=[r.left+r.width/2,r.top+r.height/2];F=document.createElement('div');F.id='labo';F.innerHTML='<span>'+[0,1,2,3,4,5,6,7,8].map(i=>`<i style="--i:${i}"></i>`).join('')+'</span>';const f=document.createElement('iframe');f.title='RAXDEVLAB Lab';f.src='lab/index.html#'+(sl()?'sl':'en');F.append(f);document.body.append(F);R.classList.add('labo');
+window.raxLab=(b,brez)=>{if(F)return;zapri();const r=b||{left:innerWidth/2,top:innerHeight/2,width:0,height:0};P0=[r.left+r.width/2,r.top+r.height/2];F=document.createElement('div');F.id='labo';F.innerHTML='<rx-kocke size="92"></rx-kocke>';const f=document.createElement('iframe');f.title='RAXDEVLAB Lab';f.src='lab/index.html#'+(sl()?'sl':'en');F.append(f);document.body.append(F);R.classList.add('labo');
  window.__z&&window.raxGate.state()==='idle'&&__z.pause(true);window.raxOder2&&raxOder2(0);if(!calm)F.animate([{clipPath:`circle(0px at ${P0[0]}px ${P0[1]}px)`},{clipPath:`circle(${krog()}px at ${P0[0]}px ${P0[1]}px)`}],{duration:560,easing:'cubic-bezier(.5,0,.2,1)'});
- if(!brez&&location.hash!=='#lab'){nazaj=1;try{history.pushState(null,'','#lab')}catch(e){nazaj=0}}setTimeout(()=>F&&F.classList.add('ok'),4000)};
+ if(!brez&&location.hash!=='#lab'){nazaj=1;try{history.pushState(null,'','#lab')}catch(e){nazaj=0}}setTimeout(()=>F&&F.classList.add('ok'),12000)};
 const zapriLab=()=>{if(!F)return;const x=F;F=null;R.classList.remove('labo');const k=()=>x.remove();calm?k():x.animate([{clipPath:`circle(${krog()}px at ${P0[0]}px ${P0[1]}px)`},{clipPath:`circle(0px at ${P0[0]}px ${P0[1]}px)`}],{duration:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(k,k);if(window.raxGate.state()==='idle')window.__z&&__z.pause(false);else window.raxOder2&&raxOder2(1)};
 const API={ready(){F&&F.classList.add('ok')},close(){if(nazaj&&location.hash==='#lab'){nazaj=0;history.back()}else{if(location.hash==='#lab')try{history.replaceState(null,'','#')}catch(e){}}zapriLab()},lang:l=>raxSetLang(l==='en'?'en':'sl',true),zvok:v=>{window.RXzvok&&(RXzvok.on=!!v)}};
 addEventListener('message',e=>{const f=F&&F.querySelector('iframe'),d=e.data;if(!f||e.source!==f.contentWindow||!d||!Object.hasOwn(API,d.rxLab))return;API[d.rxLab](d.v)});
