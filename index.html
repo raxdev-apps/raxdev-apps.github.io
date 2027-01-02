@@ -1457,7 +1457,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-portal]'))porta
 
 // ---------- podstrani izdelkov: ista stran, svež naslov, vsebina se naloži šele ob potrebi ----------
 {const R=document.documentElement,pp=document.getElementById('pp');let on=null,back=0,api=null,home=document.title;
-const need=()=>api||(api=Promise.all([load('p/prod.js?v=13'),fetch('p/data.json').then(r=>r.json())]).then(x=>{raxProd.data=x[1]}).catch(e=>{api=null;throw e}));window.raxProdNeed=()=>need().catch(()=>{});
+const need=()=>api||(api=Promise.all([load('p/prod.js?v=14'),fetch('p/data.json').then(r=>r.json())]).then(x=>{raxProd.data=x[1]}).catch(e=>{api=null;throw e}));window.raxProdNeed=()=>need().catch(()=>{});
 async function openP(id,push){const gated=R.classList.contains('gated');if(gated)raxStart();try{await(gated?need():raxCakaj(need()))}catch(e){say('Predstavitve ni bilo mogoče naložiti. Poskusite znova.');return}
  if(!raxProd.data.items.some(x=>x.id===id))return;if(!on&&!gated)back=scrollY;raxHide();const first=on!==id;on=id;pp.hidden=false;R.classList.add('prod');raxProd.render(id,first);window.raxWalls&&raxWalls();scrollTo(0,0);if(push)try{history.pushState(null,'','#izdelek-'+id)}catch(e){}
  pp.animate&&pp.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});if(gated)raxGate.leave();else pp.focus({preventScroll:true})}

@@ -8218,7 +8218,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "path": "/welcomi3d/",
       "added": "2027-01-02",
       "new": true,
@@ -8367,8 +8367,8 @@
               "en": "Properties in the example"
             },
             "v": {
-              "sl": "Apartmaji, vila in dva hotela",
-              "en": "Apartments, a villa and two hotels"
+              "sl": "Apartmaji, hiša, vila in dva hotela",
+              "en": "Apartments, a house, a villa and two hotels"
             }
           },
           {
@@ -8387,8 +8387,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "2.1",
-              "en": "2.1"
+              "sl": "2.2",
+              "en": "2.2"
             }
           }
         ],
