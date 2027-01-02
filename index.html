@@ -2504,8 +2504,8 @@ window.raxLogo=function(cv,width,split){const L=layout(width,split),d=Math.min(d
 const gate=document.getElementById('gate');if(!gate)return;
 const root=document.documentElement,cv=document.getElementById('cubes'),ctx=cv.getContext('2d'),orbit=document.getElementById('orbit'),stage=document.getElementById('stage');
 const APPS=[['rxhq','RXHQ','g'],['skitriglave','SkiTriglave','g'],['ratescape','Ratescape','g'],['chefdice','ChefDice','a'],['kolaps','Kolaps SI','g'],['casino-tycoon','Casino Tycoon','g'],['animata','Animata','g'],['game11v1','Game11v1','g'],['alpinewood','Alpinewood','g'],['cubeinfinity','CubeInfinity','g'],['avtoplac','Avtoplac','g'],['skizvon','SkiZvon','g'],['sproxi','Sproxi','g'],['vaultok','Vaultok','a'],['life-path','Life Path','g'],['ratescape-academy','Ratescape Academy','a'],['predracun','Predračun v minuti','a'],['cutreceipt','CutReceipt','a'],['cleanscan-studio','CleanScan','a'],['goalcompound','GoalCompound','a'],['edge1x2','Edge 1X2','a'],['dailyfold','DailyFold','a'],['welcomi360','Welcomi360','a'],['breath','Breath','a'],['looloot','LooLoot','f'],['mavricni-prijatelji','Mavrični prijatelji','f']];
-// izbranih 18: na telefonu krožijo samo te. Povsod isti vrstni red kot kartice na glavni strani (RXHQ na sredini, naslednje desno po vrsti); določil Janez 1. 1. 2027.
-const BEST=window.raxBest=['rxhq','skitriglave','ratescape','chefdice','kolaps','casino-tycoon','animata','game11v1','alpinewood','cubeinfinity','avtoplac','skizvon','sproxi','vaultok','life-path','predracun','dailyfold','welcomi360'];
+// na telefonu krožijo vse kartice, enako kot na računalniku (Janez, 2. 1. 2027). Povsod isti vrstni red kot kartice na glavni strani (RXHQ na sredini, naslednje desno po vrsti); določil Janez 1. 1. 2027.
+const BEST=window.raxBest=APPS.map(a=>a[0]);
 const R11=(()=>{const b=BEST.map(i=>APPS.find(a=>a[0]===i)),n=b.length;return b.map((_,i)=>b[(n-i)%n])})();
 const RALL=APPS.map((_,i)=>APPS[(APPS.length-i)%APPS.length]);
 let RG=RALL,arr=true;
