@@ -6096,7 +6096,7 @@
       "category": "programi",
       "type": "app",
       "status": "live",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "path": "/predracun/",
       "added": "2026-12-22",
       "desc": {
@@ -6230,8 +6230,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "3.1.0",
-              "en": "3.1.0"
+              "sl": "3.2.0",
+              "en": "3.2.0"
             }
           }
         ],
