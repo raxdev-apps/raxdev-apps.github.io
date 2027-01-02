@@ -574,14 +574,14 @@
       "accent": "#FF8A4B",
       "tint": "#1B1512",
       "cover": {
-        "sl": "assets/products/skitriglave/keyart-sl.webp?v=4",
-        "en": "assets/products/skitriglave/keyart-en.webp?v=4"
+        "sl": "assets/products/skitriglave/keyart-sl.webp?v=5",
+        "en": "assets/products/skitriglave/keyart-en.webp?v=5"
       },
       "icon": "assets/icons/apps/skitriglave.png?v=1",
       "page": {
         "keyart": {
-          "sl": "assets/products/skitriglave/keyart-sl.webp?v=4",
-          "en": "assets/products/skitriglave/keyart-en.webp?v=4"
+          "sl": "assets/products/skitriglave/keyart-sl.webp?v=5",
+          "en": "assets/products/skitriglave/keyart-en.webp?v=5"
         },
         "tagline": {
           "sl": "Z vrha Triglava v Krmo.",
@@ -787,8 +787,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/skitriglave/d07-sl.webp?v=3",
-              "en": "assets/products/skitriglave/d07-en.webp?v=3"
+              "sl": "assets/products/skitriglave/d07-sl.webp?v=4",
+              "en": "assets/products/skitriglave/d07-en.webp?v=4"
             },
             "device": "desktop",
             "cap": {
@@ -798,8 +798,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/skitriglave/m00-sl.webp?v=3",
-              "en": "assets/products/skitriglave/m00-en.webp?v=3"
+              "sl": "assets/products/skitriglave/m00-sl.webp?v=4",
+              "en": "assets/products/skitriglave/m00-en.webp?v=4"
             },
             "device": "mobile",
             "cap": {
