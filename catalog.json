@@ -4038,7 +4038,7 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "3.26.0",
+      "version": "3.26.1",
       "path": "/skizvon/",
       "added": "2027-01-01",
       "new": true,
@@ -4185,8 +4185,8 @@
               "en": "Version"
             },
             "v": {
-              "sl": "3.26.0",
-              "en": "3.26.0"
+              "sl": "3.26.1",
+              "en": "3.26.1"
             }
           }
         ],
