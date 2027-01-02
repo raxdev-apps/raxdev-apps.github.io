@@ -1,6 +1,6 @@
 {
  "id": "/welcomi3d/", "name": "Welcomi3D", "short_name": "Welcomi3D",
- "description": "Izberite slog 3D spletne strani za svoj hotel, apartmaje ali vilo in naročite testno stran.",
+ "description": "3D spletna stran za vaše apartmaje, sobe ali počitniško hišo. Izberite slog in naročite testno stran.",
  "lang": "sl", "dir": "ltr", "categories": ["business", "travel"], "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0b1a33", "theme_color": "#0b1a33",
  "icons": [
   {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
