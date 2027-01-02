@@ -4371,6 +4371,345 @@
       }
     },
     {
+      "id": "bledtycoon",
+      "name": "Bled Tycoon",
+      "initials": "BT",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "7.2",
+      "path": "/bledtycoon/",
+      "added": "2027-01-02",
+      "new": true,
+      "desc": {
+        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom.",
+        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros."
+      },
+      "long": {
+        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom.",
+        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros."
+      },
+      "screens": {
+        "desktop": "assets/screens/bledtycoon.webp?v=1",
+        "mobile": "assets/screens/bledtycoon-m.webp?v=1"
+      },
+      "accent": "#F2B02E",
+      "tint": "#1A120B",
+      "cover": {
+        "sl": "assets/products/bledtycoon/keyart-sl.webp?v=1",
+        "en": "assets/products/bledtycoon/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/bledtycoon.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/bledtycoon/keyart-sl.webp?v=1",
+          "en": "assets/products/bledtycoon/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Tvoj Bled, tvoja pravila.",
+          "en": "Your Bled, your rules."
+        },
+        "about": {
+          "sl": [
+            "Prva dostava, prva stojnica s sladoledom, prvi delavec. Potem izposoja koles, pletna, glamping in hoteli. Delavci služijo tudi, ko igre nimaš odprte, vmes pa si lahko natakar, kuhar, pletnar, čuvaj jezera ali vodnik.",
+            "Zgodba ima 14 poglavij v dveh knjigah. V prvi hoče Gros kupiti celo obalo. V drugi ponoči sredi jezera nekaj sveti in nihče ne ve, kdo. Odločitve ostanejo, na koncu vsakega poglavja pa te čaka razlog za naslednje. Osebe so izmišljene, igra ni povezana z občino ali lokali na Bledu."
+          ],
+          "en": [
+            "Your first delivery, your first ice cream stand, your first worker. Then bike rental, a pletna boat, glamping and hotels. Workers earn even when the game is closed, and in between you can be a waiter, cook, boatman, lake keeper or guide.",
+            "The story has 14 chapters in two books. In the first, Gros wants to buy the whole shore. In the second, something glows in the middle of the lake at night and nobody knows who it is. Your choices stay, and every chapter ends with a reason to play the next one. Characters are fictional and the game has no connection to the town or the places in Bled."
+          ]
+        },
+        "features": [
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Pravi Bled",
+              "en": "The real Bled"
+            },
+            "d": {
+              "sl": "Ulice, relief in jezero so po resničnem zemljevidu. Dan, noč in vreme so za vse enaki.",
+              "en": "Streets, terrain and the lake follow the real map. Day, night and weather are the same for everyone."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Zgodba s skrivnostjo",
+              "en": "A story with a mystery"
+            },
+            "d": {
+              "sl": "14 poglavij, 11 sledi, uganke in lov na luč. Tvoje odločitve spremenijo odnose.",
+              "en": "14 chapters, 11 clues, riddles and a chase after a light. Your choices change friendships."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Posli in službe",
+              "en": "Businesses and jobs"
+            },
+            "d": {
+              "sl": "10 poslov, 4 hoteli in 5 služb. Začneš s sladoledom, končaš z 51 % hotela.",
+              "en": "10 businesses, 4 hotels and 5 jobs. Start with ice cream, end with 51% of a hotel."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Kolo, e-skiro, motor, avto",
+              "en": "Bike, e-scooter, motorbike, car"
+            },
+            "d": {
+              "sl": "Krog okoli jezera na čas, dirke in izziv dneva. Lestvica se vsak teden začne znova.",
+              "en": "Timed laps around the lake, races and a daily challenge. The leaderboard restarts every week."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Povabi prijatelja",
+              "en": "Invite a friend"
+            },
+            "d": {
+              "sl": "Ko prijatelj igra 5 minut, dobiš 5 diamantov. Po še desetih minutah dobiš še 15.",
+              "en": "When a friend plays for 5 minutes, you get 5 diamonds. After ten more minutes you get another 15."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "RX za vse igre",
+              "en": "RX for every game"
+            },
+            "d": {
+              "sl": "mRX zaslužiš z igranjem. 1 RX je 10 blejskih kovancev, diamanti odklenejo vozila prej.",
+              "en": "Earn mRX by playing. 1 RX is 10 Bled coins, and diamonds unlock vehicles early."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina, nemščina",
+              "en": "Slovenian, English, German"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "7.2",
+              "en": "7.2"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d00-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetna stran: kolesar ob jezeru",
+              "en": "Start screen: a cyclist by the lake"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d01-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Po poti okoli jezera",
+              "en": "On the path around the lake"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d02-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Služba pletnarja: veslaj v ritmu",
+              "en": "Working as a boatman: row in rhythm"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d03-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Ponoči je Bled drugačen",
+              "en": "Bled is different at night"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d04-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Zgodba v filmskih prizorih",
+              "en": "A story told in film scenes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d05-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tvoji posli ob jezeru",
+              "en": "Your businesses by the lake"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d06-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Vsako poglavje ima svoje vprašanje",
+              "en": "Every chapter asks its own question"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d07-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Zemljevid pravega Bleda",
+              "en": "The map of the real Bled"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m00-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m01-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vožnja okoli jezera",
+              "en": "Riding around the lake"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m02-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Veslaj pletno",
+              "en": "Row a pletna boat"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m03-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Bled ponoči",
+              "en": "Bled at night"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m04-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kuhar v burger baru",
+              "en": "Cook at the burger bar"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m05-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Poglavja in cilji",
+              "en": "Chapters and goals"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m06-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Posli in zaslužek",
+              "en": "Businesses and income"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m07-sl.webp?v=1",
+              "en": "assets/products/bledtycoon/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zemljevid",
+              "en": "Map"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "sproxi",
       "name": "Sproxi",
       "initials": "SP",
