@@ -2528,7 +2528,7 @@ class Component extends DCLogic {
     const rob = RB.map((r, k) => ({ n: r[0], m: r[1], on: String(k === rs), st: '--r:' + r[2], ko: 'background-image:url(img/u/ko-' + k + '.webp)', pick: () => { this.setState({ rb: k }); window.raxOf && raxOf(k); } }));
     const ofC = '--r:' + (rs < 0 ? 'var(--xacch)' : RB[rs][2]), ofCap = rs < 0 ? 'Šest pisarn in skladišče izdelkov' : RB[rs][0] + ' · ' + RB[rs][1].toLowerCase();
     const HQ = [["Prvi dan", "Prazna parcela in prvi robotek."], ["Dan pozneje", "Dva robotka, dve delavnici in prva Kovnica."], ["Po tednu", "Dela vseh šest mojstrov, Kovnica je že palača."], ["Raven 100", "Kovnica naredi 40.000 mRX na uro."]];
-    const hqs = HQ.map((q, k) => ({ t: q[0], src: 'img/r/' + k + '.webp?v=2', m: 'img/r/' + k + 'm.webp?v=2', cls: k <= this.state.hq ? 'on' : '', bc: k <= this.state.hq ? 'on' : '', on: String(k === this.state.hq), pick: () => { window.raxHqT = 1; this.setState({ hq: k }); } }));
+    const hqs = HQ.map((q, k) => ({ t: q[0], src: 'img/r/' + k + '.webp?v=3', m: 'img/r/' + k + 'm.webp?v=3', cls: k <= this.state.hq ? 'on' : '', bc: k <= this.state.hq ? 'on' : '', on: String(k === this.state.hq), pick: () => { window.raxHqT = 1; this.setState({ hq: k }); } }));
     const hqCap = HQ[this.state.hq][1];
     const p = (name, path, id, desc, art) => ({ name, url: '#izdelek-' + (PID[path] || path), play: B + path + '/', icon: 'img/' + id, desc: desc || '', art: art ? 'img/' + art : '' });
     const big = [
