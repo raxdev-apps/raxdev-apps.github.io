@@ -700,90 +700,7 @@ section[aria-label="Projekti v živo"]{background:color-mix(in srgb,var(--xbga) 
 .zr{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;font:600 13px Inter,sans-serif;color:var(--xtxs)}.zr span{min-width:52px}
 .zb{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--xln4);background:var(--xs1);color:var(--xtx);font:600 20px/1 Inter,sans-serif;cursor:pointer}.zb.rd{font-size:13px;padding:0 14px;border-color:var(--xacc);color:var(--xacch2)}
 .c3 .fr{transform:translateZ(calc(var(--u)*10.6))}.c3 .bk{transform:rotateY(180deg) translateZ(calc(var(--u)*10.6))}
-</style><div id="wash" aria-hidden="true"></div><div id="mz" aria-hidden="true"></div><script>(function(){
-// ================= vrh glavne strani: kocke v ozadju in RAXDEVLAB so en sam sistem =================
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,c01=v=>v<0?0:v>1?1:v,out=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const W0=['e8e4de','ccc6bf','e4e4e4'];
-window.raxHx=function(hero){
- if(calm||hero._hx)return;hero._hx=1;
- const cv=document.createElement('div');let ST=[],SW=320;cv.id='hx';cv.setAttribute('aria-hidden','true');document.body.append(cv);
- let lastF=0,W=0,H=0,dpr=1,L=null,cell=9,raf=0,last=0,on=false,px=-9e3,py=-9e3,syms=[],shine=-1e9,mask=[],hid=null,LB=[0,0,1,1],idle=0,hx=0,hy=0,hA=0,mx=-9e3,my=-9e3,mt=0,ghost=0,hello=false,g=18,ox=0,oy=0,NC=0,NR=0,Q=null,parts=[],acc=0,PQ=[],lx=0,ly=0,sizeT=-1e9,ema=16,slow=0,LV=+(window.raxLow||0),live0=false;
- const spr=h=>window.raxCubes.sprite(h,1);
- function hi(){const lt=document.documentElement.dataset.theme==='light';if(hi.c)return hi.c;const c=document.createElement('canvas'),o=c.getContext('2d');c.width=c.height=48;o.fillStyle='#F6FFF9';o.beginPath();o.roundRect?o.roundRect(0,0,48,48,9.6):o.rect(0,0,48,48);o.fill();hi.lt=lt;return hi.c=c}
- const DP=()=>Math.min(devicePixelRatio||1,LV>1?1:LV?1.25:2);
- // pasovi: vsak ima svoje platno, zato se na zaslon pošlje samo spremenjeni del
- function strips(){SW=Math.round((W<760?W+2:320)*dpr)/dpr;const n=Math.ceil(W/SW);while(ST.length>n)ST.pop().c.remove();while(ST.length<n){const c=document.createElement('canvas');cv.append(c);ST.push({c,x:c.getContext('2d')})}
-  ST.forEach((t,i)=>{const w=Math.min(SW,W-i*SW);t.o=i*SW;t.w=w;t.c.width=Math.round(w*dpr);t.c.height=Math.round(H*dpr);t.c.style.cssText='position:absolute;top:0;left:'+t.o+'px;width:'+w+'px;height:'+H+'px';t.d=t.p=false})}
- const open=t=>{if(!t.d){t.d=true;if(t.p){t.x.setTransform(1,0,0,1,0,0);t.x.clearRect(0,0,t.c.width,t.c.height)}}return t.x};
- const begin=()=>ST.forEach(t=>{t.p=t.d;t.d=false}),end=()=>ST.forEach(t=>{if(t.p&&!t.d){t.x.setTransform(1,0,0,1,0,0);t.x.clearRect(0,0,t.c.width,t.c.height)}});
- const glow=(X,Y,r0,r,ky,al,A)=>ST.forEach(t=>{if(X+r<t.o||X-r>t.o+t.w)return;const x=open(t);x.setTransform(dpr,0,0,dpr*ky,(X-t.o)*dpr,Y*dpr);const g=x.createRadialGradient(0,0,r0,0,0,r);A.forEach((c,i)=>g.addColorStop(i,c));x.globalAlpha=al;x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r)});
- function size(f){const now=performance.now(),l0=document.getElementById('hero-logo');if(!f&&L&&l0===L.el&&l0._pts===L.src&&now-sizeT<700)return true;sizeT=now;const r=hero.getBoundingClientRect(),w=document.documentElement.clientWidth,h=Math.round(r.bottom+scrollY);dpr=DP();if(w!==W||h!==H||cv._d!==dpr){W=w;H=h;cv._d=dpr;cv.style.width=W+'px';cv.style.height=H+'px';strips()}
-  const l=document.getElementById('hero-logo');if(!l||!l._pts)return false;const b=l.getBoundingClientRect(),ox=b.left+l._pad,oy=b.top+scrollY+l._pad;
-  if(!L||L.src!==l._pts||L.ox!==ox||L.oy!==oy){L={src:l._pts,ox,oy,el:l,q:l._pts.map(p=>({x:ox+p.x+p.jx,y:oy+p.y+p.jy,s:p.js,a:p.jr,c:p.sp,dx:0,dy:0,vx:0,vy:0,r:0,vr:0,l:0,z:0,vz:0}))};cell=(b.width-2*l._pad)/((l._pts.reduce((m,p)=>Math.max(m,p.x),0)/(l._pts[1].x-l._pts[0].x||1))||80)||9;cell=Math.max(6,Math.min(13,Math.abs(cell)));LB=[1e9,1e9,-1e9,-1e9];for(const p of L.q){LB[0]=Math.min(LB[0],p.x);LB[1]=Math.min(LB[1],p.y);LB[2]=Math.max(LB[2],p.x);LB[3]=Math.max(LB[3],p.y)}
-   // besedilo in gumbi ostanejo čisti: tja kocke ne sežejo
-   mask=[[LB[0]-14,LB[1]-14,LB[2]+14,LB[3]+14]];hero.querySelectorAll('h1,h2,p,a,button').forEach(e=>{if(e.closest('canvas'))return;const g=document.createRange();g.selectNodeContents(e);const q=/^(A|BUTTON)$/.test(e.nodeName)?e.getBoundingClientRect():g.getBoundingClientRect();if(q.width)mask.push([q.left-16,q.top+scrollY-10,q.right+16,q.bottom+scrollY+10])});grid()}
-  return true}
- // skupna mreža kock, poravnana z napisom; Q pove, koliko sme kocka biti vidna (ob besedilu 0)
- function grid(){g=cell*2;ox=LB[0]%g;oy=LB[1]%g;NC=Math.ceil(W/g)+1;NR=Math.ceil(H/g)+1;Q=new Float32Array(NC*NR);
-  for(let j=0;j<NR;j++)for(let i=0;i<NC;i++){const X=ox+i*g,Y=oy+j*g;let q=Y<70?0:1;mask.forEach((k,z)=>{const e=Math.hypot(Math.max(k[0]-X,0,X-k[2]),Math.max(k[1]-Y,0,Y-k[3])),lo=z&&W<760?.42:0;if(e<30)q=Math.min(q,Math.max(lo,e/30))});Q[j*NC+i]=q}
-  }
- const qAt=(X,Y)=>{const i=Math.round((X-ox)/g),j=Math.round((Y-oy)/g);return i<0||j<0||i>=NC||j>=NR?0:Q[j*NC+i]};
- const tone=n=>n<.12?'46c46c':n<.16?'7fb2ff':n<.2?'e8c547':W0[(n*30|0)%3];
- const cube=(X,Y,s,a,h,al)=>{if(s<.6||al<.02)return;const c=Math.cos(a)*dpr,n=Math.sin(a)*dpr,q=s*.72,im=typeof h==='string'?spr(h):h;let i=Math.max(0,Math.floor((X-q)/SW));const e=Math.min(ST.length-1,Math.floor((X+q)/SW));for(;i<=e;i++){const t=ST[i],x=t.d?t.x:open(t);x.globalAlpha=al>1?1:al;x.setTransform(c,n,-n,c,(X-t.o)*dpr,Y*dpr);x.drawImage(im,-s/2,-s/2,s,s)}};
- const kick=p=>{p.l=1;p.vz=5.5};
- // kocke od koderkoli odletijo v napis
- function launch(C,k,FL,o){syms.push(Object.assign({t:performance.now()-(o&&o.skip?400:0),X:0,Y:0,w:0,h:0,k,FL,C:C.map(c=>Object.assign({d:0,f:Math.random()*.3,T:L.q[(Math.random()*L.q.length)|0],bx:(Math.random()-.5)*160,by:-60-Math.random()*120,sp:(Math.random()<.5?-1:1)*(3+Math.random()*4),u:0},c))},o||{}));if(syms.length>4)syms.shift()}
- function hit(e){if(e.target.closest('a,button,.strip,[data-home],#oder2')||!size())return;const X=e.clientX,Y=e.clientY+scrollY,C=[];
-  for(let i=0;i<(W<760?70:110);i++){const a=Math.random()*6.283,v=120+Math.random()*(W<760?190:330);C.push({x:X,y:Y,h:tone(Math.random()*.34),abs:1,bx:X+Math.cos(a)*v,by:Y+Math.sin(a)*v*.8,f:Math.random()*.12})}launch(C,W<760?9:12,0,{skip:1,D:1.35});go()}
- hero.addEventListener('click',hit);
- const point=(X,Y,E)=>{const y=scrollY;if(!on||ghost){lx=X;ly=Y+y;PQ.length=0}if(E&&E.length>1)for(const e of E)PQ.push(e.clientX,e.clientY+y);else PQ.push(X,Y+y);px=X;py=Y+y;on=true;ghost=0;hello=true;mt=performance.now();window.raxHot=mt+140;if(!raf)go()};
- hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')point(e.clientX,e.clientY,e.getCoalescedEvents&&e.getCoalescedEvents())},{passive:true});
- hero.addEventListener('pointerleave',()=>{if(ghost)return;on=false;if(L)go()});
- hero.addEventListener('touchmove',e=>{point(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
- ['touchend','touchcancel'].forEach(v=>hero.addEventListener(v,()=>setTimeout(()=>{on=false;if(L)go()},350),{passive:true}));
- // ob prihodu se učinek enkrat sam sprehodi čez vrh strani, da ga obiskovalec opazi
- window.raxHxHello=()=>{if(hello||!size())return;hello=true;ghost=performance.now();on=true;lx=NaN;go()};
- const go=()=>{if(!raf&&!document.hidden&&size()){last=performance.now();idle=0;live0=false;raf=requestAnimationFrame(frame)}};
- function stop(){raf=0;live0=false;if(cv._t)document.documentElement.classList.toggle('hxs',cv._t=false);begin();end();if(hid){hid.style.opacity='';hid=null}}
- function frame(now){raf=0;const R=document.documentElement;if(document.hidden||scrollY>H||R.classList.contains('prod')||!size()){syms=[];parts=[];ghost=0;on=false;hA=0;stop();return}
-  const dt=Math.min(.034,(now-last)/1000);last=now;
-  // šibkejši računalnik: samodejno manj kock in manjša gostota, šele ko res zmanjkuje časa
-  if(live0){ema+=(Math.min(120,now-lastF)-ema)*.06;if(ema>30&&++slow>40&&LV<2){LV++;window.raxLow=LV;slow=0;ema=16;size(true)}else if(ema<24)slow=0}lastF=now;live0=true;
-  begin();const lt=R.dataset.theme==='light';
-  // kazalec: mehko sledi miški ali prstu
-  if(ghost){const q=(now-ghost)/2600;if(q>=1){ghost=0;on=false}else{px=W*(-.02+1.04*q);py=H*(.52+.2*Math.sin(q*9));mt=now}}
-  if(ghost)PQ.push(px,py);hA=on?1:Math.max(0,hA-dt*7);let live=false;
-  // 4 · komet: kocke nastanejo točno na poti miške, brez zaostajanja
-  {const cap=W<760?90:LV>1?70:LV?120:190;if(lx!==lx){lx=px;ly=py}
-   const vx=PQ.length?(PQ[PQ.length-2]-lx)/dt*.1:0,vy=PQ.length?(PQ[PQ.length-1]-ly)/dt*.1:0;
-   for(let i=0;i<PQ.length;i+=2){const ex=PQ[i],ey=PQ[i+1],D=Math.hypot(ex-lx,ey-ly);if(D>.01){let d=7-acc;acc+=D;for(;acc>=7;acc-=7,d+=7){if(parts.length>=cap){const o=parts.shift();o.l=0}const u=Math.min(1,d/D),a=Math.random()*6.283,v=18+Math.random()*46;parts.push({x:lx+(ex-lx)*u,y:ly+(ey-ly)*u,vx:Math.cos(a)*v+Math.max(-160,Math.min(160,vx)),vy:Math.sin(a)*v-26+Math.max(-160,Math.min(160,vy)),r:a,vr:(Math.random()-.5)*9,s:(W<760?7:9)+Math.random()*(W<760?5:9),l:1,k:.55+Math.random()*.5,h:spr(tone(Math.random()*.42))})}lx=ex;ly=ey}}PQ.length=0;
-   const HI=hi();let k=0;for(let i=0;i<parts.length;i++){const p=parts[i];p.l-=dt*p.k*1.15;if(p.l<=0)continue;parts[k++]=p;p.vy+=150*dt;p.vx*=1-1.3*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;const q=.25+.75*qAt(p.x,p.y),s=p.s*Math.min(1,p.l*2.2);cube(p.x,p.y,s,p.r,p.h,Math.min(1,p.l*1.8)*q);if(p.l>.86)cube(p.x,p.y,s,p.r,HI,(p.l-.86)*6*q)}parts.length=k;live=k>0}
-  // sij napisa
-  const gl=c01((now-shine)/980),lit=gl>0&&gl<1,I=lit?(gl<.22?gl/.22:Math.pow(1-(gl-.22)/.78,2)):0;
-  if(I>0){const cx=(LB[0]+LB[2])/2,cy=(LB[1]+LB[3])/2,rx=(LB[2]-LB[0])*.6,ky=Math.min(1,((LB[3]-LB[1])*.5+70)/rx);glow(cx,cy,0,rx,ky,1,['rgba(60,220,115,'+.42*I+')','rgba(47,191,91,0)'])}
-  // napis: vsaka kocka je na vzmeti in se vedno vrne na svoje mesto
-  let busy=lit||live||ghost>0,moved=false;const near=on&&px>LB[0]-110&&px<LB[2]+110&&py>LB[1]-110&&py<LB[3]+110;
-  const LG=near||lit||syms.length>0||L.mv;if(!LG){if(hid){hid.style.opacity='';hid=null}}else{if(!hid){hid=L.el;hid.style.opacity=0}else if(hid!==L.el){hid.style.opacity='';hid=L.el;hid.style.opacity=0}}
-  if(LG)for(const p of L.q){let tx=0,ty=0,tl=0;if(near){const dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy);if(d<95){const f=Math.pow(1-d/95,2);tx=dx/(d||1)*f*15;ty=dy/(d||1)*f*15;tl=f*.75}}
-   p.vx+=((tx-p.dx)*150-p.vx*13)*dt;p.vy+=((ty-p.dy)*150-p.vy*13)*dt;p.dx+=p.vx*dt;p.dy+=p.vy*dt;p.vr+=(-p.r*110-p.vr*10)*dt;p.r+=p.vr*dt;p.vz+=(-p.z*120-p.vz*11)*dt;p.z+=p.vz*dt;p.l=Math.max(tl,p.l-dt*1.7);
-   if(!moved&&(Math.abs(p.dx-tx)+Math.abs(p.dy-ty)>.12||Math.abs(p.vx)+Math.abs(p.vy)>2||p.l>tl+.02||Math.abs(p.r)>.01))moved=true;
-   const s=p.s*(1+Math.max(-.3,p.z)+.12*I),X=p.x+p.dx,Y=p.y+p.dy;cube(X,Y,s,p.a+p.r,p.c,1);const w=Math.max(p.l*.85,lit?Math.max(I*.35,c01(1-Math.abs(gl*1.6-.15-(p.x-LB[0])/(LB[2]-LB[0])*.9)*3)*.9):0);if(w>.02)cube(X,Y,s,p.a+p.r,hi(),w)}
-  L.mv=moved||(near&&LG);if(moved)busy=true;
-  // 2 · slike iz kock
-  syms=syms.filter(S=>{const t=(now-S.t)/1000,HB=.62,FL=S.FL,D=S.D||.85;let left=0;const v=c01(t/.3)*(1-c01((t-FL)/.45));
-   if(v>0&&S.bg){const r=Math.max(S.w,S.h)*.85;const bg=lt?'247,243,238':'5,9,7';glow(S.X,S.Y,r*.35,r,1,v,['rgba('+bg+',.9)','rgba('+bg+',0)'])}
-   const sg=c01((t-HB)/.75);
-   for(const c of S.C){const b=c01((t-c.d)/.3);if(!b){left++;continue}const f=c01((t-FL-c.f)/D);
-    if(f>=1){if(!c.hit){c.hit=1;kick(c.T);c.T.vx+=(Math.random()-.5)*90;c.T.vy+=-40-Math.random()*60;S.done++}continue}left++;
-    if(f<=0){const q=1+2.2*Math.pow(b-1,3)+1.2*Math.pow(b-1,2),br=1+.05*Math.sin(now*.006+c.x*.05)*(b>=1?1:0);cube(c.x,c.y+(1-b)*16,S.k*.92*Math.max(0,q)*br,(1-b)*1.4,c.h,b);const w=Math.max((1-b)*.8,sg>0&&sg<1?c01(1-Math.abs(sg*1.5-.2-c.u*.9)*4)*.8:0);if(w>.02)cube(c.x,c.y,S.k*.92*Math.max(0,q),(1-b)*1.4,hi(),w)}
-    else{const e=c.abs?f*f*(3-2*f)*.55+f*.45:io(f),mx=c.abs?c.bx:(c.x+c.T.x)/2+c.bx,my=c.abs?c.by:Math.min(c.y,c.T.y)+c.by*.6,i=1-e,X=i*i*c.x+2*i*e*mx+e*e*c.T.x,Y=i*i*c.y+2*i*e*my+e*e*c.T.y,s=S.k*.92+(c.T.s-S.k*.92)*e;cube(X,Y,s*(1+.35*Math.sin(Math.PI*f)),c.sp*e,c.h,1)}}
-   if(!left&&!S.fin){S.fin=1;shine=now}return left>0});
-  if(syms.length)busy=true;const dimT=W<760&&syms.some(S=>S.bg&&(now-S.t)/1000<S.FL+.35);if(dimT!==cv._t)R.classList.toggle('hxs',cv._t=dimT);end();
-  if(busy)idle=0;else if(++idle>3){if(on){raf=0;return}stop();return}raf=requestAnimationFrame(frame)}
- addEventListener('resize',()=>{sizeT=-1e9});addEventListener('rx:hero',()=>{sizeT=-1e9});['rx:lang','rx:theme'].forEach(v=>document.addEventListener(v,()=>{sizeT=-1e9}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syms.length)go()});
-};
-})();
-</script><script>(function(){// RAXDEV · Ozadje »AI arhitektura«: tiskano vezje z vozlišči in svetlobnimi impulzi.
+</style><div id="wash" aria-hidden="true"></div><div id="mz" aria-hidden="true"></div><script>(function(){// RAXDEV · Ozadje »AI arhitektura«: tiskano vezje z vozlišči in svetlobnimi impulzi.
 // Pokriva celo stran razen vrha (hero ima svoj mozaik). Sledi miški in dotiku:
 // rahel paralaksni zamik, vozlišča blizu kazalca zažarijo in se z njim povežejo.
 
@@ -1125,7 +1042,7 @@ function initCircuit({ hero, colors = [] } = {}) {
 }
 
 window.raxFx=function(){const hero=document.querySelector('#r section');if(!hero)return;const h=document.getElementById('mz');
- const fit=()=>{h.style.height=Math.round(hero.getBoundingClientRect().bottom+scrollY)+'px'};fit();window.raxHx&&raxHx(hero);addEventListener('resize',fit);
+ const fit=()=>{h.style.height=Math.round(hero.getBoundingClientRect().bottom+scrollY)+'px'};fit();addEventListener('resize',fit);
  window.raxHeroFx&&raxHeroFx();initCircuit({hero,colors:['#46C98B','#7FB2FF','#E8C547']})};
 
 })();</script><style>.lg{height:26px;width:auto;display:block;flex:none}.lgw{display:flex;align-items:center;gap:0}.lgw .lg{margin-right:10px}
