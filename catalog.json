@@ -7857,6 +7857,357 @@
       }
     },
     {
+      "id": "welcomi3d",
+      "name": "Welcomi3D",
+      "initials": "W3",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "2.0.0",
+      "path": "/welcomi3d/",
+      "added": "2027-01-02",
+      "new": true,
+      "desc": {
+        "sl": "Primer 3D spletne strani za hotele, apartmaje in vile v treh slogih: Maketa, Razglednica in Film. Izberete slog, vpišete ime in naročite testno stran.",
+        "en": "An example 3D website for hotels, apartments and villas in three styles: Model, Postcard and Film. Choose a style, type the name and order a test website."
+      },
+      "long": {
+        "sl": "Primer 3D spletne strani za hotele, apartmaje in vile v treh slogih: Maketa, Razglednica in Film. Izberete slog, vpišete ime in naročite testno stran.",
+        "en": "An example 3D website for hotels, apartments and villas in three styles: Model, Postcard and Film. Choose a style, type the name and order a test website."
+      },
+      "screens": {
+        "desktop": "assets/screens/welcomi3d.webp?v=1",
+        "mobile": "assets/screens/welcomi3d-m.webp?v=1"
+      },
+      "accent": "#7FB2FF",
+      "tint": "#0B1A33",
+      "cover": {
+        "sl": "assets/products/welcomi3d/keyart-sl.webp?v=1",
+        "en": "assets/products/welcomi3d/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/welcomi3d.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/welcomi3d/keyart-sl.webp?v=1",
+          "en": "assets/products/welcomi3d/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Vaš hotel v 3D, v treh slogih.",
+          "en": "Your hotel in 3D, in three styles."
+        },
+        "about": {
+          "sl": [
+            "Welcomi3D pokaže, kakšno 3D spletno stran lahko naredimo za vaš hotel, apartmaje ali vilo. Maketa se vrti in dvigne nadstropja, Razglednica odpre pogled skozi okno, Film pokaže vaše ime na nočnem nebu.",
+            "Vpišete ime objekta, izberete slog, barvo in podoben objekt ter vse takoj vidite v 3D. Gost lahko vstopi v sobo in pogleda z balkona.",
+            "Na strani so vidni samo prostori, ki jih oddajate. Recepcija, kuhinja in drugi zaprti prostori ostanejo skriti. Ko ste zadovoljni, izbira odpre naročilnico na raxdevlab.com, kjer dodate načrte in fotografije. Objekti in termini v primeru so izmišljeni."
+          ],
+          "en": [
+            "Welcomi3D shows what kind of 3D website we can make for your hotel, apartments or villa. The Model turns and lifts its floors, the Postcard opens a view through a window, the Film puts your name in the night sky.",
+            "You type the name of your property, choose a style, a colour and a similar building, and see it all in 3D at once. Guests can step into a room and look out from the balcony.",
+            "The website shows only the spaces you rent out. Reception, kitchen and other closed areas stay hidden. When you are happy, your choice opens the order form on raxdevlab.com, where you add plans and photos. The properties and dates in the example are made up."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Trije slogi",
+              "en": "Three styles"
+            },
+            "d": {
+              "sl": "Maketa, Razglednica ali Film, vsak s svojo predstavitvijo.",
+              "en": "Model, Postcard or Film, each with its own presentation."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Vaše ime in barva",
+              "en": "Your name and colour"
+            },
+            "d": {
+              "sl": "Vpišete ime in ga takoj vidite v 3D.",
+              "en": "Type the name and see it in 3D at once."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Vstop v sobo",
+              "en": "Step into a room"
+            },
+            "d": {
+              "sl": "Soba, okno in pogled z balkona.",
+              "en": "The room, the window and the view from the balcony."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Nadstropja se dvignejo",
+              "en": "The floors lift apart"
+            },
+            "d": {
+              "sl": "Gost vidi, katera soba je v katerem nadstropju.",
+              "en": "Guests see which room is on which floor."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Samo prostori za najem",
+              "en": "Only spaces for rent"
+            },
+            "d": {
+              "sl": "Kar ni za goste, ostane skrito.",
+              "en": "What is not for guests stays hidden."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Naročilo s prilogami",
+              "en": "Order with attachments"
+            },
+            "d": {
+              "sl": "Izbira se prenese na naročilnico, dodate načrte in fotografije.",
+              "en": "Your choice moves to the order form, where you add plans and photos."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, hrvaščina, angleščina, nemščina",
+              "en": "Slovenian, Croatian, English, German"
+            }
+          },
+          {
+            "k": {
+              "sl": "Slogi",
+              "en": "Styles"
+            },
+            "v": {
+              "sl": "Maketa, Razglednica, Film",
+              "en": "Model, Postcard, Film"
+            }
+          },
+          {
+            "k": {
+              "sl": "Objekti v primeru",
+              "en": "Properties in the example"
+            },
+            "v": {
+              "sl": "Dva hotela, apartmaji in vila",
+              "en": "Two hotels, apartments and a villa"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0",
+              "en": "2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d00-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Maketa hotela, ki se vrti",
+              "en": "A hotel model that turns"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d01-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadstropja se dvignejo",
+              "en": "The floors lift apart"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d02-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Slog Razglednica",
+              "en": "The Postcard style"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d03-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Slog Film",
+              "en": "The Film style"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d04-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Proste sobe zasvetijo",
+              "en": "Free rooms light up"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d05-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Gost vstopi v sobo",
+              "en": "The guest steps into the room"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d06-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Vila v zimskem filmu",
+              "en": "A villa in a winter film"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/d07-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Lastnik izbere svoj slog",
+              "en": "The owner picks a style"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m00-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Maketa hotela, ki se vrti",
+              "en": "A hotel model that turns"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m01-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nadstropja se dvignejo",
+              "en": "The floors lift apart"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m02-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Slog Razglednica",
+              "en": "The Postcard style"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m03-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Slog Film",
+              "en": "The Film style"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m04-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Proste sobe zasvetijo",
+              "en": "Free rooms light up"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m05-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Gost vstopi v sobo",
+              "en": "The guest steps into the room"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m06-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vila v zimskem filmu",
+              "en": "A villa in a winter film"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi3d/m07-sl.webp?v=1",
+              "en": "assets/products/welcomi3d/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Lastnik izbere svoj slog",
+              "en": "The owner picks a style"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "recovr",
       "name": "Recovr",
       "initials": "RC",
