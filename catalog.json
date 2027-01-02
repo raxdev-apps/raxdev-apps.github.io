@@ -4377,33 +4377,33 @@
       "category": "igre",
       "type": "game",
       "status": "live",
-      "version": "7.2",
+      "version": "7.3",
       "path": "/bledtycoon/",
       "added": "2027-01-02",
       "new": true,
       "desc": {
-        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom.",
-        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros."
+        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom. Sam ali v živo s prijatelji.",
+        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros. Solo or live with friends."
       },
       "long": {
-        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom.",
-        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros."
+        "sl": "Začneš z babičinim kolesom in prazno parcelo. Voziš hrano po pravem Bledu, kupuješ posle ob jezeru in rešuješ obalo pred Viktorjem Grosom. Sam ali v živo s prijatelji.",
+        "en": "You start with Grandma’s bike and an empty plot. Deliver food around the real Bled, buy businesses by the lake and save the shore from Viktor Gros. Solo or live with friends."
       },
       "screens": {
-        "desktop": "assets/screens/bledtycoon.webp?v=1",
-        "mobile": "assets/screens/bledtycoon-m.webp?v=1"
+        "desktop": "assets/screens/bledtycoon.webp?v=2",
+        "mobile": "assets/screens/bledtycoon-m.webp?v=2"
       },
       "accent": "#F2B02E",
       "tint": "#1A120B",
       "cover": {
-        "sl": "assets/products/bledtycoon/keyart-sl.webp?v=1",
-        "en": "assets/products/bledtycoon/keyart-en.webp?v=1"
+        "sl": "assets/products/bledtycoon/keyart-sl.webp?v=2",
+        "en": "assets/products/bledtycoon/keyart-en.webp?v=2"
       },
       "icon": "assets/icons/apps/bledtycoon.png?v=1",
       "page": {
         "keyart": {
-          "sl": "assets/products/bledtycoon/keyart-sl.webp?v=1",
-          "en": "assets/products/bledtycoon/keyart-en.webp?v=1"
+          "sl": "assets/products/bledtycoon/keyart-sl.webp?v=2",
+          "en": "assets/products/bledtycoon/keyart-en.webp?v=2"
         },
         "tagline": {
           "sl": "Tvoj Bled, tvoja pravila.",
@@ -4412,10 +4412,12 @@
         "about": {
           "sl": [
             "Prva dostava, prva stojnica s sladoledom, prvi delavec. Potem izposoja koles, pletna, glamping in hoteli. Delavci služijo tudi, ko igre nimaš odprte, vmes pa si lahko natakar, kuhar, pletnar, čuvaj jezera ali vodnik.",
+            "Na Bledu nisi sam. Pošlješ povezavo, prijatelj klikne Pridruži se in že stoji ob tebi. Klepeta ni, imena so iz računa RAXDEV, svoje ime pa lahko skriješ.",
             "Zgodba ima 14 poglavij v dveh knjigah. V prvi hoče Gros kupiti celo obalo. V drugi ponoči sredi jezera nekaj sveti in nihče ne ve, kdo. Odločitve ostanejo, na koncu vsakega poglavja pa te čaka razlog za naslednje. Osebe so izmišljene, igra ni povezana z občino ali lokali na Bledu."
           ],
           "en": [
             "Your first delivery, your first ice cream stand, your first worker. Then bike rental, a pletna boat, glamping and hotels. Workers earn even when the game is closed, and in between you can be a waiter, cook, boatman, lake keeper or guide.",
+            "You are not alone in Bled. Send a link, your friend taps Join and appears right next to you. There is no chat, names come from RAXDEV accounts, and you can hide yours.",
             "The story has 14 chapters in two books. In the first, Gros wants to buy the whole shore. In the second, something glows in the middle of the lake at night and nobody knows who it is. Your choices stay, and every chapter ends with a reason to play the next one. Characters are fictional and the game has no connection to the town or the places in Bled."
           ]
         },
@@ -4429,6 +4431,17 @@
             "d": {
               "sl": "Ulice, relief in jezero so po resničnem zemljevidu. Dan, noč in vreme so za vse enaki.",
               "en": "Streets, terrain and the lake follow the real map. Day, night and weather are the same for everyone."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "V živo s prijatelji",
+              "en": "Live with friends"
+            },
+            "d": {
+              "sl": "Do 100 igralcev v sobi. Skupina do štirih se vedno najde: dirka 2 na 2, pletna, kremšnita, tandem.",
+              "en": "Up to 100 players in a room. Groups of up to four always find each other: 2 on 2 races, pletna boat, cream cake, tandem."
             }
           },
           {
@@ -4474,17 +4487,6 @@
               "sl": "Ko prijatelj igra 5 minut, dobiš 5 diamantov. Po še desetih minutah dobiš še 15.",
               "en": "When a friend plays for 5 minutes, you get 5 diamonds. After ten more minutes you get another 15."
             }
-          },
-          {
-            "icon": "deal",
-            "t": {
-              "sl": "RX za vse igre",
-              "en": "RX for every game"
-            },
-            "d": {
-              "sl": "mRX zaslužiš z igranjem. 1 RX je 10 blejskih kovancev, diamanti odklenejo vozila prej.",
-              "en": "Earn mRX by playing. 1 RX is 10 Bled coins, and diamonds unlock vehicles early."
-            }
           }
         ],
         "facts": [
@@ -4524,38 +4526,49 @@
               "en": "Version"
             },
             "v": {
-              "sl": "7.2",
-              "en": "7.2"
+              "sl": "7.3",
+              "en": "7.3"
             }
           }
         ],
         "gallery": [
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d00-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d00-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d00-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d00-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Začetna stran: kolesar ob jezeru",
-              "en": "Start screen: a cyclist by the lake"
+              "sl": "Začetna stran: jutro na jezeru",
+              "en": "Start screen: morning on the lake"
             }
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d01-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d01-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d01-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d01-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
-              "sl": "Po poti okoli jezera",
-              "en": "On the path around the lake"
+              "sl": "V živo s prijatelji okoli jezera",
+              "en": "Live with friends around the lake"
             }
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d02-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d02-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d02-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d02-en.webp?v=2"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sobe, skupina do štirih in dirka 2 na 2",
+              "en": "Rooms, groups of up to four and 2 on 2 races"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/d03-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d03-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4565,8 +4578,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d03-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d03-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d04-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d04-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4576,8 +4589,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d04-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d04-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d05-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d05-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4587,8 +4600,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d05-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d05-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d06-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d06-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4598,19 +4611,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/d06-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d06-en.webp?v=1"
-            },
-            "device": "desktop",
-            "cap": {
-              "sl": "Vsako poglavje ima svoje vprašanje",
-              "en": "Every chapter asks its own question"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/bledtycoon/d07-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/d07-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/d07-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/d07-en.webp?v=2"
             },
             "device": "desktop",
             "cap": {
@@ -4620,8 +4622,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m00-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m00-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m00-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m00-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4631,19 +4633,30 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m01-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m01-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m01-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m01-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
-              "sl": "Vožnja okoli jezera",
-              "en": "Riding around the lake"
+              "sl": "V živo s prijatelji",
+              "en": "Live with friends"
             }
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m02-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m02-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m02-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m02-en.webp?v=2"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sobe in skupina",
+              "en": "Rooms and group"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/bledtycoon/m03-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m03-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4653,8 +4666,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m03-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m03-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m04-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m04-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4664,19 +4677,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m04-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m04-en.webp?v=1"
-            },
-            "device": "mobile",
-            "cap": {
-              "sl": "Kuhar v burger baru",
-              "en": "Cook at the burger bar"
-            }
-          },
-          {
-            "src": {
-              "sl": "assets/products/bledtycoon/m05-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m05-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m05-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m05-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4686,8 +4688,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m06-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m06-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m06-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m06-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
@@ -4697,8 +4699,8 @@
           },
           {
             "src": {
-              "sl": "assets/products/bledtycoon/m07-sl.webp?v=1",
-              "en": "assets/products/bledtycoon/m07-en.webp?v=1"
+              "sl": "assets/products/bledtycoon/m07-sl.webp?v=2",
+              "en": "assets/products/bledtycoon/m07-en.webp?v=2"
             },
             "device": "mobile",
             "cap": {
