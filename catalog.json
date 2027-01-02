@@ -4712,6 +4712,345 @@
       }
     },
     {
+      "id": "botevolve",
+      "name": "BotEvolve",
+      "initials": "BE",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "0.19.0",
+      "path": "/botevolve/",
+      "added": "2027-01-02",
+      "new": true,
+      "desc": {
+        "sl": "Iz stare hale zgradiš tovarno, ki dela sama. Robote sestaviš po željah kupcev, jih pošlješ na misije in v areno, na koncu pa odločiš, kdo vodi tovarno.",
+        "en": "Turn an old hall into a factory that runs itself. Build robots to order, send them on missions and into the arena, then decide who runs the factory."
+      },
+      "long": {
+        "sl": "Iz stare hale zgradiš tovarno, ki dela sama. Robote sestaviš po željah kupcev, jih pošlješ na misije in v areno, na koncu pa odločiš, kdo vodi tovarno.",
+        "en": "Turn an old hall into a factory that runs itself. Build robots to order, send them on missions and into the arena, then decide who runs the factory."
+      },
+      "screens": {
+        "desktop": "assets/screens/botevolve.webp?v=1",
+        "mobile": "assets/screens/botevolve-m.webp?v=1"
+      },
+      "accent": "#3DDC84",
+      "tint": "#08140D",
+      "cover": {
+        "sl": "assets/products/botevolve/keyart-sl.webp?v=1",
+        "en": "assets/products/botevolve/keyart-en.webp?v=1"
+      },
+      "icon": "assets/icons/apps/botevolve.png?v=1",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/botevolve/keyart-sl.webp?v=1",
+          "en": "assets/products/botevolve/keyart-en.webp?v=1"
+        },
+        "tagline": {
+          "sl": "Sestavi robote. Zgradi tovarno.",
+          "en": "Build robots. Run the factory."
+        },
+        "about": {
+          "sl": [
+            "Prve dele narediš sam. Potem postavljaš stroje, dokler linija ne teče brez tebe, in takrat se igra šele odpre: kupci iz mesta hočejo vsak svojega robota. Izbereš glavo, roke, noge in baterijo, nato ga preizkusiš in takoj vidiš, zakaj je uspelo ali ne.",
+            "Najboljše robote obdržiš v ekipi. Gasijo, rešujejo v snegu in se borijo v areni. V drugi hali letiš z droni, v tretji iščeš s psom. Umetna inteligenca v tovarni medtem postaja vse pametnejša in nekega dne te vpraša, kdo naj vodi."
+          ],
+          "en": [
+            "You make the first parts by hand. Then you add machines until the line runs without you, and that is when the game opens up: every buyer in the city wants a different robot. Choose the head, arms, legs and battery, test it and see at once why it worked or not.",
+            "Keep your best robots on the team. They fight fires, rescue people in the snow and duel in the arena. The second hall brings drones, the third a search dog. Meanwhile the factory’s AI keeps getting smarter, and one day it asks who should be in charge."
+          ]
+        },
+        "features": [
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Sestavi robota po svoje",
+              "en": "Build robots your way"
+            },
+            "d": {
+              "sl": "23 delov. Vsaka izbira spremeni videz, moč, hitrost in porabo baterije.",
+              "en": "23 parts. Every choice changes the look, strength, speed and battery use."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Šest misij",
+              "en": "Six missions"
+            },
+            "d": {
+              "sl": "Požar, sneg, poplava in še tri. Ekipa napreduje samo, če si jo dobro sestavil.",
+              "en": "Fire, snow, flood and three more. The team only gets through if you built it well."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dvoboji v areni",
+              "en": "Arena duels"
+            },
+            "d": {
+              "sl": "Tvoji roboti proti tekmecem. Gledaš namero nasprotnika in izbereš pravi odgovor.",
+              "en": "Your robots against rivals. Read the opponent’s move and pick the right answer."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Tri hale, trije načini igre",
+              "en": "Three halls, three ways to play"
+            },
+            "d": {
+              "sl": "Roboti, nato dostavni droni, nato iskalni psi. Vsaka hala prinese nekaj novega.",
+              "en": "Robots, then delivery drones, then search dogs. Every hall brings something new."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Kdo vodi tovarno?",
+              "en": "Who runs the factory?"
+            },
+            "d": {
+              "sl": "Umetna inteligenca prevzema delo. Zgodba ima tri konce in nov krog s patenti.",
+              "en": "The AI takes over the work. The story has three endings and a new round with patents."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Povabi prijatelja",
+              "en": "Invite a friend"
+            },
+            "d": {
+              "sl": "Ko prijatelj igra 5 minut, dobiš 5 diamantov. Po še desetih minutah dobiš še 15.",
+              "en": "When a friend plays for 5 minutes, you get 5 diamonds. After ten more minutes you get another 15."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica in računalnik (brskalnik)",
+              "en": "Phone, tablet and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "0.19.0",
+              "en": "0.19.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d00-sl.webp?v=1",
+              "en": "assets/products/botevolve/d00-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetna stran: nastane robot",
+              "en": "Start screen: a robot is born"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d01-sl.webp?v=1",
+              "en": "assets/products/botevolve/d01-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tovarna, ki dela sama",
+              "en": "A factory that runs itself"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d02-sl.webp?v=1",
+              "en": "assets/products/botevolve/d02-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Robota sestaviš po želji kupca",
+              "en": "Build the robot the buyer wants"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d03-sl.webp?v=1",
+              "en": "assets/products/botevolve/d03-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Misija: požar v tovarni barv",
+              "en": "Mission: fire at the paint factory"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d04-sl.webp?v=1",
+              "en": "assets/products/botevolve/d04-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dvoboj v areni",
+              "en": "A duel in the arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d05-sl.webp?v=1",
+              "en": "assets/products/botevolve/d05-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mesto, kjer delajo tvoji roboti",
+              "en": "The city where your robots work"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d06-sl.webp?v=1",
+              "en": "assets/products/botevolve/d06-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Druga hala: dostave z droni",
+              "en": "Second hall: drone deliveries"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/d07-sl.webp?v=1",
+              "en": "assets/products/botevolve/d07-en.webp?v=1"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kdo bo vodil tovarno?",
+              "en": "Who will run the factory?"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m00-sl.webp?v=1",
+              "en": "assets/products/botevolve/m00-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m01-sl.webp?v=1",
+              "en": "assets/products/botevolve/m01-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tovarna",
+              "en": "The factory"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m02-sl.webp?v=1",
+              "en": "assets/products/botevolve/m02-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delavnica",
+              "en": "Workshop"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m03-sl.webp?v=1",
+              "en": "assets/products/botevolve/m03-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Misija",
+              "en": "Mission"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m04-sl.webp?v=1",
+              "en": "assets/products/botevolve/m04-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Arena",
+              "en": "Arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m05-sl.webp?v=1",
+              "en": "assets/products/botevolve/m05-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Mesto",
+              "en": "City"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m06-sl.webp?v=1",
+              "en": "assets/products/botevolve/m06-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Iskanje s psom",
+              "en": "Searching with a dog"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/botevolve/m07-sl.webp?v=1",
+              "en": "assets/products/botevolve/m07-en.webp?v=1"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pogovor z umetno inteligenco",
+              "en": "Talking to the AI"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "sproxi",
       "name": "Sproxi",
       "initials": "SP",
