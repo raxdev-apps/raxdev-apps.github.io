@@ -1,7 +1,7 @@
 // Oder RAXDEVLAB: laserski čitalnik s kocko kartic. Ena koda za začetno stran in za preprosto dobrodošlico na glavni strani.
 // RXOder(element, {he, lang, logo, soba, enter, pre, search, lab, setLang, about, play, fit, busy}); vse živi v senčnem drevesu, zato se slogi strani ne mešajo.
 // ikone iz kock: isti znaki povsod
-window.RXGL={lupa:['.###...','#...#..','#...#..','#...#..','.###g..','.....g.','......g'],zvok:['...#...','..##..g','####.g.','####.g.','####.g.','..##..g','...#...'],tiho:['...#...','..##...','####...','####...','####...','..##...','...#...'],lab:['.#####.','.#ggg#.','.#####.','...#...','..###..','#######','#g###g#']};
+window.RXGL={lupa:['.###...','#...#..','#...#..','#...#..','.###g..','.....g.','......g'],zvok:['...#...','..##..g','####.g.','####.g.','####.g.','..##..g','...#...'],tiho:['...#...','..##...','####...','####...','####...','..##...','...#...'],lab:['#######','#.g...#','#.ggg.#','#.g...#','#######','.......','#.#.#.#']};
 // zvok klikov: ena nastavitev za začetno stran, glavno stran in Lab
 window.RXzvok=window.RXzvok||{on:(()=>{try{return localStorage.getItem('rx_kliki')!=='0'}catch(e){return true}})(),set(v){this.on=v;try{localStorage.setItem('rx_kliki',v?'1':'0')}catch(e){}}};
 window.RXOder=function(host,opt){
@@ -35,6 +35,10 @@ header{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-item
 #nm{position:absolute;left:0;right:0;z-index:9;text-align:center;font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;pointer-events:none;transition:opacity .3s}
 /* zaslon iz kock */
 #sc{position:absolute;z-index:4;border:0;padding:0;border-radius:14px;overflow:hidden;opacity:0;pointer-events:none;background:#060b08;box-shadow:0 0 0 2px var(--k),0 0 34px 2px color-mix(in srgb,var(--k) 55%,transparent)}#sc.on{opacity:1;pointer-events:auto}#sc div{position:absolute;inset:0;background-size:100% 400%;opacity:0}#sc p{position:absolute;left:0;right:0;bottom:0;display:flex;gap:5px;margin:0;padding:8px 10px}#sc p i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}#sc p i::after{content:"";display:block;height:100%;background:var(--k);transform:scaleX(0);transform-origin:0 0}#sc p .d::after{transform:none}#sc p .n::after{transform:none;transition:transform var(--sd) linear}
+/* zaslon pride bližje: ostalo potemni, klik konča predstavitev */
+#dm{position:absolute;inset:0;z-index:11;opacity:0;pointer-events:none;cursor:pointer;background:linear-gradient(rgba(3,8,6,.8),rgba(3,8,6,.8) 62%,rgba(3,8,6,.3) 92%);transition:opacity .6s ease}.zm #dm{opacity:1;pointer-events:auto}.vn #ch{animation:none}#ch{transition:opacity .4s}.zz #ch{opacity:0}.zz #sc{z-index:12;will-change:transform}.zz #cv{z-index:13}.zz #cp{z-index:14}#cp{transition:transform .8s cubic-bezier(.4,0,.15,1)}.zm #sc{box-shadow:0 0 0 2px var(--k),0 0 60px 4px color-mix(in srgb,var(--k) 46%,transparent),0 30px 70px rgba(0,0,0,.7)}
+/* prihod: vse je že na svojem mestu, samo zasije */
+.vh :is(header,#cp,#ch,#or){opacity:0}.vn #or{animation:vn 1.1s ease .1s both}.vn #cp{animation:vn 1s ease .35s both}.vn header{animation:vn .8s ease .6s both}@keyframes vn{from{opacity:0}}
 #gl{position:absolute;z-index:1;opacity:0;transition:opacity 1s;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);background-size:100% 100%;pointer-events:none}
 
 /* napis */
@@ -72,7 +76,7 @@ header{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-item
 @media(max-width:899px){.he #cp{display:block;padding:0 14px;text-align:center}.he #cp h1{text-align:center;padding:0;font-size:25px;min-height:62px;display:grid;align-content:center}.he #rg{position:absolute;left:0;right:0;bottom:var(--ab,-200px);padding:0}.he #cp p{display:none}.he #ak{justify-content:center}}
 #soba{position:absolute;inset:0;overflow:hidden}#soba img{object-fit:cover;object-position:50% 78%}#soba i{position:absolute;inset:0;background:var(--k);opacity:.34;transition:opacity .9s;-webkit-mask:var(--m) 50% 78%/cover no-repeat;mask:var(--m) 50% 78%/cover no-repeat}#soba.pl i{opacity:.8}#soba::after{content:"";position:absolute;inset:0;background:linear-gradient(#050907,rgba(5,9,7,.25) 22%,rgba(5,9,7,.1) 60%,#050907)}
 `;
-root.innerHTML='<style>'+CSS+'</style>'+`<div id="g" ><div id="hl"><div class="v3"></div><i></i></div><canvas id="ps"></canvas><div id="sw"></div><canvas id="pl"></canvas><div id="gl"></div><div id="or"></div><button id="sc" tabindex="-1" aria-label="Naslednji prizor"></button><canvas id="cv" role="img" aria-label="RX"></canvas><div id="nm"></div>
+root.innerHTML='<style>'+CSS+'</style>'+`<div id="g" ><div id="hl"><div class="v3"></div><i></i></div><canvas id="ps"></canvas><div id="sw"></div><canvas id="pl"></canvas><div id="gl"></div><div id="or"></div><button id="sc" tabindex="-1" aria-label="Naslednji prizor"></button><div id="dm"></div><canvas id="cv" role="img" aria-label="RX"></canvas><div id="nm"></div>
 <header><img src="lab/img/u/logo.webp" alt=""><b>RAXDEV<i>LAB</i></b><button id="isk" class="gb"></button><button id="lab"></button><button id="zvk" class="gb"></button><button id="lang"></button></header>
 <canvas id="mn"></canvas><div id="rd"><div class="ly" id="bk"><div class="v3"></div><div class="lt dim"></div><div class="sg"><div class="hv l"><div class="hi"><div class="lt"></div></div></div><div class="hv r"><div class="hi"><div class="lt"></div></div></div></div><svg id="tr" viewBox="0 0 6.9 3.9" aria-hidden="true"></svg></div><div id="sp"></div><div id="qb"></div><div class="ct sG" id="ky"></div><div class="ct" id="pc" hidden></div><div class="ly" id="fr"><div class="v3"></div><div class="lt led"></div></div><button id="en2"></button></div>
 <div id="cp"><div class="t"><h1></h1><div id="rg"><p></p><div id="ak"></div></div></div><div id="ch"></div></div></div>`;
@@ -84,8 +88,8 @@ const P_=DATA.map(a=>({id:a[0],n:a[1],t:a[2],v:a[6],sl:a[4],en:a[5],fsl:a[10],fe
 // HE = dobrodošlica na glavni strani: brez kroga kartic, načrta in robotkov
 const isH=()=>!HE,isR=()=>!HE&&W/H>1,isS=()=>!HE;
 const $=i=>root.getElementById(i),g=$('g'),calm=matchMedia('(prefers-reduced-motion: reduce)'),rnd=(a,b)=>a+Math.random()*(b-a),sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-const T={sl:{h:'Ideje, ki zaživijo <span>na zaslonu.</span>',p:'Spletne strani, aplikacije in igre po meri. Vstopite in se zavrtite skozi naše projekte.',en:HE?'Odpri Lab':'Vstopi',ch:[RXD.length+' projektov','Igre · Aplikacije','Odgovor v 24 h'],ty:{g:'Igra',a:'Aplikacija',f:'Zabavna aplikacija'},key:HE?'Ključ za Lab':'Ključ za vstop',go:{g:'Igraj',a:'Odpri',f:'Odpri'},ab:'Več o tem',al:['Išči izdelke','Odpri Lab: laser, kino, konzola, telefon','Zvok','Switch to English','Naslednji prizor']},
- en:{h:'Ideas that come alive <span>on screen.</span>',p:'Custom websites, apps and games. Step inside and spin through our projects.',en:HE?'Open the Lab':'Enter',ch:[RXD.length+' projects','Games · Apps','Reply within 24 h'],ty:{g:'Game',a:'App',f:'Fun app'},key:HE?'Your Lab key':'Your key inside',go:{g:'Play',a:'Open',f:'Open'},ab:'About it',al:['Search products','Open the Lab: laser, cinema, console, phone','Sound','Preklopi v slovenščino','Next scene']}};
+const T={sl:{h:'Ideje, ki zaživijo <span>na zaslonu.</span>',p:'Spletne strani, aplikacije in igre po meri. Vstopite in se zavrtite skozi naše projekte.',en:HE?'Odpri Lab':'Vstopi',ch:[RXD.length+' projektov','Igre · Aplikacije','Odgovor v 24 h'],ty:{g:'Igra',a:'Aplikacija',f:'Zabavna aplikacija'},key:HE?'Ključ za Lab':'Ključ za vstop',go:{g:'Igraj',a:'Odpri',f:'Odpri'},ab:'Več o tem',al:['Išči izdelke','Odpri Lab: laser, kino, konzola, telefon','Zvok','Switch to English',HE?'Naslednji prizor':'Končaj predstavitev']},
+ en:{h:'Ideas that come alive <span>on screen.</span>',p:'Custom websites, apps and games. Step inside and spin through our projects.',en:HE?'Open the Lab':'Enter',ch:[RXD.length+' projects','Games · Apps','Reply within 24 h'],ty:{g:'Game',a:'App',f:'Fun app'},key:HE?'Your Lab key':'Your key inside',go:{g:'Play',a:'Open',f:'Open'},ab:'About it',al:['Search products','Open the Lab: laser, cinema, console, phone','Sound','Preklopi v slovenščino',HE?'Next scene':'End the presentation']}};
 let L=opt.lang||'sl',W=0,H=0,small=false,TR={},A=0,To=0,phase='idle',run=0,U=60,cur=null,lastUser=0,nextAuto=0;
 const AR='<svg class="ar" viewBox="-.6 -.6 24 15.5" aria-hidden="true">'+['....#...','.....#..','######g.','.....#..','....#...'].map((l,y)=>[...l].map((c,x)=>c==='.'?'':`<rect x="${x*2.95}" y="${y*2.95}" width="2.6" height="2.6" rx=".6" style="fill:${c==='g'?'var(--k)':'#ECE8DF'}" transform="rotate(${(x*31+y*17)%13-6} ${x*2.95+1.3} ${y*2.95+1.3})"/>`).join('')).join('')+'</svg>';
 /* ---------- kocke: iste kot na raxdevlab.com ---------- */
@@ -122,7 +126,7 @@ const rowShape=t=>{const o=[],n=92,w=S_.w/n;for(let j=0;j<3;j++)for(let i=0;i<n;
 function morph(sh,dur,sw,spread){const now=performance.now(),n=Math.max(sh.length,Q.length);if(calm.matches)dur=1,spread=0,sw=0;while(Q.length<n)Q.push({x:cX+rnd(-W/2,W/2),y:cY+rnd(-H/2,H/2),s:0,a:rnd(-3,3),c:white(),ph:rnd(0,6.28)});
   const ord=sh.map((_,i)=>i).sort((a,b)=>sh[a].x-sh[b].x);Q.sort((a,b)=>a.x-b.x);Q.forEach((p,i)=>{const k=Math.floor(i*sh.length/n),ex=i>0&&k===Math.floor((i-1)*sh.length/n),t=sh[ord[k]];Object.assign(p,{fx:p.x,fy:p.y,fs:p.s,fa:p.a%6.28,c0:p.c,tx:t.x,ty:t.y,ts:ex?0:t.s,ta:t.a,c:t.c,i:ex?-1:t.i,j:t.j,t0:now+Math.random()*spread,dur:dur*rnd(.86,1),sw:sw*rnd(.55,1)})});mode='cubes';return wait(dur+spread+30)}
 const wait=ms=>new Promise(r=>setTimeout(r,calm.matches?Math.min(ms,60):ms));
-let flip=null,fT=0;
+let flip=null,fT=0,ZM=false,S0=null;
 function draw(now){cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);if(mode==='none'&&!flip){return}
   if(flip){const u=Math.min(1,(now-flip.t)/flip.d),w=S_.w/TN,h=S_.h/TM,im=flip.im,sw=im.naturalWidth/TN,H4=im.naturalHeight/4,sh=H4/TM,sn=v=>Math.round(v*D)/D,ss=flip.a>=0&&flip.b>=0,z0=Math.min(w,h)*.95;cx2.setTransform(D,0,0,D,0,0);
     const cell=(s,i,j,a,k)=>{if(a<=.004)return;const x0=sn(S_.x+i*w),y0=sn(S_.y+j*h),x1=sn(S_.x+(i+1)*w),y1=sn(S_.y+(j+1)*h),W1=(x1-x0)*k,H1=(y1-y0)*k;cx2.globalAlpha=a;cx2.drawImage(im,i*sw,s*H4+j*sh,sw,sh,(x0+x1-W1)/2,(y0+y1-H1)/2,W1,H1)},
@@ -143,14 +147,14 @@ let glowC={};const glow=t=>{if(glowC[t])return glowC[t];const c=document.createE
 // pravi žarek: tanko belo jedro, barvni sij, droben migljaj
 function beam(o,a,b,t,i=1){const c=COL[t][0],f=i*(.82+Math.random()*.18);for(const[w,s]of[[13,`rgba(${c},${.07*f})`],[5,`rgba(${c},${.26*f})`],[1.5,`rgba(255,255,255,${.85*f})`]]){o.strokeStyle=s;o.lineWidth=w;o.beginPath();o.moveTo(a[0],a[1]);o.lineTo(b[0],b[1]);o.stroke()}const z=34*f+10;o.globalAlpha=Math.min(1,f);o.drawImage(glow(t),b[0]-z/2,b[1]-z/2,z,z);o.globalAlpha=1}
 function fan(o,a,x0,x1,y,t,i){const q=o.createLinearGradient(0,a[1],0,y);q.addColorStop(0,`rgba(${COL[t][0]},${.42*i})`);q.addColorStop(1,`rgba(${COL[t][0]},${.05*i})`);o.fillStyle=q;o.beginPath();o.moveTo(a[0],a[1]);o.lineTo(x0,y);o.lineTo(x1,y);o.fill()}
-function lasers(o,n,dt){hv_+=((heads?1:0)-hv_)*Math.min(1,dt*9);o.setTransform(D,0,0,D,0,0);o.globalCompositeOperation='lighter';o.lineCap='round';const t=tt,A=[lens(-1),lens(1)];
+function lasers(o,n,dt){hv_+=((heads&&!ZM?1:0)-hv_)*Math.min(1,dt*9);o.setTransform(D,0,0,D,0,0);o.globalCompositeOperation='lighter';o.lineCap='round';const t=tt,A=[lens(-1),lens(1)];
   if(hv_>.02)for(const a of A){const z=U*2.3*(1+.05*Math.sin(n*.01));o.globalAlpha=hv_*.9;o.drawImage(glow(t),a[0]-z/2,a[1]-z/2,z,z);o.globalAlpha=1}
-  const s=S_,x1=s.x+s.w,y1=s.y+s.h;let tf=0;
+  const s=S0||S_,x1=s.x+s.w,y1=s.y+s.h;let tf=0;
   if(FI){const u=FI.d?Math.min(1,(n-FI.t)/FI.d):1,mx=s.x+s.w/2;
     if(FI.k==='frame'){const P=s.w/2+s.h+s.w/2,at=(d,g)=>{d*=P;if(d<s.w/2)return[mx+g*d,y1];d-=s.w/2;if(d<s.h)return[mx+g*s.w/2,y1-d];return[mx+g*(s.w/2-(d-s.h)),s.y]};[-1,1].forEach((g,i)=>{o.strokeStyle=`rgba(${COL[t][0]},.9)`;o.lineWidth=2;o.beginPath();o.moveTo(mx,y1);for(let q=0;q<=24;q++){const c=at(u*q/24,g);o.lineTo(c[0],c[1])}o.stroke();beam(o,A[i],at(u,g),t)})}
     if(FI.k==='tiles'){frameBox(o,t,1);tf=.55;const e=Math.sin(Math.PI*Math.min(1,u*1.02));for(let k=0;k<4;k++){const q=Q[(Math.random()*Q.length)|0];if(q&&e>.05)beam(o,A[k%2],[q.x,q.y],t,.55*e)}}
     if(FI.k==='logo'){const e=Math.sin(Math.PI*u);if(u<1)for(let k=0;k<4;k++){const q=Q[(Math.random()*Q.length)|0];if(q)beam(o,A[k%2],[q.x,q.y],t,.6*e)}}
-    if(FI.k==='hold')tf=.8}
+    if(FI.k==='hold'&&!ZM)tf=.8}
   fv+=(tf-fv)*Math.min(1,dt*5);if(fv>.02){fan(o,A[0],s.x+6,x1-s.w*.12,y1,t,fv);fan(o,A[1],s.x+s.w*.12,x1-6,y1,t,fv);
     for(let k=0;k<7;k++){const q=((n*.00006*(k%2?1:-1)+k*.143)%1+1)%1,a=A[k%2],w=Math.sin(Math.PI*q);o.strokeStyle=`rgba(${COL[t][0]},${.34*w*fv})`;o.lineWidth=1.1;o.beginPath();o.moveTo(a[0],a[1]);o.lineTo(s.x+6+q*(s.w-12),y1);o.stroke()}}
   if(SKT)drawSketch(o,n,A,t);o.globalCompositeOperation='source-over';o.globalAlpha=1}
@@ -199,7 +203,7 @@ const MK=i=>{const k=`m/${i}.webp`,a=window.PK||{},b=window.PKE||{};return L==='
 const face=p=>`<img class="lb" src="${MK(p.id)}" alt="" decoding="async"><img class="ic" src="${PK[`c/i-${p.id}.webp`]}" alt="" decoding="async"><b>${p.n}</b><small></small>`;
 const C=P_.map((p,i)=>{if(HE)return{p,v:0};const e=document.createElement('button');e.className='ct s'+p.t.toUpperCase();e.type='button';e.setAttribute('aria-label',p.n);e.innerHTML=face(p)+'<span class="dk"></span>';e.onclick=()=>{if(moved)return;user();ear();present(i,1)};$('or').append(e);return{e,dk:e.lastChild,p}});
 const wrapN=d=>{const n=C.length;return((d+n/2)%n+n)%n-n/2};
-function size(){W=g.clientWidth;H=g.clientHeight;small=W<900;if(HE)return sizeHe();g.classList.add('m1');const ph=W<620;g.classList.toggle('sh',H<560);const cp=$('cp').style;let top=ph?66:56,bot;
+function size(){takoj();W=g.clientWidth;H=g.clientHeight;small=W<900;if(HE)return sizeHe();g.classList.add('m1');const ph=W<620;g.classList.toggle('sh',H<560);const cp=$('cp').style;let top=ph?66:56,bot;
   cp.top=cp.bottom='auto';cp.height='';
   U=Math.min((W-8)/6.95,ph?54:66,H*.08);const rb=ph?52:54;reader(rb);
   if(isH()||small){const h=isH()&&!small?$('cp').querySelector('.t').offsetHeight:$('cp').querySelector('h1').offsetHeight;cp.bottom=rb+4.13*U+(ph?2:8)+'px';bot=H-rb-4.13*U-h-(ph?16:26);$('ch').style.cssText=`left:0;right:0;margin:0;bottom:${-4.13*U-(ph?40:46)}px`}
@@ -208,7 +212,7 @@ function size(){W=g.clientWidth;H=g.clientHeight;small=W<900;if(HE)return sizeHe
   const NM=0,F=Math.min(bot-top-NM-4,ph?W*1.2:620),f=zsc(1),b0=zsc(-1);rh=ph?Math.min(W*.2,F*.24):Math.max(64,Math.min(140,F*.265));let w=ph?Math.max(44,Math.min(100,W*.195)):Math.min(170,F*.27),gp=ph?12:15,all;for(let i=0;i<40;i++){all=w*1.15*(f+b0)+rh+gp*2;if(all<=F)break;w*=.975}
   const ex=Math.max(0,Math.min(F-all,W*.1));gp+=ex/2;all+=ex;const ht=w*1.15,hb=ht*b0,hf=ht*f,lim=isH()&&!ph?Math.min(W*.8,1240):Math.min(W-10,Math.max(1120,W*.74)),a=(lim-w*zsc(0))/2,t0=top+Math.max(0,(bot-top-NM-all)/2),yb=t0+hb/2,yf=t0+all-hf/2;cX=W/2;cY=t0+hb+gp+rh/2;
   TR={a,b:(yf-yb)/2,oy:(yf+yb)/2-cY,f};TR.tab=orbitTable(a,TR.b);TR.len=TR.tab[360];TR.n=Math.min(C.length,Math.floor(TR.len/(w*(ph?1.36:1.22))));TR.gap=TR.len/TR.n;TR.w=w*f;C.forEach(c=>{c.e.style.setProperty('--u',TR.w/200+'px');c.e.style.setProperty('--us',TR.w/200)});
-  const ft=yf-hf/2;S_.h=Math.min(ft-(ph?top+2:16)-16,W*(ph?.95:.5)*9/16);S_.w=S_.h*16/9;S_.x=(W-S_.w)/2;S_.y=ft-16-S_.h;TR.ft=ft;Object.assign($('sc').style,{left:S_.x+'px',top:S_.y+'px',width:S_.w+'px',height:S_.h+'px'});
+  const ft=yf-hf/2;S_.h=Math.min(ft-(ph?top+2:16)-16,W*(ph?.76:.5)*9/16);S_.w=S_.h*16/9;S_.x=(W-S_.w)/2;S_.y=ft-16-S_.h;TR.ft=ft;Object.assign($('sc').style,{left:S_.x+'px',top:S_.y+'px',width:S_.w+'px',height:S_.h+'px'});
   Object.assign($('gl').style,{left:S_.x-S_.w*.3+'px',top:S_.y-S_.h*.4+'px',width:S_.w*1.6+'px',height:S_.h*1.8+'px'});$('nm').style.top=yf+hf/2+7+'px';planSize(F,ph);
   D=Math.min(devicePixelRatio||1,lite?1.25:W<760?2:1.5);cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';
   if(mode==='cubes'&&Q.length){const s=base();morph(s,300,0,0)}if(phase!=='idle')stop(true)}
@@ -233,7 +237,7 @@ let tt='g';function skin(t=tt){tt=t;paintK();const bg=isH()?(W/H>1?'dvorana':'dv
   Promise.all(I.map(i=>i.complete&&i.naturalWidth?0:i.decode().catch(()=>{}))).then(()=>{if(tt!==t||I.some(i=>!i.isConnected))return;for(const i of I){const b=i.parentNode;if(!b.querySelector('.on'))i.style.transition='none';for(const k of b.children)k.classList.toggle('on',k===i);requestAnimationFrame(()=>i.style.transition='')}})}
 // ostali dve barvi se naložita v ozadju
 const warm=()=>{if(off)return;const bg=isH()?(W/H>1?'dvorana':'dvoranap'):'sobab';for(const t of'af')for(const[b,n]of[['bk','laser'],['fr','laser-f'],['hl',bg]])layer(b==='hl'?HL():$(b),n,t)};
-function copy(p,f){if(HE&&!p)return;if(HE){const a=$('ak'),t=T[L];if(a._p!==p.id+L){a._p=p.id+L;a.innerHTML=`<a href="${DATA[P_.indexOf(p)][3]}" target="_blank" rel="noopener">${t.go[p.t]}</a><a href="#izdelek-${p.id}" data-iz="${p.id}">${t.ab}</a>${opt.tri?`<a href="#" data-td="${p.id}">3D</a>`:''}`}}const h=$('cp').querySelector('h1'),q=$('cp').querySelector('p'),a=p?`${p.n} <span>${p[L]}</span>`:T[L].h;if(h._h!==a){h._h=a;h.innerHTML=a;h.classList.toggle('pr',!!p);h.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}const x=p?f||T[L].ty[p.t]:T[L].p;if(q.textContent!==x){q.textContent=x;q.animate([{opacity:0},{opacity:1}],{duration:400})}}
+function copy(p,f){if(HE&&!p)return;if(HE){const a=$('ak'),t=T[L];if(a._p!==p.id+L){a._p=p.id+L;a.innerHTML=`<a href="${DATA[P_.indexOf(p)][3]}" target="_blank" rel="noopener">${t.go[p.t]}</a><a href="#izdelek-${p.id}" data-iz="${p.id}">${t.ab}</a>${opt.tri?`<a href="#" data-td="${p.id}">3D</a>`:''}`}}const h=$('cp').querySelector('h1'),q=$('cp').querySelector('p'),a=p?`${p.n} <span>${p[L]}</span>`:T[L].h;if(h._h!==a){h._h=a;h.innerHTML=a;h.classList.toggle('pr',!!p);went&&h.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}const x=p?f||T[L].ty[p.t]:T[L].p;if(q.textContent!==x){q.textContent=x;went&&q.animate([{opacity:0},{opacity:1}],{duration:400})}}
 const SD=3200,FD=1250,anim=(e,k,o)=>e.animate(k,{fill:'both',...o,duration:calm.matches?1:o.duration}).finished.catch(()=>{});
 const rest=()=>{mode='none';Q=[];show(true)},wakeQ=()=>{if(HE&&mode!=='cubes'){const b=base();Q=b.map(p=>({x:p.x,y:p.y,s:p.s,a:p.a,c:p.c,ph:rnd(0,6.28),fx:p.x,fy:p.y,fs:p.s,fa:p.a,c0:p.c,tx:p.x,ty:p.y,ts:p.s,ta:p.a,t0:0,dur:1,sw:0}));mode='cubes';show(false)}};
 let src_=null;async function present(i,hand,from){src_=from||null;wake();snd=!!hand;const p=P_[i];if(phase==='enter'||phase==='busy'&&cur===i)return;if(phase==='play'&&cur===i){scene();return}if(phase!=='idle')stop();const my=++run,ok=()=>my===run;
@@ -243,14 +247,21 @@ let src_=null;async function present(i,hand,from){src_=from||null;wake();snd=!!h
   if(isS()&&SK_()){morph(rowShape(p.t),620,.4,160);await sketch(SK_()[p.id],S_,1550,p);if(!ok())return;await wait(260);if(!ok())return}
   fire("tiles",1600);await morph(tileShape(p.t),1260,2.7,320);if(!ok())return;
   const sc=$('sc');sc.innerHTML=[0,1,2,3].map(k=>`<div style="background-image:url(${im.src});background-position:0 ${k/3*100}%"></div>`).join('')+'<p><i></i><i></i><i></i><i></i></p>';sc.style.setProperty('--sd',SD+'ms');
-  flip_(im,p);await flipTo(im,-1,0,900,p.t,true);if(!ok())return;mode='none';SKT=null;fire('hold');now_=-1;sc.classList.add('on');scene(0)}
+  flip_(im,p);await flipTo(im,-1,0,900,p.t,true);if(!ok())return;mode='none';SKT=null;fire('hold');now_=-1;sc.classList.add('on');scene(0);await wait(260);if(ok()&&phase==='play')blizje()}
+/* ---------- zaslon bližje gledalcu (začetna stran): kocke sestavijo sliko, zaslon se približa, ob koncu ali kliku se vrne ---------- */
+const mesto=b=>Object.assign($('sc').style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'}),iz=(a,b)=>`translate(${a.x+a.w/2-b.x-b.w/2}px,${a.y+a.h/2-b.y-b.h/2}px) scale(${a.w/b.w})`,GIB='cubic-bezier(.4,0,.15,1)';
+function blizje(){if(HE||ZM)return;const ph=W<620,top=ph?66:72,t=$('cp').querySelector(small?'h1':'.t'),ch=t.offsetHeight||60,G=g.getBoundingClientRect(),av=H-top-ch-18-(Yb+.75*U),h=Math.min(H*.62,av,(W-(ph?8:72))*9/16),w=h*16/9;if(w<S_.w*1.03)return;
+  const b={x:(W-w)/2,y:top+Math.max(0,(av-h)*.4),w,h};S0={...S_};ZM=true;Object.assign(S_,b);mesto(b);g.classList.add('zm','zz');$('sc').animate([{transform:iz(S0,b)},{transform:'none'}],{duration:calm.matches?1:950,easing:GIB});
+  $('cp').style.transform=`translateY(${Math.round(b.y+b.h+14-(t.getBoundingClientRect().top-G.top))}px)`}
+async function dlje(d){if(!S0)return;const b={...S_};ZM=false;flip=null;Object.assign(S_,S0);S0=null;mesto(S_);g.classList.remove('zm');$('cp').style.transform='';await $('sc').animate([{transform:iz(b,S_)},{transform:'none'}],{duration:calm.matches?1:d,easing:GIB}).finished.catch(()=>{});if(!S0)g.classList.remove('zz')}
+const takoj=()=>{if(!S0)return;ZM=false;Object.assign(S_,S0);S0=null;mesto(S_);g.classList.remove('zm','zz');$('cp').style.transform=''};
 let now_=-1,sT=0,IM=null,PR=null;const flip_=(im,p)=>{IM=im;PR=p};
 async function scene(k=now_+1){clearTimeout(sT);if(phase!=='play')return;if(k>3){back();return}const my=run,o=now_,S=$('sc').querySelectorAll('div'),ps=$('sc').querySelectorAll('p i');now_=k;ps.forEach((e,j)=>{e.className=j<k?'d':''});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(my===run&&ps[k])ps[k].className='n'}));
   if(window.AMB){const G=$('gl');G.style.backgroundImage=`url(${AMB[PR.id][k]})`;G.style.opacity=.5}copy(PR,k?PR['f'+L][k-1]:'');if(k)cheer=1;
   if(o>=0&&o!==k){const f=flipTo(IM,o,k,FD,PR.t);S[k].style.opacity=1;S[o].style.opacity=0;await f}else S.forEach((e,j)=>e.style.opacity=j===k?1:0);if(my!==run)return;sT=setTimeout(()=>my===run&&scene(),SD-(o>=0?FD:0))}
-async function back(fast){const my=fast?run:++run;clearTimeout(sT);const s=now_;now_=-1;phase='busy';$('gl').style.opacity=0;fire(null);SKT=null;$('sc').classList.remove('on');if(IM&&s>=0)await flipTo(IM,s,-1,fast?300:760,PR.t,true);if(my!==run)return;
+async function back(fast){const my=fast?run:++run;clearTimeout(sT);const s=now_;now_=-1;phase='busy';$('gl').style.opacity=0;fire(null);SKT=null;if(S0){await dlje(fast?260:640);if(my!==run)return}$('sc').classList.remove('on');if(IM&&s>=0)await flipTo(IM,s,-1,fast?300:760,PR.t,true);if(my!==run)return;
   Q.forEach(q=>{if(q.i>=0){q.x=q.tx;q.y=q.ty;q.s=q.ts;q.a=0}});const m=morph(base(),fast?700:1200,-2.4,fast?120:300);unplug(fast);if(!fast){copy(null);tint('g')}g.classList.remove('pl'),SB&&SB.classList.remove('pl'),opt.play&&opt.play(null);await (fast?wait(250):m);if(my!==run)return;if(HE)rest();phase='idle';cur=null;nextAuto=performance.now()+5200}
-function stop(hard){run++;clearTimeout(sT);flip=null;now_=-1;$('sc').classList.remove('on');$('gl').style.opacity=0;fire(null);SKT=null;g.classList.remove('pl'),SB&&SB.classList.remove('pl'),opt.play&&opt.play(null);copy(null);tint('g');unplug(true);phase='idle';cur=null;nextAuto=performance.now()+5200;if(HE){if(hard){rest()}else morph(base(),700,0,120).then(()=>phase==='idle'&&rest())}else morph(rxShape(),hard?1:800,0,hard?0:150)}
+function stop(hard){run++;clearTimeout(sT);flip=null;takoj();now_=-1;$('sc').classList.remove('on');$('gl').style.opacity=0;fire(null);SKT=null;g.classList.remove('pl'),SB&&SB.classList.remove('pl'),opt.play&&opt.play(null);copy(null);tint('g');unplug(true);phase='idle';cur=null;nextAuto=performance.now()+5200;if(HE){if(hard){rest()}else morph(base(),700,0,120).then(()=>phase==='idle'&&rest())}else morph(rxShape(),hard?1:800,0,hard?0:150)}
 
 /* ---------- 2: čitalnik je gumb Vstopi ---------- */
 const R={w:6.9,h:3.9,b:-.3,s:1.203},FB=window.FB2,Z=[-1.91,1.91,.039,.534];let Yb=0;
@@ -302,28 +313,30 @@ const zvk=()=>{const on=RXzvok.on,b=$('zvk');b.innerHTML=glyph(on?RXGL.zvok:RXGL
 const KEY=(()=>{const c=document.createElement('canvas');c.width=352;c.height=220;const o=c.getContext('2d'),q=o.createRadialGradient(176,110,0,176,110,210);q.addColorStop(0,'#1c5a36');q.addColorStop(1,'#07110b');o.fillStyle=q;o.fillRect(0,0,352,220);const h=128,w=h*RXL.w;for(const[x,y,s,a,k]of RXL.c){o.save();o.translate(176-w/2+x*h,110-h/2+y*h);o.rotate(a);o.drawImage(sprite(k),-s*h/2,-s*h/2,s*h,s*h);o.restore()}return c.toDataURL('image/webp',.9)})();
 let auto=0;const user=()=>{lastUser=performance.now()};
 // počasna naprava: manj risanja, ista slika
-let lite=false,gN=0,gS=0;const gauge=dt=>{if(lite)return;gS+=dt;if(++gN===70){if(gS/70>.0235){lite=true;if(phase==='idle')size()}gN=gS=0}};
+let lite=false,gN=0,gS=0;const gauge=dt=>{if(lite||performance.now()-gT<2400)return;gS+=dt;if(++gN===70){if(gS/70>.0235){lite=true;if(phase==='idle'){size();pt=rt=9}}gN=gS=0}};let gT=0;
 let last=0,ra=0,rt=0,pt=0,off=false,seen=!HE,nA=0;const wake=()=>{if(!ra&&!off){last=performance.now();ra=requestAnimationFrame(frame)}};
-function frame(n){ra=0;if(off)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(document.hidden){ra=requestAnimationFrame(frame);return}orbit(dt);draw(n);lasers(cx2,n,dt);
-  if(HE){if(phase==='idle'&&mode==='none'&&hv_<.02&&fv<.02){cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);return}gauge(dt);ra=requestAnimationFrame(frame);return}
-  if(!calm.matches){pa+=dt*.95;$('sw').style.transform=`rotate(${pa.toFixed(3)}rad)`}gauge(dt);if((pt+=dt)>(lite?.07:.03)){plan(n,pt);pt=0}if(isR()&&(rt+=dt)>(cheer>.05||conf.length?(lite?.1:W<620?.045:.03):(lite?.16:W<620?.08:.05))){robots(n,rt);rt=0}
+function frame(n){ra=0;if(off)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(document.hidden){ra=requestAnimationFrame(frame);return}gT=gT||n;gauge(dt);orbit(dt);draw(n);lasers(cx2,n,dt);
+  if(HE){if(phase==='idle'&&mode==='none'&&hv_<.02&&fv<.02){cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);return}ra=requestAnimationFrame(frame);return}
+  if(!calm.matches){pa+=dt*.95;$('sw').style.transform=`rotate(${pa.toFixed(3)}rad)`}if((pt+=dt)>(lite?.07:.03)){plan(n,pt);pt=0}if(isR()&&(rt+=dt)>(cheer>.05||conf.length?(lite?.1:W<620?.045:.03):(lite?.16:W<620?.08:.05))){robots(n,rt);rt=0}
   if(phase==='idle'&&!drag&&n>nextAuto&&!calm.matches&&!(opt.busy&&opt.busy())){auto++;if(auto%2){present(((Math.round(To)%P_.length)+P_.length)%P_.length)}else{To=Math.round(To)+1;nextAuto=n+1900}}ra=requestAnimationFrame(frame)}
 // dobrodošlica sama pokaže tri izdelke, potem miruje
 const HT=HE?setInterval(()=>{if(off||!seen||document.hidden||calm.matches||phase!=='idle'||nA>=3||performance.now()<nextAuto||opt.busy&&opt.busy())return;present(nA++)},700):0;
 /* vlečenje */
 let drag=null,moved=false;if(!HE)g.addEventListener('pointerdown',e=>{moved=false;drag={x:e.clientX,a:To,on:false}});on('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(!drag.on&&Math.abs(d)<9)return;if(!drag.on){drag.on=moved=true;user();if(phase==='play'||phase==='busy')stop()}if(phase!=='enter')To=drag.a-d/(TR.w*1.05)});const end=()=>{if(drag&&drag.on){To=Math.round(To);nextAuto=performance.now()+4200;auto=0}drag=null;setTimeout(()=>moved=false,0)};on('pointerup',end);on('pointercancel',end);
 on('keydown',e=>{if(off||opt.busy&&opt.busy()||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(!HE&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){user();if(phase==='play')stop();To=Math.round(To)+(e.key==='ArrowRight'?1:-1);nextAuto=performance.now()+4200}if(e.key==='Escape'&&phase==='play')back()});
-$('sc').onclick=()=>{if(!moved){user();scene()}};$('en2').onclick=$('ky').onclick=()=>enter();$('ky').style.cursor='pointer';
+$('sc').onclick=()=>{if(moved||phase!=='play')return;user();HE?scene():back()};$('dm').onclick=e=>{if(moved||phase!=='play')return;const b=$('en2').getBoundingClientRect();if(e.clientX>b.left-10&&e.clientX<b.right+10&&e.clientY>b.top-12&&e.clientY<b.bottom+12)return enter();user();back()};$('en2').onclick=$('ky').onclick=()=>enter();$('ky').style.cursor='pointer';
 if(!HE){$('isk').onclick=()=>opt.search($('isk'));$('lab').onclick=()=>opt.lab($('lab').getBoundingClientRect());$('zvk').onclick=()=>{RXzvok.set(!RXzvok.on);zvk();if(RXzvok.on){ear();setTimeout(()=>AC&&tick(AC),60)}};$('lang').onclick=()=>opt.setLang(L==='sl'?'en':'sl')}
 $('ak').onclick=e=>{const d=e.target.closest('[data-td]');if(d){e.preventDefault();opt.tri(d.dataset.td);return}const a=e.target.closest('[data-iz]');if(a&&opt.about){e.preventDefault();opt.about(a.dataset.iz)}};
 let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(g.clientWidth&&(g.clientWidth!==W||g.clientHeight!==H)){size();skin()}},120)};on('resize',re);
 const io=HE&&'IntersectionObserver'in window?new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(seen&&!v&&phase!=='idle')stop(true);if(v&&!seen)nextAuto=Math.max(nextAuto,performance.now()+3500);seen=v},{threshold:.35}):null;io?io.observe(host):0;
 const need=(n,w)=>window[w]?Promise.resolve():new Promise(ok=>{const e=document.createElement('script');e.src='lab/img/'+n+'.js';e.onload=e.onerror=ok;document.head.append(e)});
 const setL=async l=>{await(l==='en'?need('kartice-en','PKE'):need('kartice-sl','PKS'));L=l;const m=phase;text();if(m!=='idle')stop(HE);size()};
-text();start();wake();setTimeout(warm,1600);if(L==='en')setL('en');
-document.fonts&&document.fonts.ready.then(()=>phase==='idle'&&!off&&size());
+/* začetna stran čaka na go(): do takrat se naložijo in razširijo vse slike prvega prizora, da nič ne priskoči */
+let ready=Promise.resolve(),went=HE;const go=()=>{if(went||off)return;went=true;start();wake();g.classList.remove('vh');g.classList.add('vn');setTimeout(()=>g.classList.remove('vn'),2200);setTimeout(warm,2600)};
+text();if(HE){start();wake();setTimeout(warm,1600);if(L==='en')setL('en');document.fonts&&document.fonts.ready.then(()=>phase==='idle'&&!off&&size())}
+else{g.classList.add('vh');ready=(async()=>{if(L==='en'){await need('kartice-en','PKE');text()}size();skin('g');const I=[...root.querySelectorAll('img')].filter(i=>i.getAttribute('src'));if(isR())for(let i=0;i<60&&!mA.g;i++)await new Promise(r=>setTimeout(r,50));await Promise.all(I.map(i=>i.decode().catch(()=>{})));A=-2.6;orbit(0);A=To=0})()}
 setTimeout(()=>{need('amb','AMB');if(!HE){need('skica-glavna-'+(W/H>1?'pc':'tel'),'SKG')}},HE?900:250);
-return{present,enter,stop:()=>phase!=='idle'&&stop(true),setLang:setL,get phase(){return phase},get lite(){return lite},tick,
+return{present,enter,ready,go,stop:()=>phase!=='idle'&&stop(true),setLang:setL,get phase(){return phase},get lite(){return lite},tick,
   pause(v){if(off===v)return;off=v;if(v){if(phase!=='idle'&&phase!=='enter')stop(true);cancelAnimationFrame(ra);ra=0}else{nextAuto=performance.now()+3000;wake()}},
   destroy(){off=true;run++;clearTimeout(sT);clearInterval(HT);cancelAnimationFrame(ra);io&&io.disconnect();AB.abort();root.innerHTML='';if(SB)SB.remove()}};
 };
