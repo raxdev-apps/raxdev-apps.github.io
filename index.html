@@ -2472,7 +2472,7 @@ let O2=null;window.raxOder2=v=>{if(!v){O2&&O2.pause(true);return}const h=documen
     fit:m=>{root.style.setProperty('--hu',m.u+'px');const l=document.getElementById('hero-logo');if(l)root.style.setProperty('--hy',m.cy-l.offsetHeight/2+'px');dispatchEvent(new Event('rx:hero'))},about:id=>{location.hash='izdelek-'+id},enter:b=>raxLab(b)})};
 document.addEventListener('rx:lang',()=>O2&&O2.setLang(window.raxLang));
 // iz iskalnika ali s kartice: pokaži izdelek v laserju, kjer koli že smo
-window.raxLaser=(i,box)=>{if(state==='idle'&&O1){O1.present(i,1);return}raxHide&&raxHide();if(root.classList.contains('prod'))raxIzdZapri(0);const go=()=>{raxOder2(1);O2&&O2.present(i,1,box)};if(scrollY>40){scrollTo({top:0,behavior:calm?'auto':'smooth'});setTimeout(go,calm?0:650)}else go()};
+window.raxLaser=(i,box)=>{if(state==='idle'&&O1){O1.present(i,1);return}raxHide&&raxHide();if(root.classList.contains('prod'))raxIzdZapri(0);raxOder2(1);const go=()=>O2&&O2.present(i,1),d=scrollY>40;O2&&O2.poleti(i,box);if(d){scrollTo({top:0,behavior:calm?'auto':'smooth'});setTimeout(go,calm?0:300)}else go()};
 })();
 </script><script>
 class DCLogic{setState(o){Object.assign(this.state,o);for(const k in o)if(k!=='hq'&&k!=='rb'){render();return}part('#rxhq')}}
@@ -2798,7 +2798,7 @@ function risi(){if(!W.offsetWidth)return;const w=W.getBoundingClientRect(),c=S.g
 new ResizeObserver(risi).observe(W);risi();document.addEventListener('rx:lang',()=>setTimeout(risi,60));
 new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting&&!document.documentElement.classList.contains('gated'))W.classList.add('sig')},{rootMargin:'0px 0px -22% 0px'}).observe(K);
 let t=0;addEventListener('rx:vizitka',()=>{if(!W.classList.contains('sig'))return;W.classList.remove('sig');clearTimeout(t);t=setTimeout(()=>W.classList.add('sig'),420)})
-})();</script><style id="trak-laser">
+})();</script><style id="trak-laser">html{-webkit-tap-highlight-color:transparent}
 /* predstavitvena stran vedno nadomesti glavno, tudi ko je pri robotku odprta skupina */
 html.prod #r section:not(#projekti){display:none!important}
 .bxw{flex:none;width:212px;padding-bottom:20px}.bxw .bx{padding-bottom:10px}.bt3{display:grid;grid-template-columns:1.300fr .8fr 1fr;width:188px;margin:0 auto;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--k) 62%,#0c120f);border-radius:13px;overflow:hidden;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.5)),url(img/u/usnje-dark.webp) 0 0/720px 144px;box-shadow:0 8px 14px -6px rgba(0,0,0,.7)}
