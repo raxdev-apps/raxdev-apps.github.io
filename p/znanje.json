@@ -120,6 +120,15 @@
    "sl": "Konkretnih stav ne predlagam. Za starejše od 18 let imamo brezplačna orodja za analizo: GoalCompound, Edge 1X2 in DailyFold. Dobička ne zagotavljajo, pri vsaki stavi lahko denar izgubiš.",
    "en": "I don’t suggest specific bets. For adults 18+ we have free analysis tools: GoalCompound, Edge 1X2 and DailyFold. They don’t guarantee profit, and you can lose money on every bet.",
    "opis": "hoče predlog, kaj staviti"
+  },
+  "potek_narocila": {
+   "re": "",
+   "sl": "Naročilo poteka takole: izpolniš obrazec pod Kontakt ali pišeš na info@raxdevlab.com in v 24 urah dobiš odgovor. Nato je sestanek in načrt gradnje s časom in ceno. Gradnja se začne šele, ko ga potrdiš. Vmes dobivaš različice za pregled, na koncu skupaj preizkusimo in objavimo, kasneje pa po želji nadgrajujemo. Za začetek zadošča opis, kaj potrebuješ in komu je namenjeno.",
+   "en": "Ordering works like this: fill in the form under Contact or write to info@raxdevlab.com and you get a reply within 24 hours. Then there is a meeting and a build plan with time and price. Work starts only after you confirm it. You get versions to review along the way, at the end we test and publish together, and later we upgrade as you wish. To start, a description of what you need and who it is for is enough.",
+   "g": [
+    "kontakt"
+   ],
+   "opis": "kako poteka naročilo, kaj mora poslati, kako začne"
   }
  },
  "teme": {
