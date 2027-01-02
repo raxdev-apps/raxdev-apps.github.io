@@ -36,11 +36,12 @@
     goalcompound: { n: 'GoalCompound', u: '/goalcompound/', sl: 'vsak dan 0–6 statistično izbranih stav na gole z mesečnim rebalansom.', en: 'every day 0–6 statistically picked goal bets with a monthly rebalance.' },
     edge1x2: { n: 'Edge 1X2', u: '/edge1x2/', sl: 'dnevni skener 1X2 in dvojnih priložnosti z Edge Scorom.', en: 'a daily 1X2 and double-chance scanner with Edge Score.' },
     welcomi: { n: 'Welcomi360', u: '/welcomi360/', sl: 'digitalna recepcija za apartmaje in hotele: 360° pot do vrat, kode in navodila.', en: 'a digital reception for apartments and hotels: 360° way to the door, codes and guides.' },
+    welcomi3d: { n: 'Welcomi3D', u: '/welcomi3d/', sl: 'primer 3D spletne strani za apartmaje, sobe in počitniške hiše: izbereš slog, vpišeš ime in naročiš testno stran.', en: 'an example 3D website for apartments, rooms and holiday houses: choose a style, type the name and order a test website.' },
     breath: { n: 'Breath', u: '/breath/', sl: 'igra, ki ti stoji ob strani, ko opuščaš kajenje: boji z dihanjem, let z galebom in otok, ki oživi.', en: 'a game that’s on your side while you quit smoking: breathing battles, a gull to fly and an island that comes alive.' },
     looloot: { n: 'LooLoot', u: '/looloot/', sl: 'šaljiva aplikacija, ki izračuna, koliko zaslužiš na stranišču med delom.', en: 'a funny app that works out how much you earn on the toilet at work.' },
     rainbow: { n: 'Mavrični prijatelji', u: '/rainbowfriends/', sl: '10 toplih zgodbic za otroke do 5 let: poslušaj, pobarvaj, igraj Spomin.', en: '10 warm stories for children up to 5: listen, colour, play Memory.' }
   };
-  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', skizvon: 'skizvon', botevolve: 'botevolve', sproxi: 'sproxi', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', vaultok: 'vaultok', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
+  var CAT_ID = { rxhq: 'rxhq', rakagame: 'animata', skitriglave: 'skitriglave', alpinewood: 'alpinewood', cubeinfinity: 'cubeinfinity', avtoplac: 'avtoplac', skizvon: 'skizvon', botevolve: 'botevolve', sproxi: 'sproxi', casino: 'casino-tycoon', game11: 'game11v1', ratescape: 'ratescape', academy: 'ratescape-academy', lifepath: 'life-path', cutreceipt: 'cutreceipt', cleanscan: 'cleanscan-studio', vaultok: 'vaultok', chefdice: 'chefdice', dailyfold: 'dailyfold', goalcompound: 'goalcompound', edge1x2: 'edge1x2', welcomi: 'welcomi360', welcomi3d: 'welcomi3d', looloot: 'looloot', breath: 'breath', rainbow: 'mavricni-prijatelji' };
   var CAT = {};
   try {
     fetch(SITE + '/catalog.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -213,7 +214,7 @@
       return (l === 'sl' ? 'Igre na RX Portalu:\n' : 'Games on the RX Portal:\n') + list(['rxhq', 'skitriglave', 'ratescape', 'casino', 'rakagame', 'game11', 'alpinewood', 'cubeinfinity', 'avtoplac', 'skizvon', 'botevolve', 'sproxi', 'lifepath'], l) + (l === 'sl' ? '\nPovej, kaj ti je všeč (3D, strategija, denar, družina), in izberem eno zate.' : '\nTell me what you like (3D, strategy, money, family) and I will pick one for you.');
     }],
     [/(priporoc\w*|predlagaj|svetuj|recommend|suggest).*(aplikacij\w*|app\w*|orodj\w*|tool\w*)|(katere|which|what) .*(aplikacij\w*|apps)|(kje|where).*(aplikacij\w*|apps)|^aplikacije\??$|^apps\??$/, function (l) {
-      return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['chefdice', 'vaultok', 'academy', 'cutreceipt', 'cleanscan', 'dailyfold', 'welcomi'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
+      return (l === 'sl' ? 'Aplikacije na RX Portalu:\n' : 'Apps on the RX Portal:\n') + list(['chefdice', 'vaultok', 'academy', 'cutreceipt', 'cleanscan', 'dailyfold', 'welcomi', 'welcomi3d'], l) + (l === 'sl' ? '\nPovej, kaj rabiš, in ti povem, katera je prava.' : '\nTell me what you need and I will point you to the right one.');
     }],
     [/^(priporoc\w*|predlagaj|svetuj|recommend|suggest)\w*( mi| me)?( nekaj| something)?[ ?!.]*$|kaj mi priporocas|what do you recommend/, function (l) {
       return l === 'sl' ? 'Z veseljem! Kaj te bolj zanima: igra (3D, strategija, za družino) ali uporabna aplikacija (račun, recepti, alergeni, nogomet, nastanitve)? Lahko pa začneš z RXHQ, našo 3D pisarno robotkov: ' + SITE + '/rxhq/' : 'Sure! What are you after: a game (3D, strategy, family) or a useful app (bill splitting, recipes, allergens, football, accommodation)? Or start with RXHQ, our 3D robot office: ' + SITE + '/rxhq/';
@@ -241,7 +242,7 @@
   var NAMES = [
     [/cut ?receipt|razrezi si/, 'cutreceipt'], [/clean ?scan/, 'cleanscan'], [/vault ?ok/, 'vaultok'], [/chef ?dice|kaj skuhati/, 'chefdice'],
     [/daily ?fold|red ?ticket/, 'dailyfold'], [/goal ?compound/, 'goalcompound'], [/edge ?1 ?x ?2/, 'edge1x2'],
-    [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
+    [/welcomi ?3d|3d (stran|website|site)/, 'welcomi3d'], [/welcomi|stay ?360/, 'welcomi'], [/loo ?loot|poop ?pay/, 'looloot'], [/mavricn\w* prijatelj\w*|rainbow friends/, 'rainbow'],
     [/ratescape academy|academy/, 'academy'], [/ratescape/, 'ratescape'], [/life ?path|life simulator/, 'lifepath'],
     [/animata|raka ?game/, 'rakagame'], [/ski ?triglave?/, 'skitriglave'], [/alpine ?wood/, 'alpinewood'], [/cube ?infinity/, 'cubeinfinity'], [/avto ?plac/, 'avtoplac'], [/ski ?zvon/, 'skizvon'], [/bot ?evolve|tovarn\w* robot|robot factory/, 'botevolve'], [/sproxi/, 'sproxi'], [/game ?11 ?v ?1|game ?11|enajst iger|paket iger|11 ?v ?1|puzzle ?studio|puzzlestudio/, 'game11'], [/casino ?tycoon/, 'casino'], [/breath|dihalne vaje/, 'breath'], [/recovr/, 'soon']
   ];

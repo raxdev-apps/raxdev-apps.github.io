@@ -32,6 +32,7 @@
     'life-path': { names: ['life path', 'lifepath', 'life simulator', 'simulator zivljenja', 'zivljenjska pot'], tags: ['simulator'] },
     'goalcompound': { names: ['goalcompound', 'goal compound'], tags: ['goalcompound', 'bankroll', 'value'] },
     'edge1x2': { names: ['edge1x2', 'edge 1x2', 'edge'], tags: ['edge1x2', 'doublechance'] },
+    'welcomi3d': { names: ['welcomi3d', 'welcomi 3d', '3d stran za apartmaje'], tags: [] },
     'welcomi360': { names: ['welcomi360', 'welcomi 360', 'welcomi', 'digitalna recepcija', 'stay360'], tags: [] },
     'vaultok': { names: ['vaultok', 'vault ok'], tags: [] },
     'chefdice': { names: ['chefdice', 'chef dice', 'kaj skuhati', 'kaj skuhati zdaj'], tags: [] },
